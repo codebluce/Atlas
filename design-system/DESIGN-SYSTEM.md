@@ -14,7 +14,7 @@
 
 ```
 底色    --bg #FBF8F3   纸面 --paper #FFFFFF
-墨色    --ink #2B2622  --ink-soft #5B5147  --ink-faint #8C8177
+墨色    --ink #2B2622  --ink-soft #5B5147  --ink-faint #766B61
 线条    --line #E9E1D6  --line-soft #F1EBE1
 品牌    --brand #D9764A  --brand-dark #B85A34  --brand-bg #FCEBD9
 语义    good #3E8362/#E7F2EB  bad #C0433D/#FBEAE8
@@ -51,7 +51,7 @@ masthead(breadcrumb+eyebrow+h1+sub) → local-nav → wrap
 | 提示框 | `.callout.good/bad/warn/info` | 反直觉点、落地方案、案例备注 |
 | 提醒卡（可选） | `.pitfall` > `.pit-title` | 实质风险不能在正文自然交代时使用；不必凑成独立“三个坑”part |
 | 概念卡 | `.concept-grid` > `.concept-card` > `.c-name/.c-en/.c-def/.c-formula/.c-mnemonic` | 名词速览、双方案对比 |
-| 课题/模块卡要点 | `.roadmap-grid` > `.module-card` > `.card-points` | 首页课题卡与课题目录卡内的子章节/要点列表 |
+| 课题/模块卡要点 | `.roadmap-grid` > `.module-card` > `.card-points` + `.card-progress` | 首页课题卡与课题目录卡内的子章节/要点列表及底部进度条；外层可加 `.domain-group` + `data-domain` 分组色带 |
 | 手算步骤 | `.method-step` > `.m-num/.m-body`（可含 `.calc-box > .eq`） | 手算案例 |
 | 案例步骤 | `.case-step` > `.step-badge/.step-body`（`.result` 为结果行） | 实战案例流水 |
 | 图表卡 | `.chart-card` > `.chart-title/.chart-sub/.chart-wrap/.legend-note/.chart-footnote` | 所有 Chart.js 图 |

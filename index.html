@@ -14,6 +14,10 @@
     <span class="eyebrow">🗂️ 个人研究档案 · 持续更新</span>
     <h1>Atlas</h1>
     <p class="sub">研究课题与手册的集散地。每个课题独立成册，点进卡片进入对应课题的目录页。</p>
+    <div class="masthead-meta">
+      <span>共 <strong>17</strong> 个研究课题 · <strong>68</strong> 篇分章模块 + <strong>2</strong> 册专题手册 · <strong>5</strong> 大领域</span>
+      <a class="masthead-search-btn" href="catalog.html">🔎 全站索引与全文检索 →</a>
+    </div>
   </div>
 </header>
 
@@ -24,82 +28,155 @@
     <p class="part-lede">按主题拆分的研究单元。点开卡片即进入该课题的目录与正文。新课题只往这里加，不动其他目录。</p>
   </div>
 
-  <div class="roadmap-grid">
-
-    <a class="module-card linked" href="topics/credit-risk/index.html">
+  <section class="domain-group" data-domain="finance">
+    <div class="domain-head">
+      <h3 class="domain-title"><span class="domain-dot" aria-hidden="true"></span>信用、风控与资管法规</h3>
+      <span class="domain-count">4 个课题</span>
+    </div>
+    <div class="roadmap-grid">
+<a class="module-card linked" href="topics/credit-risk/index.html">
       <div class="card-top"><span class="kicker">信贷风控</span><span class="tag tag-good">进行中 · 7 / 7 模块</span></div>
       <h3>信贷风控学习手册 →</h3>
       <ul class="card-points"><li>01 评分卡体系：三张卡、逻辑回归、概率转分数与建模流程</li><li>02 特征工程四件套：分箱、WOE、IV 筛选与稳定性体检</li><li>03 模型评估指标：KS、ROC/AUC 与上线漂移监控 PSI</li><li>04 资产质量分析：Vintage 账龄曲线、迁徙率与终局损失估算</li><li>05 决策与策略：额度定价、切点、AB 测试、冠军挑战者</li><li>06 数据与合规边界：三类数据源、穿越变量与实际利率红线</li><li>07 进阶与外延：四类风险地图、反欺诈武器库与反洗钱</li></ul>
-    </a>
-
-    <a class="module-card linked" href="topics/solar-pv/index.html">
-      <div class="card-top"><span class="kicker">光伏与电站资产证券化</span><span class="tag tag-good">进行中 · 6 / 6 模块</span></div>
-      <h3>光伏产业链与电站资产证券化 →</h3>
-      <ul class="card-points"><li>01 产业链与四轮周期：多晶硅到组件、N 型 TOPCon/BC 与分布式</li><li>02 政策、供需与价格：136 号文、分布式新规与出口退税调整</li><li>03 电站经济性与持有主体：531 前后资产差异、电价与五类玩家</li><li>04 融资租赁与 ABS 发行路径：直租/回租与四笔真实 ABS 定价</li><li>05 机构间 REITs 实务：交易结构、软增信、出表与 6 个真实案例</li><li>06 风险、29 问与行动建议：电站/金融风险排查与 29 项尽调</li></ul>
-    </a>
-
-    <!-- 新课题卡片由 tools/new_topic.py 自动插入 -->
-
-    <a class="module-card linked" href="topics/quant-trading/index.html">
-      <div class="card-top"><span class="kicker">量化交易</span><span class="tag tag-todo">筹备中 · 尚无正文</span></div>
-      <h3>量化交易基础 →</h3>
-      <ul class="card-points"><li>课题入口已创建，学习路线与章节尚在规划</li><li>目前尚未上线可读正文模块</li></ul>
-    </a>
-
-    <a class="module-card linked" href="topics/red-chip/index.html">
-      <div class="card-top"><span class="kicker">红筹架构</span><span class="tag tag-good">进行中 · 7 / 7 模块</span></div>
-      <h3>红筹架构 →</h3>
-      <ul class="card-points"><li>01 红筹是什么：上市主体注册地、H 股与境外持股对比</li><li>02 架构解剖：WFOE、香港公司、BVI 与 10 号文关联并购</li><li>03 VIE 协议控制：四类核心合同、会计合并与行业准入边界</li><li>04 搭建与合规手续：37 号文、ODI 与跨境资金路径</li><li>05 规则与监管变迁：境内新规、备案制与证据等级区分</li><li>06 拆红筹与重组：五箱工作量、逆向拆除步骤与合同成本</li><li>07 路径决策：三地上市门槛、四条路径核对与决策提问卡</li></ul>
-    </a>
-    <a class="module-card linked" href="topics/sovereign-yields/index.html">
-      <div class="card-top"><span class="kicker">主权债与利率</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div>
-      <h3>主权债与利率分化学习手册 →</h3><ul class="card-points"><li>01 价格与收益率：国债票息、市场收益率与现金流折现</li><li>02 日美英三种上行机制：拆解收益率来源与长端证据</li><li>03 中国为什么不同步：债市隔离机制、汇率与中美利差口径</li><li>04 验证与监测：可证伪监测看板、财政付息传导与三张台账</li></ul>
-    </a>
-    <a class="module-card linked" href="topics/hidden-liabilities/index.html">
-      <div class="card-top"><span class="kicker">表外融资</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div>
-      <h3>表外融资与风险转移学习手册 →</h3><ul class="card-points"><li>01 资金缺口从哪里来：经营/融资现金流拆解与 AI 基建缺口</li><li>02 SPV 与租赁三条路径：债务主体、租约与残值担保上限</li><li>03 附注穿透与去重：义务台账、租金折现与防重复求和</li><li>04 折旧与私募信贷压力：偿债覆盖率、合同压力测试与风险归属</li></ul>
-    </a>
-    <a class="module-card linked" href="topics/real-borrowing-cost/index.html">
-      <div class="card-top"><span class="kicker">实际借贷成本</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div>
-      <h3>中美企业实际借贷成本学习手册 →</h3><ul class="card-points"><li>01 PPI、CPI 还是 GDP 平减：事前/事后口径与物价篮子选择</li><li>02 中国制造业视角：名义贷款利率与 2021Q4–2023Q2 跳升复算</li><li>03 美国 Baa 与 Prime 的差别：信用债收益率 vs 银行基准贷款</li><li>04 冲击归因与数据复算：两次减法拆解与跨国代理差异保留</li></ul>
-    </a>
-    <a class="module-card linked" href="topics/gold-pricing/index.html">
-      <div class="card-top"><span class="kicker">黄金定价</span><span class="tag tag-good">进行中 · 7 / 7 模块</span></div>
-      <h3>黄金定价与2026年阶段复盘学习手册 →</h3><ul class="card-points"><li>01 价格路径与时间窗：区间涨跌快照算术与市场读数并列</li><li>02 实际利率与美元：机会成本、美元汇率与本币报价换算</li><li>03 地缘、原油与避险：单事件双路径传导与价格拉扯</li><li>04 阶段归因与复盘：观察日差异与四项最低配证据表</li><li>05 定价权迁移与双层框架：边际买盘与央行购金 19 季度检验</li><li>06 投资实操指引：长期央行底仓 + 短期宏观择时与仓位矩阵</li><li>07 投行框架深度拆解：高盛 Nowcast、摩根大通与摩根士丹利</li></ul>
-    </a>
-
-    <a class="module-card linked" href="topics/sk-hynix-hbm/index.html"><div class="card-top"><span class="kicker">HBM与存储</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>HBM、存储周期与SK海力士学习手册 →</h3><ul class="card-points"><li>01 现代电子与 SK 接盘：鲜京现金流、债务重组与美光退出</li><li>02 AMD、HBM 与封装路线：MR-MUF vs TC-NCF 高层堆叠竞争</li><li>03 三线涨价与扩产：DRAM、NAND 与 HBM 产能挤占关系</li><li>04 离婚案的两种叙事：企业并购史与判决审级争议对照</li></ul></a>
-
-    <a class="module-card linked" href="topics/political-brand/index.html"><div class="card-top"><span class="kicker">政治IP与利益冲突</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>特朗普的赚钱 2.0：从名字到权力距离 →</h3><ul class="card-points"><li>01 姓名授权与品牌反噬：从《学徒》到首次任期商业变现</li><li>02 卸任低谷与平台翻身：民事诉讼金额、Truth Social 与股价</li><li>03 权力距离的新通道：海湖庄园、诉讼和解、中东项目与代币</li><li>04 规则边界与待核清单：特定豁免条款、信息披露与经营检验</li></ul></a>
-
-    <a class="module-card linked" href="topics/ai-capital-network/index.html"><div class="card-top"><span class="kicker">AI资本关系</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>AI巨头投资、算力订单与资本循环学习手册 →</h3><ul class="card-points"><li>01 四层链上的真实玩家：芯片、云、模型与应用供货/投资网络</li><li>02 微软、软银与多方入局：早投/后投价格、上限与合同口径</li><li>03 AMD 权证与订单回流：股权激励换采购与 GPU 资金回流</li><li>04 Stargate 与连环船：四方出资、联合治理争议与信用共振</li></ul></a>
-
-    <a class="module-card linked" href="topics/k-shaped-consumption/index.html"><div class="card-top"><span class="kicker">K型分化与消费</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>K型分化、社会保障与居民消费学习手册 →</h3><ul class="card-points"><li>01 K 形增长分岔：AI/先进制造旺 vs 居民就业与内需体感</li><li>02 十五五与社会保障：公共财力转向公共服务、流动人口与楼市</li><li>03 省际相关性与因果检验：保障强消费高、农民工与灵活就业</li><li>04 AI 替代、电力与能源冲击：技术分化、三国对比与对冲工具</li></ul></a>
-
-    <a class="module-card linked" href="topics/open-weight-models/index.html"><div class="card-top"><span class="kicker">开放权重模型</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>开放权重、许可证与模型商业化学习手册 →</h3><ul class="card-points"><li>01 开放范围与工程组件：Meta、DeepSeek 与 Kimi 仓库核对</li><li>02 许可证与用户阈值：权重/代码协议分离与 Kimi K3 触发门槛</li><li>03 商业化四条路径：云算力、私有化、后训练工具与托管授权</li><li>04 安全、蒸馏与治理：Anthropic 争论、本地部署与权责落地</li></ul></a>
-
-    <a class="module-card linked" href="topics/ai-credit-chain/index.html"><div class="card-top"><span class="kicker">算力信贷链</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>算力基建私募信贷与最终出资人学习手册 →</h3><ul class="card-points"><li>01 Blue Owl 的资金来源：回购缩减、机房缺口与发债/私募接单</li><li>02 Hyperion 与损失顺位：SPV 举债、Meta 租金与 280 亿残值条款</li><li>03 基金赎回与 GPU 抵押：SaaS 赎回流动性 vs 底层贷款违约</li><li>04 次贷论辩与退休账户：“AI 版次贷”正反论据与长债短卡争议</li></ul></a>
     
-    <a class="module-card linked" href="topics/ai-funding-water-level/index.html">
-      <div class="card-top"><span class="kicker">AI资金水位</span><span class="tag tag-good">进行中 · 5 / 5 模块</span></div>
-      <h3>AI资金链水位与业绩外推学习手册 →</h3>
-      <ul class="card-points"><li>01 开支增速与供应商增速：云厂 CapEx 水位拐点与经营现金流</li><li>02 借债、表外与认购热度：五大云厂发债代价与压力起点</li><li>03 甲骨文与 CoreWeave：困境级定价、投资级底档与传导方向</li><li>04 OpenAI、Anthropic 与循环资金：万亿算力承诺 vs 负现金流</li><li>05 论点检验与跟踪清单：逐环打分与每季财报后跟踪项</li></ul>
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
     </a>
 
-    <a class="module-card linked" href="topics/asset-management-trust/index.html">
-      <div class="card-top"><span class="kicker">法规对照 · 资料</span><span class="tag tag-good">已收录 · 原文</span></div>
-      <h3>《资产管理信托管理办法》三版对照 →</h3>
-      <ul class="card-points"><li>三版并列：2007 旧办法、2025 征求意见稿、2026 正式稿（85 条）</li><li>第九条：投资者集中度从开放式扩至全部产品</li><li>第十条：删除“信托套信托合并 200 人”，保留穿透识别责任</li><li>第四十六条：投非标资产必须为封闭式（直接与间接全覆盖）</li><li>第四十八条：单一资产 25% 分母改为净资产，收紧豁免</li><li>第四十九/八十二条：服务信托纳入关联交易禁止；封闭式仅限赎回</li></ul>
-    </a>
-
-    <a class="module-card linked" href="topics/bank-broker-investment/index.html">
+<a class="module-card linked" href="topics/bank-broker-investment/index.html">
       <div class="card-top"><span class="kicker">机构资管 · 全景科普</span><span class="tag tag-good">已完成 · 七章手册</span></div>
       <h3>银行与券商投资业务全景科普手册 →</h3>
       <ul class="card-points"><li>导读与第一章：银行表内/理财子双轨架构与券商四大投资板块</li><li>第二章：银证五层合作、资管委外、BOF 及债市税收六路径实算</li><li>第三章：券商投顾四维度辨析与债券投顾 25% 集中度新规</li><li>第四章：FOF 双层穿透算例、TOF 差异、虚拟净值与配资警示</li><li>第五章：MOM 三方闭环、法定资质门槛与运营三岗实操要点</li><li>第六至七章：研究分仓 15% 上限、券结、私募 PB 双 25% 与红线速查</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
     </a>
-    <!-- <new-topic-marker> -->
 
-  </div>
+<a class="module-card linked" href="topics/asset-management-trust/index.html">
+      <div class="card-top"><span class="kicker">法规对照 · 资料</span><span class="tag tag-good">已收录 · 原文</span></div>
+      <h3>《资产管理信托管理办法》三版对照 →</h3>
+      <ul class="card-points"><li>三版并列：2007 旧办法、2025 征求意见稿、2026 正式稿（85 条）</li><li>第九条：投资者集中度从开放式扩至全部产品</li><li>第十条：删除“信托套信托合并 200 人”，保留穿透识别责任</li><li>第四十六条：投非标资产必须为封闭式（直接与间接全覆盖）</li><li>第四十八条：单一资产 25% 分母改为净资产，收紧豁免</li><li>第四十九/八十二条：服务信托纳入关联交易禁止；封闭式仅限赎回</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/solar-pv/index.html">
+      <div class="card-top"><span class="kicker">光伏与电站资产证券化</span><span class="tag tag-good">进行中 · 6 / 6 模块</span></div>
+      <h3>光伏产业链与电站资产证券化 →</h3>
+      <ul class="card-points"><li>01 产业链与四轮周期：多晶硅到组件、N 型 TOPCon/BC 与分布式</li><li>02 政策、供需与价格：136 号文、分布式新规与出口退税调整</li><li>03 电站经济性与持有主体：531 前后资产差异、电价与五类玩家</li><li>04 融资租赁与 ABS 发行路径：直租/回租与四笔真实 ABS 定价</li><li>05 机构间 REITs 实务：交易结构、软增信、出表与 6 个真实案例</li><li>06 风险、29 问与行动建议：电站/金融风险排查与 29 项尽调</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+    </div>
+  </section>
+
+  <section class="domain-group" data-domain="ai">
+    <div class="domain-head">
+      <h3 class="domain-title"><span class="domain-dot" aria-hidden="true"></span>AI 资本链与算力产业</h3>
+      <span class="domain-count">5 个课题</span>
+    </div>
+    <div class="roadmap-grid">
+<a class="module-card linked" href="topics/ai-capital-network/index.html"><div class="card-top"><span class="kicker">AI资本关系</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>AI巨头投资、算力订单与资本循环学习手册 →</h3><ul class="card-points"><li>01 四层链上的真实玩家：芯片、云、模型与应用供货/投资网络</li><li>02 微软、软银与多方入局：早投/后投价格、上限与合同口径</li><li>03 AMD 权证与订单回流：股权激励换采购与 GPU 资金回流</li><li>04 Stargate 与连环船：四方出资、联合治理争议与信用共振</li></ul>
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/ai-credit-chain/index.html"><div class="card-top"><span class="kicker">算力信贷链</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>算力基建私募信贷与最终出资人学习手册 →</h3><ul class="card-points"><li>01 Blue Owl 的资金来源：回购缩减、机房缺口与发债/私募接单</li><li>02 Hyperion 与损失顺位：SPV 举债、Meta 租金与 280 亿残值条款</li><li>03 基金赎回与 GPU 抵押：SaaS 赎回流动性 vs 底层贷款违约</li><li>04 次贷论辩与退休账户：“AI 版次贷”正反论据与长债短卡争议</li></ul>
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/ai-funding-water-level/index.html">
+      <div class="card-top"><span class="kicker">AI资金水位</span><span class="tag tag-good">进行中 · 5 / 5 模块</span></div>
+      <h3>AI资金链水位与业绩外推学习手册 →</h3>
+      <ul class="card-points"><li>01 开支增速与供应商增速：云厂 CapEx 水位拐点与经营现金流</li><li>02 借债、表外与认购热度：五大云厂发债代价与压力起点</li><li>03 甲骨文与 CoreWeave：困境级定价、投资级底档与传导方向</li><li>04 OpenAI、Anthropic 与循环资金：万亿算力承诺 vs 负现金流</li><li>05 论点检验与跟踪清单：逐环打分与每季财报后跟踪项</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/open-weight-models/index.html"><div class="card-top"><span class="kicker">开放权重模型</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>开放权重、许可证与模型商业化学习手册 →</h3><ul class="card-points"><li>01 开放范围与工程组件：Meta、DeepSeek 与 Kimi 仓库核对</li><li>02 许可证与用户阈值：权重/代码协议分离与 Kimi K3 触发门槛</li><li>03 商业化四条路径：云算力、私有化、后训练工具与托管授权</li><li>04 安全、蒸馏与治理：Anthropic 争论、本地部署与权责落地</li></ul>
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/sk-hynix-hbm/index.html"><div class="card-top"><span class="kicker">HBM与存储</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>HBM、存储周期与SK海力士学习手册 →</h3><ul class="card-points"><li>01 现代电子与 SK 接盘：鲜京现金流、债务重组与美光退出</li><li>02 AMD、HBM 与封装路线：MR-MUF vs TC-NCF 高层堆叠竞争</li><li>03 三线涨价与扩产：DRAM、NAND 与 HBM 产能挤占关系</li><li>04 离婚案的两种叙事：企业并购史与判决审级争议对照</li></ul>
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+    </div>
+  </section>
+
+  <section class="domain-group" data-domain="macro">
+    <div class="domain-head">
+      <h3 class="domain-title"><span class="domain-dot" aria-hidden="true"></span>宏观利率、黄金与消费</h3>
+      <span class="domain-count">4 个课题</span>
+    </div>
+    <div class="roadmap-grid">
+<a class="module-card linked" href="topics/sovereign-yields/index.html">
+      <div class="card-top"><span class="kicker">主权债与利率</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div>
+      <h3>主权债与利率分化学习手册 →</h3><ul class="card-points"><li>01 价格与收益率：国债票息、市场收益率与现金流折现</li><li>02 日美英三种上行机制：拆解收益率来源与长端证据</li><li>03 中国为什么不同步：债市隔离机制、汇率与中美利差口径</li><li>04 验证与监测：可证伪监测看板、财政付息传导与三张台账</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/real-borrowing-cost/index.html">
+      <div class="card-top"><span class="kicker">实际借贷成本</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div>
+      <h3>中美企业实际借贷成本学习手册 →</h3><ul class="card-points"><li>01 PPI、CPI 还是 GDP 平减：事前/事后口径与物价篮子选择</li><li>02 中国制造业视角：名义贷款利率与 2021Q4–2023Q2 跳升复算</li><li>03 美国 Baa 与 Prime 的差别：信用债收益率 vs 银行基准贷款</li><li>04 冲击归因与数据复算：两次减法拆解与跨国代理差异保留</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/gold-pricing/index.html">
+      <div class="card-top"><span class="kicker">黄金定价</span><span class="tag tag-good">进行中 · 7 / 7 模块</span></div>
+      <h3>黄金定价与2026年阶段复盘学习手册 →</h3><ul class="card-points"><li>01 价格路径与时间窗：区间涨跌快照算术与市场读数并列</li><li>02 实际利率与美元：机会成本、美元汇率与本币报价换算</li><li>03 地缘、原油与避险：单事件双路径传导与价格拉扯</li><li>04 阶段归因与复盘：观察日差异与四项最低配证据表</li><li>05 定价权迁移与双层框架：边际买盘与央行购金 19 季度检验</li><li>06 投资实操指引：长期央行底仓 + 短期宏观择时与仓位矩阵</li><li>07 投行框架深度拆解：高盛 Nowcast、摩根大通与摩根士丹利</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/k-shaped-consumption/index.html"><div class="card-top"><span class="kicker">K型分化与消费</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>K型分化、社会保障与居民消费学习手册 →</h3><ul class="card-points"><li>01 K 形增长分岔：AI/先进制造旺 vs 居民就业与内需体感</li><li>02 十五五与社会保障：公共财力转向公共服务、流动人口与楼市</li><li>03 省际相关性与因果检验：保障强消费高、农民工与灵活就业</li><li>04 AI 替代、电力与能源冲击：技术分化、三国对比与对冲工具</li></ul>
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+    </div>
+  </section>
+
+  <section class="domain-group" data-domain="corp">
+    <div class="domain-head">
+      <h3 class="domain-title"><span class="domain-dot" aria-hidden="true"></span>公司治理、架构与资本运作</h3>
+      <span class="domain-count">3 个课题</span>
+    </div>
+    <div class="roadmap-grid">
+<a class="module-card linked" href="topics/red-chip/index.html">
+      <div class="card-top"><span class="kicker">红筹架构</span><span class="tag tag-good">进行中 · 7 / 7 模块</span></div>
+      <h3>红筹架构 →</h3>
+      <ul class="card-points"><li>01 红筹是什么：上市主体注册地、H 股与境外持股对比</li><li>02 架构解剖：WFOE、香港公司、BVI 与 10 号文关联并购</li><li>03 VIE 协议控制：四类核心合同、会计合并与行业准入边界</li><li>04 搭建与合规手续：37 号文、ODI 与跨境资金路径</li><li>05 规则与监管变迁：境内新规、备案制与证据等级区分</li><li>06 拆红筹与重组：五箱工作量、逆向拆除步骤与合同成本</li><li>07 路径决策：三地上市门槛、四条路径核对与决策提问卡</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/hidden-liabilities/index.html">
+      <div class="card-top"><span class="kicker">表外融资</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div>
+      <h3>表外融资与风险转移学习手册 →</h3><ul class="card-points"><li>01 资金缺口从哪里来：经营/融资现金流拆解与 AI 基建缺口</li><li>02 SPV 与租赁三条路径：债务主体、租约与残值担保上限</li><li>03 附注穿透与去重：义务台账、租金折现与防重复求和</li><li>04 折旧与私募信贷压力：偿债覆盖率、合同压力测试与风险归属</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+<a class="module-card linked" href="topics/political-brand/index.html"><div class="card-top"><span class="kicker">政治IP与利益冲突</span><span class="tag tag-good">进行中 · 4 / 4 模块</span></div><h3>特朗普的赚钱 2.0：从名字到权力距离 →</h3><ul class="card-points"><li>01 姓名授权与品牌反噬：从《学徒》到首次任期商业变现</li><li>02 卸任低谷与平台翻身：民事诉讼金额、Truth Social 与股价</li><li>03 权力距离的新通道：海湖庄园、诉讼和解、中东项目与代币</li><li>04 规则边界与待核清单：特定豁免条款、信息披露与经营检验</li></ul>
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:100%"></span></div>
+    </a>
+
+    <!-- <new-topic-marker> -->
+    </div>
+  </section>
+
+  <section class="domain-group" data-domain="todo">
+    <div class="domain-head">
+      <h3 class="domain-title"><span class="domain-dot" aria-hidden="true"></span>筹备中课题</h3>
+      <span class="domain-count">1 个课题</span>
+    </div>
+    <div class="roadmap-grid">
+<a class="module-card linked is-todo" href="topics/quant-trading/index.html">
+      <div class="card-top"><span class="kicker">量化交易</span><span class="tag tag-todo">筹备中 · 尚无正文</span></div>
+      <h3>量化交易基础 →</h3>
+      <ul class="card-points"><li>课题入口已创建，学习路线与章节尚在规划</li><li>目前尚未上线可读正文模块</li></ul>
+    
+      <div class="card-progress" aria-hidden="true"><span class="card-progress-bar" style="width:0%"></span></div>
+    </a>
+    </div>
+  </section>
 
   <div class="callout info">
     <span class="label">怎么新增一个课题</span>
