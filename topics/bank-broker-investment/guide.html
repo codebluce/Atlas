@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>银行与券商投资业务全景科普手册 · Atlas</title>
+<style>
+  :root {
+    --bg: #FBF8F3;
+    --paper: #FFFFFF;
+    --surface: #F1EBE1;
+    --ink: #2B2622;
+    --ink-body: #3E3630;
+    --ink-soft: #5B5147;
+    --ink-muted: #8C8177;
+    --border: #E9E1D6;
+    --brand: #D9764A;
+    --brand-dark: #B85A34;
+    --brand-bg: #FCEBD9;
+    --brand-border: #EBC3A6;
+    --info: #3E7E96;
+    --info-bg: #E8F1F5;
+    --good: #3E8362;
+    --good-bg: #E7F2EB;
+    --shadow: 0 2px 10px rgba(43, 38, 34, 0.06), 0 1px 2px rgba(43, 38, 34, 0.05);
+    --radius: 16px;
+    --sidebar-w: 268px;
+    --content-max: 900px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --font-serif: "Songti SC", "Noto Serif SC", Georgia, "PingFang SC", serif;
+    --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    line-height: 1.78;
+    color: var(--ink-body);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 顶部阅读进度条 */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--brand);
+    z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* 移动端顶栏 */
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 3px;
+    z-index: 900;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mobile-title {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-menu-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+  }
+
+  .mobile-menu-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand-dark);
+  }
+
+  /* 页面总体布局 */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* 左侧固定目录栏 */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--paper);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px 36px;
+    overflow-y: auto;
+  }
+
+  .brand {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--brand-dark);
+    background: var(--brand-bg);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .brand-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .brand-nav {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-item {
+    margin-bottom: 3px;
+  }
+
+  .toc-link {
+    display: block;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: none;
+    border-left: 2.5px solid transparent;
+    border-radius: 0 8px 8px 0;
+    transition: all 0.15s ease;
+  }
+
+  .toc-link:hover {
+    color: var(--ink);
+    background: var(--bg);
+    text-decoration: none;
+  }
+
+  .toc-link.active {
+    color: var(--brand-dark);
+    font-weight: 600;
+    border-left-color: var(--brand);
+    background: var(--brand-bg);
+  }
+
+  .toc-sub {
+    list-style: none;
+    margin: 2px 0 8px 10px;
+    padding: 0 0 0 8px;
+    border-left: 1px solid var(--border);
+  }
+
+  .toc-sub .toc-link {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-left: none;
+    border-radius: 6px;
+  }
+
+  /* 主内容区域 */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 36px 48px 88px;
+  }
+
+  .container {
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+
+  /* 面包屑导航（Atlas 规范） */
+  .breadcrumb {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+    font-size: 13px;
+  }
+
+  .breadcrumb li + li::before {
+    content: "/";
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .breadcrumb a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--brand-dark);
+    border-color: var(--brand);
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--brand-dark);
+    font-weight: 600;
+  }
+
+  /* Hero 区 */
+  .hero {
+    background: linear-gradient(180deg, #FFF8EF 0%, var(--bg) 100%);
+    padding: 24px 28px 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand-dark);
+    background: var(--brand-bg);
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--ink);
+    line-height: 1.38;
+    letter-spacing: 0.01em;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: 31px;
+    font-weight: 800;
+  }
+
+  .hero-sub {
+    margin: 0 0 20px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .hero-note {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--info);
+    border-radius: 12px;
+    padding: 13px 16px;
+    line-height: 1.7;
+  }
+
+  .hero-note strong {
+    color: var(--ink);
+  }
+
+  /* KPI 看板 */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0 28px;
+  }
+
+  .kpi-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .kpi-val span {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-dark);
+    margin-left: 2px;
+  }
+
+  .kpi-sub {
+    margin-top: 6px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  /* 章节标题与正文 */
+  section.chapter {
+    margin-top: 52px;
+    padding-top: 8px;
+    scroll-margin-top: 24px;
+  }
+
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--line, var(--border));
+    margin-bottom: 22px;
+  }
+
+  .chapter-num {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-dark);
+    background: var(--brand-bg);
+    padding: 3px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 30px 0 12px;
+    font-size: 18px;
+    font-weight: 700;
+    scroll-margin-top: 24px;
+  }
+
+  h4 {
+    margin: 22px 0 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+
+  p {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  ul, ol {
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* Atlas Visual Signature: 赭橙荧光笔 */
+  strong {
+    color: var(--ink);
+    font-weight: 650;
+    background: linear-gradient(transparent 60%, var(--brand-bg) 60%);
+    padding: 0 1px;
+  }
+
+  thead th strong,
+  .card-title strong,
+  .callout-title strong,
+  .kpi-val strong,
+  h1 strong, h2 strong, h3 strong, h4 strong {
+    background: none;
+    padding: 0;
+  }
+
+  a {
+    color: var(--brand-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--brand-bg);
+  }
+
+  a:hover {
+    border-bottom-color: var(--brand);
+  }
+
+  .num, code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+
+  code {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    color: var(--brand-dark);
+  }
+
+  /* 信息卡片与提示框 */
+  .callout {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--info);
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin: 18px 0 22px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--ink-body);
+    box-shadow: var(--shadow);
+  }
+
+  .callout.neutral {
+    background: var(--paper);
+    border-color: var(--border);
+    border-left: 4px solid var(--brand);
+  }
+
+  .callout-title {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--info);
+    margin-bottom: 6px;
+  }
+
+  .callout.neutral .callout-title {
+    color: var(--brand-dark);
+  }
+
+  /* Atlas 暗墨速查卡（#2B2622 墨底 + 赭橙强调，严禁荧光笔） */
+  .summary-card {
+    background: var(--ink);
+    color: #FBF8F3;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 26px 0;
+    box-shadow: var(--shadow);
+  }
+
+  .summary-card-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .summary-card p,
+  .summary-card li {
+    color: #EFE7DA;
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin-bottom: 7px;
+  }
+
+  .summary-card strong {
+    color: #F4A27E;
+    background: none;
+    padding: 0;
+    font-weight: 700;
+  }
+
+  /* 双栏与三栏网格 */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0 22px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 22px;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .card.soft {
+    background: var(--paper);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--brand-dark);
+    background: var(--brand-bg);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  /* 表格 */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    line-height: 1.65;
+    min-width: 560px;
+  }
+
+  thead th {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--ink-body);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr.hl td {
+    background: var(--brand-bg);
+  }
+
+  td.mono {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  /* 公式块 */
+  .formula-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0 20px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--brand-dark);
+    overflow-x: auto;
+  }
+
+  /* 图表/SVG 框 */
+  .diagram-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 14px;
+    margin: 22px 0 26px;
+    box-shadow: var(--shadow);
+  }
+
+  .diagram-title {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+
+  .diagram-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .diagram-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .diagram-cap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* 原生折叠 details */
+  details.faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--paper);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  details.faq-item[open] {
+    border-color: var(--brand-border);
+  }
+
+  details.faq-item summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  details.faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--brand-dark);
+    flex-shrink: 0;
+  }
+
+  details.faq-item[open] summary::after {
+    content: "−";
+  }
+
+  details.faq-item[open] summary {
+    background: var(--brand-bg);
+    color: var(--brand-dark);
+    border-bottom: 1px solid var(--brand-border);
+  }
+
+  .faq-body {
+    padding: 14px 16px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--ink-body);
+  }
+
+  /* 页脚 */
+  .doc-footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .doc-footer-links {
+    font-size: 13px;
+  }
+
+  /* 响应式 */
+  @media (max-width: 980px) {
+    .mobile-bar {
+      display: flex;
+    }
+
+    .layout {
+      display: block;
+    }
+
+    .sidebar {
+      display: none;
+      position: fixed;
+      top: 49px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: calc(100vh - 49px);
+      z-index: 890;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar.open {
+      display: block;
+    }
+
+    .main {
+      padding: 24px 18px 64px;
+    }
+
+    .hero {
+      padding: 18px 18px 22px;
+    }
+
+    h1 {
+      font-size: 25px;
+    }
+
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* 打印优化 */
+  @media print {
+    .progress-bar, .mobile-bar, .sidebar {
+      display: none !important;
+    }
+
+    .layout {
+      display: block;
+      max-width: 100%;
+    }
+
+    .main {
+      padding: 0;
+    }
+
+    .summary-card {
+      background: #FFFFFF !important;
+      color: #2B2622 !important;
+      border: 2px solid #2B2622;
+    }
+
+    .summary-card p, .summary-card li, .summary-card strong, .summary-card-title {
+      color: #2B2622 !important;
+    }
+
+    .diagram-box, .table-wrap, .callout {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">银行与券商投资业务全景科普手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">机构资管全景科普</span>
+      <div class="brand-name">银行与券商投资业务知识体系</div>
+      <div class="brand-meta">Atlas 专题版 · 七章完整体系</div>
+      <div class="brand-nav"><a href="index.html">专题目录</a> · <a href="../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：资金端到产品端的全景脉络</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜银行与券商的投资版图</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 银行表内金融市场部 vs 理财子</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 券商四大投资板块与隔离墙</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜银证合作全景与资管委外</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 五层合作与开户引流</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 委外动因、形态与新规切换</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 委外渠道现状与银证 BOF</a></li>
+          <li><a class="toc-link" href="#ch2-4">2.4 债市税收算账与公募嵌套豁免</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜券商投顾服务与债券投顾新规</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 券商投顾四大维度辨析</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 投顾 vs 资管本质边界</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 债券投顾业务管理规则要点</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜多管理人工具（一）：FOF</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 架构、优劣势与公私募对比</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 穿透管理与 TOF 差异</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 估值难题、虚拟净值与配资警示</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch5">第五章｜多管理人工具（二）：MOM</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch5-1">5.1 定义、三方闭环与架构对比</a></li>
+          <li><a class="toc-link" href="#ch5-2">5.2 资质门槛与公私募 MOM 差异</a></li>
+          <li><a class="toc-link" href="#ch5-3">5.3 MOM vs FOF 及运营实操要点</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch6">第六章｜券商与公私募基金合作五线</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch6-1">6.1 三类基金与研究分仓佣金新规</a></li>
+          <li><a class="toc-link" href="#ch6-2">6.2 券结、托管外包与基金代销</a></li>
+          <li><a class="toc-link" href="#ch6-3">6.3 私募 PB、资本工具与股权合作</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#ch7">第七章｜趋势、监管红线速查与来源</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 页首与导读 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li><a href="index.html">银行与券商投资业务</a></li>
+          <li aria-current="page">全景科普手册</li>
+        </ol></nav>
+        <div class="hero-badge">全景知识体系科普｜银行 × 券商 × 基金生态</div>
+        <h1>银行与券商投资业务全景科普手册</h1>
+        <p class="hero-sub">一套围绕「钱是谁的、谁做决策、风险谁扛、监管如何隔离」展开的完整科普指南：系统串联银行自营与理财委外、券商四大投资板块、券商投顾与债券投顾新规、FOF/MOM 多管理人工具，以及券商与公私募基金的五条核心合作线。</p>
+        <div class="hero-note">
+          <strong>阅读导引与数据口径说明：</strong>本文整合了五篇互相引用的专题文章脉络，并对原文点到即止的<strong>银行表内投资架构、券商投顾分类与债券投顾新规、MOM 投顾法定资质门槛</strong>作了法规与业务补足。文中不同机构与产品的存续规模分属银行业理财登记托管中心、中基协与中证协等独立统计体系，已在对应处明确标注统计时点与口径，不同口径不可直接相加。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">银行理财存续规模</div>
+            <div class="kpi-val">33.29<span>万亿元</span></div>
+            <div class="kpi-sub">2025年末全口径；其中32家持牌理财公司占 30.71 万亿元（超92%）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">公募基金净值总规模</div>
+            <div class="kpi-val">39.32<span>万亿元</span></div>
+            <div class="kpi-sub">2026年9月末；境内165家公募管理机构（150家基金+15家资管）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">私募基金存续总规模</div>
+            <div class="kpi-val">25.83<span>万亿元</span></div>
+            <div class="kpi-sub">2026年9月末（独立于公募统计）；其中私募证券 9.13 万亿元</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">券商资管与自营体量</div>
+            <div class="kpi-val">10.21<span>万亿元</span></div>
+            <div class="kpi-sub">2025年末券商资管受托净值；同期全行业自营收入 1853.24 亿元（占34.24%）</div>
+          </div>
+        </div>
+
+        <!-- SVG 图 1：知识体系全景与五篇源文脉络图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜银行与券商投资业务生态与五篇专题脉络图</div>
+          <div class="diagram-sub">两条主线贯穿全生态：自上而下的「资金委托流」与自下而上的「投研/交易/托管服务流」</div>
+          <svg viewBox="0 0 840 330" role="img" aria-label="银行与券商投资业务知识体系全景图">
+            <defs>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+            </defs>
+
+            <!-- 背景分区 -->
+            <rect x="10" y="14" width="210" height="300" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="115" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#2B2622">1. 资金供给与渠道端（银行）</text>
+
+            <rect x="245" y="14" width="335" height="300" rx="8" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="412" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">2. 枢纽与工具端（券商与组合工具）</text>
+
+            <rect x="605" y="14" width="225" height="300" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="717" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#2B2622">3. 资产与执行端（基金生态）</text>
+
+            <!-- 左侧银行节点 -->
+            <rect x="26" y="58" width="178" height="62" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="115" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">表内金融市场部</text>
+            <text x="115" y="99" text-anchor="middle" font-size="11" fill="#8C8177">银行自有资金 · 资本约束严</text>
+            <text x="115" y="113" text-anchor="middle" font-size="10.5" fill="#D9764A">主投利率/高等级债 · 极少委外</text>
+
+            <rect x="26" y="138" width="178" height="74" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="115" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">银行理财子公司</text>
+            <text x="115" y="179" text-anchor="middle" font-size="11" fill="#5B5147">表外代客资金 · 30.71万亿</text>
+            <text x="115" y="196" text-anchor="middle" font-size="10.5" fill="#D9764A">穿透前委外占比超50%（核心金主）</text>
+
+            <rect x="26" y="228" width="178" height="68" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="115" y="249" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">银行零售/高净值渠道</text>
+            <text x="115" y="267" text-anchor="middle" font-size="11" fill="#8C8177">APP开户引流 · 三方存管</text>
+            <text x="115" y="283" text-anchor="middle" font-size="11" fill="#8C8177">公募/券商资管代销货架</text>
+
+            <!-- 中间券商与工具节点 -->
+            <rect x="262" y="58" width="300" height="74" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="412" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">券商四大投资板块（买方/直投）</text>
+            <text x="412" y="98" text-anchor="middle" font-size="11" fill="#5B5147">自营（自有/二级） · 券商资管（代客/二级）</text>
+            <text x="412" y="115" text-anchor="middle" font-size="11" fill="#5B5147">另类子（自有/一级跟投） · 私募子（代客/一级PE）</text>
+
+            <rect x="262" y="146" width="142" height="76" rx="6" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="333" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">委外与协同工具</text>
+            <text x="333" y="185" text-anchor="middle" font-size="10.8" fill="#5B5147">FOF（双层产品嵌套）</text>
+            <text x="333" y="200" text-anchor="middle" font-size="10.8" fill="#5B5147">MOM（单层资产单元）</text>
+            <text x="333" y="215" text-anchor="middle" font-size="10.8" fill="#D9764A">BOF（银证联创/委外）</text>
+
+            <rect x="420" y="146" width="142" height="76" rx="6" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="491" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">券商投顾服务矩阵</text>
+            <text x="491" y="185" text-anchor="middle" font-size="10.8" fill="#5B5147">机构债券投顾（≤25%）</text>
+            <text x="491" y="200" text-anchor="middle" font-size="10.8" fill="#5B5147">基金投顾 / 买方投顾</text>
+            <text x="491" y="215" text-anchor="middle" font-size="10.8" fill="#8C8177">资金不离户 · 仅给建议</text>
+
+            <rect x="262" y="236" width="300" height="60" rx="6" fill="#2B2622" />
+            <text x="412" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">券商机构服务五线（卖方综合赋能）</text>
+            <text x="412" y="278" text-anchor="middle" font-size="10.8" fill="#FCEBD9">研究分仓 · 券结与结算 · 托管外包 · 基金代销 · 私募PB与两融衍生品</text>
+
+            <!-- 右侧基金生态节点 -->
+            <rect x="622" y="58" width="191" height="72" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="717" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">公募基金（39.32万亿）</text>
+            <text x="717" y="99" text-anchor="middle" font-size="11" fill="#5B5147">纯债/指数/固收+标准化底仓</text>
+            <text x="717" y="115" text-anchor="middle" font-size="10.5" fill="#8C8177">税收优惠 · 豁免资管嵌套限制</text>
+
+            <rect x="622" y="144" width="191" height="74" rx="6" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="717" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">私募证券基金（9.13万亿）</text>
+            <text x="717" y="185" text-anchor="middle" font-size="11" fill="#5B5147">量化指增 / 中性 / CTA</text>
+            <text x="717" y="201" text-anchor="middle" font-size="10.5" fill="#D9764A">MOM重要子投顾 &amp; PB核心客群</text>
+
+            <rect x="622" y="232" width="191" height="64" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="717" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">私募股权 / 创投 &amp; 信托</text>
+            <text x="717" y="271" text-anchor="middle" font-size="10.8" fill="#8C8177">PE/VC 16.44万亿 · 服务/管理信托</text>
+            <text x="717" y="286" text-anchor="middle" font-size="10.5" fill="#8C8177">长期非标 / 破产隔离 / 一级退出</text>
+
+            <!-- 连线 -->
+            <line x1="204" y1="168" x2="258" y2="180" stroke="#D9764A" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+            <line x1="204" y1="88" x2="418" y2="168" stroke="#2B2622" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowDark)" />
+            <line x1="204" y1="262" x2="258" y2="262" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <line x1="562" y1="100" x2="618" y2="95" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+            <line x1="562" y1="184" x2="618" y2="180" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+            <line x1="562" y1="266" x2="618" y2="264" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+          </svg>
+          <div class="diagram-cap">图示说明：实线箭头代表主要的资金配置、产品委外与机构服务通道；虚线箭头代表表内自营盘在严格隔离下对投顾/研究建议的有限采纳。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>底层坐标：银行与券商的投资业务版图</h2>
+        </div>
+
+        <p>理解金融机构之间的委外、投顾与产品嵌套，最有效的第一把钥匙是追问三个问题：<strong>钱是谁的？投向什么市场？盈亏由谁扛？</strong>只要理清资金属性与法人边界，银行表内外、券商四大投资板块以及背后严密的“隔离墙”体系便会一目了然。</p>
+
+        <h3 id="ch1-1">1.1 银行投资业务双轨制：表内金融市场部 vs 表外理财子公司</h3>
+        <p>商业银行在资本市场上同时拥有“自营盘”与“代客盘”两套体系。在 2018 年《关于规范金融机构资产管理业务的指导意见》（简称<strong>资管新规</strong>）落地后，原总行资产管理部逐步剥离为具有独立法人资格的<strong>银行理财子公司</strong>，由此形成了现代商业银行投资业务的“表内+表外”双轨架构（截至 2025 年末，全国持牌理财公司已达 <span class="num">32</span> 家）。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>表内金融市场部（行内自营部门）</th>
+                <th>表外银行理财子公司（独立持牌资管机构）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>资金性质</strong></td>
+                <td><strong>银行自有资金</strong>（主要来源于吸收存款后的表内配置资金）</td>
+                <td><strong>企业与居民的代客理财资金</strong>（表外募集，非保本净值化）</td>
+              </tr>
+              <tr>
+                <td><strong>组织定位</strong></td>
+                <td>总行一级职能部门（常设交易室、投资室、同业室等），与资产负债管理委员会（ALCO）协同</td>
+                <td>独立法人非银行金融机构（与母行平级或一级子公司），设固收、权益、量化、风控等部门</td>
+              </tr>
+              <tr>
+                <td><strong>法律关系与盈亏</strong></td>
+                <td>债权或自营投资关系；盈亏直接计入银行资产负债表与当期利润</td>
+                <td>信托法律关系（受人之托、代人理财）；实行“卖者尽责、买者自负”，盈亏归投资者</td>
+              </tr>
+              <tr>
+                <td><strong>监管与资本约束</strong></td>
+                <td>受巴塞尔及银行业资本监管：消耗<strong>风险加权资产（RWA）与资本充足率</strong>，计提拨备并受流动性指标约束</td>
+                <td>受资管新规及理财公司专门办法监管；不直接占用母行资本金，按管理费计提风险准备金</td>
+              </tr>
+              <tr>
+                <td><strong>主流投向与委外逻辑</strong></td>
+                <td>以<strong>自主直投</strong>利率债、政策性金融债、高等级信用债及同业存单为主；<strong>表内委外受严格穿透与资本约束</strong>，规模极小</td>
+                <td>以标准化债权为底仓，通过<strong>大规模委外</strong>（申购公募、信托、券商资管、FOF/MOM）补足权益、量化及非标投研短板</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">核心辨析：为什么谈“银行委外”主角通常是理财公司而非金融市场部？</span>
+          银行表内自营资金如果委外，穿透后仍要按底层资产计提银行风险权重并满足集中度、杠杆率指标，资本消耗大且容易引起监管对“隐性加杠杆”的关注；而表外理财子公司本身是独立持牌资管机构，面向 <span class="num">33.29</span> 万亿元存续理财资金，必须靠全品类配置应对收益考核与资产荒，因此成为公募、券商资管、信托最重要的机构委外资金方。
+        </div>
+
+        <h3 id="ch1-2">1.2 券商四大投资板块：自营、资管、私募子、另类子</h3>
+        <p>与银行类似，证券公司内部也同时管理“自己的钱”和“客户的钱”，并按一级股权市场与二级标准化市场拆分为四个独立板块——业内称之为券商投资“四兄弟”。以 2026 年科创板超级 IPO 长鑫科技（发行价 <span class="num">8.66</span> 元/股、发行市值约 <span class="num">5792</span> 亿元、全额绿鞋募资可达 <span class="num">666</span> 亿元）及宇树科技等项目为例，同一家头部券商往往用投行、另类子、私募子、自营和资管五个不同身份分别参与企业全生命周期，但各板块之间必须隔着严密的合规墙。</p>
+
+        <!-- SVG 图 2：券商四大投资板块 2x2 象限与隔离墙示意图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 2｜券商四大投资板块 2×2 象限与三层隔离墙</div>
+          <div class="diagram-sub">按「资金归属（自有 vs 客户）」与「投资市场（二级标准 vs 一级股权）」划分</div>
+          <svg viewBox="0 0 840 310" role="img" aria-label="券商四大投资板块象限图">
+            <!-- 轴标签 -->
+            <rect x="130" y="12" width="330" height="28" rx="4" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="295" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">二级市场 / 标准化证券</text>
+
+            <rect x="480" y="12" width="330" height="28" rx="4" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="645" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">一级市场 / 股权与另类资产</text>
+
+            <rect x="14" y="52" width="102" height="114" rx="4" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="65" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">花自己的钱</text>
+            <text x="65" y="122" text-anchor="middle" font-size="11" fill="#D9764A">券商自己扛盈亏</text>
+
+            <rect x="14" y="182" width="102" height="114" rx="4" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="65" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">管别人的钱</text>
+            <text x="65" y="252" text-anchor="middle" font-size="11" fill="#8C8177">受托代客·买者自负</text>
+
+            <!-- 象限一：自营 -->
+            <rect x="130" y="52" width="330" height="114" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="148" y="76" font-size="14" font-weight="700" fill="#B85A34">① 自营业务（部门）</text>
+            <text x="444" y="76" text-anchor="end" font-size="11" font-weight="600" fill="#D9764A">第一大收入来源 (34.24%)</text>
+            <text x="148" y="99" font-size="12" fill="#5B5147">标的：股票、债券、基金、衍生品、做市与FICC</text>
+            <text x="148" y="119" font-size="12" fill="#5B5147">盈利：买卖价差 + 票息 + 客需对冲</text>
+            <text x="148" y="139" font-size="11.5" fill="#8C8177">硬约束：专用自营席位；权益≤净资本100%，非权益≤500%</text>
+
+            <!-- 象限二：另类子 -->
+            <rect x="480" y="52" width="330" height="114" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.4" />
+            <text x="498" y="76" font-size="14" font-weight="700" fill="#2B2622">④ 另类投资子公司</text>
+            <text x="794" y="76" text-anchor="end" font-size="11" font-weight="600" fill="#8C8177">全资独立法人·限设1家</text>
+            <text x="498" y="99" font-size="12" fill="#5B5147">标的：未上市股权、IPO跟投、定增、新三板、大宗商品</text>
+            <text x="498" y="119" font-size="12" fill="#5B5147">特色：科创板“保荐+跟投”（2%–5%，锁定24个月）</text>
+            <text x="498" y="139" font-size="11.5" fill="#8C8177">风险：退出周期长、业绩波动大、前5家贡献约3/4营收</text>
+
+            <!-- 象限三：资管 -->
+            <rect x="130" y="182" width="330" height="114" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.4" />
+            <text x="148" y="206" font-size="14" font-weight="700" fill="#2B2622">② 券商资管（部门/资管子）</text>
+            <text x="444" y="206" text-anchor="end" font-size="11" font-weight="600" fill="#D9764A">受托总净值 10.21 万亿</text>
+            <text x="148" y="229" font-size="12" fill="#5B5147">标的：标准化债券、股票、基金（含FOF/MOM/大集合）</text>
+            <text x="148" y="249" font-size="12" fill="#5B5147">盈利：固定管理费 + 超额业绩报酬（Carry）</text>
+            <text x="148" y="269" font-size="11.5" fill="#8C8177">里程碑：2025年末集合资管(33.72%)首超单一资管(32.84%)</text>
+
+            <!-- 象限四：私募子 -->
+            <rect x="480" y="182" width="330" height="114" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="498" y="206" font-size="14" font-weight="700" fill="#B85A34">③ 私募基金子公司</text>
+            <text x="794" y="206" text-anchor="end" font-size="11" font-weight="600" fill="#D9764A">券商系持牌 PE / VC</text>
+            <text x="498" y="229" font-size="12" fill="#5B5147">资金：政府引导基金、险资、产业资本等 LP</text>
+            <text x="498" y="249" font-size="12" fill="#5B5147">盈利：基金管理费 + 超额收益分成（Carry）</text>
+            <text x="498" y="269" font-size="11.5" fill="#8C8177">红线：母公司实质保荐/承销后，私募子不得再投资该项目</text>
+
+            <!-- 隔离墙虚线 -->
+            <line x1="130" y1="174" x2="810" y2="174" stroke="#D9764A" stroke-width="1.6" stroke-dasharray="6 4" />
+            <rect x="355" y="164" width="230" height="20" rx="10" fill="#2B2622" />
+            <text x="470" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">法人隔离 · 账户隔离 · 信息隔离墙</text>
+          </svg>
+          <div class="diagram-cap">血缘溯源：2016年12月30日中证协发布《私募子管理规范》与《另类子管理规范》（2024年5月31日实施修订版），将券商直投一拆为二——募资管基金归“私募子”，自有资金直投归“另类子”，每家券商原则上各设不超过1家全资子公司。</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">自营业务 · 自由与孤独</span>
+            <h4 class="card-title">1. 自营：花自己的钱，行业利润命门</h4>
+            <p>据中证协《证券公司 2025 年度经营情况分析》，全行业营业收入 <span class="num">5411.71</span> 亿元、净利润 <span class="num">2194.39</span> 亿元，其中<strong>自营收入 <span class="num">1853.24</span> 亿元（占比 <span class="num">34.24%</span>）</strong>连续三年稳居第一大收入来源。</p>
+            <p>自营没有客户申赎压力、考核周期更长，但盈利与亏损全由公司自担。当前行业正从“看天吃饭的方向性博弈”转向“客需驱动（做市、场外衍生品、FICC）”，核心兵法概括为四字：<strong>大（大类资产配置）、多（多资产类别）、中（市场中性）、轻（轻资本运营）</strong>。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">券商资管 · 受托责任</span>
+            <h4 class="card-title">2. 资管：三权分离与“信任折扣”</h4>
+            <p>截至 2025 年末，券商资管受托资产总净值达 <span class="num">10.21</span> 万亿元（+5.49%），<strong>集合资管占比（<span class="num">33.72%</span>）历史性首次超过单一资管（<span class="num">32.84%</span>）</strong>，标志着去通道与主动管理转型完成质变。</p>
+            <p>自营是“出钱、操盘、担责”合一；而资管将三者拆分，天然产生两大矛盾：一是管理人追求短期冲规模或暗箱收费的道德风险；二是客户的“信任折扣”——回撤时易低点赎回。因此，<strong>高胜率、曲线平稳的策略（固收、中性、指增）更易做大规模</strong>。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">私募子 · 双重外套</span>
+            <h4 class="card-title">3. 私募子：券商系持牌 PE/VC</h4>
+            <p>代表主体如中信金石、中金资本、华泰紫金、广发信德等。相比社会化私募，券商私募子穿着“两件监管外套”：除基金业协会监管外，还接受中证协自律管理及母公司垂直一体化风控。</p>
+            <p><strong>核心红线：</strong>若母公司投行担任某企业 IPO 辅导、保荐或主承销商，自签订协议或实质开展业务之日起，私募子管理基金<strong>不得再投资该企业</strong>，也不得以“聘请母公司保荐”作为投资前置条件（先投后保需严格遵守隔离与时间规则）。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">另类子 · 保荐+跟投</span>
+            <h4 class="card-title">4. 另类子：自有资金的一级直投</h4>
+            <p>代表主体如中信证券投资、中金浦成、华泰创新、中信建投投资等，主要投向非上市股权、定增、新三板及大宗商品，并承担 <strong>2019 年科创板确立的“保荐+跟投”制度</strong>——以发行价认购发行人 <span class="num">2%–5%</span> 股份并锁定 <span class="num">24</span> 个月。</p>
+            <p>另类子业绩高度依赖 IPO 节奏与二级市场估值：15 家主要另类子 2019–2025 年合计营收在 2021 年高点（约 <span class="num">169.6</span> 亿元）与 2024 年低点（约 <span class="num">18.8</span> 亿元）相差近 9 倍，2025 年回升至约 <span class="num">97</span> 亿元，且前五家头部占比约四分之三。</p>
+          </div>
+        </div>
+
+        <h4>自营与另类子：同为自有资金，为什么不能放进同一个口袋？</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比较维度</th>
+                <th>券商自营（部门）</th>
+                <th>另类投资子公司（独立法人）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>投资标的</strong></td>
+                <td>股票、债券、基金、衍生品等标准化证券</td>
+                <td>非上市股权、IPO跟投、定增、新三板、大宗商品等非标资产</td>
+              </tr>
+              <tr>
+                <td><strong>流动性与估值</strong></td>
+                <td>流动性高、可每日买卖；采用市价法每日公允估值</td>
+                <td>流动性低、退出周期长；采用成本法或估值模型，主观性强</td>
+              </tr>
+              <tr>
+                <td><strong>监管约束与分设理由</strong></td>
+                <td>净资本约束（100%/500%）、专用自营席位</td>
+                <td>跟投锁定、独立法人隔离——防止一级估值风险传染二级，及自营高位接盘另类子退出资产的利益输送</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="faq-item">
+          <summary>FAQ 1：监管为什么把券商拆成这么多主体？隔离墙的底层逻辑是什么？</summary>
+          <div class="faq-body">
+            核心归结为三个词：<strong>利益冲突、风险隔离、责任匹配</strong>。① 防范既做投行又做投资时“保荐劣质企业、用客户钱替自有资金接盘”；② 吸取 2008 年国际投行混同运作教训，实施<strong>法人隔离、账户隔离、信息隔离（人员/账户/物理空间隔离，严禁内幕信息跨部门传递）</strong>；③ 责任匹配：花自己的钱管资本充足与风险传染（净资本+子公司规范），管别人的钱管受托责任与投资者保护（适当性+信批+关联交易）。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>FAQ 2：券商资管与公募基金公司、券商私募子与社会私募有什么区别？</summary>
+          <div class="faq-body">
+            <strong>券商资管 vs 基金公司：</strong>基金公司主营公募面向大众、信批最严；券商资管以私募资管为主（合格投资者 <span class="num">100</span> 万元起投），定制化更强，仅取得公募资格的十余家券商系机构可直接发公募（截至 2025 年末已有 5 家券商资管公募规模破千亿）。<br />
+            <strong>另类子跟投稳赚不赔吗？</strong>并非如此。跟投以发行价入股并锁定 24 个月，2022–2024 年新股破发期间不少券商跟投录得大额浮亏，“保荐+跟投”既绑定了利益，也绑定了亏损风险。
+          </div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>银证合作全景与资管委外模式</h2>
+        </div>
+
+        <h3 id="ch2-1">2.1 银证合作的五个层面与开户引流逻辑</h3>
+        <p>在日常金融服务中，银行与券商并非单纯竞争渠道，而是在流量、资金、货架、资产管理与企业融资五个层面上深度咬合。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>合作层面</th>
+                <th>典型业务</th>
+                <th>谁向谁付费</th>
+                <th>商业实质一句话</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 渠道获客</strong></td>
+                <td>银行 APP 导流开户、线上开户入口</td>
+                <td>券商向银行付导流费 / 开户佣金</td>
+                <td>银行出流量，券商出交易与投研钩子服务</td>
+              </tr>
+              <tr>
+                <td><strong>2. 资金存管</strong></td>
+                <td>客户交易结算资金第三方存管</td>
+                <td>券商付存管服务费，银行获沉淀资金</td>
+                <td>股民资金存在银行，券商无权挪用</td>
+              </tr>
+              <tr>
+                <td><strong>3. 产品销售</strong></td>
+                <td>银行代销公募基金、券商资管产品</td>
+                <td>管理人向银行付认申购/尾随费用</td>
+                <td>银行提供零售货架，资管机构做资产厂家</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>4. 资产管理</strong></td>
+                <td>理财委外、投资顾问、FOF / MOM、BOF</td>
+                <td>银行（理财资金）付管理费/投顾费</td>
+                <td>银行出钱，外部专业机构出手艺</td>
+              </tr>
+              <tr>
+                <td><strong>5. 投行业务</strong></td>
+                <td>债券承销、并购撮合、ABS</td>
+                <td>融资企业付费</td>
+                <td>银行出客户和资金，券商出牌照与方案</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>开户引流的精算账：</strong>行情火热时（如 924 行情之后），部分券商 <span class="num">20%–30%</span> 的新开户来自银行渠道，个别具备银行背景的头部券商该比例甚至高达 <span class="num">60%</span>。银行看似导流给了券商，实际收获三重好处：赚取轻资本中间业务费、客户资金通过三方存管从储蓄存款转为交易结算资金（钱仍在银行体系内）、并顺势锁定信用卡/贷款/保险交叉销售。唯一微妙博弈在于 <strong>7×24 小时银证转账</strong>：银行积极推进以提升体验，券商则顾虑资金随转随走减少账户沉淀利息。</p>
+
+        <h3 id="ch2-2">2.2 银行委外的三大动因、两种形态与新规切换</h3>
+        <p><strong>什么是委外？</strong>委外全称“委托外部机构投资”，即资金方（商业银行或理财子公司）将资金委托给在特定资产领域更擅长的持牌机构（公募、券商资管、信托、保险资管等）打理。银行大规模委外源于三点现实驱动：<strong>① 投研能力有边界</strong>（理财团队脱胎于银行体系，自投以标准化债券为主，中小城农商行难自建权益/量化/衍生品全品类团队）；<strong>② 优质资产荒</strong>（高评级低风险债券供给不足，需外部对接权益、量化及合规非标资产）；<strong>③ 收益考核压力</strong>（利率下行周期下需引入多元策略增厚组合收益）。</p>
+
+        <div class="grid-2">
+          <div class="card soft">
+            <span class="card-tag">形态 A · 钱出去</span>
+            <h4 class="card-title">产品模式（受托管理委外）</h4>
+            <p>理财产品直接掏钱认购外部管理人发行的公募基金、券商资管计划、信托产品或 FOF/MOM。底层买卖、交易执行与日常组合管理均交给受托管理人。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">形态 B · 钱不出去</span>
+            <h4 class="card-title">投资顾问模式（智囊参谋）</h4>
+            <p>资金始终留在理财机构自己账户上，外部券商或基金公司仅担任投资顾问，输出市场研判、标的推荐与配置建议，最终拍板、下单与风控仍由理财机构自行完成。</p>
+          </div>
+        </div>
+
+        <p>2018 年资管新规以<strong>穿透式监管、禁止通道业务、限制嵌套层级（最多再投一层非公募资管产品）</strong>三条铁律，彻底终结了早年银行绕额度、借牌照的通道模式，推动委外转向主动管理型：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>通道型委外（旧模式·已出清）</th>
+                <th>主动管理型委外（新模式·主流）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>核心目的</strong></td>
+                <td>监管套利（绕授信额度、绕比例、绕资本计提）</td>
+                <td>资产配置与能力互补，提升收益与风控效率</td>
+              </tr>
+              <tr>
+                <td><strong>决策主体</strong></td>
+                <td>银行定投向、标的和退出，受托方仅办手续</td>
+                <td>受托机构在合同框架内自主决策，银行不干预日常交易</td>
+              </tr>
+              <tr>
+                <td><strong>交易结构与收费</strong></td>
+                <td>多层嵌套、底层不透明；极低通道费（千分之几及以下）</td>
+                <td>原则最多嵌套一层、结构可穿透；按规模收管理费+可约定业绩报酬</td>
+              </tr>
+              <tr>
+                <td><strong>风险承担</strong></td>
+                <td>银行隐性兜底、远期回购，实质刚性兑付</td>
+                <td>卖者尽责、买者自负，由产品净值投资者承担</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-3">2.3 委外渠道现状与银证协同 BOF 新模式</h3>
+        <p>据银行业理财登记托管中心数据，截至 2025 年末银行理财存续 <span class="num">33.29</span> 万亿元（同比 +11.15%），其中 2025 年二季度末<strong>穿透前理财委外（投资各类资管产品部分）占比首次超过 50%</strong>。各委外渠道近年呈现显著分化：</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">统计口径提醒：切勿混淆“前十大重仓口径”与“全部理财全口径”</span>
+          下述信托持仓比例来自券商研报统计的“理财产品前十大重仓资产口径”，而公募配置比例则是占 <span class="num">33</span> 万亿级全部理财的总规模口径，两者分母不同，不可直接横向加减对比。
+        </div>
+
+        <ul>
+          <li><strong>信托公司（前十大重仓口径占 80.4%）：</strong>2025 年三季度末理财前十大重仓信托约 <span class="num">2.65</span> 万亿元（占比首超 70%），2026 年一季度末进一步回升至约 <span class="num">80.4%</span>。但逻辑已非旧通道——2023 年信托三分类新规后，主流转为<strong>资产服务信托</strong>（理财掌握决策权，信托负责开户、交易执行、估值清算以补足运营人手）及合规资产管理信托，同时依托信托财产独立破产隔离与非标项目获取能力。</li>
+          <li><strong>公募基金（全口径约 1.9 万亿元，占比约 5.7%）：</strong>2026 年一季度末配置规模约 <span class="num">1.9</span> 万亿元，是标准化委外核心载体。品类高度集中于中长期纯债基（补强信用研究）及被动指数债基（透明低费），享受债券利息与价差税收优惠，且豁免资管新规嵌套计数（详见 <a href="#ch2-4">2.4 节深度算账</a>）。2026 年 1 月施行的《公开募集证券投资基金销售费用管理规定》免除了持有满一年以上份额（货基除外）的销售服务费，进一步降低了长期委外成本。</li>
+          <li><strong>保险资管存款通道退潮：</strong>2022 年底债市波动后一度借道保险资管配协议存款/大额存单平滑净值；2024 年监管叫停“手工补息”并明确此类存款统一计入同业存放后，套利空间消失，渠道迅速收缩。</li>
+          <li><strong>券商资管与私募专户（向精品化与 BOF 转型）：</strong>随理财子自身固收投研体系成熟，传统专户委外收缩，银证合作升级为<strong>“联创 + 委外并行、固收+ 协同”的 BOF（Bank-Broker Cooperation）新范式</strong>。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>BOF 模式分类</th>
+                <th>解决的核心痛点</th>
+                <th>银证合作机制</th>
+                <th>核心价值与双赢结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>联创型 BOF</strong></td>
+                <td>中小银行存量资产待压降、财富条线缺高收益产品</td>
+                <td>银行发挥资金与募集渠道优势，券商担任交易管理人，联合创设并定制包销/拼销产品</td>
+                <td>帮银行置换存量债券、盘活资产并留住高净值客户；券商扩大资管规模</td>
+              </tr>
+              <tr>
+                <td><strong>委外型 BOF</strong></td>
+                <td>低利率下单纯持有到期难以满足理财收益目标</td>
+                <td>理财公司将固收类资产委托券商资管管理，常在固收+产品中采取拆分委托</td>
+                <td>券商通过波段交易、可转债与含权增强增厚收益，赚取管理费与业绩报酬</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>在 BOF 与多资产策略推动下，券商资管近年重回增长轨道：中基协数据显示，截至 2026 年 6 月末，券商私募资管规模达 <span class="num">6.47</span> 万亿元（较 2025 年末 +11.62%），公募化转型亦有 <span class="num">5</span> 家券商资管规模突破千亿元。</p>
+
+        <h3 id="ch2-4">2.4 深度算账：债市投资的税收差异与公募嵌套豁免</h3>
+        <p>公募基金之所以长期占据银行标准化委外核心地位，背后最硬的两张牌是<strong>税收优惠</strong>与<strong>资管新规嵌套豁免</strong>。而在实际算账时，必须把<strong>银行表内自营资金</strong>与<strong>银行表外理财资金</strong>分开，再与<strong>公募基金</strong>、<strong>信托计划</strong>逐项对比，否则极易把不同层面的税收优惠混为一谈。</p>
+
+        <h4>一、税收规则差异：增值税（6% vs 3% vs 免征）与企业所得税（25% vs 免征）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>投资主体</th>
+                <th>买卖债券价差增值税</th>
+                <th>债券持有期利息增值税（含 2025 年 8 月新政）</th>
+                <th>企业所得税（分红 / 价差）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>银行表内自营资金</strong><br />（一般纳税人）</td>
+                <td><strong><span class="num">6%</span></strong> 一般计税（可抵扣日常进项，年末负差不可跨年结转）</td>
+                <td>信用债、新发利率债按 <strong><span class="num">6%</span></strong>；同业存单及 2025 年 8 月 8 日前老国债/地方债/金融债免征</td>
+                <td>按 <strong><span class="num">25%</span></strong> 计缴（国债、地方债利息收入依法免税）</td>
+              </tr>
+              <tr>
+                <td><strong>银行表外理财 / 信托</strong><br />（资管产品层）</td>
+                <td><strong><span class="num">3%</span></strong> 资管简易计税（财税〔2017〕56 号，年末负差不可跨年结转）</td>
+                <td>信用债及 2025 年 8 月 8 日起新发国债/地方债/金融债按 <strong><span class="num">3%</span></strong>；同业存单及存量老券免征</td>
+                <td>资管产品本身<strong>非独立企业所得税纳税主体</strong>（不缴 25% 所得税）</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>公募证券投资基金</strong><br />（专项政策优惠）</td>
+                <td><strong>免征增值税</strong>（财税〔2016〕36 号附件 3 明确优惠）</td>
+                <td>同资管产品口径：2025 年 8 月 8 日后新发利率债/金融债按 <strong><span class="num">3%</span></strong> 简易征收；同业存单及老券免征</td>
+                <td>依据财税〔2008〕1 号，企业投资者从公募基金取得的<strong>分红收入暂免企业所得税</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout neutral">
+          <span class="callout-title">2025 年 8 月债券增值税新政的关键变化（“新老划断”）</span>
+          2025 年 8 月 1 日财政部、税务总局发布公告明确：自 <strong>2025 年 8 月 8 日</strong>起，新发行的国债、地方政府债券、金融债券利息收入恢复征收增值税（资管产品适用 <span class="num">3%</span> 征收率，银行自营适用 <span class="num">6%</span>）；此前已发行老券按“新老划断”继续免征至到期，同业存单等同业往来利息继续免征。新政之后，新发利率债与金融债在资管产品层面的票息增值税已基本拉平，<strong>公募基金在增值税上的核心独有优势更加聚焦于“买卖债券价差免征”</strong>。
+        </div>
+
+        <h4>二、实算案例：同一笔 1 亿元信用债，六种路径税后差多少？</h4>
+        <p>假设投资本金为 <strong><span class="num">1</span> 亿元</strong>，买入某 AAA 级公司债（无国债免税属性），1 年产生税前总收益 <strong><span class="num">400</span> 万元</strong>，拆分为持有期<strong>票息收入 <span class="num">300</span> 万元</strong>与二级市场<strong>买卖价差 <span class="num">100</span> 万元</strong>。按含税收益口径换算增值税（<code>收益 ÷ (1 + 税率) × 税率</code>），暂忽略附加税、管理费与托管费，六条路径的税后净到手对比如下：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>资金方</th>
+                <th>投资路径</th>
+                <th>利息增值税</th>
+                <th>价差增值税</th>
+                <th>企业所得税 (25%)</th>
+                <th>总税负</th>
+                <th>税后净到手</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>银行表内自营</strong></td>
+                <td>1. 自己直投</td>
+                <td class="mono">16.98 万 (6%)</td>
+                <td class="mono">5.66 万 (6%)</td>
+                <td class="mono">94.34 万</td>
+                <td class="mono">116.98 万</td>
+                <td class="mono"><strong>283.02 万</strong></td>
+              </tr>
+              <tr class="hl">
+                <td><strong>银行表内自营</strong></td>
+                <td>2. 委托公募（分红兑现）</td>
+                <td class="mono">8.74 万 (3%)</td>
+                <td class="mono"><strong>0 万（免）</strong></td>
+                <td class="mono"><strong>0 万（免）</strong></td>
+                <td class="mono"><strong>8.74 万</strong></td>
+                <td class="mono"><strong>391.26 万</strong></td>
+              </tr>
+              <tr>
+                <td><strong>银行表内自营</strong></td>
+                <td>3. 委托信托计划</td>
+                <td class="mono">8.74 万 (3%)</td>
+                <td class="mono">2.91 万 (3%)</td>
+                <td class="mono">97.09 万</td>
+                <td class="mono">108.74 万</td>
+                <td class="mono"><strong>291.26 万</strong></td>
+              </tr>
+              <tr>
+                <td><strong>银行表外理财</strong></td>
+                <td>4. 自己直投</td>
+                <td class="mono">8.74 万 (3%)</td>
+                <td class="mono">2.91 万 (3%)</td>
+                <td class="mono">0 万（非纳税主体）</td>
+                <td class="mono">11.65 万</td>
+                <td class="mono"><strong>388.35 万</strong></td>
+              </tr>
+              <tr class="hl">
+                <td><strong>银行表外理财</strong></td>
+                <td>5. 委托公募基金</td>
+                <td class="mono">8.74 万 (3%)</td>
+                <td class="mono"><strong>0 万（免）</strong></td>
+                <td class="mono">0 万</td>
+                <td class="mono"><strong>8.74 万</strong></td>
+                <td class="mono"><strong>391.26 万</strong></td>
+              </tr>
+              <tr>
+                <td><strong>银行表外理财</strong></td>
+                <td>6. 委托信托计划</td>
+                <td class="mono">8.74 万 (3%)</td>
+                <td class="mono">2.91 万 (3%)</td>
+                <td class="mono">0 万</td>
+                <td class="mono">11.65 万</td>
+                <td class="mono"><strong>388.35 万</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card soft">
+            <span class="card-tag">算账结论 1 · 表内自营的断层式节税</span>
+            <p>银行表内自营自己买卖信用债，要扛 <strong>6% 增值税 + 25% 所得税</strong>，税后仅剩 <span class="num">283.02</span> 万元；而委托公募并以<strong>分红形式</strong>拿回收益，可享“3% 利息增值税 + 价差全免 + 分红免 25% 所得税”三重红利，净到手达 <span class="num">391.26</span> 万元，多出 <strong><span class="num">108.24</span> 万元</strong>（超 1 个百分点净收益）。注意：若靠直接赎回涨价份额而非分红变现，赎回差价仍须缴 25% 所得税（净到手降至 <span class="num">293.44</span> 万元）；而委托信托因无分红免税待遇，税后仅 <span class="num">291.26</span> 万元，叠加资本占用（RWA）后性价比远逊公募。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">算账结论 2 · 表外理财买公募 vs 买信托</span>
+            <p>表外理财本身不缴企业所得税，委托公募的核心节税点是<strong>省下买卖债券价差的 3% 增值税</strong>（本例省 <span class="num">2.91</span> 万元；若为高频波段策略，价差占比越高则省税越多）。而<strong>理财委托信托的税负与理财自己直投完全一致</strong>（均缴 3% 利息税与 3% 价差税，非保本向下分配不重复征税），可见理财大规模配置信托绝非为了避税，而是看重其<strong>资产服务（开户、交易、估值外包）、破产隔离与非标资产通道价值</strong>。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">标的敏感性提醒：若换成国债或地方债会怎样？</span>
+          国债与地方政府债的利息收入本身已依法免征 25% 企业所得税，因此银行表内自营借道公募省所得税的威力在国债上会大幅收窄；最能放大公募税收优势的标的，主要是<strong>信用债（企业/公司债）、金融债与同业存单</strong>，以及依赖频繁波段轮动的久期交易策略。
+        </div>
+
+        <h4>三、进阶对比：如果标的换成非保本 ABS，算账结果有何不同？</h4>
+        <p>若把上例中的 AAA 级公司债换成标准的<strong>非保本 ABS（资产支持证券）优先级</strong>（同样假设收到持有期收益 <span class="num">300</span> 万元 + 二级买卖价差 <span class="num">100</span> 万元 = <span class="num">400</span> 万元），税负结果会因<strong>财税〔2016〕140 号文</strong>发生明显改变：金融商品持有期间（含到期）取得的<strong>非保本收益</strong>，不属于利息或利息性质的收入，<strong>不征收增值税</strong>（以合同是否明确承诺到期保本为形式判断标准）。六条路径的实算结果同步变为：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>资金方</th>
+                <th>投资路径（标的改为非保本 ABS）</th>
+                <th>持有期增值税</th>
+                <th>价差增值税</th>
+                <th>企业所得税 (25%)</th>
+                <th>税后净到手</th>
+                <th>较投公司债变化</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>银行表内自营</strong></td>
+                <td>1. 自己直投 ABS</td>
+                <td class="mono"><strong>0 万（非保本）</strong></td>
+                <td class="mono">5.66 万 (6%)</td>
+                <td class="mono">98.59 万</td>
+                <td class="mono"><strong>295.75 万</strong></td>
+                <td class="mono">+12.73 万</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>银行表内自营</strong></td>
+                <td>2. 委托公募（分红兑现）</td>
+                <td class="mono"><strong>0 万</strong></td>
+                <td class="mono"><strong>0 万*</strong></td>
+                <td class="mono"><strong>0 万（免）</strong></td>
+                <td class="mono"><strong>400.00 万*</strong></td>
+                <td class="mono">+8.74 万</td>
+              </tr>
+              <tr>
+                <td><strong>银行表内自营</strong></td>
+                <td>3. 委托信托计划</td>
+                <td class="mono"><strong>0 万</strong></td>
+                <td class="mono">2.91 万 (3%)</td>
+                <td class="mono">99.27 万</td>
+                <td class="mono"><strong>297.82 万</strong></td>
+                <td class="mono">+6.56 万</td>
+              </tr>
+              <tr>
+                <td><strong>银行表外理财</strong></td>
+                <td>4. 自己直投 ABS</td>
+                <td class="mono"><strong>0 万（非保本）</strong></td>
+                <td class="mono">2.91 万 (3%)</td>
+                <td class="mono">0 万</td>
+                <td class="mono"><strong>397.09 万</strong></td>
+                <td class="mono">+8.74 万</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>银行表外理财</strong></td>
+                <td>5. 委托公募基金</td>
+                <td class="mono"><strong>0 万</strong></td>
+                <td class="mono"><strong>0 万*</strong></td>
+                <td class="mono">0 万</td>
+                <td class="mono"><strong>400.00 万*</strong></td>
+                <td class="mono">+8.74 万</td>
+              </tr>
+              <tr>
+                <td><strong>银行表外理财</strong></td>
+                <td>6. 委托信托计划</td>
+                <td class="mono"><strong>0 万</strong></td>
+                <td class="mono">2.91 万 (3%)</td>
+                <td class="mono">0 万</td>
+                <td class="mono"><strong>397.09 万</strong></td>
+                <td class="mono">+8.74 万</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card soft">
+            <span class="card-tag">ABS 税务暗礁 1 · 灰区与 SPV 前置扣税</span>
+            <p><strong>① 公募买卖 ABS 价差口径灰区（上表 <code>*</code> 处）：</strong>36 号文附件 3 写明公募买卖“股票、债券”免增值税，多数实务比照债券免税，但严格字面口径下部分税务机关认为 ABS 属“资产支持证券”而非传统债券，可能要求按 3% 征收价差税（即扣 <span class="num">2.91</span> 万后净到手 <span class="num">397.09</span> 万）。<br /><strong>② SPV 运营端前置 3% 税负：</strong>ABS 本身是专项计划或特定目的信托，若底层基础资产产生小贷、融资租赁等利息现金流，SPV 管理人须先缴 3% 增值税，已提前摊薄在 ABS 票面收益里。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">ABS 税务暗礁 2 · 保本红线与 RWA 差异</span>
+            <p><strong>③ 严防“隐性保本”失效：</strong>若协议或抽屉安排存在无条件差额补足或刚性回购兜底，税务机关可认定为保本收益并追缴持有期增值税。<br /><strong>④ 嵌套豁免与表内省资本（RWA）：</strong>在银行间或交易所公开发行的<strong>标准化 ABS</strong> 属标债资产，同样不计入资管新规嵌套层数；且表内直投 AAA 优先级 ABS 风险权重可低至 <span class="num">15%–20%</span>（远低于普通信用债 <span class="num">75%–100%</span>），但次级档权重最高可达 <strong><span class="num">1250%</span></strong>，经公募持有则需做底层穿透（LTA）。</p>
+          </div>
+        </div>
+
+        <h4>四、合规通行证：资管新规第二十二条的“公募嵌套豁免”</h4>
+        <p>2018 年资管新规第二十二条规定：<strong>“资产管理产品可以再投资一层资产管理产品，但所投资的资产管理产品不得再投资公募证券投资基金以外的资产管理产品。”</strong>也就是说，监管只允许“两层结构”，但<strong>公募基金（以及公开发行的标准化 ABS 等标债资产）不计入嵌套层数</strong>：</p>
+        <ul>
+          <li><strong>违规的三层嵌套：</strong><code>银行理财（第1层）→ 信托计划 / 券商资管（第2层）→ 私募证券基金（第3层）→ 底层股债</code> —— 第 2 层再投非公募私募，直接触碰红线。</li>
+          <li><strong>合规的公募延伸：</strong><code>银行理财（第1层）→ 信托 / 券商资管专户 / FOF（第2层）→ 公募基金 / ETF / 公募 REITs（不计层）</code> —— 即使前端已用掉一层信托或券商专户，末端依然可以合规配置纯债基、货币基金、宽基或黄金 ETF。这既为多管理人委外留出了充足的流动性管理与底仓工具，也豁免了向上穿透合并计算 200 人合格投资者上限的合规重负。</li>
+        </ul>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>券商投顾服务体系与债券投顾新规</h2>
+        </div>
+
+        <p>前文提到银行委外有“产品模式（钱出去）”和“投顾模式（钱不出去）”两条路径。而“投顾”在券商业务版图中横跨零售财富与机构服务两大条线。本节补足券商投顾服务的分类全景、与资管业务的法律边界，以及对银行理财和城农商行影响最深的<strong>券商债券投顾新规</strong>。</p>
+
+        <h3 id="ch3-1">3.1 券商投顾服务的四大维度辨析</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比较维度</th>
+                <th>证券投资顾问（传统C端）</th>
+                <th>公募基金投顾（财富买方）</th>
+                <th>买方投顾（商业模式）</th>
+                <th>机构投顾（B端赋能）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>服务对象</strong></td>
+                <td>个人投资者（股民）</td>
+                <td>个人及高净值基民</td>
+                <td>以零售及高净值客户为主</td>
+                <td>商业银行、理财子、险资、私募</td>
+              </tr>
+              <tr>
+                <td><strong>核心标的</strong></td>
+                <td>股票、债券等单个证券与买卖点</td>
+                <td>仅限公募基金（严禁荐股）</td>
+                <td>不限（强调资产配置立场）</td>
+                <td>利率/信用债、多资产、衍生品对冲、MOM子单元</td>
+              </tr>
+              <tr>
+                <td><strong>权限与操作</strong></td>
+                <td>只出建议，客户自行决定下单</td>
+                <td>分非管理型与<strong>管理型（全权委托代调仓）</strong></td>
+                <td>强调以客户账户保值增值为先</td>
+                <td>出具投资建议书或策略指令（需客户确认或母管理人审批）</td>
+              </tr>
+              <tr>
+                <td><strong>收费逻辑</strong></td>
+                <td>软件资讯费、佣金附加费（偏卖方）</td>
+                <td>按客户资产保有规模（AUM）收投顾费</td>
+                <td>按 AUM 收取管理/顾问费（与客户利益绑定）</td>
+                <td>投顾费、综合佣金、财务顾问费或 MOM 业绩分成</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch3-2">3.2 机构投顾 vs 资管业务：“军师”与“掌柜”的边界</h3>
+        <p>实务中，银行理财或农商行自营资金经常聘请券商担任“债券投顾”。必须厘清：投顾业务属于<strong>证券投资咨询业务</strong>分支，而资管业务属于<strong>信托受托管理业务</strong>，两者的法律权责截然不同。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>券商投顾业务（如债券投顾）</th>
+                <th>券商资管业务（集合 / 单一资管）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>核心比喻与法律关系</strong></td>
+                <td><strong>“军师”</strong>：咨询与辅助决策关系</td>
+                <td><strong>“掌柜”</strong>：信托与受托管理关系（受人之托、代人理财）</td>
+              </tr>
+              <tr>
+                <td><strong>账户与资金控制权</strong></td>
+                <td>资金不离户，客户保留绝对控制权；<strong>券商严禁代客操作或控制客户账户</strong></td>
+                <td>资金进入资管计划托管户；管理人在合同授权内全权决策与交易执行</td>
+              </tr>
+              <tr>
+                <td><strong>风险承担与牌照</strong></td>
+                <td>盈亏由客户自身承担；依托“证券投资咨询”业务资格展业</td>
+                <td>买者自负（由资管产品财产承担）；依托“证券资产管理”牌照</td>
+              </tr>
+              <tr>
+                <td><strong>业务隔离红线</strong></td>
+                <td>投顾部门必须与自营、资管、销售严格隔离，严禁借投顾搞自营接盘或利益输送</td>
+                <td>需遵守资管新规穿透监管、公平交易与净值化估值要求</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch3-3">3.3 《证券公司债券投资顾问业务管理规则》核心要点</h3>
+        <p>过去部分中小券商在服务中小银行的过程中，曾出现借“债券投顾”之名行“代客操盘”之实、单只信用债集中度失控及通过“收入包干”激进冲规模等乱象。中证协出台的《证券公司债券投资顾问业务管理规则》为此划定了五条刚性红线：</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">红线 1 · 集中度上限</span>
+            <h4 class="card-title">单券持仓成本原则上不超过 25%</h4>
+            <p>券商向客户出具债券投资建议时，原则上单一债券投顾账户的单券持仓成本<strong>不得超过该账户总资产的 <span class="num">25%</span></strong>，遏制“押注式”信用下沉。豁免情形包括：国债、地方债、政金债、央票、系统重要性银行同业存单，新设账户头三个月内，以及因回售或名单调整导致的被动超限。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红线 2 · 严禁代客理财</span>
+            <h4 class="card-title">只给建议，严禁控制操作客户账户</h4>
+            <p>严禁代客操作管理客户账户，严禁参与内幕交易、非市场化发行或利益输送。业务必须设立专门部门或二级部门，<strong>不得授权开展自有资金投资业务</strong>，并与自营、债券销售及资管部门设置严格的物理和逻辑防火墙。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红线 3 · 闭环留痕与日频直报</span>
+            <h4 class="card-title">从询价到回访全流程可追溯</h4>
+            <p>涵盖客户准入、协议签署、交易询价、投资建议书出具、交易监测与回访全程留痕；参与债券交易询价人员需取得相应资质并公示。配合交易商协会升级，投资建议数据报送由周报升级为<strong>每日直连报送</strong>。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红线 4 · 薪酬去包干化</span>
+            <h4 class="card-title">严禁收入分成或包干制激励</h4>
+            <p>明确规定二级部门开展债券投顾业务的人员薪酬应纳入部门统一管理，<strong>不得采用“收入分成”或“业绩包干”激励机制</strong>，从源头上扭转团队为了短期顾问费而盲目向银行推高风险下沉券的冲动。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>多管理人工具（一）：FOF 全方位拆解</h2>
+        </div>
+
+        <h3 id="ch4-1">4.1 概念、双层架构与公私募 FOF 对比</h3>
+        <p><strong>FOF（Fund of Funds，基金中的基金）</strong>是将 <strong>80% 以上</strong>资产投资于其他合规基金或资管产品的组合型工具。它于 2014 年正式亮相国内公募市场，近年来在银行理财和券商财富端迅速放量——仅 2024 年就有近 <span class="num">50</span> 家券商发行了约 <span class="num">350</span> 只私募 FOF 产品。</p>
+        <p>FOF 采用典型的<strong>“母基金（大 F）—子基金（小 F）”双层产品架构</strong>：母基金负责大类资产配置（Beta）与子基金优中选优（Alpha），子基金负责具体股债或衍生品交易。其优劣势非常鲜明：</p>
+        <ul>
+          <li><strong>三大核心优势：</strong>① <strong>风险二次分散</strong>，可横跨多资产、多策略（股票多头、量化、CTA、宏观对冲）平滑单一管理人踩雷风险；② <strong>定制化强</strong>，私募 FOF 可按客户偏好多维度匹配；③ <strong>降低投资门槛</strong>，常规私募基金 100 万元起投，通过券商发行的部分私募 FOF 起投门槛可降至 <span class="num">10</span> 万元，惠及更广客群。</li>
+          <li><strong>两大天然短板：</strong>① <strong>流动性较低</strong>，私募 FOF 往往半年或一年开放一次；② <strong>双重收费问题</strong>，母基金与子基金均收取管理费和业绩报酬（但大型券商常可与头部私募协商更优惠的机构费率条款以降低整体成本）。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比较维度</th>
+                <th>公募 FOF（股票/债券/货币/混合/其他型）</th>
+                <th>私募 FOF（券商资管/私募机构发行）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>投资者与门槛</strong></td>
+                <td>面向社会公众投资者，1 元/10 元起投，流动性强</td>
+                <td>面向合格投资者（部分券商资管私募 FOF 可下探至 10 万元起）</td>
+              </tr>
+              <tr>
+                <td><strong>投资范围与约束</strong></td>
+                <td>受公募运作规则刚性限制（如股票型 FOF 权益仓位 ≥ 80%），难碰衍生品与未上市股权</td>
+                <td>策略宽广，可纳入量化对冲、CTA、宏观策略、场外期权等非公募资产</td>
+              </tr>
+              <tr>
+                <td><strong>生态壁垒</strong></td>
+                <td>突出标准化资产配置、养老目标日期（TDF）与目标风险（TRF）体系</td>
+                <td>券商私募 FOF 可联动股票质押、家族信托、PE 等形成一站式财富方案</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch4-2">4.2 FOF 合规实务要点、穿透计算与 TOF 差异</h3>
+        <p>在《证券期货经营机构私募资产管理业务管理办法》及资管新规嵌套规则下，私募资管 FOF 实操必须牢记四条铁律与两类穿透口径：</p>
+        <ol>
+          <li><strong>排除资管产品作投资人：</strong>因私募 FOF 需要投资除公募外的其他私募/资管产品（已用掉一层嵌套额度），合同必须排除上层再由其他资管产品（公募基金除外）认购；同理，<strong>被投的“小 F”合同范围不得再包含非公募的其他资管产品</strong>。</li>
+          <li><strong>关联交易禁止与豁免：</strong>券商不得将管理资管计划投向自身管理的其他资管计划，但依法设立的 FOF 资管计划及证监会另有规定者除外，且必须加强关联交易信批。</li>
+          <li><strong>分类监控与“两种穿透算法”示例：</strong>FOF 需持续监控对应大类资产占比是否超过 80%（如固收类 FOF）。假设大 F 总资产 <span class="num">5000</span> 万元，持有某小 F 份额市值为 <span class="num">500</span> 万元，而小 F 估值表中实际有 <span class="num">85%</span> 投向固收：
+            <br />• <em>产品定性穿透法</em>：直接将小 F 归为固收产品，计入固收资产 <span class="num">500</span> 万元；
+            <br />• <em>底层估值表穿透法</em>：按小 F 实际持仓比例折算，计入固收资产 <code>500 × 85% = 425</code> 万元。后者更严密但依赖子基金颗粒度，具体按机构内控与系统能力执行。
+          </li>
+        </ol>
+
+        <h4>券商 FOF vs 信托 TOF（基金中的信托）差异</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>券商资管 FOF</th>
+                <th>信托 TOF（Trust of Funds）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>投研架构</strong></td>
+                <td>策略分工极细，研究员分赛道覆盖，PM 统筹调仓，执行效率高</td>
+                <td>多沿袭类事业部制，转型期投研人手偏少，调仓周期相对较长</td>
+              </tr>
+              <tr>
+                <td><strong>资金期限与投资限制</strong></td>
+                <td>受<strong>双 25%</strong>集中度、自有资金跟投不超 16% 等约束，资金端与长周期资产易错配</td>
+                <td>延续非标长钱习惯，<strong>单笔份额常锁定一年</strong>，更契合多策略长配，且可跨实业/资本/货币三大市场（含 REITS/PE）</td>
+              </tr>
+              <tr>
+                <td><strong>风控与财富协同</strong></td>
+                <td>偏重定量绩效归因与净值监控</td>
+                <td>后台沿袭非标严苛尽调（工商/审计/协会穿透），且信托财富顾问与投研协作紧密度高</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch4-3">4.3 FOF 估值难题、虚拟净值机制与非法配资警示</h3>
+        <p>由于母基金与底层子基金之间隔着一层法律实体，FOF 的估值公允性是实务中最容易踩雷的环节：</p>
+        <ul>
+          <li><strong>估值方法不一致：</strong>子基金采用摊余成本法、母基金采用市值法，若偏差重大无法对冲，<strong>母基金宜设计为封闭式运作</strong>以防套利与不公。</li>
+          <li><strong>估值频率滞后：</strong>公募 T+1 开市前披露净值，私募子基金却常按周、按月或按季披露。空窗期通用原则为<strong>“从旧兼从稳”</strong>，即沿用子基金最近一次正式披露的净值。</li>
+          <li><strong>异常估值应急与追溯线：</strong>若子基金暂停估值，母基金恰逢开放期可启用<strong>侧袋估值机制</strong>（问题资产冻结进侧袋，正常资产在主袋申赎）；若发生估值错误且对母基金资产净值影响<strong>超过 <span class="num">0.25%</span> 临界点</strong>，必须对历史申赎进行追溯调整。</li>
+          <li><strong>审慎交叉验证：</strong>依据《基金中基金估值业务指引（试行）》，母管理人不得盲信子基金报价（谨防单日“断崖式下跌”纠纷），须对重要持仓建立第三方估值交叉验证。</li>
+        </ul>
+
+        <div class="callout">
+          <span class="callout-title">FOF 核心技术机制：什么是“虚拟净值”？</span>
+          传统私募子基金往往在赎回或分红日才一次性扣除业绩报酬，导致计提日净值突然“跳水”，平时报出的原始净值含有未扣除报酬的“水分”。<strong>虚拟净值</strong>即在每个估值日假设“今日全部赎回”，提前模拟扣除应计提的业绩报酬，从而挤掉水分、平滑净值曲线：
+          <div class="formula-box">虚拟净值 = (子基金原始单位净值 × 持有份额 − 应计提业绩报酬总额) ÷ 持有份额</div>
+          <strong>实操痛点：</strong>虚拟净值的有效性高度依赖子基金管理人及时、准确回传测算数据；若数据链条延迟或口径出错，母基金估值反而面临失准风险。
+        </div>
+
+        <div class="callout neutral">
+          <span class="callout-title">风险警示案例：全国首例借“私募 FOF”之名行场外配资非法经营案</span>
+          2015–2022 年间，上海市第一中级人民法院审结的李某、蒋某案揭示了“伪 FOF”陷阱：涉案人发行私募母基金，下投由配资客户实际控制的子基金，收取保证金后提供 <span class="num">1:1</span> 至 <span class="num">1:15</span> 高杠杆配资（总配资额超 <span class="num">7.4</span> 亿元，非法获利 <span class="num">1100</span> 余万元），本质上<strong>“收取固定息差、不承担投资风险”</strong>，最终以非法经营罪被判处五至六年有期徒刑及巨额罚金。真正的 FOF 必须由管理人独立履行配置与风控职责，与持有人利益共担，绝非保底出借通道。
+        </div>
+      </section>
+
+      <!-- 第五章 -->
+      <section class="chapter" id="ch5">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 05</span>
+          <h2>多管理人工具（二）：MOM 深度解析与 FOF 对比</h2>
+        </div>
+
+        <h3 id="ch5-1">5.1 MOM 定义、三方合作闭环与三模式架构对比</h3>
+        <p>依据证监会 2019 年 12 月 6 日发布的《证券期货经营机构管理人中管理人（MOM）产品指引（试行）》，<strong>MOM（Manager of Managers，管理人中管理人）</strong>是指母管理人将募集的基金资产划分为<strong>两个或两个以上独立的资产单元</strong>，并聘请第三方资产管理机构作为投资顾问（子管理人）提供投资建议的资管产品。</p>
+        <p>《指引》特别明确：<strong>母管理人履行法定受托职责，负责投资决策与交易执行，其依法承担的责任不因委托投资顾问而免除。</strong>在实际委外展业中，MOM 常形成<strong>“委托方（银行理财公司/险资）— 受托方/母管理人（券商资管/期货资管）— 投资顾问/子管理人（量化私募/公募基金）”</strong>的三方合作闭环。</p>
+
+        <!-- SVG 图 3：FOF vs MOM vs 投顾三模式架构对比图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 3｜FOF vs MOM vs 机构投顾：资金流向与账户控制权对比</div>
+          <div class="diagram-sub">核心差异在于“资金有没有离开母账户”以及“外部机构管的是独立产品还是子账户单元”</div>
+          <svg viewBox="0 0 840 275" role="img" aria-label="FOF与MOM与机构投顾架构对比图">
+            <!-- 三列卡片 -->
+            <rect x="12" y="14" width="260" height="248" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="142" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B2622">模式 A：FOF（双层产品嵌套）</text>
+
+            <rect x="290" y="14" width="260" height="248" rx="8" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="420" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B85A34">模式 B：MOM（单层分单元账户）</text>
+
+            <rect x="568" y="14" width="260" height="248" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="698" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B2622">模式 C：纯投顾（资金不离户）</text>
+
+            <!-- FOF 内部 -->
+            <rect x="42" y="56" width="200" height="44" rx="6" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="142" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">母基金（大 F 托管户）</text>
+            <text x="142" y="92" text-anchor="middle" font-size="10.5" fill="#8C8177">配置与筛选 · 占一层嵌套</text>
+
+            <line x1="92" y1="100" x2="76" y2="128" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <line x1="192" y1="100" x2="208" y2="128" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+
+            <rect x="28" y="132" width="106" height="54" rx="5" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="81" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">子基金 A</text>
+            <text x="81" y="170" text-anchor="middle" font-size="10" fill="#8C8177">独立法人/产品</text>
+
+            <rect x="150" y="132" width="106" height="54" rx="5" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="203" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">子基金 B</text>
+            <text x="203" y="170" text-anchor="middle" font-size="10" fill="#8C8177">自主决策交易</text>
+
+            <text x="142" y="212" text-anchor="middle" font-size="11" fill="#5B5147">投资对象：产品（定量筛选）</text>
+            <text x="142" y="230" text-anchor="middle" font-size="11" fill="#5B5147">收费：双层费用 · 净值滞后风险</text>
+            <text x="142" y="248" text-anchor="middle" font-size="11" fill="#8C8177">监控：依赖定期估值表穿透</text>
+
+            <!-- MOM 内部 -->
+            <rect x="312" y="56" width="216" height="44" rx="6" fill="#2B2622" />
+            <text x="420" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">MOM 母产品（统一托管/执行）</text>
+            <text x="420" y="92" text-anchor="middle" font-size="10.5" fill="#FCEBD9">资金留母户 · 实时风控 · 统一报单</text>
+
+            <rect x="308" y="118" width="104" height="68" rx="5" fill="#FFFFFF" stroke="#D9764A" />
+            <text x="360" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">资产单元 1</text>
+            <text x="360" y="155" text-anchor="middle" font-size="10" fill="#5B5147">投顾 1 下达建议</text>
+            <text x="360" y="172" text-anchor="middle" font-size="10" fill="#D9764A">母管理人审批执行</text>
+
+            <rect x="428" y="118" width="104" height="68" rx="5" fill="#FFFFFF" stroke="#D9764A" />
+            <text x="480" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">资产单元 2</text>
+            <text x="480" y="155" text-anchor="middle" font-size="10" fill="#5B5147">投顾 2 下达建议</text>
+            <text x="480" y="172" text-anchor="middle" font-size="10" fill="#D9764A">可随时撤资/调额</text>
+
+            <text x="420" y="212" text-anchor="middle" font-size="11" fill="#B85A34">投资对象：投资经理/投顾（定性）</text>
+            <text x="420" y="230" text-anchor="middle" font-size="11" fill="#B85A34">收费：单层收费 · 不占用子产品壳</text>
+            <text x="420" y="248" text-anchor="middle" font-size="11" fill="#D9764A">监控：逐日穿透底仓 · 防策略漂移</text>
+
+            <!-- 纯投顾内部 -->
+            <rect x="598" y="56" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="698" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">银行自营 / 理财专户</text>
+            <text x="698" y="95" text-anchor="middle" font-size="10.5" fill="#8C8177">自主决策 · 自行下单 · 资产不离户</text>
+
+            <rect x="598" y="132" width="200" height="54" rx="5" fill="#FFFFFF" stroke="#2B2622" stroke-dasharray="4 3" />
+            <text x="698" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">券商投顾部门（仅作军师）</text>
+            <text x="698" y="172" text-anchor="middle" font-size="10.5" fill="#D9764A">出具《投资建议书》· 严禁代操</text>
+
+            <line x1="698" y1="132" x2="698" y2="112" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowBlue)" />
+
+            <text x="698" y="212" text-anchor="middle" font-size="11" fill="#5B5147">投资对象：客户自己直接买底层资产</text>
+            <text x="698" y="230" text-anchor="middle" font-size="11" fill="#5B5147">红线：单券成本≤25%（债券投顾）</text>
+            <text x="698" y="248" text-anchor="middle" font-size="11" fill="#8C8177">合规：留痕全闭环 · 日频直连报送</text>
+          </svg>
+        </div>
+
+        <h3 id="ch5-2">5.2 资质门槛与公私募 MOM 差异（《指引》第 8–10 条补足）</h3>
+        <p>依据《证券期货经营机构管理人中管理人（MOM）产品指引（试行）》第 8–10 条，母管理人须持续具备专门的投研团队，且<strong>专职从事 MOM 或 FOF 相关投研人员不少于 <span class="num">3</span> 人</strong>。公募 MOM 与私募 MOM 的准入及投资顾问资质区分如下：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比较维度</th>
+                <th>公募 MOM（面向普通公众）</th>
+                <th>私募 MOM（面向特定合格投资者）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>设立与变更程序</strong></td>
+                <td>需向<strong>证监会申请注册</strong>；变更投资顾问须向证监会申请基金产品变更注册</td>
+                <td>成立后向<strong>中基协备案</strong>；变更投顾须向中基协备案并抄送当地证监局</td>
+              </tr>
+              <tr>
+                <td><strong>母管理人资格</strong></td>
+                <td>公募基金管理人</td>
+                <td>证券期货经营机构（券商资管、期货资管、基金子公司等）或符合条件的机构</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>投资顾问（机构）资质</strong></td>
+                <td><strong>必须为公募基金管理人</strong>（《指引》第九条）</td>
+                <td>证券期货经营机构、银行资管、险资资管及<strong>符合要求的私募证券基金管理人</strong></td>
+              </tr>
+              <tr class="hl">
+                <td><strong>投顾投资经理年限（第十条）</strong></td>
+                <td><strong>5 年以上</strong>证券期货投资/研究/基金评价经验（其中至少 <strong>2 年</strong>投资经验），或 5 年以上养老金/险资配置经验</td>
+                <td><strong>3 年以上</strong>相关金融投研或评价经验（其中至少 <strong>1 年</strong>证券期货投资经验），或 3 年以上养老金/险资配置经验，且近 3 年无重大违法违规</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch5-3">5.3 MOM vs FOF 核心对比及券商运营实操要点</h3>
+        <p>相比 FOF，MOM 具备四大突出优势与三大落地难点：</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">MOM 四大优势</span>
+            <ul>
+              <li><strong>运作透明防漂移：</strong>母管理人可实时穿透到底层交易与持仓，发现投顾“言行不一”或策略漂移可立即风控叫停。</li>
+              <li><strong>投放与退出极快：</strong>签署协议即在母账户内划出单元开仓，不必等子基金开放日，可随时空仓止损。</li>
+              <li><strong>额度与杠杆灵活：</strong>名义资金与实际可用资金随时动态调拨，适配高频切换的市场风格。</li>
+              <li><strong>单层结构、≥2 投顾成组：</strong>不触发双层收费，且投顾数量无硬性上限（≥2 个即可成立组合）。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-tag">MOM 三大难点</span>
+            <ul>
+              <li><strong>IT 与内控门槛极高：</strong>需采购多账户联合风控系统，逐日核查子单元策略相关性、品种敞口、自成交与反向交易。</li>
+              <li><strong>策略覆盖与样本空间窄：</strong>因 MOM 规模不计入子管理人自身公开管理规模，且国内早期集中于 CTA 策略，愿意接单的优质投顾样本有限。</li>
+              <li><strong>初创投顾甄别试错成本：</strong>资金常投放于管理 0–5 亿元区间的成长型团队或民间投研高手，需严防道德风险与时间磨损。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>券商开展 MOM 的系统运营与三大核心岗位</h4>
+        <ul>
+          <li><strong>运营实操细节：</strong>托管户分“单一托管户模式（仅母单元开户，流水靠系统拆分）”与“二级账户模式（一级总户+二级分户独立结算）”；估值分“先分后总”或“母子同时对账（尾差调整至指定或最大占比子账）”；增值税由母单元实缴，负价差调差放入“兜底账套”；子单元间调仓可通过 TA 申赎调整份额实现互划，跨单元通常仅支持子单元内轧差。</li>
+          <li><strong>券商三大岗位关注点：</strong>① <strong>投资经理</strong>需平衡“人工事前审批”与“量化微秒级低时延报单”的矛盾（大单审批后由投顾算法拆单，或日间小单直连风控）；② <strong>合规岗</strong>严控单只资产 ≤ 25% 集中度、自成交与程序化交易报备；③ <strong>运营岗</strong>搭建母子双层账套，厘清母管理费（约 <span class="num">0.5%–1%</span>）与子管理人超额分成（如 <span class="num">20%</span> 业绩报酬），杜绝双重收费。</li>
+        </ul>
+        <p><strong>近期趋势：</strong>自 2019 年《指引》发布至 2025 年 10 月，市场累计备案 115 只私募 MOM 产品，其中 <strong>2025 年单年备案达 <span class="num">58</span> 只（占比过半，创近 6 年新高）</strong>，且名称中明确含银行理财公司资金来源的至少 10 只——理财资金借道券商/期货资管 MOM 对接稳健量化私募，已成为委外配置的重要新通道。</p>
+      </section>
+
+      <!-- 第六章 -->
+      <section class="chapter" id="ch6">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 06</span>
+          <h2>生态延伸：券商与公私募基金的五条合作线</h2>
+        </div>
+
+        <p>银行理财委外与券商资管配置最终大多流向公募与私募基金。作为资本市场枢纽，券商围绕<strong>公募基金（<span class="num">39.32</span> 万亿元）</strong>、<strong>私募证券基金（<span class="num">9.13</span> 万亿元）</strong>以及<strong>私募股权/创投基金（<span class="num">11.93</span> 万亿 + <span class="num">4.51</span> 万亿元）</strong>三类不同主体，铺设了五条机构合作线。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>基金类型（2026年9月末规模）</th>
+                <th>投资者与标的特征</th>
+                <th>券商核心合作线</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>公募基金</strong><br />（165 家机构 / <span class="num">39.32</span> 万亿元）</td>
+                <td>面向社会公众，信息披露与运作高度标准化</td>
+                <td>研究分仓、券结交易结算、托管、代销、投顾及风险工具</td>
+              </tr>
+              <tr>
+                <td><strong>私募证券投资基金</strong><br />（7172 家 / <span class="num">9.13</span> 万亿元）</td>
+                <td>面向合格投资者，主投股债期货衍生品，策略灵活</td>
+                <td>私募 PB 交易、托管外包、两融券源、场外衍生品、资本引介、代销</td>
+              </tr>
+              <tr>
+                <td><strong>私募股权 / 创投基金</strong><br />（合计 <span class="num">16.44</span> 万亿元）</td>
+                <td>面向合格投资者，投资未上市企业股权，周期长</td>
+                <td>长期资本匹配、产业研究、项目尽调、IPO/并购退出（严守隔离墙）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch6-1">6.1 研究分仓与 2024 年 7 月佣金新规</h3>
+        <p>公募基金管理人通过综合评分（研究响应、盈利预测、调研与交易执行）向券商分配股票交易量并支付交易佣金，俗称“研究分仓”。请注意，这笔佣金从<strong>基金财产</strong>中列支，并非基金公司的营销预算。2024 年 7 月 1 日施行的《公开募集证券投资基金证券交易费用管理规定》彻底重塑了行业规则：</p>
+        <ul>
+          <li><strong>费率双划线：</strong>被动股票型基金<strong>不得通过交易佣金支付研究或流动性服务费用</strong>，佣金率不得超市场平均水平；其他类型基金可支付研究服务，但佣金率不得超过市场平均水平的 <strong>2 倍</strong>，且严禁再夹带软硬件、专家咨询等其他费用。</li>
+          <li><strong>单家券商佣金集中度上限：</strong>一家基金管理人通过单家券商的年交易佣金原则上不得超其全部佣金的 <strong>15%</strong>（上年末股混基金规模合计不足 10 亿元的小型管理人适用 <strong>30%</strong> 上限）。<em>采用券结模式的基金不占用此 15% 上限</em>（但严禁通过转换存续产品模式规避）。</li>
+          <li><strong>销售与交易双向脱钩：</strong>对基金公司，严禁将交易量、佣金分配与基金销售规模/保有量挂钩；对证券公司，严禁将交易佣金直接或间接作为销售部门与分支机构的考核指标。</li>
+        </ul>
+
+        <h3 id="ch6-2">6.2 券结模式、托管外包与基金代销</h3>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">合作线 2 · 券结</span>
+            <h4 class="card-title">券商结算模式（券结）</h4>
+            <p>传统公募租用券商交易单元直连交易所，由托管银行做清算交收；<strong>券结模式</strong>下，交易指令先进入券商系统完成前端<strong>验资验券</strong>与异常监控再报交易所，并由券商负责资金证券结算。</p>
+            <p><strong>注意：券结 ≠ 券商托管</strong>（仍可由 B 银行托管）。券商争抢券结的核心动力在于：<strong>佣金不占 15% 分配上限</strong>，可全额留存并顺势打包代销与两融服务。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">合作线 3 · 托管外包</span>
+            <h4 class="card-title">托管责任与外包不免责</h4>
+            <p>托管人负责财产保管、清算交割、估值复核与投资监督，但<strong>不对收益和本金安全作保</strong>。私募基金依据《私募投资基金监督管理条例》第 15、22 条原则上应当托管，另有约定不托管的须在备案时提交保障财产安全制度。</p>
+            <p>估值核算、份额登记等<strong>运营外包不免除管理人的法定受托责任</strong>，管理人仍须亲自复核差错与应急预案。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">合作线 4 · 基金代销</span>
+            <h4 class="card-title">三类费用与券商指数优势</h4>
+            <p>区分三费：<strong>认申购费</strong>（买者一次性付）、<strong>销售服务费</strong>（C类份额按日计提）、<strong>尾随佣金/客户维护费</strong>（从管理费拆分，个人保有上限 <strong>50%</strong>；机构股混上限 <strong>30%</strong>，机构其他基金 2026 年起降至 <strong>15%</strong>）。</p>
+            <p>2026 年上半年百强榜单显示，56 家上榜券商在股票型指数基金保有量达 <span class="num">1.53</span> 万亿元，占百强比重高达 <strong>52.09%</strong>（ETF 场内交易天然优势）。</p>
+          </div>
+        </div>
+
+        <h3 id="ch6-3">6.3 私募 PB、资本工具与股权长期合作</h3>
+        <p><strong>主经纪商服务（PB，Prime Brokerage）</strong>不是单一产品，而是券商向私募证券管理人提供的一揽子服务组合。不同成长阶段的私募需求重点迥异：</p>
+        <ul>
+          <li><strong>初创期（最贵的是合规试错）：</strong>聚焦产品备案、合同条款、三方系统与估值差错应急预案；</li>
+          <li><strong>成长期（募资转向机构资金）：</strong>聚焦多券商账户统一对账、保证金归因、业绩归因报告与回撤可验证性；</li>
+          <li><strong>成熟期（治理与多角色隔离）：</strong>当同一券商兼具托管、代销与场外衍生品对手方时，严审内部信息隔离墙与利益冲突披露。</li>
+        </ul>
+        <p><strong>策略高频术语与组合硬约束：</strong>股票多空与市场中性策略高度依赖券源、股指期货对冲及保证金管理，需严防<strong>基差</strong>（期货与现货价差波动）、<strong>追保</strong>（保证金不足被要求补缴）与<strong>召回</strong>（融券出借方提前要求还券）风险。同时须严格遵守《私募证券投资基金运作指引》的<strong>“双 25%”规则</strong>：除豁免情形外，单只私募证券基金投向同一资产不超净资产 <span class="num">25%</span>；同一私募机构管理全部产品投向同一资产不超该资产总量的 <span class="num">25%</span>。</p>
+        <p><strong>种子资金与股权基金边界：</strong>券商自有资金、子公司或 FOF 出资的种子资金须明晰退出锁定期与公平对待条款，严禁用预期收益换资金承诺；资本引介不代表信用背书。面向私募股权/创投基金时，投行、研究与私募子须严格落实人员、机构、资产与场所独立，绝不能以“A 券商保荐某项目”承诺关联基金必然可投或顺利退出。</p>
+
+        <details class="faq-item">
+          <summary>实操工具箱：如何判断一项券商—基金合作是否可靠？（双视角检查清单）</summary>
+          <div class="faq-body">
+            <strong>基金管理人视角（选券商）：</strong>① 研究看季度评价留痕与实际采用率；② 交易看时延、成交质量与异常处置；③ 托管外包看估值差错响应与压力应急演练；④ 代销看客群保有久期而非单纯首发冲量；⑤ 两融/衍生品提前做极端行情压力测试。<br />
+            <strong>券商视角（防风险）：</strong>杜绝“打包全面支持却无责任人和交付标准”的模糊方案；严禁研究评分、佣金分配与销售保有量挂钩；多角色并存项目逐一确认决策主体、关联审批与敏感信息墙。
+          </div>
+        </details>
+      </section>
+
+      <!-- 第七章 -->
+      <section class="chapter" id="ch7">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 07</span>
+          <h2>未来趋势、监管红线速查与参考来源</h2>
+        </div>
+
+        <p>总体而言，银行与券商的资管合作逻辑已经从“借牌照、绕监管、赚通道费”，彻底切换为“借能力、补短板、严隔离”。未来 3–5 年，理财委外与机构合作预计呈现三条主线：<strong>① 规模温和扩张</strong>（伴随居民存款向理财迁移，理财年均增量有望约 2 万亿元、委外增量约 3000–5000 亿元，同时严格禁止职责整体外包）；<strong>② 渠道继续分化</strong>（信托弱化通道转向非标/REITs/特殊资产，公募借降费承接标准化底仓与固收+，券商资管与精品私募深耕 BOF、MOM 与量化/长久期特色策略）；<strong>③ 底层资产走向多元</strong>（固收打底基础上审慎配置含权公募、黄金 ETF 与公募 REITs）。</p>
+
+        <div class="summary-card">
+          <div class="summary-card-title">一页纸速查：全链条关键数字与监管红线卡</div>
+          <ul>
+            <li><strong>券商自营净资本约束：</strong>权益类及其衍生品 ≤ 净资本 <strong>100%</strong>；非权益类及其衍生品 ≤ 净资本 <strong>500%</strong>。</li>
+            <li><strong>科创板保荐+跟投：</strong>保荐机构另类子以发行价认购 <strong>2%–5%</strong> 股份，锁定期 <strong>24 个月</strong>。</li>
+            <li><strong>资管新规嵌套上限：</strong>最多再投资<strong>一层</strong>资管产品（投资公募证券投资基金除外），严禁通道业务。</li>
+            <li><strong>券商债券投顾红线：</strong>单一账户单券持仓成本原则上 ≤ 总资产 <strong>25%</strong>（利率债等豁免）；严禁代客操盘与薪酬包干。</li>
+            <li><strong>FOF 与私募分散度：</strong>FOF 须 <strong>80% 以上</strong>投向其他基金；私募证券基金执行“<strong>双 25%</strong>”；FOF 估值错误超净值 <strong>0.25%</strong> 须追溯调整。</li>
+            <li><strong>MOM 投研与经理门槛：</strong>母管理人专职投研 ≥ <strong>3 人</strong>；组合投顾 ≥ <strong>2 个</strong>；公募 MOM 经理经验 ≥ <strong>5 年</strong>（投资 ≥ 2 年），私募 ≥ <strong>3 年</strong>（投资 ≥ 1 年）。</li>
+            <li><strong>公募交易佣金新规：</strong>主动佣金率 ≤ 均值 <strong>2 倍</strong>；被动股基禁付研究费；单券商年佣金上限 <strong>15%</strong>（小型 30%，券结豁免）；销售与交易双向脱钩。</li>
+            <li><strong>基金尾随佣金上限：</strong>个人保有 ≤ 管理费 <strong>50%</strong>；机构股混 ≤ <strong>30%</strong>，机构其他基金 2026 年起 ≤ <strong>15%</strong>；2026 年新规持有超 1 年（货基除外）免收销售服务费。</li>
+          </ul>
+        </div>
+
+        <h3>参考文献与知识来源</h3>
+        <ul>
+          <li><strong>专题文章一：</strong>爱学习的 invictus，《一文拆解银行与券商的业务合作模式（资管委外逻辑与模式、BOF业务、开户引流等）》（<a href="https://mp.weixin.qq.com/s/9Nd_VHgXCRtCKm5f-Hb4mA" target="_blank" rel="noopener noreferrer">原文链接</a>）</li>
+          <li><strong>专题文章二：</strong>爱学习的 invictus，《一文拆解券商与公私募基金的业务合作模式（佣金、券结、托管、代销、PB等）》（<a href="https://mp.weixin.qq.com/s/Gml1sIxSbIWC3wcYsDkVUA" target="_blank" rel="noopener noreferrer">原文链接</a>）</li>
+          <li><strong>专题文章三：</strong>爱学习的 invictus，《一文读懂券商自营、资管、私募子、另类子四大投资板块是什么、区别、联系与监管逻辑》（<a href="https://mp.weixin.qq.com/s/JxZVJilOp7B_LPQpRaxD7Q" target="_blank" rel="noopener noreferrer">原文链接</a>）</li>
+          <li><strong>专题文章四：</strong>爱学习的 invictus，《一文读懂MOM产品（业务模式、分类、与FOF区别、业务关注要点、券商开展重点、行业趋势等）》（<a href="https://mp.weixin.qq.com/s/AXdi0rxNOyH7DyyOyF6mhg" target="_blank" rel="noopener noreferrer">原文链接</a>）</li>
+          <li><strong>专题文章五：</strong>爱学习的 invictus，《一文全方位读懂FOF产品（架构、逻辑、合规要点、估值、相应区别、案例、行业影响等）》（<a href="https://mp.weixin.qq.com/s/LX-wSWh4iXFKAIN2GZN7CQ" target="_blank" rel="noopener noreferrer">原文链接</a>）</li>
+          <li><strong>法规与架构补足来源：</strong>中国证监会《证券期货经营机构管理人中管理人（MOM）产品指引（试行）》（第 8–10 条）、《公开募集证券投资基金证券交易费用管理规定》、《私募投资基金监督管理条例》；中证协《证券公司债券投资顾问业务管理规则》、《证券公司私募投资基金子公司管理规范》与《另类投资子公司管理规范》；财政部、税务总局财税〔2008〕1 号、财税〔2016〕36 号、财税〔2016〕140 号、财税〔2017〕56 号及 2025 年 8 月《关于国债等债券利息收入增值税政策的公告》；商业银行表内金融市场部与表外理财子公司治理制度。</li>
+        </ul>
+
+        <footer class="doc-footer">
+          <div>免责声明：本手册仅作金融业务架构、产品机理与监管框架科普梳理，不构成任何具体投资、展业或法律合规意见；实务操作请以监管部门最新正式发布文本及持牌机构内部合规制度为准。</div>
+          <div class="doc-footer-links"><a href="index.html">← 返回专题目录</a> · <a href="../../index.html">返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var progressBar = document.getElementById('progressBar');
+  var menuBtn = document.getElementById('mobileMenuBtn');
+  var sidebar = document.getElementById('sidebar');
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+
+  // 移动端目录抽屉切换
+  if (menuBtn && sidebar) {
+    menuBtn.addEventListener('click', function () {
+      var isOpen = sidebar.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuBtn.textContent = isOpen ? '收起目录' : '目录导航';
+    });
+
+    tocLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth <= 980 && sidebar.classList.contains('open')) {
+          sidebar.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.textContent = '目录导航';
+        }
+      });
+    });
+  }
+
+  // 收集锚点目标元素用于 Scroll-Spy
+  var targets = tocLinks.map(function (link) {
+    var href = link.getAttribute('href') || '';
+    var id = href.charAt(0) === '#' ? href.slice(1) : '';
+    var el = id ? document.getElementById(id) : null;
+    return { link: link, el: el };
+  }).filter(function (item) {
+    return item.el !== null;
+  });
+
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    if (progressBar) {
+      progressBar.style.width = pct.toFixed(1) + '%';
+    }
+
+    var current = targets[0];
+    var offset = 110;
+    for (var i = 0; i < targets.length; i++) {
+      var rect = targets[i].el.getBoundingClientRect();
+      if (rect.top <= offset) {
+        current = targets[i];
+      }
+    }
+
+    tocLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (current) {
+      current.link.classList.add('active');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
