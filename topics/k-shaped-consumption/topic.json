@@ -1,52 +1,8 @@
 {
   "slug": "k-shaped-consumption",
   "title": "K型分化、社会保障与居民消费学习手册",
-  "prototype": "concept-frame",
-  "status": "active",
-  "root_index_card": {
-    "progress": "4 / 4",
-    "tag": "tag-good"
-  },
-  "modules": [
-    {
-      "id": "01",
-      "order": 1,
-      "title": "产业向上、就业向下",
-      "file": "manual/01-k-shape.html",
-      "alias": "结构",
-      "emoji": "📊",
-      "state": "done"
-    },
-    {
-      "id": "02",
-      "order": 2,
-      "title": "十五五与保障转向",
-      "file": "manual/02-household-budget.html",
-      "alias": "消费",
-      "emoji": "🧾",
-      "state": "done"
-    },
-    {
-      "id": "03",
-      "order": 3,
-      "title": "社保消费的地区线索",
-      "file": "manual/03-causal-test.html",
-      "alias": "识别",
-      "emoji": "🔬",
-      "state": "done"
-    },
-    {
-      "id": "04",
-      "order": 4,
-      "title": "AI、电力与能源冲击",
-      "file": "manual/04-ai-policy.html",
-      "alias": "落地",
-      "emoji": "🛟",
-      "state": "done"
-    }
-  ],
-  "source_driven": true,
-  "optional_sections": [
-    "pitfall"
-  ]
+  "mode": "single",
+  "status": "done",
+  "summary": "产业向上与就业向下 K 形分叉、十五五公共保障转向与流动人口覆盖、楼市周期条件、跨省社保消费线索的因果识别，以及 AI 岗位与能源冲击应对",
+  "modules": []
 }

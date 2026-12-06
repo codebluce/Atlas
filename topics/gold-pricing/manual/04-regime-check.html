@@ -2,15 +2,60 @@
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>一张“金价新范式”图，怎样防止讲故事？ | 黄金定价与2026年阶段复盘学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 </head><body>
-<header class="masthead"><div class="container">
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">模块 04 · 阶段归因与复盘</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 04 / 07</span>
+      <div class="brand-name">黄金定价与阶段复盘学习手册</div>
+      <div class="brand-meta">阶段归因与复盘</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">痛点：挑两日期宣告新范式</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">清单：四项最低配证据表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">手算：两种截至日 YTD</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">证据：不同观察日相反结论</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">自测：合上答案试一试</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-price-path.html">01 · 价格路径与时间窗</a></li>
+        <li><a class="toc-vol-link" href="02-rates-and-dollar.html">02 · 实际利率与美元</a></li>
+        <li><a class="toc-vol-link" href="03-oil-geopolitics.html">03 · 地缘、原油与避险</a></li>
+        <li><a class="toc-vol-link current" href="04-regime-check.html" aria-current="page">04 · 阶段归因与复盘</a></li>
+        <li><a class="toc-vol-link" href="05-marginal-buyer.html">05 · 定价权迁移与双层框架</a></li>
+        <li><a class="toc-vol-link" href="06-investment-guide.html">06 · 投资实操指引</a></li>
+        <li><a class="toc-vol-link" href="07-investment-banks.html">07 · 投行框架深度拆解</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+<header class="hero" id="overview">
 <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">黄金定价与2026年阶段复盘学习手册</a></li><li aria-current="page">模块 04 · 阶段归因与复盘</li></ol></nav>
 <span class="eyebrow">🔬 模块 04 · 阶段归因与复盘</span>
 <h1>一张“金价新范式”图，怎样防止讲故事？</h1><p class="sub">相关性随区间变化很正常；要把样本选择、时序和反证提前写在图旁边。</p>
-</div></header>
-<nav class="local-nav"><div class="container"><a href="#p1">痛点</a><a href="#p2">概念</a><a href="#p3">手算</a><a href="#p4">资料</a><a href="#p5">速查</a><a href="#p6">自测</a></div></nav>
-<div class="wrap"><div class="checklist" style="margin-top:32px"><h4>本节读完，你能做到</h4>
+</header>
+
+<div class="lead-q">
+  <div class="lead-q-ask">问：看到金价和实际利率短期同涨，就能宣告“黄金定价新范式”成立吗？</div>
+  <div class="lead-q-ans">定论：不能。相关性随样本窗口、观察日与极端事件改变——同一 Wind 序列从年初算到 9/16 是 −0.57%、算到 9/24 就变为 −1.99%，必须先固定口径、做滚动检验并写出反证条件。</div>
+</div>
+
+<div class="checklist" style="margin-top:32px"><h4>本节读完，你能做到</h4>
 <ul><li>解释：状态依赖相关 与 事后归因 的区别。</li>
 <li>手算：两种截至日的年初至今表现。</li><li>判断：实际率升而金价也升 情景应追查哪条数据。</li>
 <li>辨别可核验的观察值、计算式和仍需查证的观点。</li></ul></div>
@@ -26,7 +71,7 @@
 <h3>读数 → 下一步，不靠拍脑袋</h3><table class="tbl mobile-stack"><thead><tr><th>观察情形</th><th>应做什么</th></tr></thead><tbody><tr><td data-label="观察情形">相关系数在两个月跳变</td><td data-label="应做什么">先查窗口样本量、极端日和时区对齐。</td></tr>
 <tr><td data-label="观察情形">实际率升而金价也升</td><td data-label="应做什么">检验避险需求、美元与其他变量，不能宣称利率逻辑已死亡。</td></tr>
 <tr><td data-label="观察情形">机构预测目标价离实际很远</td><td data-label="应做什么">回看其利率/美元/风险情景前提是否成立。</td></tr></tbody></table></div>
-<div class="part" id="p4"><div class="part-head"><span class="part-num">04</span><h2>同一年初、两个观察日，复盘结论已经不同</h2></div><p><strong class="para-lead">同一年初、两个观察日，复盘结论已经不同。</strong>按 Wind S0031645：2026-01-02 为 4,352.95 美元/盎司，09-16 为 4,328.20，09-24 为 4,266.40；截至 09-16 年初至今约 −0.57%，截至 09-24 约 −1.99%。</p><p><strong class="para-lead">查证路径。</strong>复盘先锁定价格序列、分母、观察窗口；再把“避险/信用需求”和“实际率/美元机会成本”分别列为可检验解释，用滚动窗口、滞后和去极值作反证。</p><p><strong class="para-lead">“新定价范式”至少要能承受反例。</strong>把金价、实际收益率代理、美元与原油按同一观察窗口对齐，分别计算全窗口与分阶段方向；若去掉极端事件后关系消失，原本的“结构变化”可能只是窗口选择。</p><p><strong class="para-lead">机构目标价和市场价格不能并列当作已实现事实。</strong>目标价是带日期和情景的预测；当前只能确认所列黄金快照与对应的区间算术，对相关系数、地缘归因和四季度判断均须另取完整日频序列及原始预测报告。</p></div>
+<div class="part" id="p4"><div class="part-head"><span class="part-num">04</span><h2>同一年初、两个观察日，复盘结论已经不同</h2></div><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">同一年初、两个观察日，复盘结论已经不同。</strong>按 Wind S0031645：2026-01-02 为 4,352.95 美元/盎司，09-16 为 4,328.20，09-24 为 4,266.40；截至 09-16 年初至今约 −0.57%，截至 09-24 约 −1.99%。</p><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">查证路径。</strong>复盘先锁定价格序列、分母、观察窗口；再把“避险/信用需求”和“实际率/美元机会成本”分别列为可检验解释，用滚动窗口、滞后和去极值作反证。</p><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">“新定价范式”至少要能承受反例。</strong>把金价、实际收益率代理、美元与原油按同一观察窗口对齐，分别计算全窗口与分阶段方向；若去掉极端事件后关系消失，原本的“结构变化”可能只是窗口选择。</p><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">机构目标价和市场价格不能并列当作已实现事实。</strong>目标价是带日期和情景的预测；当前只能确认所列黄金快照与对应的区间算术，对相关系数、地缘归因和四季度判断均须另取完整日频序列及原始预测报告。</p></div>
 <div class="part" id="p5"><div class="part-head"><span class="part-num">05</span><h2>本节速查表</h2></div><div class="cheat-grid"><div class="cheat-card"><div class="cc-name">价格口径</div><div class="cc-detail">Wind伦敦市场黄金现货。</div></div>
 <div class="cheat-card"><div class="cc-name">截至日期</div><div class="cc-detail">9/16资料；9/24补核快照。</div></div>
 <div class="cheat-card"><div class="cc-name">窗口</div><div class="cc-detail">先定再算，不事后挑。</div></div>
@@ -44,5 +89,9 @@
 <div class="next-card"><div><div class="n-label">下一步 · 模块 完结</div><div class="n-title"><a href="../index.html">回到本课题目录 →</a></div></div><div class="n-arrow">→</div></div>
 <p style="text-align:center"><a href="../index.html">← 返回黄金定价与2026年阶段复盘学习手册目录</a></p>
 <div class="page-footer"><span>黄金定价与2026年阶段复盘学习手册 · 模块 04 · 数值与口径按本章资料说明核验</span>
-<span>数据观察截止 2026-09-17 · 来源与核验范围见 <a href="../TOPIC.md">课题说明</a> · 不构成投资建议</span></div></div>
+<span>数据观察截止 2026-09-17 · 来源与核验范围见 <a href="../TOPIC.md">课题说明</a> · 不构成投资建议</span></div>
+    </div>
+  </main>
+</div>
+<script src="../../../design-system/handbook.js" defer></script>
 </body></html>

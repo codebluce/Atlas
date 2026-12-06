@@ -1,52 +1,8 @@
 {
   "slug": "ai-capital-network",
   "title": "AI巨头投资、算力订单与资本循环学习手册",
-  "prototype": "concept-frame",
-  "status": "active",
-  "root_index_card": {
-    "progress": "4 / 4",
-    "tag": "tag-good"
-  },
-  "modules": [
-    {
-      "id": "01",
-      "order": 1,
-      "title": "四层链上的真实玩家",
-      "file": "manual/01-four-layers.html",
-      "alias": "地图",
-      "emoji": "🗺️",
-      "state": "done"
-    },
-    {
-      "id": "02",
-      "order": 2,
-      "title": "微软、软银与多方入局",
-      "file": "manual/02-deals.html",
-      "alias": "合同",
-      "emoji": "📝",
-      "state": "done"
-    },
-    {
-      "id": "03",
-      "order": 3,
-      "title": "AMD 权证与订单回流",
-      "file": "manual/03-circular-flows.html",
-      "alias": "回流",
-      "emoji": "🔁",
-      "state": "done"
-    },
-    {
-      "id": "04",
-      "order": 4,
-      "title": "Stargate 与连环船",
-      "file": "manual/04-network-risk.html",
-      "alias": "风险",
-      "emoji": "🔥",
-      "state": "done"
-    }
-  ],
-  "source_driven": true,
-  "optional_sections": [
-    "pitfall"
-  ]
+  "mode": "single",
+  "status": "done",
+  "summary": "芯片/云/模型/应用四层关系与隐蔽节点、微软与软银及多方投资上限与合同口径、AMD 附条件权证与订单回流、Stargate 治理分歧与连环船风险",
+  "modules": []
 }

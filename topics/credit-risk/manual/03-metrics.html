@@ -4,39 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块三 · 模型评估指标（KS/AUC/PSI/Lift）| 信贷风控学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <!-- Chart.js：本地优先，CDN 兜底（离线也能出图） -->
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 03 · 模型评估指标</li></ol></nav>
+<div class="mobile-bar">
+  <span class="mobile-title">模块 03 · 模型评估指标</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 03 / 07</span>
+      <div class="brand-name">信贷风控学习手册</div>
+      <div class="brand-meta">模型评估指标 · 标尺</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 痛点：准确率为何失灵</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 必懂前置概念：排序与分布</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 指标图鉴：KS/AUC/PSI/Lift</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 手算 KS：十分位表与曲线</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 ROC 曲线与 AUC 计算</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 PSI：模型上线体检指标</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 排查评分与特征漂移</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 自测五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-scorecard.html">01 · 评分卡体系</a></li>
+        <li><a class="toc-vol-link" href="02-woe.html">02 · 特征工程四件套</a></li>
+        <li><a class="toc-vol-link current" href="03-metrics.html">03 · 模型评估指标</a></li>
+        <li><a class="toc-vol-link" href="04-vintage.html">04 · 资产质量分析</a></li>
+        <li><a class="toc-vol-link" href="05-strategy.html">05 · 决策与策略</a></li>
+        <li><a class="toc-vol-link" href="06-compliance.html">06 · 数据与合规边界</a></li>
+        <li><a class="toc-vol-link" href="07-frontier.html">07 · 进阶与外延</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 03 · 模型评估指标</li></ol></nav>
     <span class="eyebrow">📏 模块三 · 模型评估指标</span>
     <h1>KS / AUC / PSI / Lift：怎么判断一个模型好不好、稳不稳</h1>
     <p class="sub">"准确率99%"听起来很厉害，但如果坏客户本来就只占2%，一个"无论如何都预测好客户"的懒模型也能到98%——风控评估从来不用准确率，这一节讲清楚该用什么、怎么算、多少算合格。</p>
-  </div>
-</header>
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② 核心概念</a>
-    <a href="#p3">③ 指标图鉴</a>
-    <a href="#p4">④ KS曲线</a>
-    <a href="#p5">⑤ ROC/AUC</a>
-    <a href="#p6">⑥ PSI监控</a>
-    <a href="#p7">⑦ 指标排查</a>
-    <a href="#p8">⑧ 速查表</a>
-    <a href="#p9">⑨ 自测</a>
-  </div>
-</nav>
+      <div class="lead-q">
+        <div class="lead-q-ask">为什么一个“准确率 98%”的信贷模型，上线后可能一笔坏账都拦不住？</div>
+        <div class="lead-q-ans">坏客户通常只占少数，类别极度不平衡让准确率失真；风控必须用 KS/AUC 看排序能力，用 PSI 盯上线漂移。</div>
+      </div>
 
-<div class="wrap">
-
-  <div class="checklist" style="margin-top:32px;">
+<div class="checklist" style="margin-top:32px;">
     <h4>本节读完，你能做到</h4>
     <ul>
       <li>解释清楚为什么风控模型不能用"准确率"评估，该用什么代替</li>
@@ -490,6 +519,8 @@
     <span>示例数据均为教学演示用途，非真实业务数据</span>
   </div>
 
+    </div>
+  </main>
 </div>
 
 <script>
@@ -633,5 +664,6 @@ new Chart(document.getElementById('chartK6'), {
 }
 </script>
 
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

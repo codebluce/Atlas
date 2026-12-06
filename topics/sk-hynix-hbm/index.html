@@ -1,5 +1,492 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>HBM、存储周期与SK海力士学习手册 · 学习路线</title><link href="../../design-system/style.css" rel="stylesheet"/></head><body><header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">HBM、存储周期与SK海力士学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>HBM、存储周期与SK海力士学习手册</h1><p class="sub">从鲜京和现代电子的收购、债务，到 AMD/HBM、H100、扩产和家族诉讼，理解海力士怎样走到今天。</p></div></header><main class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">按下面四章依次阅读；每章先讲事件与转折，再用事实卡、判断边界和自测巩固。</p></div><div class="roadmap-grid"><a class="module-card linked" href="manual/01-memory-wall.html"><div class="card-top"><span class="kicker">模块 01 · 瓶颈</span><span class="tag tag-good">推荐第1步 · 已完成</span></div><h3>现代电子与 SK 接盘 →</h3><ul class="card-points"><li>鲜京依靠能源与电信稳定现金流支撑逆周期接盘现代电子</li><li>1999 年合并债务积压、银行接管与 2002 年美光换股流产</li><li>存储大起大落周期下 SK 长期资本投入的耐心来源</li></ul></a>
-<a class="module-card linked" href="manual/02-packaging.html"><div class="card-top"><span class="kicker">模块 02 · 封装</span><span class="tag tag-good">推荐第2步 · 已完成</span></div><h3>AMD、HBM 与封装路线 →</h3><ul class="card-points"><li>2013 年海力士与 AMD 联手研发 HBM 及前两代商业化困境</li><li>GPU 数据搬运瓶颈与 HBM 缩短传输路径的核心价值</li><li>MR-MUF vs TC-NCF：逐层热压与一次回流封装工艺分岔</li></ul></a>
-<a class="module-card linked" href="manual/03-capacity-cycle.html"><div class="card-top"><span class="kicker">模块 03 · 周期</span><span class="tag tag-good">推荐第3步 · 已完成</span></div><h3>三线涨价与扩产 →</h3><ul class="card-points"><li>2026Q1 财报口径：DRAM（含 HBM）与 NAND 不可重复相加</li><li>服务器需求带动传统内存/闪存涨价与合同季度核对</li><li>HBM 挤占传统产线资源带来的产能周期与扩产地布局</li></ul></a>
-<a class="module-card linked" href="manual/04-evidence.html"><div class="card-top"><span class="kicker">模块 04 · 证据</span><span class="tag tag-good">推荐第4步 · 已完成</span></div><h3>离婚案的两种叙事 →</h3><ul class="card-points"><li>SK 能源/通信并购史与崔泰源离婚诉讼政治关联争议</li><li>一审、二审与发回重审各自回答的问题与裁判金额口径</li><li>300 亿韩元诉讼主张与资金性质定案的证据边界</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-memory-wall.html">✓ 1 内存墙</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-packaging.html">✓ 2 工艺与良率</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-capacity-cycle.html">✓ 3 产能与周期</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-evidence.html">✓ 4 公司史与证据</a></div><div class="callout warn"><span class="label">核验边界</span>季度营收、HBM 份额、封装性能与厂房投运时间需按具体代次、报告期和公告核对；诉讼中的一方主张不等于终审认定。 <a href="data/SOURCES.md">资料与核验清单</a> · <a href="TOPIC.md">课题规格</a>。</div><section class="part"><div class="part-head"><span class="part-num">STORY</span><h2>四章怎样衔接</h2></div><p class="part-lede">先认识 SK 的能源、通信现金流和现代电子的债务史；再看 AMD 合作、HBM 封装与 H100 的转折，最后读产能竞争和离婚案牵出的历史争论。</p></section><div class="page-footer"><span>HBM、存储周期与SK海力士学习手册 · 教学手册，不构成投资或法律建议</span><span>已完成 → <a href="manual/01-memory-wall.html">01 瓶颈</a> · <a href="manual/02-packaging.html">02 封装</a> · <a href="manual/03-capacity-cycle.html">03 周期</a> · <a href="manual/04-evidence.html">04 证据</a> · <a href="../../index.html">返回 Atlas</a></span></div></main></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HBM、存储周期与SK海力士学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">HBM、存储周期与SK海力士学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">半导体存储周期 × 产业链剖析</span>
+      <div class="brand-name">HBM、存储周期与SK海力士学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：鲜京收购到 HBM</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜现代电子与 SK 接盘</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 鲜京能源与电信现金流</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 现代电子与银行接管</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 美光流产与接盘</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜AMD、HBM 与封装路线</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 内存墙与前两代</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 封装工艺两路线</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 良率认证与自述边界</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜三线涨价与扩产</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 三线营收口径与防重复</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 产能挤占与三强份额</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 三地扩产与 ADR</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜离婚案的两种叙事</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 政治关联与三审裁判</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 300亿主张与传导链</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 一页纸速查与传导链卡</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">HBM、存储周期与SK海力士学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">概念框架 × 产业周期｜逆周期收购 × HBM 封装 × 控股传导</div>
+        <h1>HBM、存储周期与SK海力士学习手册</h1>
+        <p class="hero-sub">从鲜京纺织、炼油与电信现金流支撑 SK 接盘现代电子，到 AMD 合作、HBM1/2/3 与 MR-MUF/TC-NCF 封装分岔、三线涨价与三地扩产时间差，再到崔泰源离婚诉讼牵出的公司史争议与控股传导链，系统拆解一家存储厂商如何穿越周期站上 AI 内存瓶颈。</p>
+        <div class="hero-note">
+          <strong>口径与证据硬约束：</strong>季度营收（如 2026Q1 约 52.58 万亿韩元）、HBM 份额（如 58% 与前期 69%）、厂商对 MR-MUF 导热凸点「四倍」的自述、三地扩产计划投产日及赴美 ADR 募资说法均受限于特定报告期、代次与披露口径；HBM 已计入 DRAM 时严禁再重复加总，诉讼中的「300 亿韩元」等单方主张与未生效裁判不等于终审定案。详见 <a href="data/SOURCES.md">资料与核验边界</a>。仅作研究框架整理，不构成投资或法律建议。
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜SK 鲜京收购到 HBM 封装与三线扩产时间线结构图</div>
+          <div class="diagram-sub">自上而下串联「1953–2022 逆周期现金流与并购补链 → 2013–2022 HBM 试错与封装工艺分岔 → 2026–2030 三线产能周期与控股传导」</div>
+          <svg viewBox="0 0 860 440" role="img" aria-label="SK 鲜京收购到 HBM 封装与三线扩产时间线结构图">
+            <defs>
+              <marker id="skArrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="skArrowBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="skArrowDeep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85A34" />
+              </marker>
+            </defs>
+
+            <!-- 第一层：收购与补链时间线 -->
+            <rect x="10" y="10" width="840" height="126" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="24" y="30" font-size="11.5" font-weight="700" fill="#766B61">第一阶段（1953–2022）｜鲜京现金流蓄水池 + 现代电子危机重组 + SK 接盘补链</text>
+
+            <rect x="24" y="42" width="246" height="80" rx="7" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="36" y="61" font-size="11" font-weight="700" fill="#2B2622">鲜京回款底座（1953→1994）</text>
+            <text x="36" y="78" font-size="9.6" fill="#5B5147">• 1953 崔钟健接手纺织厂，延伸石化纤维</text>
+            <text x="36" y="94" font-size="9.6" fill="#5B5147">• 1980 购大韩石油公社（约 1 万亿韩元）</text>
+            <text x="36" y="110" font-size="9.6" fill="#5B5147">• 1994 购韩国移动通信 · 稳定现金流</text>
+
+            <line x1="270" y1="82" x2="294" y2="82" stroke="#2B2622" stroke-width="1.5" marker-end="url(#skArrowDark)" />
+
+            <rect x="296" y="42" width="266" height="80" rx="7" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.2" />
+            <text x="308" y="61" font-size="11" font-weight="700" fill="#B85A34">现代电子困局（1983→2002）</text>
+            <text x="308" y="78" font-size="9.6" fill="#5B5147">• 1996 过剩 + 1997 危机（负债率估 &gt;300%）</text>
+            <text x="308" y="94" font-size="9.6" fill="#5B5147">• 1999 与 LG 合并（约 21 亿）→ 2001 银行接管</text>
+            <text x="308" y="110" font-size="9.6" fill="#5B5147">• 2002 美光换股流产（29–34 亿 / 10 票反对）</text>
+
+            <line x1="562" y1="82" x2="586" y2="82" stroke="#D9764A" stroke-width="1.5" marker-end="url(#skArrowBrand)" />
+
+            <rect x="588" y="42" width="248" height="80" rx="7" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.2" />
+            <text x="600" y="61" font-size="11" font-weight="700" fill="#B85A34">SK 入主与全链扩张（2011→2022）</text>
+            <text x="600" y="78" font-size="9.6" fill="#2B2622">• 2011 SK 约 30.5 亿美元购 21.1% 股权</text>
+            <text x="600" y="94" font-size="9.6" fill="#2B2622">• 2012 尔必达破产 / 2013 美光接手成三强</text>
+            <text x="600" y="110" font-size="9.6" fill="#5B5147">• 东芝存储/2020 英特尔(90亿)/Key Foundry</text>
+
+            <!-- 下行连接箭头 -->
+            <line x1="430" y1="136" x2="430" y2="158" stroke="#D9764A" stroke-width="1.8" marker-end="url(#skArrowBrand)" />
+
+            <!-- 第二层：HBM 技术演进与封装分化 -->
+            <rect x="10" y="160" width="840" height="126" rx="10" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="24" y="180" font-size="11.5" font-weight="700" fill="#B85A34">第二阶段（2013–2022）｜内存墙突破、HBM 商业转折与 MR-MUF vs TC-NCF 封装路线分化</text>
+
+            <rect x="24" y="192" width="406" height="82" rx="7" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="36" y="211" font-size="11" font-weight="700" fill="#2B2622">产品与客户认证路径（TSV 垂直堆叠突破内存墙）</text>
+            <text x="36" y="228" font-size="9.6" fill="#5B5147">• 2013 联合 AMD → 2015 Fiji(HBM1) / Vega(HBM2) 消费卡受挫</text>
+            <text x="36" y="244" font-size="9.6" fill="#5B5147">• 2016 NVIDIA P100 切入深度学习 → 2021 开发 / 2022 量产 HBM3 + H100</text>
+            <text x="36" y="260" font-size="9.4" font-weight="700" fill="#B85A34">交付公式：可用交付量 = 投片 × 封装良率 × 客户认证通过率（相乘非相加）</text>
+
+            <rect x="444" y="192" width="392" height="82" rx="7" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="456" y="211" font-size="11" font-weight="700" fill="#B85A34">高层数堆叠分岔（4/8 层 → 12/16 层）</text>
+            <text x="456" y="228" font-size="9.6" fill="#2B2622">• MR-MUF（SK海力士）：先叠再集中回流 + 树脂模塑填充（关注空隙/散热）</text>
+            <text x="456" y="244" font-size="9.6" fill="#2B2622">• TC-NCF（三星）：层间预贴薄膜 + 逐片热压（关注压合工时/热损伤）</text>
+            <text x="456" y="260" font-size="9.4" fill="#5B5147">边界：导热凸点「四倍」系厂商自述，须核同代独立测试与量产交付</text>
+
+            <!-- 下行连接箭头 -->
+            <line x1="430" y1="286" x2="430" y2="308" stroke="#2B2622" stroke-width="1.8" marker-end="url(#skArrowDark)" />
+
+            <!-- 第三层：三线口径、三地扩产与控股链 -->
+            <rect x="10" y="310" width="840" height="120" rx="10" fill="#2B2622" />
+            <text x="24" y="330" font-size="11.5" font-weight="700" fill="#FCEBD9">第三阶段（2026–2030）｜三线周期口径、三地扩产时间差与离婚案持股传导链</text>
+
+            <rect x="24" y="342" width="262" height="76" rx="7" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="36" y="360" font-size="10.8" font-weight="700" fill="#2B2622">三线口径与三强份额（2026Q1）</text>
+            <text x="36" y="376" font-size="9.3" fill="#5B5147">• 营收约 52.58 万亿韩元（78%/21%/1%）</text>
+            <text x="36" y="391" font-size="9.3" fill="#5B5147">• HBM 已含于 DRAM；传挤占约 3 片产能</text>
+            <text x="36" y="406" font-size="9.3" fill="#B85A34">• 估份额：SK 58%(前69%)/三星21%/美光21%</text>
+
+            <rect x="298" y="342" width="276" height="76" rx="7" fill="#FFFFFF" stroke="#D9764A" />
+            <text x="310" y="360" font-size="10.8" font-weight="700" fill="#B85A34">三地扩产计划（投产 ≠ 当日满产）</text>
+            <text x="310" y="376" font-size="9.3" fill="#5B5147">• 清州 M15X（2026 下半年）→ P&amp;T7（2027 底）</text>
+            <text x="310" y="391" font-size="9.3" fill="#5B5147">• 龙仁一期（2027）· 印第安纳（2028 下半年）</text>
+            <text x="310" y="406" font-size="9.3" fill="#766B61">• ADR 约 265 亿/扩产 290 亿美元待独立核验</text>
+
+            <rect x="586" y="342" width="250" height="76" rx="7" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="598" y="360" font-size="10.8" font-weight="700" fill="#2B2622">离婚案传导（非海力士公司负债）</text>
+            <text x="598" y="376" font-size="9.3" fill="#2B2622">• 崔泰源(SK Inc.约17.7%)→SK Square→海力士</text>
+            <text x="598" y="391" font-size="9.3" fill="#5B5147">• 2022 一审/2024 二审/2025.10 三审发回</text>
+            <text x="598" y="406" font-size="9.3" fill="#B85A34">• 300 亿韩元秘密资金系卢方主张，未终审定案</text>
+          </svg>
+          <div class="diagram-cap">说明：图中财务比例、市场份额、工艺对比与扩产时间点均对应特定报告口径或计划节点，需按各期财报、客户认证及交易所公告核验。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>现代电子与 SK 接盘：能源通信现金流与存储危机</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：一家从战后小纺织厂起步的公司，凭什么在连续无人竞标的存储低谷中接盘现代电子，并熬到 HBM 爆发？</div>
+          <div class="lead-q-ans">先导定论：鲜京通过炼油与电信业务建立起抗周期的稳定回款底座，接盘陷入 300% 负债困局、历经银行接管与美光换股流产的现代电子后，又继续投入十余年补齐硅片、材料与 NAND 供应链，HBM 的爆发站在几十年现金流与危机重组的底座上。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 鲜京能源与电信现金流</h3>
+        <p><strong>SK 的收购能力先来自鲜京积累的能源与电信现金流。</strong>故事要从两条线讲起，而不是从今天的 HBM 产品倒叙。第一条是鲜京：崔钟健在 <strong>1953 年</strong>接手战后的小纺织厂，后来往石化纤维上游走；<strong>1980 年</strong>收购大韩石油公社、<strong>1994 年</strong>收购韩国移动通信，据称自身当年销售<strong>约 3000 亿韩元</strong>，炼油标的<strong>约 1 万亿韩元</strong> <span class="ev-tag ev-est">口径估算</span>。</p>
+        <p><strong>能源和通信业务能稳定回款，这才解释了后来 SK 为什么有耐心接盘资本密集、价格大起大落的存储业。</strong>军政府时期，不能只用「财阀操纵政府」一句话概括这些交易；企业依赖政府推动与政治关系是否提供便利，是两种需要分别取证的说法 <span class="ev-tag ev-rule">证据边界</span>。</p>
+
+        <h3 id="ch1-2">1.2 现代电子与银行接管</h3>
+        <p><strong>现代电子的产能扩张、合并和债务，把它推向银行接管。</strong>第二条线是现代电子。<strong>1983 年</strong>成立后进入 DRAM，<strong>1996 年</strong>起遭遇产能过剩，<strong>1997 年</strong>亚洲金融危机再撞上韩国去杠杆；当时的企业负债率<mark>据估超过 300%</mark> <span class="ev-tag ev-est">口径估算</span>。</p>
+        <p><strong>1999 年的合并没有消除债务，反而将负担带进新公司。</strong>政府推动现代电子与 LG 半导体合并，双方完成<strong>约 21 亿美元</strong>交易 <span class="ev-tag ev-tbd">政策作用待核</span>。此后内存价格再跌，<strong>2001 年</strong>拆出 Hynix 并由债权银行团接管。</p>
+
+        <h3 id="ch1-3">1.3 美光流产与接盘</h3>
+        <p><strong>2002 年美光的换股收购最终没能成交。</strong>这是第一处「擦肩而过」：美光提议对价<strong>约 29—34 亿美元</strong>，还涉及债务和员工安排；该方案被批评未承接全部债务、员工保障不足。尽管债权银行赞成，海力士董事会<strong>10 人反对（十票反对）</strong>，工会也反对 <span class="ev-tag ev-fact">已披露</span>。债权人同意不等于目标公司接受。</p>
+        <p><strong>美光收购未成，争执也没有到此结束。</strong>美国买家未拿下海力士后，美光随后又发起补贴争议诉讼，转向贸易争端。收购受阻与后来的贸易争端是两件事，不能把交易谈判直接说成裁决。</p>
+        <p><strong>长期无人接盘后，SK 在 2011 年成为最终买家。</strong>之后债权银行持续持股，公司靠研发 DDR、移动内存硬撑；<strong>2009 年</strong>招标仅一人投标、<strong>2010 年</strong>无人问津，<strong>2011 年</strong> SK 最终以<mark>约 30.5 亿美元买入 21.1% 股权</mark> <span class="ev-tag ev-fact">已披露</span>。<strong>2012 年</strong>尔必达破产，<strong>2013 年</strong>反由美光买下，于是形成三星、SK 海力士、美光三家的格局。</p>
+        <p><strong>接盘后的 SK 持续扩张材料、制造和存储业务，补齐整条供应链。</strong>随后涉及 OCI Materials（后改名 SK Materials）、LG Siltron（后改名 SK Siltron）、杜邦 SiC 晶圆业务、<strong>2018 年</strong>参与东芝存储投资、<strong>2020 年</strong>以<strong>约 90 亿美元</strong>交易对价买英特尔 NAND/SSD、以及 <strong>2022 年</strong>买 Key Foundry。年份、金额和最终持股各不相同；这些布局既扩供应链也分散单一存储周期风险，解释了持续投入的条件，但不能直接等同 HBM 的独家技术优势。</p>
+
+        <div class="boundary-note">因果边界：HBM 的早期合作也经历了多年商业试错——与 AMD 合作后，Fiji/HBM1 和 Vega/HBM2 在消费显卡上未证明高成本合理；2016 年 NVIDIA P100 为深度学习找到新用途，直到 HBM3 配合 H100 才迎来 AI 需求扩张。「两个老二更敢赌」只是动机推测，研发、客户认证和市场时机缺一不可，带宽提升也不能绕开互连和软件瓶颈。</div>
+
+        <details class="faq-item">
+          <summary>第 1 章速查要点（8 项）与自测辨析（5 问）：瓶颈测算与危机接盘口径</summary>
+          <div class="faq-body">
+            <p><strong>八项速查锚点：</strong>① <strong>需求</strong>（每秒必须搬运的字节数）；② <strong>供给</strong>（该方案可持续带宽）；③ <strong>瓶颈</strong>（需求高于供给才叫受限）；④ <strong>余量</strong>（供给减需求）；⑤ <strong>TSV</strong>（芯片层间的垂直通路）；⑥ <strong>延迟</strong>（一次读取等待时间）；⑦ <strong>系统测试</strong>（看端到端吞吐而非单件宣传）；⑧ <strong>长期现金流</strong>（能源与电信回款支撑存储周期）。</p>
+            <ul>
+              <li><strong>问 1：现代电子为何被银行接管，SK 何时接盘？</strong><br />答：现代电子在亚洲金融危机后合并 LG 半导体，2001 年价格与债务压力下由债权银行接管；SK 在 2011 年成为竞标方。金额与年份需原始交易文件核实。</li>
+              <li><strong>问 2：为何堆叠和垂直连接能帮助搬数据？</strong><br />答：更多并行通道缩短数据搬运瓶颈；并不承诺任何工作负载均加速。</li>
+              <li><strong>问 3：2002 年美光提出换股收购后，为什么债权人赞同也没有完成交易？</strong><br />答：董事会与工会反对，债务、员工安排和估值均有争议；债权人赞成不足以完成收购。</li>
+              <li><strong>问 4：为什么 SK 2011 年入主后仍需继续投资研发？</strong><br />答：内存价格周期不会停止；研发、客户认证与封装产能需持续投入，收购股权本身不能创造 HBM 订单。</li>
+              <li><strong>问 5：客户说「HBM 容量更大所以训练必然翻倍」，怎么核验？</strong><br />答：核容量、带宽、功耗、整机负载与基准测试。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>AMD、HBM 与封装路线：MR-MUF 为什么占先？</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：既然 2015 年 HBM1 消费显卡商业受挫，为什么 2022 年 HBM3 却成了 H100 的关键转折？MR-MUF 与 TC-NCF 到底差在哪？</div>
+          <div class="lead-q-ans">先导定论：HBM 把平面显存变成带 TSV 垂直「电梯」的立体楼层，在 AI 并行计算时代才兑现价值；当堆叠从 4/8 层迈向 12/16 层时，海力士先叠后集中回流的 MR-MUF 与三星逐片薄膜热压的 TC-NCF 在工时、导热与热损伤上分岔，但量产胜负仍须看两道相乘关口与同代独立测试。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 内存墙与前两代</h3>
+        <p><strong>2013 年海力士与 AMD 合作 HBM 时，两家公司都不是所在行业的第一。</strong>「行业老二更愿意押注边缘路线」是一种动机解释，不能当作两家公司的合同条款。</p>
+        <p><strong>早期消费显卡没有立即证明 HBM 的投入值得。</strong>HBM1 进入 <strong>2015 年</strong> AMD Fiji、HBM2 进入 Vega，却因消费显卡成本与收益不匹配，没有马上变成一门好生意；<strong>2016 年</strong> NVIDIA P100 让并行计算场景的价值更清晰。直到 <strong>2021 年</strong>开发、<mark>2022 年量产 HBM3</mark> <span class="ev-tag ev-fact">已披露</span>，赶上 H100 和生成式 AI 拉动，早期量产与客户认证才把押注兑现成订单。</p>
+        <p><strong>GPU 要搬的数据太多，HBM 的价值来自缩短搬运路径。</strong>计算单元等数据等得太久，即「内存墙」。普通显存像仓库排在隔壁，HBM 把内存片叠成楼层，用 TSV 垂直通孔做「电梯」，再把每层微凸点连接起来；芯片不只是做得快，还要高层堆叠时不断路、不积热。</p>
+
+        <h3 id="ch2-2">2.2 封装工艺两路线</h3>
+        <p><strong>两种封装路线的差别，落在每一层怎样连接与热压顺序。</strong>层数从 4、8 层增到 12、16 层后，两种路线的工艺取舍被明显放大：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>SK 海力士 · MR-MUF</th>
+                <th>三星 · TC-NCF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>连接与封装顺序</strong></td>
+                <td>先堆叠芯片，再<strong>集中回流</strong>使微凸点连通，随后用树脂模塑填充</td>
+                <td>在层间预贴非导电薄膜，再<strong>逐片热压</strong>完成连接</td>
+              </tr>
+              <tr>
+                <td><strong>工艺控制优势</strong></td>
+                <td>集中回流与填充有利于批量工时及部分散热路径设计</td>
+                <td>早期便于逐层控制厚度与工艺参数，逐层调节空间较大</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>高层堆叠核心考题</strong></td>
+                <td>须严控模封空隙、散热路径、批量工时与良率</td>
+                <td>层数升至 12/16 层后，逐层热压次数、工时、良率及导热与热损伤负担变重</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-3">2.3 良率认证与自述边界</h3>
+        <p><strong>不能仅凭工艺名称或样品发布就宣布量产胜负。</strong>SK 宣传的导热凸点<mark>「四倍」</mark> <span class="ev-tag ev-tbd">厂商自述</span> 不是同代量产良率的独立实测——由于缺少对照方案、密度定义及工艺版本，不能仅凭这个数字判断 MR-MUF 全面优于 TC-NCF。层数从 8 到 12、16 时还须看客户认证、热管理与实际交付。</p>
+
+        <div class="formula-box">
+          有效交付量 = 投片量 × 封装良率（封装合格 ÷ 投入） × 客户认证通过率（认证通过 ÷ 封装合格）
+        </div>
+
+        <p><strong>连续两道良率关口应相乘，不可相加。</strong>即使封装环节合格率改善，只要客户退回测试，就必须先查认证条件而不是只看投片量。</p>
+
+        <details class="faq-item">
+          <summary>第 2 章速查要点（8 项）与自测辨析（5 问）：工艺取舍与良率乘数</summary>
+          <div class="faq-body">
+            <p><strong>八项速查锚点：</strong>① <strong>投片</strong>（进入工艺的批次）；② <strong>封装良率</strong>（封装合格 ÷ 投入）；③ <strong>认证通过率</strong>（认证通过 ÷ 封装合格）；④ <strong>交付量</strong>（投入 × 两段通过率）；⑤ <strong>MR-MUF</strong>（SK hynix 描述的堆叠填充方案）；⑥ <strong>热压方案</strong>（逐层连接的一类工艺）；⑦ <strong>规模效应</strong>（须先证明稳定交付）；⑧ <strong>量产门槛</strong>（看同代客户认证、热与良率）。</p>
+            <ul>
+              <li><strong>问 1：SK 与 AMD 的 HBM1 为什么不是后来 H100 的商业成功？</strong><br />答：Fiji/HBM1 验证技术但消费显卡不愿承受高成本；HBM3 遇到 AI 训练、H100 认证/量产与带宽需求才是描述的转折。</li>
+              <li><strong>问 2：客户认证与封装良率分别是什么？</strong><br />答：前者验证客户要求，后者衡量工艺产出。</li>
+              <li><strong>问 3：三星 TC-NCF 与海力士 MR-MUF 的争点为什么不只是芯片层数？</strong><br />答：堆叠后仍须满足产能、良率和散热；逐层热压与集中回流各有工艺取舍。</li>
+              <li><strong>问 4：合格率改善，但客户退回测试，先查哪一关？</strong><br />答：查认证条件而不是只看投片量。</li>
+              <li><strong>问 5：据称某封装散热是另一家四倍，如何表述？</strong><br />答：标注为厂商自述；找同代独立测试和定义。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>三线涨价与扩产：营收口径、挤占与时间差</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：HBM 订单据说排到 2027 年，传统 DRAM 与 NAND 也在涨价，为什么扩产不能立刻解渴、58% 份额又不能用来宣判竞争结束？</div>
+          <div class="lead-q-ans">先导定论：HBM 在财务上通常计入 DRAM（防重复加总），在产线上以高消耗挤占普通内存供给，形成三线同步紧缺；但清州、龙仁与印第安纳工厂分属 2026–2028 年不同投运节点，且投产不等于当日满产，三星与美光仍在追赶。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 三线营收口径与防重复</h3>
+        <p><strong>读 SK 海力士 2026 年一季度业绩，先分清 DRAM、NAND 与 HBM 的包含关系。</strong>整理的季度营收<strong>约 52.58 万亿韩元</strong> <span class="ev-tag ev-est">期别待重核</span>，DRAM / NAND / 其他约占 <strong>78% / 21% / 1%</strong>；这些期别与分类还须按季报重核。<mark>HBM 若已计入 DRAM，就不能再加一次</mark>——另有 HBM 约占年度收入四成多的说法，不能与上述季度份额直接相加，先核对统计年度、产品定义及财报口径。</p>
+        <p><strong>服务器需求也推高了传统内存和闪存的报价，但涨价与订单必须按季度和合同分开看。</strong>传统 DRAM 和 NAND 被描述为因服务器与企业级 SSD 需求提价，分别引用当季均价环比上涨 <strong>60% 多（六成多）</strong>和 <strong>70% 以上（七成以上）</strong> <span class="ev-tag ev-est">特定期别</span>，与 HBM 一同供不应求；均价涨幅是所述报告期的变化，并非每季都能复现。HBM 的「2026 产能售完、订单延至 2027 年后」同样须核产线、交货季度、合同价格和取消条款——预订不是未来两年的利润保证。</p>
+
+        <h3 id="ch3-2">3.2 产能挤占与三强份额</h3>
+        <p><strong>HBM 的高需求会挤占其他内存的产线资源。</strong>需求端，AI 训练和推理需要搬运更多数据；供给端，HBM 要堆叠、封装和严选良品，「一片 HBM 挤占约 <strong>3 片（三片）</strong>普通内存产能」的说法用来解释产线取舍。这是<strong>粗略的产能比喻</strong>，不是对每代产品通用的晶圆换算。</p>
+        <p><strong>「请多生产」透露的是当时的供需紧张，不是长期订单担保。</strong>英伟达在展示的 HBM4E 晶圆上写 <code>Please Make More</code>，当时据称 2026 年 HBM 产能售罄、部分订单排到 2027 年以后；预订与交付、产能与收入不能混记。</p>
+        <p><strong>HBM 的需求还会按客户芯片路线分流，而 HBM4 预测来自不同口径。</strong>标准 HBM 面向 NVIDIA、AMD 等通用 GPU；Google TPU、Amazon Trainium 等 ASIC 可能需要重做底部基础裸片和内存控制功能。据述 NVIDIA 对 HBM4 的速度目标比通用标准高<strong>约四成</strong>、Rubin 平台份额估算<strong>六七成</strong>，以及「晶圆短缺可能<strong>超过 20%</strong>、持续至 <strong>2030 年</strong>」的说法来自不同主体 <span class="ev-tag ev-tbd">口径未统一</span>，未有统一可核对口径，不能拼成一份官方展望。</p>
+        <p><strong>HBM 份额是时点估算，三星与美光仍在追赶。</strong>当时 SK / 三星 / 美光的 HBM 收入份额被估为 <mark>58% / 21% / 21%</mark> <span class="ev-tag ev-est">时点份额</span>，SK 据估从前期 <strong>69%</strong> 回落，同时指出三星的规模与新样品、美光的良率与政策优势。「订单排到 2027 年」只是当时的需求快照；投资新厂一两年后，价格、市场份额和交付兑现都要重新检验。</p>
+
+        <h3 id="ch3-3">3.3 三地扩产与 ADR</h3>
+        <p><strong>建厂计划和真正出货之间隔着设备、工艺认证和良率。</strong>扩产日期是计划投运，不是已经满产；不能把宣布产能、设备投运和合格品出货写成同一天发生。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>扩产项目 / 融资事项</th>
+                <th>计划时间节点 / 提及金额</th>
+                <th>证据与进度状态</th>
+                <th>核验关键条件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>清州 M15X</strong></td>
+                <td class="mono">计划 2026 年下半年投产</td>
+                <td>计划投运节点</td>
+                <td>核对设备到位、良率爬坡与客户交付</td>
+              </tr>
+              <tr>
+                <td><strong>清州配套 P&amp;T7</strong></td>
+                <td class="mono">约 2027 年底</td>
+                <td>计划配套节点</td>
+                <td>核对后段封装与堆叠设备实际投运时间</td>
+              </tr>
+              <tr>
+                <td><strong>龙仁集群一期</strong></td>
+                <td class="mono">计划 2027 年</td>
+                <td>长期产能规划</td>
+                <td>区分奠基/建厂与合格品量产时间差</td>
+              </tr>
+              <tr>
+                <td><strong>印第安纳先进封装厂</strong></td>
+                <td class="mono">计划 2028 年下半年</td>
+                <td>海外封装节点</td>
+                <td>核对北美客户认证、供应链与政策落地</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>赴美 ADR 融资传闻</strong></td>
+                <td class="mono">据述 7 月 10 日 ADR 约 265 亿美元 / 扩产目标约 290 亿美元</td>
+                <td><span class="ev-tag ev-tbd">未独立核验</span></td>
+                <td>须先查交易所申报、年份、发行单位与净募资</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="boundary-note">待核警示：上述「7 月 10 日赴美 ADR 融资约 265 亿美元、扩产目标约 290 亿美元」两项金额、年份、发行单位和净募资均未独立核验，必须先找交易所申报文件，不能写成已完成交易，也不能据此直接推算可用产能。</div>
+
+        <details class="faq-item">
+          <summary>第 3 章速查要点（8 项）与自测辨析（5 问）：防重复计数与产能机会成本</summary>
+          <div class="faq-body">
+            <p><strong>八项速查锚点：</strong>① <strong>晶圆</strong>（约束投入的上游资源）；② <strong>堆叠设备</strong>（独立的后段瓶颈）；③ <strong>机会成本</strong>（被挤占产品的收益）；④ <strong>认证</strong>（可卖给哪些客户）；⑤ <strong>预订</strong>（意向/合同需分层）；⑥ <strong>库存</strong>（价格周期的缓冲器）；⑦ <strong>净增益</strong>（新增收益扣替代损失）；⑧ <strong>交付条件</strong>（预订、投运、满产不是同一天）。</p>
+            <ul>
+              <li><strong>问 1：据称 HBM 份额从 69% 到 58%，意味着三星已全面替代 SK 吗？</strong><br />答：不能。它引用的只是某一营收口径时点；需看产品代次、客户量产认证、订单实际交付。比例本身还未独立核实。</li>
+              <li><strong>问 2：什么叫机会成本？</strong><br />答：有限产能用在 HBM 后放弃的其他产品收益。</li>
+              <li><strong>问 3：为什么不能把 HBM 收入再加在 SK 海力士的 DRAM 收入之上计算总营收？</strong><br />答：HBM 属于 DRAM 产品的一部分，若公司已将它计入 DRAM，再单列相加就是双重计数；先核对财报分部和时点。</li>
+              <li><strong>问 4：SK 海力士报告产能紧张，能否据此认定下一季度价格一定上涨？</strong><br />答：不能；需分清已预订、实际交付、取消权、扩产节奏及三星、美光的供应变化。</li>
+              <li><strong>问 5：拿「每片 HBM 挤走 3 片 DRAM」做模型前查什么？</strong><br />答：定义片/面积/工时与代次，找同口径厂商资料。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>离婚案的两种叙事：300 亿主张、三审与持股传导链</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：崔泰源与卢素英的个人离婚诉讼，为什么会改写 SK 早期收购的叙事？它真能直接变成海力士的债务吗？</div>
+          <div class="lead-q-ans">先导定论：卢素英一方的「300 亿韩元秘密资金」是诉讼单方主张，且 2025 年 10 月三审已撤销二审并发回重审，至今未成资金性质终审定案；个人财产分割不是海力士公司负债，是否波及股价只能沿「崔泰源（SK Inc. 约 17.7%）→ SK Square → SK 海力士」的上层质押或减持路径观察。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 政治关联与三审裁判</h3>
+        <p><strong>离婚诉讼让 SK 的收购史重新卷入政治关联争议。</strong>回头追问：SK 的两次「蛇吞象」仅靠运营能力，还是也用了政治关系？这不是说某项指控已经成立。崔泰源与卢素英的离婚案之所以影响产业叙事，是因为卢素英的父亲卢泰愚曾任韩国总统，双方争论 SK 控股股权的价值是否包含婚姻中的政治资本。</p>
+        <p><strong>一审、二审与发回重审，回答的是不同阶段的争议，审级变化对应的金额也只能放回对应裁判来看：</strong></p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">2022 · 一审</span>
+            <h4 class="card-title">继承股份排除思路</h4>
+            <p>一审倾向将继承股份排除在共同分割之外；不同报道曾将一审财产分割折算为<strong>约 2.9 亿人民币</strong> <span class="ev-tag ev-est">报道折算</span>。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">2024 · 二审</span>
+            <h4 class="card-title">认定政治关联有贡献</h4>
+            <p>二审大幅提高分割数额，报道曾折算为<strong>约 63 亿人民币</strong>，并记二审精神损害赔偿为 <strong>20 亿韩元</strong> <span class="ev-tag ev-est">未终审生效</span>。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">2025.10 · 三审</span>
+            <h4 class="card-title">撤销并发回重审</h4>
+            <p><strong>2025 年 10 月</strong>三审撤销并发回重审 <span class="ev-tag ev-fact">程序节点</span>，认为即便秘密资金主张成立也涉及违法资金问题。</p>
+          </div>
+        </div>
+
+        <p><strong>各审级的主张、证据与最终生效结论必须区分。</strong>折算币种、利息、判决是否生效及发回后的进度各自需要核实。二审金额跳升体现裁判争点变化，<mark>不等于 300 亿韩元秘密资金已获最终认定</mark>。</p>
+
+        <h3 id="ch4-2">4.2 300亿主张与传导链</h3>
+        <p><strong>300 亿韩元仍是卢素英一方的诉讼主张，不是资金性质已定案。</strong>卢素英一方称卢泰愚曾向 SK 家族提供<strong>约 300 亿韩元</strong>秘密资金 <span class="ev-tag ev-tbd">单方主张</span>；SK 官方则说炼油收购靠石化与原油供应能力，移动通信靠长期布局与公开竞价。</p>
+        <p><strong>离婚诉讼若传导至股价，必须沿「崔泰源 — SK Inc. — SK Square — 海力士」的持股链条追溯。</strong>崔泰源据估持有 <strong>SK Inc. 约 17.7%</strong> 股份，其下是 SK Square 和 SK 海力士；若个人需筹付巨额分割款，可能在上层处置或质押股份。</p>
+        <p><strong>个人财产分割不是海力士公司的直接负债。</strong>股价压力是否出现，要看判决进度、付款与融资选择；技术和商业业绩也不能被家族争议单独解释。技术与商业结果背后，连着国家政策、财阀和家族控制权的旧账，但每层因果都需要分别取证。</p>
+
+        <details class="faq-item">
+          <summary>第 4 章速查要点（8 项）与自测辨析（5 问）：证据等级、审级与控股传导</summary>
+          <div class="faq-body">
+            <p><strong>八项速查锚点：</strong>① <strong>公司公告</strong>（核具体时点与口径）；② <strong>财务报表</strong>（拆金额与分部）；③ <strong>判决</strong>（看争点和是否生效）；④ <strong>当事人主张</strong>（只能署名引用）；⑤ <strong>研究机构</strong>（校验份额样本）；⑥ <strong>厂商表态</strong>（技术优势属自述）；⑦ <strong>反事实</strong>（没有 HBM 会怎样）；⑧ <strong>诉讼审级</strong>（一审、二审、发回重审分别核）。</p>
+            <ul>
+              <li><strong>问 1：卢素英一方提出约 300 亿韩元资金，就等于法院终审确认了吗？</strong><br />答：不等于。这是诉讼单方主张，三级法院的理由和程序状态不同；要读裁判和最新生效情况。</li>
+              <li><strong>问 2：什么是「归因」相对「事件」？</strong><br />答：归因回答为何发生，需排除替代解释。</li>
+              <li><strong>问 3：离婚案一审、二审和发回重审，分别改变了对 SK 政治关系的哪些判断边界？</strong><br />答：一审侧重继承股权是否纳入分割，二审较重视婚姻中的政治关联，2025 年 10 月三审撤销并发回；不能把一方所说的 300 亿韩元秘密资金写成已获终审确认。</li>
+              <li><strong>问 4：如何判断崔泰源的个人诉讼会不会影响海力士？</strong><br />答：查看崔泰源在 SK Inc. 的持股、融资或减持安排，再看其如何沿控股链影响 SK Square 与海力士。</li>
+              <li><strong>问 5：如何处理其中的 ADR 募资金额？</strong><br />答：查交易所/发行文件、币种和 ADS 比例；未核对写明争议中的估算口径。</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3 id="ch4-3">4.3 一页纸速查与传导链卡</h3>
+
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：SK 海力士产业周期与传导链卡</h3>
+            <span class="op-badge">骨架 C · 链条与传导型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>看懂 SK 海力士的周期与风险传导，必须把四条链分开看——<strong>能源/电信现金流</strong>（接盘耐力）、<strong>封装良率×客户认证</strong>（交付瓶颈）、<strong>HBM 挤占与三地扩产时差</strong>（价格周期）、<strong>上层控股链</strong>（个人诉讼传导路径）。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 鲜京现金流蓄水池</div>
+              <div class="op-core">1953 纺织 → 1980 购大韩石油（约 <strong>1 万亿韩元</strong> vs 自身 <strong>3000 亿</strong>）→ 1994 移动通信</div>
+              <div class="op-bound">传导：稳定回款支撑逆周期投入；政治便利说须与运营能力分开取证</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 债务接管与 SK 入主</div>
+              <div class="op-core">现代电子负债估 <strong>&gt;300%</strong> → 1999 LG 合并（21 亿）→ 2002 美光流产（<strong>29–34 亿</strong> / 10 票反对）</div>
+              <div class="op-bound">落点：2011 SK 约 <strong>30.5 亿</strong>购 21.1%，后补齐英特尔 NAND（90 亿）等供应链</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 内存墙与产品转折</div>
+              <div class="op-core">2013 联合 AMD；2015/16 消费卡受挫 → P100 试水 → <strong>2022 量产 HBM3</strong> 接住 H100</div>
+              <div class="op-bound">边界：TSV 堆叠解决搬运瓶颈，但系统端仍受互连与软件制约</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · MR-MUF vs TC-NCF</div>
+              <div class="op-core">交付 = 投片 × <strong>封装良率 × 客户认证</strong>；12/16 层放大集中回流 vs 逐片热压分歧</div>
+              <div class="op-bound">边界：「四倍」导热凸点为厂商自述，须查同代独立测试与认证结果</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · 三线财务与口径防重</div>
+              <div class="op-core">2026Q1 约 <strong>52.58 万亿韩元</strong>（DRAM <strong>78%</strong> / NAND <strong>21%</strong> / 其他 <strong>1%</strong>）</div>
+              <div class="op-bound">禁区：HBM 已计入 DRAM 时不可再加；当季 DRAM+60%+ / NAND+70%+ 非恒常涨幅</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 产能挤占与三强份额</div>
+              <div class="op-core">「1 片 HBM 挤占约 3 片」为粗略比喻；HBM 份额估 <strong>SK 58%（前 69%）/ 三星 21% / 美光 21%</strong></div>
+              <div class="op-bound">分流：GPU 通用 HBM vs ASIC 定制基础裸片；HBM4+40% 速度等口径未统一</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 三地扩产与待核 ADR</div>
+              <div class="op-core">清州 M15X（<strong>2026H2</strong>）→ P&amp;T7（<strong>2027 底</strong>）→ 龙仁一期（<strong>2027</strong>）→ 印第安纳（<strong>2028H2</strong>）</div>
+              <div class="op-bound">待核：7 月 10 日赴美 ADR 约 <strong>265 亿</strong> / 扩产目标 <strong>290 亿美元</strong>未查实交易所文件</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 离婚案与控股传导链</div>
+              <div class="op-core">崔泰源（SK Inc. 约 <strong>17.7%</strong>）→ SK Square → SK 海力士；<strong>2025.10 三审发回重审</strong></div>
+              <div class="op-bound">边界：300 亿韩元属单方主张；个人分割非海力士负债，风险仅在质押或减持</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>产业链复核顺序：</strong>技术对比查同代客户认证与独立测试 → 财务收入查当期季报分部（严防 HBM 与 DRAM 重复加总） → 扩产与 ADR 查交易所申报及设备投运 → 诉讼影响查终审生效状态与 SK Inc. 质押减持公告。
+          </div>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明与资料边界：本手册整理自公开研究脉络（截至 2026-09-25），文中特定业绩、份额、工艺自述、扩产节点与诉讼主张均对应特定口径或待核线索，详见证据说明与公开核验入口 <a href="data/SOURCES.md">data/SOURCES.md</a>。仅作产业与研究框架学习，不构成任何投资或法律建议。</div>
+          <div class="doc-footer-links"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>

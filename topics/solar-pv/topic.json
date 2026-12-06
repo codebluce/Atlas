@@ -2,6 +2,7 @@
   "slug": "solar-pv",
   "title": "光伏产业链与电站资产证券化",
   "prototype": "framework",
+  "mode": "multi-2.0",
   "status": "active",
   "order_note": "按 01→06 顺序读：产业链与周期、政策与价格、电站经济与持有主体、融资租赁与ABS、机构间REITs实务、风险与29问。",
   "root_index_card": {

@@ -1,10 +1,64 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>② 红筹架构不是五块积木缺一不可 | 红筹架构学习手册</title><link rel="stylesheet" href="../../../design-system/style.css"></head>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>② 红筹架构不是五块积木缺一不可 | 红筹架构学习手册</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
 <body>
-<header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">红筹架构学习手册</a></li><li aria-current="page">模块 02 · 架构解剖</li></ol></nav><span class="eyebrow">🧱 认识每一层的工作</span><h1>BVI、开曼、香港、WFOE：这串名字究竟在帮谁做什么？</h1><p class="sub">别把“常见路径”背成“唯一正确答案”。从投资人到业务，一层层沿着钱和控制权往下走。</p></div></header>
-<nav class="local-nav"><div class="container"><a href="#p1">① 痛点</a><a href="#p2">② 路线图</a><a href="#p3">③ 每层用途</a><a href="#p4">④ 两条连接线</a><a href="#p5">⑤ 钱怎么走</a><a href="#p6">⑥ 怎么搭起来</a><a href="#p7">⑦ 核验清单</a><a href="#p8">⑧ 速查</a><a href="#p9">⑨ 自测</a></div></nav>
-<div class="wrap">
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">模块 02 · 架构解剖</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">模块 02 / 07</div>
+      <div class="brand-name">红筹架构学习手册</div>
+      <div class="brand-meta">架构解剖</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+        <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p1">01 · 痛点：五层并非必备清单</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p2">02 · 全图：持股线与经营线</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p3">03 · 译名：四类实体各自职责</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p4">04 · 分叉：股权直持 vs VIE</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p5">05 · 资金：融资向下、利润向上</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p6">06 · 搭建：顺序与 10 号文</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p7">07 · 核验：用公开文件对账</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p8">08 · 速查：各层功能速览</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p9">09 · 自测：架构还原五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+          <li><a class="toc-vol-link" href="01-concepts.html">01 · 红筹是什么</a></li>
+          <li><a class="toc-vol-link current" href="02-anatomy.html">02 · 架构解剖</a></li>
+          <li><a class="toc-vol-link" href="03-vie.html">03 · VIE 协议控制</a></li>
+          <li><a class="toc-vol-link" href="04-compliance.html">04 · 搭建与合规手续</a></li>
+          <li><a class="toc-vol-link" href="05-regulation.html">05 · 规则与监管变迁</a></li>
+          <li><a class="toc-vol-link" href="06-unwind.html">06 · 保留或拆除</a></li>
+          <li><a class="toc-vol-link" href="07-decisions.html">07 · 路径决策</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">红筹架构学习手册</a></li><li aria-current="page">模块 02 · 架构解剖</li></ol></nav><span class="eyebrow">🧱 认识每一层的工作</span><h1>BVI、开曼、香港、WFOE：这串名字究竟在帮谁做什么？</h1><p class="sub">别把“常见路径”背成“唯一正确答案”。从投资人到业务，一层层沿着钱和控制权往下走。</p>
+      </header>
+
+      <div class="lead-q">
+        <div class="lead-q-ask">核心痛点：BVI、开曼、香港、WFOE 常被画成“五层标准图”，少一层就不算合规红筹吗？</div>
+        <div class="lead-q-ans"><strong>一句话定论：</strong>红筹不是必须集齐五块积木的模板，每一层都只因特定职责（创始人持股隔离、境外融资上市、协定税率、外商投资落地）而设；多一层就多一份维护、税负与 10 号文等合规成本。</div>
+      </div>
+
 <div class="checklist" style="margin-top:32px"><h4>读完本节，你能做到</h4><ul><li>从发行人一路往下说出每一层的可能作用。</li><li>区分“投资人的持股链”与“企业的经营链”。</li><li>画出股权连接和协议连接的分叉。</li><li>解释香港层、BVI 层为什么常见、为什么都不是自动必需。</li><li>列出画架构图前应核查的四类事实。</li><li>画出融资款入境、利润出境两个方向的资金路径。</li><li>说明境内原股东“换到境外”这一步为什么绕不开 10 号文。</li></ul></div>
 <div class="part" id="p1"><div class="part-head"><span class="part-num">01</span><h2>先说痛点：把“五层架构”当成必备清单会误导你</h2></div><p class="part-lede">积木不是集齐五块才能过关。多一层就多一套法律、维护、披露与税务问题。</p><div class="analogy"><span class="label">📦 一个类比</span>快递从仓库出发，会经过分拣中心、转运站、派送员。但如果两地之间能直达，就不应该为了“路线看上去标准”硬加一座转运站。红筹里每一层都应该能回答：<strong>为什么必须放在这儿？</strong></div><p>常见示例是创始人持股实体 → 境外上市主体 → 香港中间控股公司 → 境内外商投资企业 → 境内经营主体。然而是否需要每一层、能否按所画路径投资、会不会产生额外税务负担，都依具体事实。<strong>图纸不是审批结果。</strong></p></div>
 <div class="part" id="p2"><div class="part-head"><span class="part-num">02</span><h2>沿两条线看全图：谁拿股票，谁做业务？</h2></div><div class="chart-card"><div class="chart-title">图RA1 · 从上到下看一条示例持股链；最后一段有两种走法</div><div class="table-scroll"><table class="tbl mobile-stack"><thead><tr><th>从上到下</th><th>它的任务，不是它的必然性</th><th>你该追问</th></tr></thead><tbody><tr><td data-label="从上到下">创始人／投资人</td><td data-label="它的任务，不是它的必然性">最终权益持有人</td><td data-label="你该追问">居民身份、出资与控制关系？</td></tr><tr><td data-label="从上到下">可能的 BVI 等持股实体</td><td data-label="它的任务，不是它的必然性">个别股东用来集中持有境外股权</td><td data-label="你该追问">为何需要一层，最终受益人是谁？</td></tr><tr><td data-label="从上到下">开曼等境外发行人</td><td data-label="它的任务，不是它的必然性">融资、发行股份与可能的上市载体</td><td data-label="你该追问">投资人到底买谁的股份？</td></tr><tr><td data-label="从上到下">可能的香港控股公司</td><td data-label="它的任务，不是它的必然性">中间持股、管理或区域业务平台</td><td data-label="你该追问">有无实际功能？税收协定条件是否满足？</td></tr><tr><td data-label="从上到下">WFOE 等境内企业</td><td data-label="它的任务，不是它的必然性">境内落地的外商投资主体</td><td data-label="你该追问">其经营范围、准入与合规如何？</td></tr><tr><td data-label="从上到下">境内业务公司</td><td data-label="它的任务，不是它的必然性">雇人、签合同、开展业务</td><td data-label="你该追问">能直接持股，还是只能考虑其他合法安排？</td></tr></tbody></table></div><div class="chart-footnote">以上是教学示意图，非真实业务数据；并非所有项目都要包含每一层，也不表示相关审批或税收待遇一定可得。</div></div>
@@ -22,4 +76,10 @@
 <div class="part" id="p9"><div class="part-head"><span class="part-num">09</span><h2>自测：不看图，你能向朋友画出来吗？</h2></div><div class="quiz-item"><div class="q-title">第 1 题 · 找发行人</div><p>一张图上同时有 BVI、开曼、香港、WFOE，问“谁在上市”该看谁？</p><details><summary>先说答案，再展开</summary><div class="answer"><b>看发行或上市文件标明的发行人。</b>不能仅凭层级名称猜；典型示例是开曼公司。回看 <a href="#p2">Part 02</a>。</div></details></div><div class="quiz-item"><div class="q-title">第 2 题 · 解释顺序</div><p>从股东到境内经营，请说出一条“常见示例链”，并指出哪几层不是固定答案。</p><details><summary>先说答案，再展开</summary><div class="answer"><b>股东 → 可选 BVI → 境外发行人 → 可选香港层 → 境内外资企业 → 境内业务。</b>几乎每层的具体形式都要按事实论证。回看 <a href="#p2">Part 02</a>。</div></details></div><div class="quiz-item"><div class="q-title">第 3 题 · 复算一下</div><p>开曼公司合并报表显示盈利，股东要求马上分红。境内 WFOE 今年刚扭亏，去年还有未弥补亏损，能直接把钱汇出去吗？</p><details><summary>先说答案，再展开</summary><div class="answer"><b>不一定能。</b>WFOE 须先用利润弥补亏损、提取法定公积金，才有可分配利润；分红汇出还要完成代扣税款和银行对外支付手续。合并报表上有利润，不等于境内现金可以随时汇出。回看 <a href="#p5">Part 05</a>。</div></details></div><div class="quiz-item"><div class="q-title">第 4 题 · 找风险</div><p>看到“经香港中转就一定能用低预提税率”，哪里不对？</p><details><summary>先说答案，再展开</summary><div class="answer"><b>缺少对具体所得、受益所有人、持股及协定条件的核对。</b>中间控股公司不是优惠待遇的开关。回看 <a href="#p3">Part 03</a>、<a href="#p7">Part 08</a>。</div></details></div><div class="quiz-item"><div class="q-title">第 5 题 · 案例迁移</div><p>目标行业限制外资持股，还能直接画“WFOE 持有境内业务公司 100%”吗？</p><details><summary>先说答案，再展开</summary><div class="answer"><b>不能预设。</b>先查负面清单等行业准入规定、控制工具、数据与上市规则；即使准入放开，把境内公司转到境外链下还要过 10 号文关联并购这一关。回看 <a href="#p4">Part 04</a>、<a href="#p6">Part 06</a>。</div></details></div></div>
 <div class="summary-box"><h3>本节小结</h3><p>先画谁持有谁，再画钱怎样走、业务怎样做。每个法律实体不是地名标签，而是一份职责与合规问题。搭建时最难的一步，是把境内原股东换到境外结构下，这一步要先过 10 号文。</p><div class="mnemonic-line">别数层数，问每一层的活；别看箭头顺，问每根箭头的依据。</div></div>
 <a class="next-card" href="03-vie.html"><div><div class="n-label">下一步 · 模块③</div><div class="n-title">VIE 协议控制：股权拿不到时，合同怎样分工、风险在哪？</div></div><div class="n-arrow">→</div></a><p style="text-align:center"><a href="../index.html">← 返回红筹手册总目录</a></p><div class="page-footer"><span>红筹架构 · 示意结构与拟上市企业案例均为教学演示，非真实业务数据</span><span>不构成法律、税务或投资意见 · <a href="../reading-guide.html">来源与边界</a></span></div>
-</div></body></html>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>

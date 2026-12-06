@@ -1,52 +1,8 @@
 {
   "slug": "open-weight-models",
   "title": "开放权重、许可证与模型商业化学习手册",
-  "prototype": "process-ops",
-  "status": "active",
-  "root_index_card": {
-    "progress": "4 / 4",
-    "tag": "tag-good"
-  },
-  "modules": [
-    {
-      "id": "01",
-      "order": 1,
-      "title": "Meta、DeepSeek 与 Kimi",
-      "file": "manual/01-artifacts.html",
-      "alias": "清单",
-      "emoji": "📦",
-      "state": "done"
-    },
-    {
-      "id": "02",
-      "order": 2,
-      "title": "四家许可红线",
-      "file": "manual/02-license.html",
-      "alias": "许可",
-      "emoji": "📜",
-      "state": "done"
-    },
-    {
-      "id": "03",
-      "order": 3,
-      "title": "四门收入生意",
-      "file": "manual/03-economics.html",
-      "alias": "商业",
-      "emoji": "☁️",
-      "state": "done"
-    },
-    {
-      "id": "04",
-      "order": 4,
-      "title": "开放联盟与安全争论",
-      "file": "manual/04-governance.html",
-      "alias": "运维",
-      "emoji": "🛡️",
-      "state": "done"
-    }
-  ],
-  "source_driven": true,
-  "optional_sections": [
-    "pitfall"
-  ]
+  "mode": "single",
+  "status": "done",
+  "summary": "大模型七环生产链与 Meta/DeepSeek/Kimi 开放清单、MIT/Apache 2.0/Kimi K3/Llama 逐版本许可门槛、云/私有化/后训练/MaaS 四门收费生意与安全治理权责",
+  "modules": []
 }

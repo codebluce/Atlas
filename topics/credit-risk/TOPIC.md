@@ -1,6 +1,6 @@
 # 信贷风控学习手册 · 课题规格
 
-> 层级：**课题级**。只属于 credit-risk。全站视觉/工程见 [/design-system/DESIGN-SYSTEM.md](../../design-system/DESIGN-SYSTEM.md)；教学方法论见 [/design-system/PEDAGOGY.md](../../design-system/PEDAGOGY.md)；历史来历与组件级拆解见本目录 [DESIGN-SPEC.md](DESIGN-SPEC.md)。
+> 层级：**课题级**。只属于 credit-risk。已无损升级为 **Atlas 2.0 多卷模式（`"mode": "multi-2.0"`）**：`index.html` 作为分卷导览过渡页，`manual/*.html` 采用 `handbook.css` + `handbook.js` 双栏目录与卷切换布局。全站视觉/工程见 [/design-system/DESIGN-SYSTEM.md](../../design-system/DESIGN-SYSTEM.md) 与 [/design-system/HANDBOOK-2.0.md](../../design-system/HANDBOOK-2.0.md)；教学方法论见 [/design-system/PEDAGOGY.md](../../design-system/PEDAGOGY.md)；历史来历与组件级拆解见本目录 [DESIGN-SPEC.md](DESIGN-SPEC.md)。
 > 状态的唯一事实来源是 [topic.json](topic.json)；叙事线权威数值在 [narrative.json](narrative.json)；可复算原始数据在 [data/](data/)。
 
 ## 1. 定位

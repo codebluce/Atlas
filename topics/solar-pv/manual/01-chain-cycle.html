@@ -4,21 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块1 · 从一粒砂到一度电 | 光伏产业链与电站资产证券化</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <style>
 @media (max-width:640px){
-  .local-nav{overflow-x:visible}
-  .local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
-  .local-nav a{font-size:12.5px;padding:5px 8px}
   table.tbl.mobile-stack td::before{display:inline;margin-right:6px}
 }
 .chart-wrap{height:auto}
 </style>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
+<div class="mobile-bar">
+  <span class="mobile-title">模块 01 · 产业链与四轮周期</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 01 / 06</span>
+      <div class="brand-name">光伏产业链与电站资产证券化</div>
+      <div class="brand-meta">模块 01 · 从一粒砂到一度电</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p1">01 四环节与重量梯度</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p1-s1">龙头与配套名单</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p1b">01b 辅材与系统</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 三类电站对比</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 三个核心概念</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3b">03b 技术路线演进</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3c">03c 分布式八年跃升</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p4">04 五轮周期定位</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p4-s1">2025：最后抢装年</a></li>
+          <li><a class="toc-link" href="#p4-s2">2026：装机断崖解析</a></li>
+          <li><a class="toc-link" href="#p4-s3">当前周期位置</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 自测练习</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link current" href="01-chain-cycle.html">01 · 产业链与四轮周期</a></li>
+        <li><a class="toc-vol-link" href="02-policy-supply.html">02 · 政策、供需与价格</a></li>
+        <li><a class="toc-vol-link" href="03-economics-owners.html">03 · 电站经济性与持有主体</a></li>
+        <li><a class="toc-vol-link" href="04-financing-reits.html">04 · 融资租赁与 ABS 发行路径</a></li>
+        <li><a class="toc-vol-link" href="05-inter-reits.html">05 · 机构间 REITs 实务</a></li>
+        <li><a class="toc-vol-link" href="06-risk-qa-action.html">06 · 风险、29问与行动建议</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
     <nav class="breadcrumb" aria-label="当前位置"><ol>
       <li><a href="../../../index.html">Atlas</a></li>
       <li><a href="../index.html">光伏产业链与电站资产证券化</a></li>
@@ -27,21 +76,13 @@
     <span class="eyebrow">🔗 模块 01 · 产业链与周期</span> <span class="tag tag-real">真实数据</span>
     <h1>从一粒砂到一度电，中间隔着四道关口</h1>
     <p class="sub">光伏看起来是个高科技行业，但它的价格逻辑更像重化工：上游投资大、扩产慢，下游组装快、利润薄。理解这条链的“重量分布”，才看得懂后面所有亏损与估值。</p>
-  </div>
-</header>
+  
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 四个环节</a>
-    <a href="#p2">② 三类电站</a>
-    <a href="#p3">③ 三个概念</a>
-    <a href="#p4">④ 四轮周期</a>
-    <a href="#p5">⑤ 速查</a>
-    <a href="#p6">⑥ 自测</a>
-  </div>
-</nav>
-
-<div class="wrap">
+      <div class="lead-q">
+        <div class="lead-q-ask">为什么光伏看起来是高科技，却动辄全行业跌破现金成本？</div>
+        <div class="lead-q-ans">产业链存在强烈的“重量梯度”——上游硅料像重化工（投资重、扩产慢、停产成本高），下游组件像组装（门槛低、扩产快），价格战先从下游打起，最后将全链压到现金成本之下。</div>
+      </div>
 
 <div class="checklist" style="margin-top:32px;">
   <h4>本节读完，你能做到</h4>
@@ -99,7 +140,7 @@
     越靠上游，越像重化工——投资大、扩产慢、集中度高、周期弹性大；越靠下游，越像制造业组装——投资相对小、扩产快、竞争激烈、利润薄。这条“重量梯度”，决定了价格战先从组件打起，最后才传导到硅料。
   </div>
 
-  <h3 style="margin-top:28px;">把名字对上：每个环节的龙头与配套</h3>
+  <h3 id="p1-s1" style="margin-top:28px;">把名字对上：每个环节的龙头与配套</h3>
   <p>下面这张表把四个环节和辅材、系统的代表公司列全了，看财报或做尽调时可以当索引。头部企业多为“硅料—硅片—电池—组件”垂直一体化，名单随技术路线与周期变化，只作产业认知参考。</p>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
@@ -353,18 +394,18 @@
   </table>
   </div>
 
-  <h3 style="margin-top:28px;">2025：最后的抢装年</h3>
+  <h3 id="p4-s1" style="margin-top:28px;">2025：最后的抢装年</h3>
   <p>2025 年国内光伏新增装机 316.57GW，同比增长 14%，创历史新高；其中集中式 163.57GW、分布式 153GW。截至 2025 年底，全国光伏累计装机 1,200GW，分布式累计 530GW，其中工商业 339.58GW，占分布式 64%。</p>
   <p>这个“新高”有两个特殊背景。一是 <b>430/531 抢装</b>：分布式新规（2025 年 5 月 1 日）与 136 号文（2025 年 6 月 1 日）两个节点前，存量项目锁定原有电价，引发集中并网。二是 <b>抢装透支</b>：2025 年上半年新增 212.21GW，占全年 67%，下半年骤然降温。</p>
 
-  <h3 style="margin-top:28px;">2026：装机断崖，但不是需求消失</h3>
+  <h3 id="p4-s2" style="margin-top:28px;">2026：装机断崖，但不是需求消失</h3>
   <p>2026 年上半年国内光伏新增 72.07GW，同比下降 66.04%；6 月单月 12.48GW，同比下降 13.09%；截至 6 月底，全国太阳能发电装机 12.7 亿千瓦，同比增长 15.8%。</p>
   <div class="callout info">
     <span class="label">判断</span>
     这是“高基数 + 政策换挡”的双重结果，不是需求崩塌。真正被抑制的是“全额上网、算得过来账”的项目；自发自用、工商业屋顶、光储一体这些“能算账”的场景仍在增长。
   </div>
 
-  <h3 style="margin-top:28px;">当前位置：制造端出清中后段，电站端重构初期</h3>
+  <h3 id="p4-s3" style="margin-top:28px;">当前位置：制造端出清中后段，电站端重构初期</h3>
   <p><b>制造端</b>：价格已跌破现金成本，二线厂商现金流断裂，头部厂商连续 11 个季度亏损；开工率降至 60% 左右；反内卷政策（能耗能效强制标准）开始强制淘汰落后产能。出清方向明确，但底部时间拉长。</p>
   <p><b>电站端</b>：531 前存量资产成为“稀缺的类固收”，交易价格高、卖方惜售；531 后增量资产收益率下台阶，估值体系尚未形成共识。这是当前最大的定价机会，也是最大的定价风险。</p>
   <div class="callout good">
@@ -431,7 +472,10 @@
   <span>光伏产业链与电站资产证券化 · 模块 1</span>
   <span>数据截至 2026-11-04；装机来自国家能源局，价格为行业公开报价</span>
 </div>
-
+    </div>
+  </main>
 </div>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

@@ -4,20 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块3 · 电站经济性与持有主体 | 光伏产业链与电站资产证券化</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <style>
 @media (max-width:640px){
-  .local-nav{overflow-x:visible}
-  .local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
-  .local-nav a{font-size:12.5px;padding:5px 8px}
   table.tbl.mobile-stack td::before{display:inline;margin-right:6px}
 }
 </style>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
+<div class="mobile-bar">
+  <span class="mobile-title">模块 03 · 电站经济性与持有主体</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 03 / 06</span>
+      <div class="brand-name">光伏产业链与电站资产证券化</div>
+      <div class="brand-meta">模块 03 · 电站经济性与持有主体</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 100MW 电站账本</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 531 前后两类资产</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p3">03 电价机制与回本</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p3-s1">不同资产回本周期</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p4">04 五类持有主体算盘</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p4-s1">户用市场真实格局</a></li>
+          <li><a class="toc-link" href="#p4-s2">金租收购逻辑</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 自测练习</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-chain-cycle.html">01 · 产业链与四轮周期</a></li>
+        <li><a class="toc-vol-link" href="02-policy-supply.html">02 · 政策、供需与价格</a></li>
+        <li><a class="toc-vol-link current" href="03-economics-owners.html">03 · 电站经济性与持有主体</a></li>
+        <li><a class="toc-vol-link" href="04-financing-reits.html">04 · 融资租赁与 ABS 发行路径</a></li>
+        <li><a class="toc-vol-link" href="05-inter-reits.html">05 · 机构间 REITs 实务</a></li>
+        <li><a class="toc-vol-link" href="06-risk-qa-action.html">06 · 风险、29问与行动建议</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
     <nav class="breadcrumb" aria-label="当前位置"><ol>
       <li><a href="../../../index.html">Atlas</a></li>
       <li><a href="../index.html">光伏产业链与电站资产证券化</a></li>
@@ -26,21 +71,13 @@
     <span class="eyebrow">⚡ 模块 03 · 算账与持有人</span>
     <h1>一座 100MW 电站的账本，和它背后的五类人</h1>
     <p class="sub">电站的价值不在“装了多少瓦”，而在“每年能收多少钱、能收多少年、谁来保证收到”。531 之前是类固收，531 之后是市场化资产，两者不能用同一套估值。</p>
-  </div>
-</header>
+  
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 电站账本</a>
-    <a href="#p2">② 531 前后</a>
-    <a href="#p3">③ 电价与回本</a>
-    <a href="#p4">④ 五类玩家</a>
-    <a href="#p5">⑤ 速查</a>
-    <a href="#p6">⑥ 自测</a>
-  </div>
-</nav>
-
-<div class="wrap">
+      <div class="lead-q">
+        <div class="lead-q-ask">账面资本金 IRR 动辄 10%—15%，为什么电站投资人实际回本却要等十年？</div>
+        <div class="lead-q-ans">高资本金 IRR 是 70%—80% 债务杠杆放大的结果，资产自身的全投资 IRR 仅 6%—9%；真正决定能收多少钱、多久回本的，是电价机制、限电率与融资期限匹配度。</div>
+      </div>
 
 <div class="checklist" style="margin-top:32px;">
   <h4>本节读完，你能做到</h4>
@@ -118,7 +155,7 @@
     看一个电站，不能只看“设计电价”，要看<b>当地近 12 个月的实际结算均价、限电率、机制电量占比</b>。可研里的电价是假设，结算单上的电价才是事实。
   </div>
 
-  <h3 style="margin-top:30px;">回本周期：不同资产差一倍</h3>
+  <h3 id="p3-s1" style="margin-top:30px;">回本周期：不同资产差一倍</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>资产类型</th><th>回本周期</th><th>备注</th></tr></thead>
@@ -155,7 +192,7 @@
   </table>
   </div>
 
-  <h3 style="margin-top:30px;">户用市场的真实格局</h3>
+  <h3 id="p4-s1" style="margin-top:30px;">户用市场的真实格局</h3>
   <p><b>第一</b>是正泰安能（正泰电器子公司），市占率长期第一，经销商网络直接来自低压电器渠道。<b>第二梯队</b>是创维、TCL、海信、海尔等家电系，靠“家电下乡”的经销商网络快速起量。<b>厂商系</b>如天合富家、中来，早期靠组件消纳，但缺乏毛细血管级渠道。<b>金融机构</b>如华夏、中信等金租，通过基金/SPV 持有，但受监管限制，不能直接做 REITs。</p>
 
   <div class="callout good">
@@ -163,7 +200,7 @@
     户用光伏表面是“能源生意”，本质是“渠道生意 + 金融生意”。谁掌握村镇经销商，谁就掌握获客；谁能找到低成本资金，谁就能规模化。
   </div>
 
-  <h3 style="margin-top:30px;">为什么金租“大量收购但不做产业投资”</h3>
+  <h3 id="p4-s2" style="margin-top:30px;">为什么金租“大量收购但不做产业投资”</h3>
   <ul>
     <li>金租有牌照优势、资金成本低，但<b>不能直接发行 REITs</b>（监管不允许），也没有出表需求；</li>
     <li>收购资产后，通过经营性租赁或转租赁赚取利差；</li>
@@ -230,7 +267,10 @@
   <span>光伏产业链与电站资产证券化 · 模块 3</span>
   <span>IRR 与回本周期为行业区间估算，具体项目以尽调为准</span>
 </div>
-
+    </div>
+  </main>
 </div>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

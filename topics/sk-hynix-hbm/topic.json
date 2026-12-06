@@ -1,52 +1,8 @@
 {
   "slug": "sk-hynix-hbm",
   "title": "HBM、存储周期与SK海力士学习手册",
-  "prototype": "concept-frame",
-  "status": "active",
-  "root_index_card": {
-    "progress": "4 / 4",
-    "tag": "tag-good"
-  },
-  "modules": [
-    {
-      "id": "01",
-      "order": 1,
-      "title": "现代电子与 SK 接盘",
-      "file": "manual/01-memory-wall.html",
-      "alias": "瓶颈",
-      "emoji": "🧠",
-      "state": "done"
-    },
-    {
-      "id": "02",
-      "order": 2,
-      "title": "AMD、HBM 与封装路线",
-      "file": "manual/02-packaging.html",
-      "alias": "封装",
-      "emoji": "🧱",
-      "state": "done"
-    },
-    {
-      "id": "03",
-      "order": 3,
-      "title": "三线涨价与扩产",
-      "file": "manual/03-capacity-cycle.html",
-      "alias": "周期",
-      "emoji": "📦",
-      "state": "done"
-    },
-    {
-      "id": "04",
-      "order": 4,
-      "title": "离婚案的两种叙事",
-      "file": "manual/04-evidence.html",
-      "alias": "证据",
-      "emoji": "🔎",
-      "state": "done"
-    }
-  ],
-  "source_driven": true,
-  "optional_sections": [
-    "pitfall"
-  ]
+  "mode": "single",
+  "status": "done",
+  "summary": "从鲜京能源与电信现金流、现代电子债务接管与 SK 入主，到 AMD/HBM 试错与 MR-MUF/TC-NCF 封装分岔、三线涨价与三地扩产时间差，以及崔泰源离婚诉讼与控股传导链",
+  "modules": []
 }

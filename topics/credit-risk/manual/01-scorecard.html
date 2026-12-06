@@ -4,40 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块一 · 评分卡体系（A/B/C卡）| 信贷风控学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <!-- Chart.js：本地优先，CDN 兜底（离线也能出图） -->
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 01 · 评分卡体系</li></ol></nav>
+<div class="mobile-bar">
+  <span class="mobile-title">模块 01 · 评分卡体系</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 01 / 07</span>
+      <div class="brand-name">信贷风控学习手册</div>
+      <div class="brand-meta">评分卡体系 · 骨架</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 痛点：为何把概率转分数</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 三张卡：贷前、贷中、贷后</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 评分卡建模全流程</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 为何选用逻辑回归</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 手算：概率转分数</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 用分箱得分算总分</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 规则与模型如何分层</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 建模与投产核验顺序</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p10">10 自测五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link current" href="01-scorecard.html">01 · 评分卡体系</a></li>
+        <li><a class="toc-vol-link" href="02-woe.html">02 · 特征工程四件套</a></li>
+        <li><a class="toc-vol-link" href="03-metrics.html">03 · 模型评估指标</a></li>
+        <li><a class="toc-vol-link" href="04-vintage.html">04 · 资产质量分析</a></li>
+        <li><a class="toc-vol-link" href="05-strategy.html">05 · 决策与策略</a></li>
+        <li><a class="toc-vol-link" href="06-compliance.html">06 · 数据与合规边界</a></li>
+        <li><a class="toc-vol-link" href="07-frontier.html">07 · 进阶与外延</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 01 · 评分卡体系</li></ol></nav>
     <span class="eyebrow">🏗️ 模块一 · 评分卡体系</span>
     <h1>A卡 / B卡 / C卡：评分卡怎么从"概率"变成"分数"</h1>
     <p class="sub">信贷决策除了估计违约概率，还需要解释分数怎样影响额度与审批。逻辑回归评分卡是其中一种可逐项拆解的工具；这一节讲清它的业务阶段、计算方法和适用边界。</p>
-  </div>
-</header>
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② A/B/C卡</a>
-    <a href="#p3">③ 建模流程</a>
-    <a href="#p4">④ 为什么LR</a>
-    <a href="#p5">⑤ 分数转换</a>
-    <a href="#p6">⑥ 算一个分数</a>
-    <a href="#p7">⑦ 规则与模型</a>
-    <a href="#p8">⑧ 核验流程</a>
-    <a href="#p9">⑨ 速查表</a>
-    <a href="#p10">⑩ 自测</a>
-  </div>
-</nav>
+      <div class="lead-q">
+        <div class="lead-q-ask">为什么模型已经能输出 0～1 的违约概率，还要费力把它转换成 300～850 这类评分刻度？</div>
+        <div class="lead-q-ans">概率与分数在信息量上完全等价，但线性评分卡能逐箱拆出加减分，方便审批解释、规则分层和设定统一拒贷刻度。</div>
+      </div>
 
-<div class="wrap">
-
-  <div class="checklist" style="margin-top:32px;">
+<div class="checklist" style="margin-top:32px;">
     <h4>本节读完，你能做到</h4>
     <ul>
       <li>分清 A卡/B卡/C卡分别用在什么阶段、解决什么问题</li>
@@ -230,7 +259,7 @@
     <div class="part" id="p6"><div class="part-head"><span class="part-num">06</span><h2>用一组分箱得分，算出总分</h2></div>
     <p class="part-lede">逻辑回归训练完之后，每个变量的每个分箱都会对应一个具体分值——这一步的原理是"分箱WOE值 × 该变量回归系数 × (−B)"，公式细节交给模块二，这里直接用算好的结果做一次完整演算。</p>
 
-    <p><strong class="para-lead">下面只演示分箱得分的加总。</strong>变量得分是为计算练习设定的输入，并非从下文 10,000 人教学表拟合出的真实模型；实际投产还要按训练系数、分箱定义和校准口径重算。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">下面只演示分箱得分的加总。</strong>变量得分是为计算练习设定的输入，并非从下文 10,000 人教学表拟合出的真实模型；实际投产还要按训练系数、分箱定义和校准口径重算。</p>
     <div class="concept-grid">
       <div class="concept-card"><div class="c-name">年龄</div><div class="c-def">&lt;25岁 −5；25~35岁 +8；35~50岁 +15；50岁以上 +10。</div><div class="c-mnemonic">本次取 25~35岁：+8</div></div>
       <div class="concept-card"><div class="c-name">婚姻状况</div><div class="c-def">未婚 −3；已婚 +8；离异 −6。</div><div class="c-mnemonic">本次取已婚：+8</div></div>
@@ -417,6 +446,8 @@
     <span>示例数据均为教学演示用途，非真实业务数据</span>
   </div>
 
+    </div>
+  </main>
 </div>
 
 <script>
@@ -484,5 +515,6 @@ new Chart(document.getElementById('chartS2'), {
 }
 </script>
 
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

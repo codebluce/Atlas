@@ -1,52 +1,8 @@
 {
   "slug": "political-brand",
   "title": "特朗普的赚钱 2.0：从名字到权力距离",
-  "prototype": "law-rule",
-  "status": "active",
-  "root_index_card": {
-    "progress": "4 / 4",
-    "tag": "tag-good"
-  },
-  "modules": [
-    {
-      "id": "01",
-      "order": 1,
-      "title": "《学徒》与名字 1.0",
-      "file": "manual/01-brand-license.html",
-      "alias": "品牌",
-      "emoji": "🏷️",
-      "state": "done"
-    },
-    {
-      "id": "02",
-      "order": 2,
-      "title": "低谷、诉讼与 DJT",
-      "file": "manual/02-income-vs-wealth.html",
-      "alias": "口径",
-      "emoji": "💰",
-      "state": "done"
-    },
-    {
-      "id": "03",
-      "order": 3,
-      "title": "会所、中东与加密币",
-      "file": "manual/03-new-channels.html",
-      "alias": "渠道",
-      "emoji": "🪙",
-      "state": "done"
-    },
-    {
-      "id": "04",
-      "order": 4,
-      "title": "规则、披露与争议",
-      "file": "manual/04-conflicts.html",
-      "alias": "规则",
-      "emoji": "⚖️",
-      "state": "done"
-    }
-  ],
-  "source_driven": true,
-  "optional_sections": [
-    "pitfall"
-  ]
+  "mode": "single",
+  "status": "done",
+  "summary": "从《学徒》名字授权到首次任期拆字反噬、卸任封号诉讼与 DJT 上市，再到海湖庄园、海外项目、USD1/WLFI/TRUMP 三线代币与 18 U.S.C. §202(c)/§208/§201 披露规则边界",
+  "modules": []
 }

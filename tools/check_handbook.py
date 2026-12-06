@@ -622,17 +622,31 @@ def main(argv: list[str]) -> int:
     if not args:
         home = REPO / "index.html"
         check_breadcrumb(home, parse(home), [], rep)
+    hcss = REPO / "design-system" / "handbook.css"
+    h_defined, h_contextual = parse_css(hcss.read_text(encoding="utf-8")) if hcss.exists() else (defined, contextual)
+
     for topic in targets:
-        manual = topic / "manual"
-        if not manual.is_dir():
-            continue
         meta_path = topic / "topic.json"
         try:
             meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
         except json.JSONDecodeError:
             meta = {}  # check_state_sync reports malformed metadata below
-        source_driven = meta.get("source_driven", False)
+        mode = meta.get("mode", "multi")
         topic_index = topic / "index.html"
+        if mode == "single":
+            if topic_index.exists():
+                root = parse(topic_index)
+                check_breadcrumb(topic_index, root, [REPO / "index.html"], rep)
+                check_rendering(topic_index, root, h_defined, h_contextual, rep)
+            continue
+
+        manual = topic / "manual"
+        if not manual.is_dir():
+            continue
+        source_driven = meta.get("source_driven", False)
+        is_v2 = (mode == "multi-2.0")
+        page_def, page_ctx = (h_defined, h_contextual) if is_v2 else (defined, contextual)
+
         if topic_index.exists():
             check_breadcrumb(topic_index, parse(topic_index), [REPO / "index.html"], rep)
         for extra in sorted(topic.glob("*.html")):
@@ -641,11 +655,17 @@ def main(argv: list[str]) -> int:
         for page in sorted(manual.glob("*.html")):
             root = parse(page)
             check_breadcrumb(page, root, [REPO / "index.html", topic_index], rep)
-            check_rendering(page, root, defined, contextual, rep)
-            check_params(page, root, rep)
+            check_rendering(page, root, page_def, page_ctx, rep)
             check_mobile_tables(page, root, rep)
-            check_skeleton(page, root, rep)
             check_data_disclosure(page, root, rep, source_driven)
+            if not is_v2:
+                check_params(page, root, rep)
+                check_skeleton(page, root, rep)
+            else:
+                ids = [n.attrs["id"] for n in root.walk() if n.attrs.get("id")]
+                duplicated = sorted({v for v in ids if ids.count(v) > 1})
+                if duplicated:
+                    rep.add("FAIL", page.name, "页内锚点", f"重复 ID：{duplicated}")
             if source_driven:
                 text = root.text()
                 banned = [word for word in ("原文", "原笔记", "虚构演练", "海岸品牌", "澄芯", "星环", "榕城家庭", "松河基金", "青屿月调用")

@@ -4,39 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块四 · 资产质量分析（Vintage分析）| 信贷风控学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <!-- Chart.js：本地优先，CDN 兜底（离线也能出图） -->
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 04 · 资产质量分析</li></ol></nav>
+<div class="mobile-bar">
+  <span class="mobile-title">模块 04 · 资产质量分析</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 04 / 07</span>
+      <div class="brand-name">信贷风控学习手册</div>
+      <div class="brand-meta">资产质量分析 · 透视镜</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 痛点：混合口径遮住风险</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 必懂概念：MOB 与静态池</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 指标图鉴：5 个资产指标</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 读图训练：拆解 Vintage 曲线</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 迁徙率：坏账滚动链路</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 未成熟账龄终局外推</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 自测五题</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 静态池整理记录复盘</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-scorecard.html">01 · 评分卡体系</a></li>
+        <li><a class="toc-vol-link" href="02-woe.html">02 · 特征工程四件套</a></li>
+        <li><a class="toc-vol-link" href="03-metrics.html">03 · 模型评估指标</a></li>
+        <li><a class="toc-vol-link current" href="04-vintage.html">04 · 资产质量分析</a></li>
+        <li><a class="toc-vol-link" href="05-strategy.html">05 · 决策与策略</a></li>
+        <li><a class="toc-vol-link" href="06-compliance.html">06 · 数据与合规边界</a></li>
+        <li><a class="toc-vol-link" href="07-frontier.html">07 · 进阶与外延</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 04 · 资产质量分析</li></ol></nav>
     <span class="eyebrow">🔍 模块四 · 资产质量分析</span>
     <h1>Vintage 分析与迁徙率：不用建模，也能看穿风险</h1>
     <p class="sub">同一款贷款产品，1 月放的款和 10 月放的款，风险可能不同。只看混合账龄的整体逾期率，这些差异可能被遮住——本节教你按批次、同账龄拆开看。</p>
-  </div>
-</header>
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② 核心概念</a>
-    <a href="#p3">③ 指标图鉴</a>
-    <a href="#p4">④ 读图训练</a>
-    <a href="#p5">⑤ 迁徙率</a>
-    <a href="#p6">⑥ 成熟度外推</a>
-    <a href="#p7">⑦ 速查表</a>
-    <a href="#p8">⑧ 自测</a>
-    <a href="#p9">⑨ 静态池记录</a>
-  </div>
-</nav>
+      <div class="lead-q">
+        <div class="lead-q-ask">整体逾期率趋势平稳，为什么新放款批次的风险可能已经在悄悄恶化？</div>
+        <div class="lead-q-ans">混合账龄的整体逾期率会被新放款分母或老批次掩盖；必须按放款月对齐同账龄（Vintage）并追踪迁徙率。</div>
+      </div>
 
-<div class="wrap">
-
-  <div class="checklist" style="margin-top:32px;">
+<div class="checklist" style="margin-top:32px;">
     <h4>本节读完，你能做到</h4>
     <ul>
       <li>看懂什么是 Vintage、MOB，解释清楚为什么整体逾期率可能掩盖批次差异</li>
@@ -52,14 +81,14 @@
   <!-- ============ PART 1 痛点 ============ -->
 
     <div class="part" id="p1"><div class="part-head"><span class="part-num">01</span><h2>先说痛点：整体逾期率为什么可能遮住批次差异？</h2></div>
-    <p class="part-lede"><strong class="para-lead">整体逾期率可能同时混入多个月龄的贷款。</strong>先用教学曲线理解这种混合口径如何遮住新批次的风险，再看静态池整理记录有哪些尚待核对的条件。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整体逾期率可能同时混入多个月龄的贷款。</strong>先用教学曲线理解这种混合口径如何遮住新批次的风险，再看静态池整理记录有哪些尚待核对的条件。</p>
 
     <div class="analogy">
       <span class="label">🍇 一个类比</span>
       Vintage 这个词来自葡萄酒——不同年份采摘的葡萄酿出的酒，风味各异，酿酒师会按"年份"分别品鉴，绝不会把 2018 年和 2023 年的酒混在一个桶里评价。贷款也是有"出生日期"的资产：1 月放的款和 10 月放的款，客群、渠道、审批口径可能完全不同。把它们混在一起算一个总账，就像把新鲜苹果和烂苹果倒进同一个篮子称重——数字好看，咬一口才知道坏没坏。
     </div>
 
-    <p><strong class="para-lead">先看一组构造的教学曲线。</strong>它把不同账龄贷款汇总，2026 年 9 月的整体逾期率为 <strong>3.5%</strong>、趋势缓升；这不是某款产品的真实周报，也不能据此判断实际风险“可控”。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">先看一组构造的教学曲线。</strong>它把不同账龄贷款汇总，2026 年 9 月的整体逾期率为 <strong>3.5%</strong>、趋势缓升；这不是某款产品的真实周报，也不能据此判断实际风险“可控”。</p>
 
     <div class="chart-card">
       <div class="chart-title">图A · 整体逾期率（月度，混合口径）</div>
@@ -160,7 +189,7 @@
   <!-- ============ PART 4 读图训练 ============ -->
 
     <div class="part" id="p4"><div class="part-head"><span class="part-num">04</span><h2>读图训练：一张 Vintage 曲线怎么读</h2></div>
-    <p class="part-lede"><strong class="para-lead">Vintage 把各批次按相同账龄摆在一起。</strong>图B的四条曲线是单独构造的教学输入，<strong>并非由图A的汇总率拆分而来</strong>；图A和图B只用于对比两种读图方法，不能从两张图推算新批次对整体分母的贡献。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">Vintage 把各批次按相同账龄摆在一起。</strong>图B的四条曲线是单独构造的教学输入，<strong>并非由图A的汇总率拆分而来</strong>；图A和图B只用于对比两种读图方法，不能从两张图推算新批次对整体分母的贡献。</p>
 
     <div class="chart-card">
       <div class="chart-title">图B · 四个放款批次的 M1+ 累计逾期率曲线（按 MOB 对齐）</div>
@@ -191,14 +220,14 @@
 
     <div class="callout warn">
       <span class="label">对照图B</span>
-      <strong class="para-lead">构造的 2025-10 批在同龄对比中整体上移，且早期抬升。</strong>MOB1 为 0.9%，是 2025-01 批同期 0.3% 的 3 倍；这只是教学信号，不说明欺诈或审批已出问题。真实业务要先核对指标定义、首期账期、客群与渠道，再考虑针对性排查。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">构造的 2025-10 批在同龄对比中整体上移，且早期抬升。</strong>MOB1 为 0.9%，是 2025-01 批同期 0.3% 的 3 倍；这只是教学信号，不说明欺诈或审批已出问题。真实业务要先核对指标定义、首期账期、客群与渠道，再考虑针对性排查。
     </div>
   </div>
 
   <!-- ============ PART 5 迁徙率 ============ -->
 
     <div class="part" id="p5"><div class="part-head"><span class="part-num">05</span><h2>迁徙率：钱在"变坏"的路上走了多远</h2></div>
-    <p class="part-lede"><strong class="para-lead">Vintage 看同批贷款在各账龄的表现，迁徙率看同一批逾期账户下一期去了哪里。</strong>迁徙变高值得排查，但不直接证明催收失效；还要核对分组、账期与策略变化。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">Vintage 看同批贷款在各账龄的表现，迁徙率看同一批逾期账户下一期去了哪里。</strong>迁徙变高值得排查，但不直接证明催收失效；还要核对分组、账期与策略变化。</p>
 
     <div class="analogy">
       <span class="label">💡 怎么理解</span>
@@ -230,14 +259,14 @@
 
     <div class="callout bad">
       <span class="label">图D 说明了什么</span>
-      <strong class="para-lead">这组构造输入里，M1→M2 从参考值 50% 升到 65%，提示该环节值得复核。</strong>图D 和图B 均为独立教学数据，<strong>不能合并当作同一批客户的两条证据</strong>，也不能据此断定催收失效或进件质量变差。真实排查应先追踪同一批账户，比较相同账龄、客群及催收口径。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">这组构造输入里，M1→M2 从参考值 50% 升到 65%，提示该环节值得复核。</strong>图D 和图B 均为独立教学数据，<strong>不能合并当作同一批客户的两条证据</strong>，也不能据此断定催收失效或进件质量变差。真实排查应先追踪同一批账户，比较相同账龄、客群及催收口径。
     </div>
   </div>
 
   <!-- ============ PART 6 实战案例 ============ -->
 
     <div class="part" id="p6"><div class="part-head"><span class="part-num">06</span><h2>账龄未成熟时，怎样估算终局损失？</h2></div>
-    <p class="part-lede"><strong class="para-lead">最新放款批次还没走到终点，不能与老批次终局数直接相比。</strong>可以先从已有批次计算相同 MOB 的历史成熟度，再做条件外推；这一步只是一种教学计算，不是实际贷款决策。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">最新放款批次还没走到终点，不能与老批次终局数直接相比。</strong>可以先从已有批次计算相同 MOB 的历史成熟度，再做条件外推；这一步只是一种教学计算，不是实际贷款决策。</p>
     <table class="tbl mobile-stack">
       <thead><tr><th>MOB</th><th>教学参考批次核销率</th><th>相对最终 3.8% 的成熟度</th></tr></thead><tbody>
         <tr><td data-label="MOB">MOB3</td><td data-label="教学参考批次核销率">0.3%</td><td data-label="相对最终 3.8% 的成熟度">约 8%</td></tr>
@@ -246,9 +275,9 @@
         <tr><td data-label="MOB">MOB18</td><td data-label="教学参考批次核销率">3.8%</td><td data-label="相对最终 3.8% 的成熟度">100%（本题假定）</td></tr>
       </tbody>
     </table>
-    <p><strong class="para-lead">只在新旧批次有相近成熟路径时，才可用比例外推。</strong>以示例 MOB6 核销率 2.3%、参考成熟度 1.6% ÷ 3.8% ≈ 42% 计算，得到下面的条件估计；改变回收速度或核销口径，结果就不适用。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">只在新旧批次有相近成熟路径时，才可用比例外推。</strong>以示例 MOB6 核销率 2.3%、参考成熟度 1.6% ÷ 3.8% ≈ 42% 计算，得到下面的条件估计；改变回收速度或核销口径，结果就不适用。</p>
     <div class="calc-box">条件外推终局核销率 = 新批次 MOB6 核销率 ÷ 参考批次 MOB6 成熟度<br><span class="eq">≈ 2.3% ÷ 42% ≈ 5.5%</span></div>
-    <p><strong class="para-lead">5.5% 不是已发生的最终损失。</strong>实际判断要比较多个成熟批次、观察回收与核销政策、给出区间并持续回测；不能仅凭这一组教学输入决定收紧策略。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">5.5% 不是已发生的最终损失。</strong>实际判断要比较多个成熟批次、观察回收与核销政策、给出区间并持续回测；不能仅凭这一组教学输入决定收紧策略。</p>
   </div>
 
     <div class="part" id="p7"><div class="part-head"><span class="part-num">07</span><h2>本节速查表</h2></div>
@@ -336,11 +365,11 @@
   <!-- ============ PART 9 静态池整理记录 ============ -->
 
     <div class="part" id="p9"><div class="part-head"><span class="part-num">09</span><h2>静态池整理记录：逐批复盘消费贷表现</h2></div>
-    <p class="part-lede"><strong class="para-lead">从教学计算转向已有的静态池整理记录。</strong>按放款批次和账龄读逾期曲线，可以看到混合口径、迁徙率 proxy 和成熟度外推各自能解释什么；发行人、披露文件名和可复核下载入口尚缺，以下数值和图表不能视为已独立核验的一手公开数据。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">从教学计算转向已有的静态池整理记录。</strong>按放款批次和账龄读逾期曲线，可以看到混合口径、迁徙率 proxy 和成熟度外推各自能解释什么；发行人、披露文件名和可复核下载入口尚缺，以下数值和图表不能视为已独立核验的一手公开数据。</p>
 
     <div class="callout info">
       <span class="label">静态池整理记录 · 来源待补</span>
-      <strong class="para-lead">整理记录将消费贷产品匿名记为 A，涵盖 2016-06 至 2026-06 的 121 个放款月批次。</strong>记录中的月放款额由约 8.5 亿增至约 1086 亿元，相差约 128 倍；每批从放款月逐月延伸至 2026-06，并包含 M1+ 逾期率和不良率列。<strong>原始披露表已核对：121 个批次、2026-06 末时点与表内一致，图表可由 <code>tools/plot_vintage.py</code> 复现。</strong>原表属内部数据，未纳入仓库，外部读者无法独立下载复算；以下图表用于说明整理过程，不应直接用于投资或业务决策。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理记录将消费贷产品匿名记为 A，涵盖 2016-06 至 2026-06 的 121 个放款月批次。</strong>记录中的月放款额由约 8.5 亿增至约 1086 亿元，相差约 128 倍；每批从放款月逐月延伸至 2026-06，并包含 M1+ 逾期率和不良率列。<strong>原始披露表已核对：121 个批次、2026-06 末时点与表内一致，图表可由 <code>tools/plot_vintage.py</code> 复现。</strong>原表属内部数据，未纳入仓库，外部读者无法独立下载复算；以下图表用于说明整理过程，不应直接用于投资或业务决策。
     </div>
 
     <!-- 9.1 -->
@@ -379,7 +408,7 @@ v = df[df['放款时间'] == '2025-06'].sort_values('期数')</code></pre>
       <div class="m-num">3</div>
       <div class="m-body">
         <h4>纵轴用哪个数——一个容易踩的方法论坑</h4>
-        <p><strong class="para-lead">整理表中的 M1+ 逾期率列，与七个逾期区间余额之和除以放款总额，不是同一个口径。</strong>前者记为路线 A，后者记为路线 B；按保留的计算记录，差异方向会随账龄变化。下列数字已用原始披露表逐行复算，与整理记录一致：</p>
+        <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理表中的 M1+ 逾期率列，与七个逾期区间余额之和除以放款总额，不是同一个口径。</strong>前者记为路线 A，后者记为路线 B；按保留的计算记录，差异方向会随账龄变化。下列数字已用原始披露表逐行复算，与整理记录一致：</p>
         <table class="tbl mobile-stack">
           <thead><tr><th>MOB</th><th>路线B：7个桶余额直接加总÷交易额</th><th>路线A：文件自带M1+逾期率</th></tr></thead><tbody>
           <tr><td data-label="MOB">1</td><td class="num" data-label="路线B：7个桶余额直接加总÷交易额">0.31%</td><td class="num" data-label="路线A：文件自带M1+逾期率">0.002%</td></tr>
@@ -431,7 +460,7 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
     </tbody></table>
     <div class="callout bad">
       <span class="label">镜像陷阱：老批次抬高混合逾期率</span>
-      <strong class="para-lead">整理值中，MOB25+ 余额占总余额 10.5%，却贡献了逾期余额的约 51%。</strong>该组余额约 99.98% 落在 180 天以上桶；这说明老批次在混合比率的<strong>逾期分子</strong>中占比很高，而不是“拉高分母”。仅凭逾期桶还不能断定余额彻底收不回或尚未核销；要核对披露的余额、出表与核销口径。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理值中，MOB25+ 余额占总余额 10.5%，却贡献了逾期余额的约 51%。</strong>该组余额约 99.98% 落在 180 天以上桶；这说明老批次在混合比率的<strong>逾期分子</strong>中占比很高，而不是“拉高分母”。仅凭逾期桶还不能断定余额彻底收不回或尚未核销；要核对披露的余额、出表与核销口径。
     </div>
 
     <!-- 9.3 -->
@@ -448,7 +477,7 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
     </div>
     <div class="callout bad">
       <span class="label">这不是一次性异常，是十年趋势的最新极值</span>
-      <strong class="para-lead">整理曲线显示部分较晚批次高于较早批次，2025 年中出现一个高位批次。</strong>同期放款规模大幅扩张，为“客群变化或定价不足”提供了排查方向；但<strong>不能仅凭曲线与规模同向变化，断言是客群下沉导致</strong>，还要取得渠道结构、产品条款与核销口径。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理曲线显示部分较晚批次高于较早批次，2025 年中出现一个高位批次。</strong>同期放款规模大幅扩张，为“客群变化或定价不足”提供了排查方向；但<strong>不能仅凭曲线与规模同向变化，断言是客群下沉导致</strong>，还要取得渠道结构、产品条款与核销口径。
     </div>
 
     <!-- 9.4 -->
@@ -467,13 +496,13 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
     </div>
     <div class="callout good">
       <span class="label">两个比值接近，仍不能定位责任环节</span>
-      <strong class="para-lead">整理值显示，三个批次的迁徙 proxy 接近，M1+ 上升时不良转化比也未同比例上升。</strong>这使“更多贷款开始逾期”比“进入逾期后迁徙加速”更值得优先排查；但两个比值都受余额、账龄、核销和分母定义影响，<strong>不能据此直接作出“只收紧准入、不加强催收”的运营决定</strong>。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理值显示，三个批次的迁徙 proxy 接近，M1+ 上升时不良转化比也未同比例上升。</strong>这使“更多贷款开始逾期”比“进入逾期后迁徙加速”更值得优先排查；但两个比值都受余额、账龄、核销和分母定义影响，<strong>不能据此直接作出“只收紧准入、不加强催收”的运营决定</strong>。
     </div>
 
     <!-- 9.5 -->
     <h3 style="font-size:17px; margin-top:36px;">9.5 观察四：2025 年下半年早期曲线回落，能否外推？</h3>
 
-    <p><strong class="para-lead">未成熟批次的 MOB6 不是终值。</strong>可以先检查同产品旧批次从 MOB6 到 MOB12 的增长倍数，<strong>只有曲线形态和统计口径大致可比</strong>，均值外推才有参考价值；客户构成或政策变了，历史倍数可能不再适用。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">未成熟批次的 MOB6 不是终值。</strong>可以先检查同产品旧批次从 MOB6 到 MOB12 的增长倍数，<strong>只有曲线形态和统计口径大致可比</strong>，均值外推才有参考价值；客户构成或政策变了，历史倍数可能不再适用。</p>
 
     <div class="analogy">
       <span class="label">📏 类比</span>
@@ -500,7 +529,7 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
     </div>
     <div class="callout">
       <span class="label">为什么要average这么多批次，不直接拿最近一个算</span>
-      <strong class="para-lead">单个批次的倍数不能代表下一批的涨幅。</strong>整理记录称 36 批的均值和中位数均约 1.59、样本标准差约 0.08；目前只列了部分批次，<strong>缺少逐批原表供独立复算</strong>。即使数值成立，1.59±0.08 也只是“均值附近一个标准差”，不是未来批次必落在 1.51～1.67 的预测区间。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">单个批次的倍数不能代表下一批的涨幅。</strong>整理记录称 36 批的均值和中位数均约 1.59、样本标准差约 0.08；目前只列了部分批次，<strong>缺少逐批原表供独立复算</strong>。即使数值成立，1.59±0.08 也只是“均值附近一个标准差”，不是未来批次必落在 1.51～1.67 的预测区间。
     </div>
 
     <p><strong>第二步：把这个倍数用到还没成熟的新批次上</strong>：</p>
@@ -508,7 +537,7 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
       外推MOB12终值 = 新批次MOB6观测值 × 历史平均成熟度倍数<br>
       <span class="eq">= 新批次MOB6观测值 × 1.59</span>
     </div>
-    <p><strong class="para-lead">1.59 倍只是条件外推，不是预测保证。</strong>拿新批次已观测的 MOB6 值乘以整理记录给出的历史均值，得到其 MOB12 的参考估计；要用新批次成熟后的真实读数持续回测。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">1.59 倍只是条件外推，不是预测保证。</strong>拿新批次已观测的 MOB6 值乘以整理记录给出的历史均值，得到其 MOB12 的参考估计；要用新批次成熟后的真实读数持续回测。</p>
 
     <p>用这个公式估计 2025 年下半年批次的 <strong>MOB12 水平</strong>，而不是“终局损失”：</p>
     <table class="tbl mobile-stack">
@@ -519,10 +548,10 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
       <tr class="hl"><td data-label="批次">2025-12</td><td class="num" data-label="MOB6已观测值">1.14%</td><td class="num" data-label="外推MOB12终值">1.14% × 1.59 ≈ 1.82%（接近2024健康基准2.04%）</td></tr>
     </tbody></table>
 
-    <p><strong class="para-lead">整理记录给出一组可以检查的回测读数。</strong>2025-06 批 MOB6 记为 2.04%，乘以整理均值 1.59，得到 MOB12 估计约 3.25%；记录中的 MOB12 数值为 3.51%，两者差 <strong>0.26 个百分点</strong>，约为记录值的 7.4%。原表未附，无法独立确认输入值。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理记录给出一组可以检查的回测读数。</strong>2025-06 批 MOB6 记为 2.04%，乘以整理均值 1.59，得到 MOB12 估计约 3.25%；记录中的 MOB12 数值为 3.51%，两者差 <strong>0.26 个百分点</strong>，约为记录值的 7.4%。原表未附，无法独立确认输入值。</p>
     <div class="callout warn">
       <span class="label">外推法不是精确预测，个别批次会偏离</span>
-      <strong class="para-lead">这组回测提示：均值外推可能低估个别批次。</strong>1.59 是整理记录给出的历史平均，不是可直接据以拍板的终局数；还需其他批次的回测误差与区间。整理记录里 2026-03 批 MOB3 为 0.26%，低于 2024-03 的 0.45% 和 2025-03 的 0.51%；<strong>三期早期读数不能证明风控收紧已经奏效</strong>，要排除渠道、期限和统计口径差异。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">这组回测提示：均值外推可能低估个别批次。</strong>1.59 是整理记录给出的历史平均，不是可直接据以拍板的终局数；还需其他批次的回测误差与区间。整理记录里 2026-03 批 MOB3 为 0.26%，低于 2024-03 的 0.45% 和 2025-03 的 0.51%；<strong>三期早期读数不能证明风控收紧已经奏效</strong>，要排除渠道、期限和统计口径差异。
     </div>
 
     <!-- 9.6 -->
@@ -553,7 +582,7 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
 
     <!-- 9.7 多产品横向对照 -->
     <h3 style="font-size:17px; margin-top:36px;">9.7 多产品横向对照：不止一个产品在讲同一个故事</h3>
-    <p><strong class="para-lead">整理记录还列出三个匿名产品 B1、B2、C。</strong>记录给它们标注的覆盖期为 2021-01 至 2026-06、各 66 个批次；每个产品有关键月份对比图与 66 批次光谱图。<strong>已核对：三个产品各自来自一份结构相同的披露表，覆盖期与批次数完全一致，图表可按 9.1 节口径由 <code>tools/plot_vintage.py</code> 复现。</strong></p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理记录还列出三个匿名产品 B1、B2、C。</strong>记录给它们标注的覆盖期为 2021-01 至 2026-06、各 66 个批次；每个产品有关键月份对比图与 66 批次光谱图。<strong>已核对：三个产品各自来自一份结构相同的披露表，覆盖期与批次数完全一致，图表可按 9.1 节口径由 <code>tools/plot_vintage.py</code> 复现。</strong></p>
 
     <div class="callout warn">
       <span class="label">复核结果</span>
@@ -573,16 +602,16 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
     </div>
 
     <h4 style="font-size:15.5px; margin:24px 0 6px;">产品B2：U型——冷启动差，中期转优，近期几乎打平回冷启动</h4>
-    <p style="font-size:14.5px; color:var(--ink-soft);"><strong class="para-lead">B2 的整理结果呈先降后升的 U 型。</strong>2021-01 批次记为 3.75%，2024-02 记为 0.96%，降幅接近 75%；2025-04 回到 3.44%，已逼近早期水平。这些同账龄排名仍待原始披露表复核。</p>
-    <p style="font-size:14.5px; color:var(--ink-soft);"><strong class="para-lead">光谱图也呈现这一先降后升的形态。</strong>蓝色的 2021 年批次靠上，2022～2024 年的浅色批次靠下，新批次的深红线再上移。图中颜色只标放款时点，不能自行解释风险变化的原因。</p>
+    <p style="font-size:14.5px; color:var(--ink-soft);"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">B2 的整理结果呈先降后升的 U 型。</strong>2021-01 批次记为 3.75%，2024-02 记为 0.96%，降幅接近 75%；2025-04 回到 3.44%，已逼近早期水平。这些同账龄排名仍待原始披露表复核。</p>
+    <p style="font-size:14.5px; color:var(--ink-soft);"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">光谱图也呈现这一先降后升的形态。</strong>蓝色的 2021 年批次靠上，2022～2024 年的浅色批次靠下，新批次的深红线再上移。图中颜色只标放款时点，不能自行解释风险变化的原因。</p>
     <div class="figure-pair">
       <div class="figure"><img src="../figures/fig04-vintage-curve-B2.png" alt="消费贷产品B2关键月份Vintage曲线"><div class="fig-cap">关键月份图</div></div>
       <div class="figure"><img src="../figures/fig04-vintage-spectrum-B2.png" alt="消费贷产品B2全部批次光谱图"><div class="fig-cap">全口径光谱图（66批次）</div></div>
     </div>
 
     <h4 style="font-size:15.5px; margin:24px 0 6px;">产品C：最干净的"曲线整体上移"教学案例</h4>
-    <p style="font-size:14.5px; color:var(--ink-soft);"><strong class="para-lead">C 的整理数值显示更持续的抬升。</strong>2021-01 记为 0.42%，2025-04 记为 5.34%，约为早期的 12.7 倍；2024 年上半年有约 2.2%～2.3% 的短暂平台，未出现 B2 那样的大幅回落。</p>
-    <p style="font-size:14.5px; color:var(--ink-soft);"><strong class="para-lead">图上的新批次大多高于早期批次。</strong>蓝色曲线靠下、深红曲线靠上，适合识别“同龄曲线整体上移”的形态。<strong>这仍是待原表核验的整理观察</strong>，不能称为已经证实的真实风控结果。</p>
+    <p style="font-size:14.5px; color:var(--ink-soft);"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">C 的整理数值显示更持续的抬升。</strong>2021-01 记为 0.42%，2025-04 记为 5.34%，约为早期的 12.7 倍；2024 年上半年有约 2.2%～2.3% 的短暂平台，未出现 B2 那样的大幅回落。</p>
+    <p style="font-size:14.5px; color:var(--ink-soft);"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">图上的新批次大多高于早期批次。</strong>蓝色曲线靠下、深红曲线靠上，适合识别“同龄曲线整体上移”的形态。<strong>这仍是待原表核验的整理观察</strong>，不能称为已经证实的真实风控结果。</p>
     <div class="figure-pair">
       <div class="figure"><img src="../figures/fig04-vintage-curve-C.png" alt="消费贷产品C关键月份Vintage曲线"><div class="fig-cap">关键月份图</div></div>
       <div class="figure"><img src="../figures/fig04-vintage-spectrum-C.png" alt="消费贷产品C全部批次光谱图"><div class="fig-cap">全口径光谱图（66批次）</div></div>
@@ -601,7 +630,7 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
 
     <div class="callout good">
       <span class="label">跨产品的共同信号</span>
-      <strong class="para-lead">整理值显示四个产品的 2026 年最新批次早期读数低于 2025 年同期。</strong>这值得同时核对平台策略、渠道与外部环境，但<strong>同向变化不等于已证实平台级风控动作</strong>；更不能凭未提供原表的曲线区分平台动作与产品自身调整。按相同 MOB、客群与口径复算后，再对照实际策略生效日期。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">整理值显示四个产品的 2026 年最新批次早期读数低于 2025 年同期。</strong>这值得同时核对平台策略、渠道与外部环境，但<strong>同向变化不等于已证实平台级风控动作</strong>；更不能凭未提供原表的曲线区分平台动作与产品自身调整。按相同 MOB、客群与口径复算后，再对照实际策略生效日期。
     </div>
 
     <!-- 第 9 节总结 -->
@@ -621,7 +650,7 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
   <!-- ============ 小结 ============ -->
   <div class="summary-box">
     <h3>本节小结</h3>
-    <p><strong class="para-lead">Vintage 给每一批贷款建立独立的“成长档案”。</strong>先按放款月分组，再比较同一 MOB，最后核对产品、客群、统计和核销口径；<strong>曲线能提示哪里需要查，不能自己证明策略因果</strong>。本章静态池整理值尚缺原始披露表，引用具体数字前仍需复核。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">Vintage 给每一批贷款建立独立的“成长档案”。</strong>先按放款月分组，再比较同一 MOB，最后核对产品、客群、统计和核销口径；<strong>曲线能提示哪里需要查，不能自己证明策略因果</strong>。本章静态池整理值尚缺原始披露表，引用具体数字前仍需复核。</p>
     <div class="mnemonic-line">看清每一批，才能管好整盘。</div>
   </div>
 
@@ -639,6 +668,8 @@ plt.plot(v['MOB'], v['M1+逾期率_pct'], marker='o')</code></pre>
     <span>参考来源：任知微，《信贷风控的"透视镜"：一文看懂 Vintage 分析》，风控拾光 ｜ 第⑨节静态池整理值缺发行人、披露文件名和可公开复算的原始表</span>
   </div>
 
+    </div>
+  </main>
 </div>
 
 <script>
@@ -730,5 +761,6 @@ new Chart(document.getElementById('chartC'), {
 }
 </script>
 
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

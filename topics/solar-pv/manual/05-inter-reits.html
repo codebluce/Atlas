@@ -4,22 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块5 · 机构间REITs实务 | 光伏产业链与电站资产证券化</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <style>
-.local-nav{overflow-x:visible}
-.local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
 @media (max-width:640px){
-  .local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
-  .local-nav a{font-size:12.5px;padding:5px 8px}
   table.tbl.mobile-stack td::before{display:inline;margin-right:6px}
 }
 .chart-wrap{height:auto}
 </style>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
+<div class="mobile-bar">
+  <span class="mobile-title">模块 05 · 机构间 REITs 实务</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 05 / 06</span>
+      <div class="brand-name">光伏产业链与电站资产证券化</div>
+      <div class="brand-meta">模块 05 · 机构间REITs实务</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 申报与获批分化</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p2">02 机构间 REITs 定位</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p2-s1">资产端三处灵活</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p3">03 与公募等七工具对比</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p3-s1">机构间 vs 公募差异</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 十大制度规则</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 市场规模与口径</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p6">06 交易结构与各方关系</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p6-s1">各方关系图谱</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p7">07 六条软增信与出表</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p7-s1">5 亿元产品搭建示例</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 三步退出路径</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p9">09 DCF 估值与申报</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p9-s1">DCF 现金流折现</a></li>
+          <li><a class="toc-link" href="#p9-s2">七个月申报流程</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p10">10 六个真实资产案例</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p11">11 京东三种切入模式</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p12">12 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p13">13 自测练习</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-chain-cycle.html">01 · 产业链与四轮周期</a></li>
+        <li><a class="toc-vol-link" href="02-policy-supply.html">02 · 政策、供需与价格</a></li>
+        <li><a class="toc-vol-link" href="03-economics-owners.html">03 · 电站经济性与持有主体</a></li>
+        <li><a class="toc-vol-link" href="04-financing-reits.html">04 · 融资租赁与 ABS 发行路径</a></li>
+        <li><a class="toc-vol-link current" href="05-inter-reits.html">05 · 机构间 REITs 实务</a></li>
+        <li><a class="toc-vol-link" href="06-risk-qa-action.html">06 · 风险、29问与行动建议</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
     <nav class="breadcrumb" aria-label="当前位置"><ol>
       <li><a href="../../../index.html">Atlas</a></li>
       <li><a href="../index.html">光伏产业链与电站资产证券化</a></li>
@@ -28,27 +94,13 @@
     <span class="eyebrow">🏦 模块 05 · 机构间 REITs</span> <span class="tag tag-real">真实数据</span>
     <h1>不许兜底、不许回购，还要让投资人敢买</h1>
     <p class="sub">机构间 REITs 的全部难点，都压在同一个矛盾上：既要把产品做成“真权益”才能出表，又要给出足够的安全垫才能卖得掉。条款设计就是在这条细线上走钢丝。</p>
-  </div>
-</header>
+  
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② 是什么</a>
-    <a href="#p3">③ 比公募差在哪</a>
-    <a href="#p4">④ 制度</a>
-    <a href="#p5">⑤ 市场规模</a>
-    <a href="#p6">⑥ 交易结构</a>
-    <a href="#p7">⑦ 核心条款</a>
-    <a href="#p8">⑧ 退出</a>
-    <a href="#p9">⑨ 估值与申报</a>
-    <a href="#p10">⑩ 案例</a>
-    <a href="#p11">⑪ 京东三模式</a>
-    <a href="#p12">⑫ 速查自测</a>
-  </div>
-</nav>
-
-<div class="wrap">
+      <div class="lead-q">
+        <div class="lead-q-ask">为什么 2026 年机构间 REITs 申报比上年还多，获批数量却少了三成？</div>
+        <div class="lead-q-ans">监管将“对外销售无障碍”前置为审批要件，实质从“有好资产就能批”转向“先找好资金再给批文”；产品设计必须在“不兜底真出表”与“六条软增信让投资人敢买”之间走钢丝。</div>
+      </div>
 
 <div class="checklist" style="margin-top:32px;">
   <h4>本节读完，你能做到</h4>
@@ -121,7 +173,7 @@
     <div class="concept-card"><div class="c-name">主动管理</div><div class="c-en">持有人参与运营</div><div class="c-def">持有人通过机制参与底层资产运营，管理人和运营管理机构各担其责。</div><div class="c-formula">运营能力是核心资产</div><div class="c-mnemonic">买的不只是电站，还有运维团队。</div></div>
   </div>
 
-  <h3 style="margin-top:28px;">资产端留了三处灵活</h3>
+  <h3 id="p2-s1" style="margin-top:28px;">资产端留了三处灵活</h3>
   <ul>
     <li><b>不必持有 100% 股权：</b>在“资产控制”的前提下，允许不持有项目公司全部股权，一般为 50% 以上。</li>
     <li><b>可以加杠杆：</b>允许项目公司配备一定比例杠杆（约 50%），也允许原始权益人为项目公司借款提供增信，用来提高产品端收益。</li>
@@ -152,7 +204,7 @@
   </table>
   </div>
 
-  <h3 style="margin-top:28px;">机构间 vs 公募：六处关键差异</h3>
+  <h3 id="p3-s1" style="margin-top:28px;">机构间 vs 公募：六处关键差异</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>维度</th><th>机构间 REITs</th><th>公募 REITs</th></tr></thead>
@@ -263,7 +315,7 @@
   <div class="method-step"><div class="m-num">6</div><div class="m-body"><h4>现金流归集</h4><p>电费收入进入监管账户，按约定顺序支付运营成本、贷款本息、投资人分派。</p></div></div>
   <div class="method-step"><div class="m-num">7</div><div class="m-body"><h4>退出</h4><p>通过开放期回售、原始权益人优先收购、公募 REITs 或市场化处置实现。</p></div></div>
 
-  <h3 style="margin-top:28px;">一张图看清各方关系</h3>
+  <h3 id="p6-s1" style="margin-top:28px;">一张图看清各方关系</h3>
   <div class="chart-card">
     <div class="chart-title">图R3 · 机构间 REITs 的资金与资产流向</div>
     <div class="chart-sub">中间横线以上是“资产与控制”，以下是“钱与增信”。注意外部投资人占 80%—90%、原始权益人自持 10%—20%，这是典型的“自己留一份、卖给别人九份”。</div>
@@ -344,7 +396,7 @@
     三类条款设置得太“硬”，审计师会认定为“实质债务”，无法出表；太“软”，投资人又不买账。这是一个“与审计师和投资人同时谈判”的艺术。实操上，想并表就自持 50% 以上，想出表就压到 5% 左右并减少硬性补足。
   </div>
 
-  <h3 style="margin-top:28px;">一个示例：5 亿元产品怎么搭</h3>
+  <h3 id="p7-s1" style="margin-top:28px;">一个示例：5 亿元产品怎么搭</h3>
   <p>财通材料给了一个标准示例：资产组估值约 10 亿元，保留不超过 50% 的底层贷款，产品发行规模约 5 亿元；原始权益人认购不低于 15%，持有期间不能转让；产品期限 50 年，与资产期限一致；存续期内可开放申购赎回，发行人对净赎回提供有限流动性支持。</p>
 </div>
 
@@ -366,10 +418,10 @@
 
 <div class="part" id="p9">
   <div class="part-head"><span class="part-num">09</span><h2>估值与申报：DCF 定价，七个月走完</h2></div>
-  <h3>估值方法：收益法下的现金流折现</h3>
+  <h3 id="p9-s1">估值方法：收益法下的现金流折现</h3>
   <p>机构间 REITs 的资产评估采用收益法，主要是现金流折现法（DCF）。这解释了一个现象：<b>同样的电站，电价假设差 1 分钱，估值能差出一个量级</b>。所以谈判的焦点往往不在资产本身，而在折现率、利用小时、电价曲线这三个参数。</p>
 
-  <h3 style="margin-top:26px;">申报流程与时间</h3>
+  <h3 id="p9-s2" style="margin-top:26px;">申报流程与时间</h3>
   <div class="chart-card">
     <div class="chart-title">图R4 · 从立项到上市，全程约 7 个月</div>
     <div class="chart-sub">深色为关键路径。前期论证 2 个月、中介尽调与出报告 3 个月、申报反馈 1 个月、无异议函 0.5 个月、发行 0.5 个月。</div>
@@ -501,7 +553,10 @@
   <span>光伏产业链与电站资产证券化 · 模块 5</span>
   <span>规则与条款依据 2026 年 7 月交易所指引及两家机构 2026 年 11 月材料，不构成投资建议</span>
 </div>
-
+    </div>
+  </main>
 </div>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

@@ -2,23 +2,79 @@
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>黄金投资双层框架实操指引 | 黄金定价与2026年阶段复盘学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head><body>
-<header class="masthead"><div class="container">
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">模块 06 · 投资实操指引</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 06 / 07</span>
+      <div class="brand-name">黄金定价与阶段复盘学习手册</div>
+      <div class="brand-meta">投资实操指引</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p0">痛点：为何需要完整方法论</a></li>
+      <li class="toc-item"><a class="toc-link" href="#s0">边界：避免用错工具</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#s1">PART 01 · 执行实操框架</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#s1a">总览：两层各管一件事</a></li>
+          <li><a class="toc-link" href="#s1b">STEP 1 · 判断长期中枢</a></li>
+          <li><a class="toc-link" href="#s1c">STEP 2 · 判断短期波动</a></li>
+          <li><a class="toc-link" href="#s1d">STEP 3 · 矩阵与仓位框架</a></li>
+          <li><a class="toc-link" href="#s1e">STEP 4 · 观测日历与节奏</a></li>
+          <li><a class="toc-link" href="#sWalk">STEP 5 · 2026-11 穿行测试</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#sBank">PART 02 · 顶级投行参照</a></li>
+      <li class="toc-item"><a class="toc-link" href="#sRisk">PART 03 · 风险与局限</a></li>
+      <li class="toc-item"><a class="toc-link" href="#sA">附录 A · 数据源与抓取</a></li>
+      <li class="toc-item"><a class="toc-link" href="#cheat">速查卡</a></li>
+      <li class="toc-item"><a class="toc-link" href="#quiz">自测：检验掌握程度</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-price-path.html">01 · 价格路径与时间窗</a></li>
+        <li><a class="toc-vol-link" href="02-rates-and-dollar.html">02 · 实际利率与美元</a></li>
+        <li><a class="toc-vol-link" href="03-oil-geopolitics.html">03 · 地缘、原油与避险</a></li>
+        <li><a class="toc-vol-link" href="04-regime-check.html">04 · 阶段归因与复盘</a></li>
+        <li><a class="toc-vol-link" href="05-marginal-buyer.html">05 · 定价权迁移与双层框架</a></li>
+        <li><a class="toc-vol-link current" href="06-investment-guide.html" aria-current="page">06 · 投资实操指引</a></li>
+        <li><a class="toc-vol-link" href="07-investment-banks.html">07 · 投行框架深度拆解</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+<header class="hero" id="overview">
 <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">黄金定价与2026年阶段复盘学习手册</a></li><li aria-current="page">黄金投资双层框架实操指引</li></ol></nav>
 <span class="eyebrow">🧭 独立章节 · 黄金投资双层框架实操指引</span>
-<h1>黄金投资双层框架实操指引</h1><p >原文完整保留，仅做 Atlas 视觉统一。数据与观点来源见章末。</p>
-</div></header>
-<nav class="local-nav"><div class="container"><a href="#overview">导览</a><a href="#main">正文</a><a href="#cheat">速查</a><a href="#quiz">自测</a></div></nav>
-<div class="wrap">
+<h1>黄金投资双层框架实操指引</h1><p class="sub">原文完整保留，仅做 Atlas 视觉统一。数据与观点来源见章末。</p>
+</header>
+
+<div class="lead-q">
+  <div class="lead-q-ask">问：能否用央行购金吨数直接推算“金价中枢在多少美元”的具体点位？</div>
+  <div class="lead-q-ans">定论：不存在从央行购金吨数到具体金价点位的严谨换算公式。实操应采用两层分工：以季度央行购金（长期层）定底仓方向与支撑强度，以实际利率、美元、ETF 与降息预期（短期层）定战术加减仓时机。</div>
+</div>
+
 <div class="checklist" style="margin-top:32px"><h4>本章内容</h4><ul>
 <li>保留原报告完整结构、论点、数据与图表，不做删减式改写。</li>
 <li>可直接对照原文查阅：核心论点、逻辑链条、论据数据、实操规则。</li>
 <li>章末附速查卡与自测题，便于复习；正文不被教学框架挤压。</li>
 </ul></div>
-<div class="part" id="overview"><div class="part-head"><span class="part-num">00</span><h2>先说痛点：为什么需要这套完整方法论</h2></div>
+<div class="part" id="p0"><div class="part-head"><span class="part-num">00</span><h2>先说痛点：为什么需要这套完整方法论</h2></div>
 <p class="part-lede">本章为独立报告章节，完整保留原文。下方"正文"即报告原文全貌；速查与自测为附加复习工具。</p></div>
 <div id="main">
 
@@ -458,6 +514,8 @@ print(macro["DFII10"].rolling(20).mean().tail())   # 20日均值滤掉日噪声<
 <div class="next-card"><div><div class="n-label">下一步</div><div class="n-title"><a href="../index.html">回到本课题目录 →</a></div></div><div class="n-arrow">→</div></div>
 <p style="text-align:center"><a href="../index.html">← 返回黄金定价与2026年阶段复盘学习手册目录</a></p>
 <div class="page-footer"><span>黄金投资双层框架实操指引 · 独立章节</span><span>原文完整保留 · 数据与来源见正文 · 不构成投资建议</span></div>
+    </div>
+  </main>
 </div>
 <script>
 const Q=['22Q1','22Q2','22Q3','22Q4','23Q1','23Q2','23Q3','23Q4','24Q1','24Q2','24Q3','24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2','26Q3'];
@@ -469,4 +527,5 @@ new Chart(document.getElementById('cCB'),{data:{labels:Q,datasets:[
 {type:'line',label:'季均价',data:P,borderColor:'#e5484d',backgroundColor:'#e5484d',borderWidth:2,borderDash:[5,4],pointRadius:0,pointHoverRadius:4,tension:.25,yAxisID:'y1'}]},
 options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label==='季均价'?'季均价 $'+Math.round(c.parsed.y).toLocaleString():c.dataset.label+' '+c.parsed.y+' 吨'}}},scales:{x:{ticks:{autoSkip:false,maxRotation:55,minRotation:45,font:{size:10}},grid:{display:false}},y:{position:'left',beginAtZero:true,max:480,title:{display:true,text:'吨'},ticks:{font:{size:11}},grid:{color:gc}},y1:{position:'right',min:1200,max:5400,title:{display:true,text:'USD/oz'},ticks:{font:{size:11},callback:v=>'$'+(v/1000).toFixed(1)+'k'},grid:{display:false}}}}});
 </script>
+<script src="../../../design-system/handbook.js" defer></script>
 </body></html>

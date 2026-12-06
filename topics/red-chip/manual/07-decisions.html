@@ -1,7 +1,63 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>⑦ 路径决策：不是红筹或 H 股的单选题 | 红筹架构学习手册</title><link rel="stylesheet" href="../../../design-system/style.css"></head><body>
-<header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">红筹架构学习手册</a></li><li aria-current="page">模块 07 · 路径决策</li></ol></nav><span class="eyebrow">🧭 模块⑦ · 罗盘</span><h1>拟上市企业究竟该保留红筹、改走 H 股，还是先不上市？</h1><p class="sub">答案不在一句“满足三项里的两项”里，而在市场目标、行业许可、股东权利、资金路径和时间约束里。</p></div></header>
-<nav class="local-nav"><div class="container"><a href="#p1">① 痛点</a><a href="#p2">② 路径表</a><a href="#p3">③ 三地门槛</a><a href="#p4">④ 填空题</a><a href="#p5">⑤ 拟上市企业四案</a><a href="#p6">⑥ 回看全文</a><a href="#p7">⑦ 速查</a><a href="#p8">⑧ 自测</a></div></nav><div class="wrap">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>⑦ 路径决策：不是红筹或 H 股的单选题 | 红筹架构学习手册</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">模块 07 · 路径决策</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">模块 07 / 07</div>
+      <div class="brand-name">红筹架构学习手册</div>
+      <div class="brand-meta">路径决策</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+        <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p1">01 · 痛点：美元基金≠必搭红筹</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p2">02 · 路径表：四条主要通道全览</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p3">03 · 门槛：港、美、A 三地对照</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p4">04 · 提问卡：把“该不该搭”变可验证</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p5">05 · 四案：不同路径核对重点</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p6">06 · 证据：四类说法的支撑边界</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p7">07 · 速查：路径罗盘八卡</a></li>
+        <li class="toc-item"><a class="toc-link" href="#p8">08 · 自测：决策推演五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+          <li><a class="toc-vol-link" href="01-concepts.html">01 · 红筹是什么</a></li>
+          <li><a class="toc-vol-link" href="02-anatomy.html">02 · 架构解剖</a></li>
+          <li><a class="toc-vol-link" href="03-vie.html">03 · VIE 协议控制</a></li>
+          <li><a class="toc-vol-link" href="04-compliance.html">04 · 搭建与合规手续</a></li>
+          <li><a class="toc-vol-link" href="05-regulation.html">05 · 规则与监管变迁</a></li>
+          <li><a class="toc-vol-link" href="06-unwind.html">06 · 保留或拆除</a></li>
+          <li><a class="toc-vol-link current" href="07-decisions.html">07 · 路径决策</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">红筹架构学习手册</a></li><li aria-current="page">模块 07 · 路径决策</li></ol></nav><span class="eyebrow">🧭 模块⑦ · 罗盘</span><h1>拟上市企业究竟该保留红筹、改走 H 股，还是先不上市？</h1><p class="sub">答案不在一句“满足三项里的两项”里，而在市场目标、行业许可、股东权利、资金路径和时间约束里。</p>
+      </header>
+
+      <div class="lead-q">
+        <div class="lead-q-ask">核心痛点：“外资限制、美元融资、海外业务三选二”就能拍板搭红筹或拆红筹吗？</div>
+        <div class="lead-q-ans"><strong>一句话定论：</strong>“三选二”只是经验筛选而非监管合格线；真正的路径决策必须从<strong>目标上市地与发行人资格</strong>倒推，逐一核清行业准入、股东结构、资金流向与时间窗口。</div>
+      </div>
+
 <div class="checklist" style="margin-top:32px"><h4>读完本节，你能做到</h4><ul><li>按发行主体与上市地点画出不混淆的路径表。</li><li>说明赴港 H 股和境外发行人赴港的主要架构差别。</li><li>识别回 A 股票或存托凭证方案需要另行满足准入和上市条件。</li><li>说出港股、美股、红筹回 A 各自的代表性门槛与特有风险。</li><li>使用可填空的决策表，区分已知、未知与必须核查。</li></ul></div>
 <section class="part" id="p1"><div class="part-head"><span class="part-num">01</span><h2>先说痛点：有美元基金，就一定要搭红筹吗？</h2></div><p class="part-lede">运输路线要看货物、目的地和时限；“大家都这么走”不是导航。</p>
 <div class="analogy"><span class="label">🗺️ 从目的地往回推</span>去上海、纽约、香港，可能要坐不同的车；你不能先买一辆渡轮，再问目的地有没有港口。确定在哪里上市、谁能发行、钱从哪来，再选法律结构。</div>
@@ -60,4 +116,11 @@
 <div class="summary-box"><h3>本节小结</h3><p>选路径不是做“三选二”算术。先从发行市场和业务出发，再核对股东、资金、合同与监管；能回答事实问题，才有资格比较成本与时间。</p><div class="mnemonic-line">先定目的地，再识发行人；查准入和股东，最后谈拆留。</div></div>
 <a class="next-card" href="../reading-guide.html"><div><div class="n-label">下一步</div><div class="n-title">查阅制度文件与阅读资料</div></div><div class="n-arrow">→</div></a>
 <p style="text-align:center"><a href="../index.html">← 返回红筹总目录</a></p>
-<div class="page-footer"><span>红筹架构手册 · 模块⑦ · 结构示意不构成个案判断</span><span>资料核对日期：2026-09-24 · 非法律、税务或投资建议 · <a href="../reading-guide.html">阅读与来源</a></span></div></div></body></html>
+<div class="page-footer"><span>红筹架构手册 · 模块⑦ · 结构示意不构成个案判断</span><span>资料核对日期：2026-09-24 · 非法律、税务或投资建议 · <a href="../reading-guide.html">阅读与来源</a></span></div>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>

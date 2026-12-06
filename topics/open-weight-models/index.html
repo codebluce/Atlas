@@ -1,6 +1,654 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>开放权重、许可证与模型商业化学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
 
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>开放权重、许可证与模型商业化学习手册 · 学习路线</title><link href="../../design-system/style.css" rel="stylesheet"/></head><body><header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">开放权重、许可证与模型商业化学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>开放权重、许可证与模型商业化学习手册</h1><p class="sub">Meta、DeepSeek、Kimi 与 Qwen 开放了什么，许可如何写，云、后训练和模型托管究竟从哪里收费。</p></div></header><main class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">按下面四章依次阅读；每章先讲事件与转折，再用事实卡、判断边界和自测巩固。</p></div><div class="roadmap-grid"><a class="module-card linked" href="manual/01-artifacts.html"><div class="card-top"><span class="kicker">模块 01 · 清单</span><span class="tag tag-good">推荐第1步 · 已完成</span></div><h3>Meta、DeepSeek 与 Kimi →</h3><ul class="card-points"><li>权重开放 ≠ 完整训练数据、算力过程与复现流程全部开源</li><li>逐仓核对 Meta、DeepSeek 与 Kimi 各自开放的权重与工程组件</li><li>参数规模（如 2.8 万亿）与特定版本、技术报告的对应关系</li></ul></a>
-<a class="module-card linked" href="manual/02-license.html"><div class="card-top"><span class="kicker">模块 02 · 许可</span><span class="tag tag-good">推荐第2步 · 已完成</span></div><h3>四家许可红线 →</h3><ul class="card-points"><li>模型权重、推理代码与配套工具分别适用不同开源/商业协议</li><li>Kimi K3 用户规模与托管收入两条商业授权触发门槛</li><li>许可证按具体版本独立生效，新协议不自动追溯改写旧版</li></ul></a>
-<a class="module-card linked" href="manual/03-economics.html"><div class="card-top"><span class="kicker">模块 03 · 商业</span><span class="tag tag-good">推荐第3步 · 已完成</span></div><h3>四门收入生意 →</h3><ul class="card-points"><li>下载权重只是起点：GPU 推理、清洗、评测与安全治理成本</li><li>四条变现路径：云服务、私有部署、后训练工具与托管授权</li><li>官方认证合作、年化收入口径与现金到账周期区分</li></ul></a>
-<a class="module-card linked" href="manual/04-governance.html"><div class="card-top"><span class="kicker">模块 04 · 运维</span><span class="tag tag-good">推荐第4步 · 已完成</span></div><h3>开放联盟与安全争论 →</h3><ul class="card-points"><li>Anthropic 关于权重扩散风险与借闭源输出蒸馏的产业争论</li><li>企业本地化部署对抗供应中断顾虑的真实动因与局限</li><li>区分口号与机制：部署后的权重控制权、权责人与治理流程</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-artifacts.html">✓ 1 开放材料清单</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-license.html">✓ 2 许可证阅读</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-economics.html">✓ 3 免费与收费</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-governance.html">✓ 4 部署治理</a></div><div class="callout warn"><span class="label">核验边界</span>模型名、参数和许可证门槛随仓库版本变化；开放权重不自动等于可复制全部训练过程，更不能代替商业授权。 <a href="data/SOURCES.md">资料与核验清单</a> · <a href="TOPIC.md">课题规格</a>。</div><section class="part"><div class="part-head"><span class="part-num">STORY</span><h2>四章怎样衔接</h2></div><p class="part-lede">先检查模型七类发布物，再按版本读许可；从权重免费扩散进入云、私有部署、后训练与 MaaS 收费，最后看开放联盟和安全争论。</p></section><div class="page-footer"><span>开放权重、许可证与模型商业化学习手册 · 教学手册，不构成投资或法律建议</span><span>已完成 → <a href="manual/01-artifacts.html">01 清单</a> · <a href="manual/02-license.html">02 许可</a> · <a href="manual/03-economics.html">03 商业</a> · <a href="manual/04-governance.html">04 运维</a> · <a href="../../index.html">返回 Atlas</a></span></div></main></body></html>
+<div class="mobile-bar">
+  <span class="mobile-title">开放权重、许可证与模型商业化学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">大模型开源与商业变现</span>
+      <div class="brand-name">开放权重、许可证与模型商业化学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：开放、许可与商业化</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜开放材料清单与组件</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 七环生产链与权重边界</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 三家厂商开放深度对照</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 逐仓核验与版本对照</a></li>
+          <li><a class="toc-link" href="#ch1-4">1.4 概念速查与自测辨析</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜四家许可红线与门槛</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 宽松许可与分层授权</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 K3 授权双门槛</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 Llama 版本边界</a></li>
+          <li><a class="toc-link" href="#ch2-4">2.4 概念速查与自测辨析</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜免费权重后的四门生意</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 下载之外的隐性成本</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 云、私有化与后训练</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 托管授权与年化口径</a></li>
+          <li><a class="toc-link" href="#ch3-4">3.4 概念速查与自测辨析</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜开放联盟、安全与治理</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 开放联盟与产业动机</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 安全与蒸馏担忧</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 上线权责与回滚治理</a></li>
+          <li><a class="toc-link" href="#ch4-4">4.4 速查自测与一页纸速查</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 首屏 Hero 区 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">开放权重、许可证与模型商业化学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">开放权重生态｜技术清单 × 许可红线 × 商业化 × 安全治理</div>
+        <h1>开放权重、许可证与模型商业化学习手册</h1>
+        <p class="hero-sub">系统拆解 Meta、DeepSeek、Kimi 与 Qwen 究竟开放了七环生产链中的哪几部分，许可证如何按精确版本划定商业红线，以及云消耗、私有部署、后训练工具与 MaaS 托管授权四门收费生意与安全治理机制。</p>
+        <div class="hero-note">
+          <strong>口径与核验边界：</strong>本手册整理自开源大模型竞争格局专题分析（整理日期 2026-08-16）。模型名、参数规模（如 <span class="num">2.8</span> 万亿）、月活/营收门槛及开放联盟成员名单均随仓库 revision 与发布时间变化；开放权重不自动等于可复制全部训练过程，更不能代替商业授权。ARR 为年化指标，不等于当年实收利润；蒸馏争议不等于已证实违法。核验路径与公开标准见 <a href="data/SOURCES.md">资料与核验清单</a> 及 <a href="TOPIC.md">课题规格</a>。仅作研究学习参考，不构成投资或法律建议。
+        </div>
+
+        <!-- 内联 SVG 全景图：严格采用 Atlas 暖色系 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜开放权重生产链、逐版本许可阈值与商业化四路径全景图</div>
+          <div class="diagram-sub">展示从「七环发布物拆解 → 逐版本许可红线与门槛 → 云、私有化、后训练与 MaaS 四条收费路径 → 联盟立场与运维治理」的完整闭环</div>
+          <svg viewBox="0 0 860 430" role="img" aria-label="开放权重生产链、逐版本许可阈值与商业化四路径全景图">
+            <defs>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrowBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#766B61" />
+              </marker>
+            </defs>
+
+            <!-- 第一层：七环生产链与开放边界 -->
+            <rect x="12" y="14" width="836" height="86" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="26" y="34" font-size="11.5" font-weight="700" fill="#766B61">第一层｜生产链七环：拿到「成品权重」不等于拥有「全套生产线」（对照 Ai2 OLMo 与 OSI 1.0）</text>
+
+            <rect x="26" y="46" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.2" />
+            <text x="78" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B5147">1. 数据与清洗</text>
+            <text x="78" y="79" text-anchor="middle" font-size="9.5" fill="#766B61">多不公布原数据</text>
+
+            <rect x="142" y="46" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.2" />
+            <text x="194" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B5147">2. 模型架构</text>
+            <text x="194" y="79" text-anchor="middle" font-size="9.5" fill="#766B61">MoE / MLA 等</text>
+
+            <rect x="258" y="46" width="112" height="40" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.3" />
+            <text x="314" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">3. GPU 与框架</text>
+            <text x="314" y="79" text-anchor="middle" font-size="9.5" fill="#5B5147">DeepEP / MoonEP</text>
+
+            <rect x="382" y="46" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.2" />
+            <text x="434" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B5147">4. 训练过程</text>
+            <text x="434" y="79" text-anchor="middle" font-size="9.5" fill="#766B61">检查点多未公开</text>
+
+            <rect x="498" y="46" width="106" height="40" rx="6" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.5" />
+            <text x="551" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">5. 最终权重</text>
+            <text x="551" y="79" text-anchor="middle" font-size="9.5" fill="#2B2622">参数成品（如2.8万亿）</text>
+
+            <rect x="616" y="46" width="106" height="40" rx="6" fill="#FCEBD9" stroke="#2B2622" stroke-width="1.3" />
+            <text x="669" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">6. 部署推理</text>
+            <text x="669" y="79" text-anchor="middle" font-size="9.5" fill="#5B5147">FlashMLA / FlashKDA</text>
+
+            <rect x="734" y="46" width="100" height="40" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="784" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">7. 技术报告</text>
+            <text x="784" y="79" text-anchor="middle" font-size="9.5" fill="#5B5147">详尽度随版本变</text>
+
+            <!-- 第二层：逐版本许可门槛 -->
+            <rect x="12" y="116" width="836" height="98" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="26" y="136" font-size="11.5" font-weight="700" fill="#B85A34">第二层｜许可红线：按精确型号、revision 与用途分层（新版不追溯改写旧版）</text>
+
+            <rect x="26" y="148" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="126" y="167" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2B2622">MIT / Apache 2.0</text>
+            <text x="126" y="182" text-anchor="middle" font-size="9.5" fill="#5B5147">DeepSeek V3/R1 · 部分 Qwen / GLM-4-0414</text>
+            <text x="126" y="196" text-anchor="middle" font-size="9.2" fill="#766B61">仍需履行版权、署名与 NOTICE 义务</text>
+
+            <rect x="238" y="148" width="296" height="54" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="386" y="167" text-anchor="middle" font-size="10.8" font-weight="700" fill="#B85A34">Kimi K3 自定义条款（双门槛不互换）</text>
+            <text x="386" y="182" text-anchor="middle" font-size="9.5" fill="#2B2622">① 产品 MAU ≥ 1 亿或月收 ≥ 2000 万美元 → 显著标识</text>
+            <text x="386" y="196" text-anchor="middle" font-size="9.5" fill="#B85A34">② MaaS 连续 12 个月收 ≥ 2000 万美元 → 另签商用协议</text>
+
+            <rect x="546" y="148" width="288" height="54" rx="6" fill="#FFFFFF" stroke="#5B5147" stroke-width="1.2" />
+            <text x="690" y="167" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2B2622">Llama 社区协议与版本隔离</text>
+            <text x="690" y="182" text-anchor="middle" font-size="9.5" fill="#5B5147">Llama 部分版：7 亿月活额外授权 + 用途限制</text>
+            <text x="690" y="196" text-anchor="middle" font-size="9.2" fill="#766B61">Muse Glimmer 转 Apache 2.0 不覆盖 Llama 1–4</text>
+
+            <!-- 第三层：商业化四条路径 -->
+            <rect x="12" y="230" width="836" height="106" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="26" y="250" font-size="11.5" font-weight="700" fill="#766B61">第三层｜免费权重后的四门收费生意（不同主体收款，不可重复加总成单一“开源收入”）</text>
+
+            <rect x="26" y="262" width="194" height="62" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.3" />
+            <text x="123" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#B85A34">路径 1 · 云计算消耗</text>
+            <text x="123" y="296" text-anchor="middle" font-size="9.6" fill="#5B5147">如千问免费拉动阿里云</text>
+            <text x="123" y="311" text-anchor="middle" font-size="9.6" fill="#5B5147">算力、存储与数据库收费</text>
+
+            <rect x="232" y="262" width="194" height="62" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="329" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">路径 2 · 私有化部署</text>
+            <text x="329" y="296" text-anchor="middle" font-size="9.6" fill="#5B5147">医疗/金融自有机房交付</text>
+            <text x="329" y="311" text-anchor="middle" font-size="9.6" fill="#5B5147">收定制、安全与长期维保费</text>
+
+            <rect x="438" y="262" width="194" height="62" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="535" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">路径 3 · 后训练平台</text>
+            <text x="535" y="296" text-anchor="middle" font-size="9.6" fill="#5B5147">微调、强化学习与评测</text>
+            <text x="535" y="311" text-anchor="middle" font-size="9.6" fill="#5B5147">收算力、评测与版本管理费</text>
+
+            <rect x="644" y="262" width="190" height="62" rx="6" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.4" />
+            <text x="739" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#B85A34">路径 4 · MaaS 商用授权</text>
+            <text x="739" y="296" text-anchor="middle" font-size="9.6" fill="#5B5147">Together AI / Fireworks 等</text>
+            <text x="739" y="311" text-anchor="middle" font-size="9.6" fill="#5B5147">官方认证与转售协议（看合同）</text>
+
+            <!-- 第四层：安全、联盟与治理闭环 -->
+            <rect x="12" y="352" width="836" height="64" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="26" y="374" font-size="11" font-weight="700" fill="#2B2622">第四层｜产业博弈与运维治理闭环</text>
+            <text x="26" y="394" font-size="10" fill="#5B5147">开放联盟（英伟达/AMD/云商/软件方扩部署） vs Anthropic 担忧（前沿权重扩散难统一撤回补丁 + 闭源输出大规模蒸馏）</text>
+            <text x="26" y="408" font-size="9.8" fill="#B85A34">落地准则：明确升级人、漏洞接收方、封禁与回滚权责，才能兼顾业务连续性与安全可控</text>
+
+            <!-- 纵向连接箭头 -->
+            <path d="M 551 86 L 551 110" fill="none" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowBrand)" />
+            <path d="M 430 214 L 430 226" fill="none" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
+            <path d="M 430 336 L 430 348" fill="none" stroke="#766B61" stroke-width="1.4" marker-end="url(#arrowSoft)" />
+          </svg>
+          <div class="diagram-cap">
+            注：图中月之暗面 ARR 约 3 亿美元（详见第三章）、Kimi K3 双门槛与参数规模均属随具体版本及披露时点变化的信息，投入生产前须对照仓库同一 revision 的 LICENSE 与模型卡核验。
+          </div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>开放材料清单与工程组件：Meta、DeepSeek 与 Kimi</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：各家都宣称模型“开源”，为什么拿到的可能只是成品权重而不是完整生产线？</div>
+          <div class="lead-q-ans">一句定论：模型生产可分为七个环节，多数“开源”模型实质上是“开放权重”；即便补充了推理或通信工程组件，也仍不等同于公开全部训练数据、中间检查点与原样复现能力。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 七环生产链与权重边界</h3>
+        <p><strong>同样说“开源”，拿到的可能只是成品，不是生产线。</strong>从训练数据与清洗、模型架构、GPU 与训练框架、训练过程、最终权重、部署推理，到技术报告，可以把生产链拆成七环。模型权重是训练后得到的大量参数值，像烘好的蛋糕；仅有权重文件却缺推理代码，也不一定能在自己服务器上跑。</p>
+        <p><strong>公开权重不等于完整训练流程可以复现。</strong>许多被称为“开源”的产品其实是开放权重，并没有提供训练数据、训练代码或中途检查点；真正让人完整复现训练流程的项目则少得多，Ai2 OLMo 可作为更完整披露的对照 <span class="ev-tag ev-fact">行业对照</span>。</p>
+        <p><strong>开放训练信息不必等于逐条交出全部原始数据。</strong>OSI 的开放 AI 定义要求提供足以理解训练的数据相关信息 <span class="ev-tag ev-rule">标准定义</span>，但不能简化为“必须公布所有原始训练数据”；它<strong>与仅开放最终权重仍有区别</strong>。Ai2 OLMo 更接近全流程公开的对照，具体仍须按版本查看文件。</p>
+
+        <h3 id="ch1-2">1.2 三家厂商开放深度对照</h3>
+        <p><strong>于是再看三家怎么做。</strong>Meta Llama 系列放出权重和推理材料，但训练数据和内部工具仍不公开；从早期技术材料到 Llama 4，公开报告的详尽程度也在变化。</p>
+        <p><strong>DeepSeek 与 Kimi 不只发布权重，也配套公开部分工程组件。</strong>DeepSeek V3/R1 则以技术报告说明 MoE、MLA、FP8 等取舍，并发布 DeepEP、FlashMLA 等基础设施组件 <span class="ev-tag ev-fact">已披露</span>；Kimi K3 据称发布技术报告与 MoonEP、FlashKDA、AgentEnv <span class="ev-tag ev-tbd">待核版本仓</span>，分别回应专家通信、计算与智能体训练环境。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>厂商 / 代表系列</th>
+                <th>重点开放发布物</th>
+                <th>工程组件与技术报告要点</th>
+                <th>未公开或须逐仓核验项</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Meta Llama 系列</strong></td>
+                <td>模型权重与部署推理材料</td>
+                <td>早期技术材料至 Llama 4 报告详尽度随版本变化</td>
+                <td>训练数据与内部工具不公开；报告“收紧”不代表权重已撤回</td>
+              </tr>
+              <tr>
+                <td><strong>DeepSeek V3/R1</strong></td>
+                <td>模型权重、技术报告与部分基础设施组件</td>
+                <td>报告说明 MoE、MLA/KV Cache、FP8 取舍；配套发布 DeepEP、FlashMLA</td>
+                <td>仍缺全套原始训练数据、完整训练流程与全部中间检查点</td>
+              </tr>
+              <tr>
+                <td><strong>Kimi K3（据称）</strong></td>
+                <td>模型权重（提及 <span class="num">2.8</span> 万亿参数）、技术报告与工程组件</td>
+                <td>MoonEP（专家通信）、FlashKDA（计算）、AgentEnv（智能体训练环境）</td>
+                <td>型号、参数规模与组件须按仓库发布与报告核对，并逐仓验证可用性与授权</td>
+              </tr>
+              <tr>
+                <td><strong>Ai2 OLMo（对照）</strong></td>
+                <td>更接近全流程公开的对照基准</td>
+                <td>涵盖训练数据相关信息、训练代码与中间过程材料</td>
+                <td>仍须按具体版本查看对应发布文件清单</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch1-3">1.3 逐仓核验与版本对照</h3>
+        <p><strong>型号、组件名与“2.8 万亿参数”等都与特定发布版本有关，需要按仓库发布与报告核对。</strong> <span class="ev-tag ev-tbd">按版本核对</span></p>
+        <p><strong>“谁开放得更多”要逐件核仓库，不靠一句形容。</strong>Meta Llama 的技术报告详细程度<strong>因版本而变</strong>，不能因为“收紧”就推断权重已经撤回；DeepSeek V3/R1 的技术报告提 MoE、MLA/KV Cache、FP8，配套还有 DeepEP 和 FlashMLA。</p>
+        <p><strong>Kimi 的工程组件也须逐仓验证能否使用。</strong>Kimi K3 所称 MoonEP、FlashKDA、AgentEnv 要分别查看工程仓库与授权。报告解释思路，却仍不等于完整训练数据、全部中间检查点或原样复现能力。</p>
+        <p><strong>开放得更多不等于全部开放：报告可能解释方法，却不等于公开每一条训练数据或算力过程。</strong>读者先认清收到哪些文件、能做什么，再到下一章看法律上允许你拿这些文件做什么。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第一章小结与记忆锚点</span>
+          权重、推理代码、训练资料和技术报告是不同东西。Meta、DeepSeek 与 Kimi 在开放范围上各有差别，下载成品不等于获得全部训练流程。<strong>核心口诀：看产物清单，再叫它开源。</strong>
+        </div>
+
+        <h3 id="ch1-4">1.4 概念速查与自测辨析</h3>
+        <details class="faq-item">
+          <summary>第一章核心概念速查表（8 项发布物清单锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>权重：</strong>训练后得到的模型参数数值集合。</li>
+              <li><strong>模型架构：</strong>定义计算方式与层结构的网络描述。</li>
+              <li><strong>分词器：</strong>实现原始文本到 token 序列映射的组件。</li>
+              <li><strong>推理代码：</strong>说明如何加载权重并运行调用模型的代码。</li>
+              <li><strong>训练代码：</strong>说明如何从头或继续训练模型的程序。</li>
+              <li><strong>数据信息：</strong>训练集来源、配比与清洗处理的说明文档。</li>
+              <li><strong>模型卡：</strong>记录版本用途、评测表现与已知限制的说明资料。</li>
+              <li><strong>训练复现：</strong>除权重外，还必须具备数据说明与完整训练代码/检查点。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：DeepSeek 放出 DeepEP/FlashMLA 与 Meta 提供 Llama 权重，说明两方都公开完整训练数据吗？</summary>
+          <div class="faq-body"><strong>结论：</strong>不说明。这里比较的是工程工具、技术报告与权重的公开深度；完整训练数据和过程仍需另行逐仓审计。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：权重和训练数据有什么不同？</summary>
+          <div class="faq-body"><strong>结论：</strong>权重是训练完成后产出的参数结果，训练数据是喂入训练过程的学习输入信息。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 数字与口径：DeepSeek 发布 DeepEP 和 FlashMLA，究竟补足了模型生产链的哪一环？为什么仍不能复现完整训练？</summary>
+          <div class="faq-body"><strong>结论：</strong>它们补充专家通信和注意力相关工程组件，帮助理解或高效部署部分环节；但仅有组件与权重仍缺全套原始训练数据、完整训练流程和中间检查点。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：Meta Llama 提供权重后，还需要核对哪些部署文件？</summary>
+          <div class="faq-body"><strong>结论：</strong>须核对 tokenizer、推理代码、模型卡与对应版本的许可证；提供权重并不意味着训练数据同步公开。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：看到“开源”宣传，怎样写七栏核验表？</summary>
+          <div class="faq-body"><strong>结论：</strong>按权重、模型架构、推理代码、训练代码、数据说明、模型卡、许可证七栏逐项核对并标注具体 revision。</div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>四家许可红线与门槛：按精确版本读条款</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：模型文件已经下载到本地，是不是就意味着可以任意商用、封装 API 或跨版本沿用“开源”口号？</div>
+          <div class="lead-q-ans">一句定论：不是。许可协议按具体型号、仓库 revision 与文件类型（权重 vs 代码）独立生效；宽松的 MIT/Apache 2.0 仍有署名义务，而 Kimi K3 与 Llama 则分别设了用户规模或 MaaS 托管收入门槛。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 宽松许可与分层授权</h3>
+        <p><strong>文件拿到了不等于可以任意商用：许可证把竞争线画在哪里。</strong>下载一份可运行的模型权重，仍要看版本对应的许可证。按当时所见比较 DeepSeek V3/R1 的 MIT、部分 Qwen 产品的 Apache 2.0、智谱自 GLM-4-0414 起部分版本的 MIT、Kimi K3 的专有条款与 Llama Community License。</p>
+        <p><strong>这里不能把某一家公司的全部历史和未来模型写成同一许可：授权看精确版本、发布仓库、使用日期，还要看权重、代码与工具是否分别持有不同协议。</strong></p>
+        <p><strong>宽松许可仍有条件，代码和权重也未必用同一份。</strong>MIT 和 Apache 2.0 允许大量使用及再分发，仍须满足各自的版权、署名等条款；部署时记下仓库、提交版本（commit）、模型卡日期、权重 LICENSE、代码 LICENSE 与附加政策。部分 Qwen、GLM 与 DeepSeek 的例子，只能代表<strong>对应型号与 revision</strong>。</p>
+
+        <h3 id="ch2-2">2.2 K3 授权双门槛</h3>
+        <p><strong>Kimi K3 的用户规模与托管收入触发不同义务。</strong>Kimi K3 所述的协议中，产品达到约 <span class="num">1</span> 亿月活或每月 <span class="num">2000</span> 万美元收入门槛时，有显著标识要求；模型托管服务达到连续 <span class="num">12</span> 个月一定收入门槛时，可能需要另签商用协议 <span class="ev-tag ev-rule">自定义许可条款</span>。它与条款更宽的 MIT 不同，也与“人人须交许可费”不同。</p>
+        <p><strong>Kimi K3 的两条门槛适用场景不同。</strong>其自定义协议谈到月活超过 <span class="num">1</span> 亿或产品月收入超过 <span class="num">2000</span> 万美元时的显著标识；另对 Model as a Service 经营方及关联方，连续 <span class="num">12</span> 个月合计收入超过 <span class="num">2000</span> 万美元时规定另签协议。<strong>两项门槛不应互换</strong>，也不能由一家产品的许可证推断 Llama 许可已经变化。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>适用对象 / 版本举例</th>
+                <th>许可证类型</th>
+                <th>核心触发阈值与法定义务</th>
+                <th>跨版本边界提示</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DeepSeek V3/R1 · 部分 GLM-4-0414+</strong></td>
+                <td>MIT</td>
+                <td>允许商用、修改与再分发；须保留原版权与许可声明</td>
+                <td>仅代表对应型号与 revision，代码与工具或另附协议</td>
+              </tr>
+              <tr>
+                <td><strong>部分 Qwen 产品 · Muse Glimmer（据称）</strong></td>
+                <td>Apache 2.0</td>
+                <td>允许商用与再分发；须履行署名、变更说明与 NOTICE 义务</td>
+                <td>须按仓库具体目录与模型卡确认是否含额外政策</td>
+              </tr>
+              <tr>
+                <td><strong>Kimi K3（显著标识线）</strong></td>
+                <td>自定义专有条款</td>
+                <td>产品月活 &gt; <span class="num">1</span> 亿 <strong>或</strong> 产品月收入 &gt; <span class="num">2000</span> 万美元 → 显著标识要求</td>
+                <td>与下栏 MaaS 托管收入门槛适用对象及计算期间均不可互换</td>
+              </tr>
+              <tr>
+                <td><strong>Kimi K3（MaaS 授权线）</strong></td>
+                <td>自定义专有条款</td>
+                <td>Model as a Service 经营方及关联方连续 <span class="num">12</span> 个月合计收入 &gt; <span class="num">2000</span> 万美元 → 另签商用协议</td>
+                <td>并非“人人须交许可费”，需核对实际版本许可证原始文本</td>
+              </tr>
+              <tr>
+                <td><strong>Llama 部分版本</strong></td>
+                <td>Llama Community License</td>
+                <td><span class="num">7</span> 亿月活额外授权门槛 + 部分用途限制</td>
+                <td>新模型转 Apache 2.0 不追溯覆盖 Llama 1—4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-3">2.3 Llama 版本边界</h3>
+        <p><strong>许可条件按型号和版本变化，不能跨产品沿用。</strong>Llama 社区协议中也有 <span class="num">7</span> 亿月活额外授权门槛、部分用途限制 <span class="ev-tag ev-rule">社区协议红线</span>，以及 Meta 某新模型转向 Apache 2.0，说明同一厂商内部也会改变策略。以上门槛及适用范围尚需逐条对照许可证 <span class="ev-tag ev-tbd">核原始文本</span>；投入生产前要读原始许可证，而非凭这段摘要判断合规。</p>
+        <p><strong>同一家厂商发布新许可，也不会追溯改写旧版本。</strong>关于 Meta Muse Glimmer 改用 Apache 2.0、Muse Spark 可能放出权重的消息 <span class="ev-tag ev-tbd">待核公告与仓库</span>，还须先找型号仓库及公告；即便证实，也只适用于这些版本，<strong>不会自动覆盖 Llama 1—4</strong>。Llama 某些版本的 <span class="num">7</span> 亿月活门槛及用途限制应回到对应协议逐条读。</p>
+        <p><strong>放宽许可有两面：免费给个人和企业开发者用，可以扩大采用；但若托管平台原封不动包装成 API 收费，模型厂商可能希望分到收益。</strong>许可条款既是开发者成本，也是争取分发和商业谈判的工具。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第二章小结与记忆锚点</span>
+          模型可下载不意味着可无限制再发布、托管或商用；DeepSeek、Qwen、GLM、Kimi 和 Llama 的条款须按具体版本核读。<strong>核心口诀：下载看文件，商用看条款。</strong>
+        </div>
+
+        <h3 id="ch2-4">2.4 概念速查与自测辨析</h3>
+        <details class="faq-item">
+          <summary>第二章核心概念速查表（8 项许可审计锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>LICENSE：</strong>具有法律约束力的原始授权文本，非宣传标签。</li>
+              <li><strong>版本：</strong>必须绑定具体的 commit / revision 与发布日期。</li>
+              <li><strong>权重条款：</strong>明确参数文件能否用于商业推理或微调衍生。</li>
+              <li><strong>代码条款：</strong>明确推理与训练代码的修改和再分发条件。</li>
+              <li><strong>托管限制：</strong>审视能否直接对外提供 API / MaaS 托管服务。</li>
+              <li><strong>归属义务：</strong>按要求保留版权声明、署名及 NOTICE 文件。</li>
+              <li><strong>变更记录：</strong>核实模型发布后权利人是否换约或调整附加条款。</li>
+              <li><strong>许可日期：</strong>须对应具体版本与仓库逐项核实生效时点。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：这里提到的 Kimi K3 月活与托管收入门槛能跨版本沿用吗？</summary>
+          <div class="faq-body"><strong>结论：</strong>不能。口述具体数值仅作参考，条款随仓库 revision 变化，须读实际许可证、模型卡与代码依赖，并由法务解释具体适用范围。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：拿到模型发布物时，先检查哪几个授权动作？</summary>
+          <div class="faq-body"><strong>结论：</strong>依次检查使用、修改、分发、对外托管和显著标识五项授权动作。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 数字与口径：Kimi K3 被提及的“1 亿月活 / 产品月收入 2000 万美元”和托管服务连续 12 个月收入门槛，各针对什么？</summary>
+          <div class="faq-body"><strong>结论：</strong>前一组涉及产品级的显著标识要求，后一项针对 Model as a Service 经营方及关联方的另外商用协议；两者适用对象和计算期间不同，须核对具体版本许可证。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：模型卡和 LICENSE 对使用范围描述不同，应该如何处理？</summary>
+          <div class="faq-body"><strong>结论：</strong>核查仓库同一 revision 的 LICENSE 文件与权重条款，必要时向权利人书面确认，不能只摘录宣传标签。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：将某厂商全部模型版本统称为 MIT 为何危险？</summary>
+          <div class="faq-body"><strong>结论：</strong>不同型号版本与不同文件（权重、代码、工具）的许可证可能不同且会变更，必须按具体 revision 逐项核对。</div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>免费权重后的四门生意：云、私有化、后训练与 MaaS</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：模型权重免费下载之后，千问、Kimi 和第三方托管平台究竟靠什么赚钱、钱流进了谁的口袋？</div>
+          <div class="lead-q-ans">一句定论：权重只是起点，云资源消耗、私有化交付、后训练平台与 MaaS 商业授权构成四条收费通道；但云商、模型方与托管方往往不是同一收款主体，年化 ARR 也不能倒推各渠道占比。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 下载之外的隐性成本</h3>
+        <p><strong>从仓库下载权重，只是商业落地的起点：GPU、推理服务、权限控制、业务数据清洗、评测、持续更新与安全治理都要花钱。</strong></p>
+        <p><strong>免费权重可以带来云、私有化、训练工具和托管授权收入。</strong>相关生意有四条收入路，第一是阿里千问一类开放模型为云计算、存储及数据库带来需求——模型免费，运行模型的云收费；第二是把模型部署到企业自有机房或私有云，提供定制、优化和维护；第三是微调、强化学习、数据评测等后训练平台；第四才是给 MaaS 或云服务商提供商业授权与认证。</p>
+
+        <h3 id="ch3-2">3.2 云、私有化与后训练</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">路径 1 · 云基础设施拉动</span>
+            <h4 class="card-title">模型免费、运行模型的云收费</h4>
+            <p>阿里千问（Qwen）等开放权重吸引开发者在云上调用或部署，直接带动 GPU 算力、对象存储、网络流量及数据库消费；付费对象往往是云厂商而非单独的模型研发团队。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">路径 2 · 企业级私有部署</span>
+            <h4 class="card-title">卖交付、定制与长期维保</h4>
+            <p>医疗、金融机构因数据合规采购私有化服务时，把模型装进企业自有机房或私有云，付费买的是部署集成、推理优化、权限安全与长期支持。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">路径 3 · 后训练与评测工具链</span>
+            <h4 class="card-title">微调、强化学习与版本管理</h4>
+            <p>企业基于自有业务数据做微调（Fine-tuning）或强化学习时，需要持续支付后训练计算资源、数据清洗评测集与模型版本管理费用。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">路径 4 · MaaS 授权与品牌认证</span>
+            <h4 class="card-title">大型托管方转售协议与标识</h4>
+            <p>Together AI、Fireworks / Fireworks AI 等托管方将权重部署在自有 GPU 上售卖 API；官方认证与商用许可让版本、质量与品牌标识更明确，但并非对免费用户反悔。</p>
+          </div>
+        </div>
+
+        <p><strong>私有部署和后训练卖的不是同一件东西。</strong>医疗、金融机构采购私有化服务时，可能付费给部署、调优、安全和长期支持；使用自有数据做微调或强化学习，则要付计算资源、评测和版本管理费用。</p>
+
+        <h3 id="ch3-3">3.3 托管授权与年化口径</h3>
+        <p><strong>第四条不是简单“对免费用户反悔”。</strong>Together AI、Fireworks 等托管方把别人的模型部署到自己的 GPU 上卖 API，许可证与官方合作可以让部署、版本、质量和标识更明确。</p>
+        <p><strong>官方认证是一种商业合作，不自动代表所有托管商都交费。</strong>这种认证有点像“Intel Inside”，但并不意味着所有模型合作都采用同一规则；月之暗面 ARR 约 <span class="num">3</span> 亿美元是一项尚待核对的年化指标 <span class="ev-tag ev-tbd">待核年化口径</span>，不是当年实收利润，须按计算日及合同收入核对。</p>
+        <p><strong>年化收入不是当年已经到账的现金。</strong>月之暗面 ARR 约 <span class="num">3</span> 亿美元是<strong>尚待对照披露的某时点年化运行口径</strong>，不等于已审计年度营收，也不能据此倒推云、部署、后训练和商业授权四条收入路各自的占比；托管平台与模型开发方往往并非同一收款主体。</p>
+        <p><strong>经济逻辑是：开放权重先扩大可部署范围，再在云、私有化、训练工具或大规模转售环节收费。</strong>四条通道未必同时由一家模型公司掌控；云厂商、模型方和托管方的收入在供应链里还可能重叠，不能把所有人的营收加成一家公司“开源收入”。Together AI、Fireworks AI 等托管商转售开放模型 API 时，商用许可、质量承诺与品牌认证仍<strong>取决于合同</strong>，不等于基础模型的所有 API 收入归开发方。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第三章小结与记忆锚点</span>
+          权重免费可以带动云服务、私有部署、后训练平台与 MaaS 授权；钱可能由不同供应链主体收取，不能笼统记为模型方收入。<strong>核心口诀：模型可免费，运转要算账。</strong>
+        </div>
+
+        <h3 id="ch3-4">3.4 概念速查与自测辨析</h3>
+        <details class="faq-item">
+          <summary>第三章核心概念速查表（8 项商业化算账锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>权重价格：</strong>参数文件本身下载价格可能为零。</li>
+              <li><strong>云 API：</strong>常见按 token 用量与最低消费条款计费。</li>
+              <li><strong>设备固定费：</strong>自建推理所需的 GPU 折旧与机房固定成本。</li>
+              <li><strong>变量成本：</strong>随请求量波动的电费、带宽与流量费用。</li>
+              <li><strong>私有化：</strong>面向自有机房客户的部署集成与持续支持费。</li>
+              <li><strong>单位成本：</strong>总成本 ÷ 实际有效工作量（闲置算力会拉高单价）。</li>
+              <li><strong>数据合规：</strong>敏感行业合规要求可直接改变云端或本地部署选择。</li>
+              <li><strong>收入归属：</strong>云服务商、托管方与模型方营收不能重复记账或加总。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：Qwen 权重免费，阿里云就没有收入了吗？</summary>
+          <div class="faq-body"><strong>结论：</strong>不是。云 GPU/存储、私有部署、后训练和大规模 MaaS 合作分别可能产生收费；但具体各渠道真实收入占比未予披露。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：计算单位推理成本时为什么要分摊固定费？</summary>
+          <div class="faq-body"><strong>结论：</strong>因为即便 GPU 服务器处于低负载或闲置状态，折旧与机房固定费用依然持续发生。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 数字与口径：月之暗面 ARR 据称约 3 亿美元，为什么不能用它倒算官方认证和云服务各贡献了多少收入？</summary>
+          <div class="faq-body"><strong>结论：</strong>ARR 是未核实的某时点年化运行口径，不是已审计现金收入；云、托管与模型开发也可能是不同收款主体，缺乏分项披露就不能直接分摊收入。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：千问权重可免费下载，为什么推理服务仍需要持续支付算力费用？</summary>
+          <div class="faq-body"><strong>结论：</strong>权重只是模型参数文件；提供稳定推理服务还需要 GPU、网络带宽、运维与安全治理，且付费对象往往是云服务商。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：评估某模型免费开放后 ARR 增长，能否直接证明“开源战略有效”？</summary>
+          <div class="faq-body"><strong>结论：</strong>不能仅凭总额判断，必须拆分收入主体、收入来源结构、客户留存与实际归因关系。</div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>开放联盟、安全争论与部署治理</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：为什么芯片与云厂商力推开放安全联盟，而 Anthropic 却强调前沿权重扩散与蒸馏风险？</div>
+          <div class="lead-q-ans">一句定论：安全争论与商业利益动机可以并存——算力与云厂商靠权重广泛部署卖铲子，而前沿权重扩散确实带来无法统一撤回补丁和蒸馏监管的难题；最终落地必须明确权责人与回滚流程。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 开放联盟与产业动机</h3>
+        <p><strong>最后看安全与产业立场。</strong>黄仁勋推动的开放安全 AI 联盟中，云商希望无论哪家模型获胜都能卖算力；英伟达、AMD 等供应商需要更多下载、微调和本地推理；企业软件商能把不同模型整合进客户业务。对于这些企业，“权重可部署”扩大市场。联盟成员与 Anthropic 是否参与，应以当时的正式名单和声明为准 <span class="ev-tag ev-tbd">核正式名单</span>。</p>
+
+        <h3 id="ch4-2">4.2 安全与蒸馏担忧</h3>
+        <p><strong>Anthropic 同时担忧权重扩散和借闭源输出进行蒸馏。</strong>Anthropic 的论点在其中有两层：能力越来越强的权重一旦散布到本地，恶意使用者也可下载、修改，官方难以统一阻断；Anthropic 同时担忧借闭源模型输出进行大规模蒸馏，主张监管首先关注这一行为。支持开放者反驳，开放权重让企业不必永久依赖一家 API，闭源模型同样会被攻击，安全担忧有时也保护商业壁垒。</p>
+        <p><strong>企业也可能担心政策变化导致服务中断，因而重视本地部署；这种顾虑存在，但不能推断所有企业都会迁移。</strong></p>
+        <p><strong>双方争论的不只是口号，还包括谁能控制已扩散的权重。</strong>支持开放者强调本地部署和业务连续性；Anthropic 担忧前沿权重可被私下改造、无法统一撤回安全更新，并关切用闭源模型输出蒸馏竞争模型。担忧本身<strong>不等于某家厂商已被证明违法</strong>，开放也不天然安全；所谓海外政策变动导致服务中断，缺具体日期和条文时只能作为风险情景。</p>
+
+        <div class="debate-grid">
+          <div class="card">
+            <span class="card-tag">开放推动方视角</span>
+            <h4 class="card-title">抗锁定、扩部署与卖算力</h4>
+            <p>芯片厂（英伟达、AMD）、云商与企业软件商受益于下载、微调与本地推理扩容；企业借本地化部署分散对单一闭源 API 的依赖及断供顾虑（但非全部都会迁移）。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">前沿安全担忧方（Anthropic）</span>
+            <h4 class="card-title">权重不可撤回与蒸馏监管</h4>
+            <p>前沿权重散布本地后可被私下改造、难以统一阻断或推送安全补丁；同时主张监管优先关注借闭源模型输出进行大规模蒸馏竞争模型（担忧不等于已证违法）。</p>
+          </div>
+        </div>
+
+        <h3 id="ch4-3">4.3 上线权责与回滚治理</h3>
+        <p><strong>因此不宜断定“开源天然更安全”或“闭源只是利益借口”。</strong>更值得回答的是：开放的是哪一环、在什么许可下运行、谁从部署受益、谁承担滥用与补丁更新责任。把这四个问题分别回答，才能看出中国模型厂商如何把开放当分发和竞争策略，也理解对方的实质担忧。</p>
+        <p><strong>部署以后，治理责任要有明确的人和流程。</strong>逐项确定谁升级模型、谁接收漏洞报告、<strong>谁有权封禁或回滚</strong>，并记录实际控制措施；把“支持开放”误解成所有风险由用户自担，或把闭源接口说成绝对可控，都无法回答业务连续性问题。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第四章小结与记忆锚点</span>
+          云和芯片厂商希望开放模型扩展部署需求；Anthropic 更担心前沿权重扩散与蒸馏。安全问题和商业动机可以同时存在，不能只选一个。<strong>核心口诀：能下载还要能更新，能上线还要能回退。</strong>
+        </div>
+
+        <h3 id="ch4-4">4.4 速查自测与一页纸速查</h3>
+        <details class="faq-item">
+          <summary>第四章核心概念速查表（8 项上线运维与治理锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>哈希：</strong>下载校验文件指纹，确认权重未被篡改或损坏。</li>
+              <li><strong>依赖锁定：</strong>锁定推理框架与驱动版本，避免兼容性中断。</li>
+              <li><strong>模型评测：</strong>上线前独立测试业务任务性能与安全红线。</li>
+              <li><strong>人工复核：</strong>识别模型能力上限，高风险输出保留人工把关。</li>
+              <li><strong>回滚：</strong>线上出现故障或安全漏洞时可快速切换回上一版。</li>
+              <li><strong>用途限制：</strong>按业务场景边界与许可条款设置安全护栏。</li>
+              <li><strong>责任主体：</strong>明确谁部署谁运维，杜绝权责真空。</li>
+              <li><strong>更新责任：</strong>明确漏洞响应、补丁验证、回滚与运营负责主体。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：Anthropic 反对所有开放权重模型吗？</summary>
+          <div class="faq-body"><strong>结论：</strong>并不主张全面禁止所有开放权重，但对前沿模型安全扩散、蒸馏和分散部署后的更新治理表达担忧；同时质疑其商业壁垒动机者也有自身论点。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：部署前的供应链核对包含什么？</summary>
+          <div class="faq-body"><strong>结论：</strong>至少涵盖权重文件哈希、推理代码、运行依赖库与对应版本的许可证。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 复盘：为什么“闭源模型也会被攻击”不能单独否定开放权重的安全顾虑？</summary>
+          <div class="faq-body"><strong>结论：</strong>因为开放权重从根本上改变了模型复制、私下修改与安全补丁分发的方式；必须具体比较风险形态与对应缓解措施。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：Anthropic 所说的安全更新在开放权重环境里遇到什么难题？</summary>
+          <div class="faq-body"><strong>结论：</strong>开放权重可在多个独立环境被复制和微调修改；官方发布安全补丁后，仍难保证通知、升级、验证和回滚在所有下游节点及时可达。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：如何为新模型制订最低上线治理清单？</summary>
+          <div class="faq-body"><strong>结论：</strong>明确列出精确版本、适用许可、来源哈希校验、业务与安全评测、调用日志、告警与容量阈值、以及回滚开关。</div>
+        </details>
+
+        <!-- 一页纸速查：变体 A/D 阈值与治理核验型 -->
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：开放权重许可阈值与商业治理核验卡</h3>
+            <span class="op-badge">骨架 A/D · 阈值与治理核验型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>评估任何“开源大模型”先过四问——到底放出了七环中的哪几环、当前 revision 踩中哪条许可阈值、商业化收费落在供应链哪一家、上线后谁负责补丁与回滚。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 开放深度边界</div>
+              <div class="op-core">开放权重 ≠ 公开全套训练数据与检查点（以 <strong>Ai2 OLMo</strong> 作对照）</div>
+              <div class="op-bound">核验：OSI 1.0 重在足够理解训练的数据信息；逐仓核 tokenizer 与推理代码</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 工程组件与版本</div>
+              <div class="op-core">DeepSeek V3/R1（DeepEP / FlashMLA）；Kimi K3（<strong>2.8 万亿</strong>、MoonEP / FlashKDA / AgentEnv）</div>
+              <div class="op-bound">核验：组件名与参数规模均绑定特定版本报告，需逐仓验证可用性与授权</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 宽松许可与不追溯</div>
+              <div class="op-core">DeepSeek <strong>MIT</strong>、部分 Qwen <strong>Apache 2.0</strong>、GLM-4-0414+ <strong>MIT</strong></div>
+              <div class="op-bound">红线：Muse Glimmer 转 Apache 2.0 不自动覆盖 Llama 1–4；权重与代码分开查</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · Kimi K3 双门槛红线</div>
+              <div class="op-core">产品 <strong>1 亿 MAU</strong> 或月收 <strong>2000 万美元</strong>需显著标识；MaaS 12 个月 <strong>2000 万美元</strong>另签协议</div>
+              <div class="op-bound">红线：两条门槛对象与期间绝不可互换；具体以仓库原版 LICENSE 为准</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · Llama 社区阈值</div>
+              <div class="op-core">Llama 部分版本设 <strong>7 亿月活</strong>额外授权门槛及部分用途限制</div>
+              <div class="op-bound">核验：部署前记录仓库 URL、commit hash、模型卡日期与 NOTICE 归属义务</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 免费后的四门生意</div>
+              <div class="op-core"><strong>云消耗</strong>（Qwen）· <strong>私有部署</strong> · <strong>后训练平台</strong> · <strong>MaaS 授权</strong>（Together AI / Fireworks）</div>
+              <div class="op-bound">口径：云商、托管商与模型方主体不同，供应链营收不可重叠加总</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · ARR 财务口径陷阱</div>
+              <div class="op-core">月之暗面 <strong>ARR 约 3 亿美元</strong>系未核某时点年化指标，非已审计利润</div>
+              <div class="op-bound">核验：ARR 不能倒推四条收入占比；官方“Intel Inside”认证看具体合同</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 联盟、蒸馏与治理</div>
+              <div class="op-core">开放联盟扩部署 vs Anthropic 虑<strong>权重扩散</strong>难撤回补丁与<strong>蒸馏</strong></div>
+              <div class="op-bound">落地：担忧不等于违法；上线必须锁定哈希、评测、漏洞响应与回滚责任人</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>生产上线与采购复核顺序：</strong>① 固定仓库 commit 与模型卡日期 → ② 分别审计权重/代码 LICENSE 及 MAU/MaaS 收入门槛 → ③ 核验私有化/云/MaaS 合同权责归属 → ④ 建立哈希校验、评测告警与一键回滚机制。
+          </div>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明与资料边界：本手册整理自开源模型生态专题分析与公开技术文件，模型参数、许可证门槛及商业数据随仓库 revision 与披露时点变化，投入生产或商业授权谈判前请以原始 LICENSE、官方仓库及专业法务意见为准，不构成投资或法律建议。详见 <a href="data/SOURCES.md">data/SOURCES.md</a>。</div>
+          <div class="doc-footer-links"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>

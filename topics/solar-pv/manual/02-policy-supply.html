@@ -4,20 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块2 · 政策、供需与价格 | 光伏产业链与电站资产证券化</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <style>
 @media (max-width:640px){
-  .local-nav{overflow-x:visible}
-  .local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
-  .local-nav a{font-size:12.5px;padding:5px 8px}
   table.tbl.mobile-stack td::before{display:inline;margin-right:6px}
 }
 </style>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
+<div class="mobile-bar">
+  <span class="mobile-title">模块 02 · 政策、供需与价格</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 02 / 06</span>
+      <div class="brand-name">光伏产业链与电站资产证券化</div>
+      <div class="brand-meta">模块 02 · 政策、供需与价格</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 136号文重塑电价</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 分布式新规两条红线</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p3">03 出口退税与反内卷</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p3-s1">出口退税取消影响</a></li>
+          <li><a class="toc-link" href="#p3-s2">反内卷强制标准</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p4">04 供需与价格跌破成本</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p4-s1">装机透支与回落</a></li>
+          <li><a class="toc-link" href="#p4-s2">龙头半年亏损 148 亿</a></li>
+          <li><a class="toc-link" href="#p4-s3">出海转向本地化</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 自测练习</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-chain-cycle.html">01 · 产业链与四轮周期</a></li>
+        <li><a class="toc-vol-link current" href="02-policy-supply.html">02 · 政策、供需与价格</a></li>
+        <li><a class="toc-vol-link" href="03-economics-owners.html">03 · 电站经济性与持有主体</a></li>
+        <li><a class="toc-vol-link" href="04-financing-reits.html">04 · 融资租赁与 ABS 发行路径</a></li>
+        <li><a class="toc-vol-link" href="05-inter-reits.html">05 · 机构间 REITs 实务</a></li>
+        <li><a class="toc-vol-link" href="06-risk-qa-action.html">06 · 风险、29问与行动建议</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
     <nav class="breadcrumb" aria-label="当前位置"><ol>
       <li><a href="../../../index.html">Atlas</a></li>
       <li><a href="../index.html">光伏产业链与电站资产证券化</a></li>
@@ -26,21 +73,13 @@
     <span class="eyebrow">📜 模块 02 · 政策与价格</span>
     <h1>四份文件，改写了整个行业的算账方式</h1>
     <p class="sub">136 号文把电价推向市场，分布式新规堵住“假户用”，出口退税取消抬高出海成本，能耗标准把亏损升级为不合规。四件事叠加，才有了 2026 年的价格与装机曲线。</p>
-  </div>
-</header>
+  
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 136 号文</a>
-    <a href="#p2">② 分布式新规</a>
-    <a href="#p3">③ 退税与反内卷</a>
-    <a href="#p4">④ 价格与装机</a>
-    <a href="#p5">⑤ 速查</a>
-    <a href="#p6">⑥ 自测</a>
-  </div>
-</nav>
-
-<div class="wrap">
+      <div class="lead-q">
+        <div class="lead-q-ask">同样设备、同样造价的电站，为什么仅仅相差一个月并网，收益率就能差出一倍？</div>
+        <div class="lead-q-ans">136 号文（以 2025-06-01 为界）与分布式新规将电站切割为两类资产：531 前存量保留固定电价底仓，531 后增量全面进入电力市场竞价并承担波动。</div>
+      </div>
 
 <div class="checklist" style="margin-top:32px;">
   <h4>本节读完，你能做到</h4>
@@ -123,10 +162,10 @@
 
 <div class="part" id="p3">
   <div class="part-head"><span class="part-num">03</span><h2>出口退税取消与反内卷：制造端的两记重锤</h2></div>
-  <h3>出口退税：直接削掉 9 个点的利润</h3>
+  <h3 id="p3-s1">出口退税：直接削掉 9 个点的利润</h3>
   <p>自 2026 年 4 月 1 日起，光伏产品增值税出口退税取消（税率从 9% 降至 0%）。这对组件出口企业是直接的利润侵蚀，也会加速“产品出海”转向“本地化制造 + 运营”。</p>
 
-  <h3>反内卷：从“倡议”到“强制标准”</h3>
+  <h3 id="p3-s2">反内卷：从“倡议”到“强制标准”</h3>
   <p>2026 年 7 月 2 日，工信部、国家发改委、市场监管总局联合发布三项光伏能耗能效强制性国家标准，覆盖多晶硅、硅片、组件、逆变器。这意味着落后产能不再只是“不赚钱”，而是“不合规”，出清从市场行为变成行政约束。</p>
 
   <div class="callout info">
@@ -157,7 +196,7 @@
     2026 年 7 月的能耗能效强制标准，把“亏损”升级为“不合规”。这意味着出清不再只靠价格战，而是行政 + 市场双轨推进。
   </div>
 
-  <h3 style="margin-top:30px;">装机：2025 年透支，2026 年回落</h3>
+  <h3 id="p4-s1" style="margin-top:30px;">装机：2025 年透支，2026 年回落</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>指标</th><th>2025 年</th><th>2026 年上半年</th></tr></thead>
@@ -180,7 +219,7 @@
 
   <p>放到全球看，量级更清楚：CPIA 预计 2026 年全球新增 <b>500—667GW</b>，“十五五”期间年均新增 <b>725—870GW</b>；IEA 预计到 2030 年全球光伏与风电累计装机达 <b>4,120GW</b>，其中分布式占比逐步扩大。这组数字解释了一个容易被误解的现象——<b>国内装机在掉，全球装机还在涨</b>，中国企业的出路是出海与本地化，而不是死守国内新增。</p>
 
-  <h3 style="margin-top:30px;">企业：五家龙头半年亏 148 亿</h3>
+  <h3 id="p4-s2" style="margin-top:30px;">企业：五家龙头半年亏 148 亿</h3>
   <p>2026 年上半年，五家光伏主链龙头合计营业收入 1,356.12 亿元，同比下降 15.30%；合计归母净利润亏损 148.1 亿元。</p>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
@@ -203,7 +242,7 @@
     一线厂商不会“集体倒下”，但会持续“失血”；现金流安全的关键不是利润，而是<b>经营现金流 + 授信额度 + 股权融资能力</b>。二线厂商的退出会加速，尤其是没有技术迭代能力、没有海外渠道、没有集团支持的企业。对金融机构而言，制造端授信已从“看规模”转向“看现金流、看技术、看股东”，单纯的信用贷基本暂停。
   </div>
 
-  <h3 style="margin-top:30px;">出海：从“产品出海”到“本地化制造”</h3>
+  <h3 id="p4-s3" style="margin-top:30px;">出海：从“产品出海”到“本地化制造”</h3>
   <div class="concept-grid">
     <div class="concept-card"><div class="c-name">美国</div><div class="c-en">关税 + 双反</div><div class="c-def">关税、“大而美法案”、东南亚双反，直接出口受阻；税收抵免 2027 年底到期，2026 年出现“抢开工”，但实际并网有限。</div><div class="c-formula">看本地化产能</div><div class="c-mnemonic">抢开工不等于抢并网。</div></div>
     <div class="concept-card"><div class="c-name">欧洲</div><div class="c-en">补贴退坡 + CBAM</div><div class="c-def">补贴退坡、电网瓶颈、CBAM 碳关税，增长乏力；但绿电溢价仍在，是高端分布式的主要市场。</div><div class="c-formula">看碳足迹认证</div><div class="c-mnemonic">量不大，价还行。</div></div>
@@ -275,7 +314,10 @@
   <span>光伏产业链与电站资产证券化 · 模块 2</span>
   <span>政策文本以发改委、能源局原文为准；价格与企业数据截至 2026 年 10 月</span>
 </div>
-
+    </div>
+  </main>
 </div>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

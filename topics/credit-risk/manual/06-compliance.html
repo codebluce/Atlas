@@ -5,39 +5,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块六 · 数据与合规边界（数据源/穿越变量/个保法/利率红线）| 信贷风控学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <!-- Chart.js：本地优先，CDN 兜底（离线也能出图） -->
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 06 · 数据与合规边界</li></ol></nav>
+<div class="mobile-bar">
+  <span class="mobile-title">模块 06 · 数据与合规边界</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 06 / 07</span>
+      <div class="brand-name">信贷风控学习手册</div>
+      <div class="brand-meta">数据与合规边界 · 边界</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 痛点：高 KS 不代表可上线</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 数据源与三条授权链条</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 穿越变量与目标泄露</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 时点体检：T0 可得性核查</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 同窗验证排查指标落差</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p6">06 两条必须背下来的红线</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p6b">红线二：利率上限与主体区分</a></li>
+          <li><a class="toc-link" href="#p6c">手算：名义 18% vs IRR 31.7%</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 变量上线前留痕顺序</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 自测五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-scorecard.html">01 · 评分卡体系</a></li>
+        <li><a class="toc-vol-link" href="02-woe.html">02 · 特征工程四件套</a></li>
+        <li><a class="toc-vol-link" href="03-metrics.html">03 · 模型评估指标</a></li>
+        <li><a class="toc-vol-link" href="04-vintage.html">04 · 资产质量分析</a></li>
+        <li><a class="toc-vol-link" href="05-strategy.html">05 · 决策与策略</a></li>
+        <li><a class="toc-vol-link current" href="06-compliance.html">06 · 数据与合规边界</a></li>
+        <li><a class="toc-vol-link" href="07-frontier.html">07 · 进阶与外延</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 06 · 数据与合规边界</li></ol></nav>
     <span class="eyebrow">⚖️ 模块六 · 数据与合规边界</span>
     <h1>"这个变量能用吗？"——风控里最贵的一个问题</h1>
     <p class="sub">模块②教你把变量做成 WOE、算出 IV；模块⑤教你把分数变成额度和利率。但在这两件事中间，横着一道没人写进教科书、却能让整个模型报废的关卡：<strong>这份数据，你有没有资格用；这个变量，在决策那一刻到底存不存在；这个利率，法律认不认</strong>。这一模块专门讲这道关卡。</p>
-  </div>
-</header>
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② 数据源</a>
-    <a href="#p3">③ 穿越变量</a>
-    <a href="#p4">④ 时点体检</a>
-    <a href="#p5">⑤ 同窗验证</a>
-    <a href="#p6">⑥ 法规红线</a>
-    <a href="#p7">⑦ 审核顺序</a>
-    <a href="#p8">⑧ 速查表</a>
-    <a href="#p9">⑨ 自测</a>
-  </div>
-</nav>
+      <div class="lead-q">
+        <div class="lead-q-ask">一个离线高 KS、高 IV 的特征，为什么可能让整套模型根本无法上线甚至触及合规红线？</div>
+        <div class="lead-q-ans">离线高区分度常源于授信后才产生的穿越变量；上线前必须依次过时点可得性、授权链条、自动化决策告知与综合年化成本关。</div>
+      </div>
 
-<div class="wrap">
-
-  <div class="checklist" style="margin-top:32px;">
+<div class="checklist" style="margin-top:32px;">
     <h4>本节读完，你能做到</h4>
     <ul>
       <li>说清风控数据的三类来源（自有 / 持牌征信 / 第三方），以及每一类各自的"授权链条"要走到哪一步才算合规</li>
@@ -54,10 +89,10 @@
   <!-- ============ PART 1 痛点 ============ -->
 
     <div class="part" id="p1"><div class="part-head"><span class="part-num">01</span><h2>先说痛点：高 KS 为什么不能证明变量可上线</h2></div>
-    <p class="part-lede"><strong class="para-lead">模型指标高，不代表变量在决策时可获得。</strong>即使一个字段能大幅提高离线 KS，只要它来自放款以后，就不能进入授信审批；还要分别检查数据授权链和对客定价口径。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">模型指标高，不代表变量在决策时可获得。</strong>即使一个字段能大幅提高离线 KS，只要它来自放款以后，就不能进入授信审批；还要分别检查数据授权链和对客定价口径。</p>
 
     <h3>痛点一：指标好得不像话，往往是数据在作弊</h3>
-    <p><strong class="para-lead">KS 和 IV 再高，也要先查字段的时点。</strong>没有跨产品通用的“优秀 KS”刻度：标签窗口、客群、样本和评估方式都会影响数值。贷后字段进入贷前训练集，会让离线结果虚高；是否影响上线表现，还要用同窗时点回放检验。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">KS 和 IV 再高，也要先查字段的时点。</strong>没有跨产品通用的“优秀 KS”刻度：标签窗口、客群、样本和评估方式都会影响数值。贷后字段进入贷前训练集，会让离线结果虚高；是否影响上线表现，还要用同窗时点回放检验。</p>
     <div class="callout bad">
       <span class="label">三个必须查时点的字段</span>
       <strong>首期账单还款状态、授信后额度使用率、放款后取现标记</strong>，都依赖先发生授信或放款。若目标是作出第一次授信决定，这些字段在决策时点尚未产生；不能因为历史数据库能关联到它们，就写进贷前模型。
@@ -67,7 +102,7 @@
     <p>技术上，数据仓库里躺着一张宽表，你 SELECT 出来就能用；合规上，每一列都要回答三个问题：<strong>这列数据是谁采集的？用户授权的范围包不包括"用于信贷风险评估"？我们是直接拿的原始数据，还是经过持牌征信机构？</strong> 这三问中任何一问答不上来，这一列就不能进模型——哪怕它的 IV 再漂亮。</p>
 
     <h3>痛点三：把"宣传利率"当成"合规利率"</h3>
-    <p><strong class="para-lead">合同展示的名义利率，未必等于资金实际成本。</strong>以 12 期等本等息、无其他费用的教学计算为例，名义年利率 18% 对应月 IRR 约 2.64%，按月利率乘 12 得到约 31.7%；Part 6 将展开现金流和年化口径。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">合同展示的名义利率，未必等于资金实际成本。</strong>以 12 期等本等息、无其他费用的教学计算为例，名义年利率 18% 对应月 IRR 约 2.64%，按月利率乘 12 得到约 31.7%；Part 6 将展开现金流和年化口径。</p>
 
     <div class="analogy">
       <span class="label">打个比方：考试前一天捡到了答案</span>
@@ -140,7 +175,7 @@
     <div class="callout info">
       <span class="label">"断直连"是什么意思</span>
       《征信业务管理办法》（2022 年 1 月 1 日施行）将用于识别、判断信用状况的信息及其评价纳入征信业务范围；第 4、5 条要求个人征信业务依法取得许可，金融机构不得与无合法征信资质的市场机构合作获取征信服务。行业所说的“断直连”，主要针对<strong>无资质市场机构直供征信服务</strong>；不能据此推断<strong>所有第三方数据</strong>都必须经征信机构中转。逐一核查数据是否构成信用信息、供方资质及具体合作模式。<br>
-      <span style="color:var(--ink-faint);font-size:13px;">具体适用口径请以最新监管文件与本机构法务意见为准，本手册为学习笔记。</span>
+      <span style="color:var(--ink-muted);font-size:13px;">具体适用口径请以最新监管文件与本机构法务意见为准，本手册为学习笔记。</span>
     </div>
   </div>
 
@@ -197,15 +232,15 @@
     </div>
 
     <h3>三种最常见的穿越场景</h3>
-    <div class="pitfall" style="border-color:var(--line);background:var(--paper);">
+    <div class="pitfall" style="border-color:var(--border);background:var(--paper);">
       <div class="pit-title" style="color:var(--ink);">场景 A · 宽表 JOIN 时没加时间条件</div>
       <p style="margin:0;">用户维度宽表按 <code>user_id</code> 关联，取到的是"该用户<strong>最新</strong>的额度使用率"，而不是"申请那一刻的额度使用率"。这是穿越变量最主要的生产方式，且代码上完全看不出异常。正确写法必须带上 <code>snapshot_date &lt;= apply_time</code> 这类时点条件。</p>
     </div>
-    <div class="pitfall" style="border-color:var(--line);background:var(--paper);">
+    <div class="pitfall" style="border-color:var(--border);background:var(--paper);">
       <div class="pit-title" style="color:var(--ink);">场景 B · 标签口径和特征口径不同源</div>
       <p style="margin:0;">Y 标签取自贷后系统（放款后 MOB3 是否 30+），特征取自申请系统。两套系统对"同一笔业务"的时间定义不一致（申请时间 vs 放款时间，差 1~7 天），中间那几天产生的数据就悄悄漏进了特征。</p>
     </div>
-    <div class="pitfall" style="border-color:var(--line);background:var(--paper);">
+    <div class="pitfall" style="border-color:var(--border);background:var(--paper);">
       <div class="pit-title" style="color:var(--ink);">场景 C · 衍生变量继承了父变量的穿越</div>
       <p style="margin:0;">"近 6 个月最大逾期天数"本身没问题，但如果它的计算窗口是"截至数据跑批日"而不是"截至申请日"，那么对于 3 个月前的申请样本，这个变量包含了申请后 3 个月的表现——<strong>父变量合规，衍生口径不合规</strong>。</p>
     </div>
@@ -213,7 +248,7 @@
 
   <!-- ============ PART 4 时点体检 ============ -->
   <div class="part" id="p4"><div class="part-head"><span class="part-num">04</span><h2>时点体检：这些字段在授信时真的存在吗？</h2></div>
-    <p class="part-lede"><strong class="para-lead">先定决策时点 T0，再追每个字段的实际可得时点。</strong>看的是申请当时系统能取得什么，不是事后宽表里能关联到什么；高 IV 只能提示优先检查，不能替代时点证据。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">先定决策时点 T0，再追每个字段的实际可得时点。</strong>看的是申请当时系统能取得什么，不是事后宽表里能关联到什么；高 IV 只能提示优先检查，不能替代时点证据。</p>
     <div class="calc-box">
       <span class="calc-label">判据</span>
       <p class="eq">Δ = 字段在当次申请中可获得的时间 − 决策时点 T0；Δ &gt; 0 的信息不得用于这次决策。</p>
@@ -229,12 +264,12 @@
         <tr><td data-label="字段">申请表月收入</td><td data-label="最早可能可得的时点">用户提交申请表时</td><td data-label="贷前审核结论">还需核查提交/决策先后、真实性与用途</td></tr>
       </tbody>
     </table>
-    <p><strong class="para-lead">字段名本身不等于时间戳。</strong>“近三个月”是以申请日还是数据跑批日为终点？“过去的征信记录”是在审批前还是审批后返回？保留或剔除的结论必须能从日志、快照版本和特征代码回溯。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">字段名本身不等于时间戳。</strong>“近三个月”是以申请日还是数据跑批日为终点？“过去的征信记录”是在审批前还是审批后返回？保留或剔除的结论必须能从日志、快照版本和特征代码回溯。</p>
   </div>
 
   <!-- ============ PART 5 同窗验证 ============ -->
   <div class="part" id="p5"><div class="part-head"><span class="part-num">05</span><h2>怎样证明指标落差来自穿越变量？</h2></div>
-    <p class="part-lede"><strong class="para-lead">不能只凭离线 KS 高、线上 KS 低就断定穿越。</strong>客群变化、标签成熟度、缺失率、审批策略和评价样本不一致，也会制造落差；需要做同窗、同样本的时点回放。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">不能只凭离线 KS 高、线上 KS 低就断定穿越。</strong>客群变化、标签成熟度、缺失率、审批策略和评价样本不一致，也会制造落差；需要做同窗、同样本的时点回放。</p>
     <div class="method-step"><div class="m-num">1</div><div class="m-body"><h4>按 T0 重建入模快照</h4>对每笔历史申请只保留决策前实际可取得的字段与版本；核对字段生成、接口返回和 ETL JOIN 时间。不能把申请后才有的值简单填为“当时已知”。</div></div>
     <div class="method-step"><div class="m-num">2</div><div class="m-body"><h4>用相同验证窗比较</h4>固定样本、坏样本定义、标签观察期与渠道，比较含疑似字段的离线模型和剔除后重训模型；同时核查线上覆盖率和缺失模式。<strong>没有真实样本，不计算“剔除后 KS”或投产收益。</strong></div></div>
     <div class="method-step"><div class="m-num">3</div><div class="m-body"><h4>留可复核的判断</h4>记录每个字段的授权与时点、两次样本构造 SQL/代码版本、验证窗和误差来源。即使回放 KS 与线上接近，也只说明这套解释获得支持，不能单凭一个指标排除其他原因。</div></div>
@@ -252,7 +287,7 @@
       <div class="m-body">
         <h4>透明度与结果公平公正</h4>
         利用个人信息进行自动化决策，应当保证<strong>决策的透明度和结果公平、公正</strong>，不得对个人在交易价格等交易条件上实行<strong>不合理的差别待遇</strong>。<br>
-        <span style="color:var(--ink-faint);">→ 风控含义：<strong>风险定价是允许的</strong>（不同风险给不同价格本身合理），但差别待遇要建立在风险因素上，不能建立在与风险无关的身份因素上。这也是模型变量筛查要剔除敏感属性及其强代理变量的法律出处。</span>
+        <span style="color:var(--ink-muted);">→ 风控含义：<strong>风险定价是允许的</strong>（不同风险给不同价格本身合理），但差别待遇要建立在风险因素上，不能建立在与风险无关的身份因素上。这也是模型变量筛查要剔除敏感属性及其强代理变量的法律出处。</span>
       </div>
     </div>
     <div class="method-step">
@@ -260,7 +295,7 @@
       <div class="m-body">
         <h4>信息推送与商业营销：给非个性化选项或便捷拒绝方式</h4>
         通过自动化决策方式向个人进行信息推送、商业营销，应当<strong>同时提供不针对其个人特征的选项，或者向个人提供便捷的拒绝方式</strong>。<br>
-        <span style="color:var(--ink-faint);">→ 风控含义：模块⑤的<strong>增益模型</strong>（只对 Persuadables 投放营销）正好落在这一款的射程内——若以自动化决策做信息推送或商业营销，要提供不针对个人特征的选项，或者便捷的拒绝方式；“开关”只是可能的产品实现。</span>
+        <span style="color:var(--ink-muted);">→ 风控含义：模块⑤的<strong>增益模型</strong>（只对 Persuadables 投放营销）正好落在这一款的射程内——若以自动化决策做信息推送或商业营销，要提供不针对个人特征的选项，或者便捷的拒绝方式；“开关”只是可能的产品实现。</span>
       </div>
     </div>
     <div class="method-step">
@@ -268,7 +303,7 @@
       <div class="m-body">
         <h4>重大影响决策：有权要求说明，有权拒绝"仅由自动化决策"</h4>
         通过自动化决策方式作出对个人权益有<strong>重大影响</strong>的决定，个人有权要求处理者予以<strong>说明</strong>，并有权<strong>拒绝处理者仅通过自动化决策的方式作出决定</strong>。<br>
-        <span style="color:var(--ink-faint);">→ 风控含义：对个人权益有重大影响的信贷决定，应评估解释与仅自动化决策的拒绝权如何落地；<strong>说明机制与可处理申诉的复核路径</strong>是重要的系统设计措施，不能把任何一次拒贷都无条件写成已满足条文适用前提。</span>
+        <span style="color:var(--ink-muted);">→ 风控含义：对个人权益有重大影响的信贷决定，应评估解释与仅自动化决策的拒绝权如何落地；<strong>说明机制与可处理申诉的复核路径</strong>是重要的系统设计措施，不能把任何一次拒贷都无条件写成已满足条文适用前提。</span>
       </div>
     </div>
 
@@ -285,9 +320,9 @@
   </div>
 
   <!-- ============ PART 6B 利率红线 ============ -->
-  <div class="part">
+  <div class="part" id="p6b">
     <div class="part-head"><span class="part-num">06</span><h2>红线二：利率到底不能超过多少——一个被普遍讲错的问题</h2></div>
-    <p class="part-lede"><strong class="para-lead">“24% / 36%”是旧民间借贷规则的速记，不能当成今天所有放贷主体的上限。</strong>利率审查要先确认合同成立日期、放贷主体及费用构成；再分辨司法保护范围、监管要求和对客展示的年化口径。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">“24% / 36%”是旧民间借贷规则的速记，不能当成今天所有放贷主体的上限。</strong>利率审查要先确认合同成立日期、放贷主体及费用构成；再分辨司法保护范围、监管要求和对客展示的年化口径。</p>
 
     <h3>先分清两个完全不同的赛道</h3>
     <div class="concept-grid">
@@ -339,12 +374,12 @@
     <div class="callout info">
       <span class="label">给模块⑤速查卡打个补丁</span>
       遇到“24% / 36%”的旧速记，先查借贷主体与合同日期。<strong>现行民间借贷司法保护线一般按合同成立时一年期 LPR 四倍确定</strong>，旧规则还有司法解释的过渡适用问题；受监管金融机构的纠纷不能直接套民间借贷解释，也不能把 24% 写成普适法定上限。<br>
-      <span style="color:var(--ink-faint);font-size:13px;">LPR 逐月公布、监管口径持续演进，落地定价请以最新 LPR 报价、最新监管文件与本机构法务意见为准。</span>
+      <span style="color:var(--ink-muted);font-size:13px;">LPR 逐月公布、监管口径持续演进，落地定价请以最新 LPR 报价、最新监管文件与本机构法务意见为准。</span>
     </div>
   </div>
 
   <!-- ============ PART 6C 利率手算 ============ -->
-  <div class="part">
+  <div class="part" id="p6c">
     <div class="part-head"><span class="part-num">06</span><h2>手算：名义 18%，客户实际付的是 31.7%</h2></div>
     <p class="part-lede">这是本模块第二个必须动笔的地方。模块⑤把利率定在 18%，离 24% 还有 6 个点的余量——除非产品是"等本等息"。</p>
 
@@ -406,7 +441,7 @@
   <!-- ============ PART 7 审核顺序 ============ -->
 
     <div class="part" id="p7"><div class="part-head"><span class="part-num">07</span><h2>变量上线前，按什么顺序留痕？</h2></div>
-    <p class="part-lede"><strong class="para-lead">审核顺序是时点、来源、同窗验证、对客说明。</strong>把每个结论与证据放在一起，而不是只交一张看起来好看的模型得分表。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">审核顺序是时点、来源、同窗验证、对客说明。</strong>把每个结论与证据放在一起，而不是只交一张看起来好看的模型得分表。</p>
     <div class="method-step"><div class="m-num">1</div><div class="m-body"><h4>核采集与可用时点</h4>逐字段取得数据字典、ETL 跑批逻辑和申请时点快照；晚于 T0 的字段不用于当次审批，早于 T0 也须核查真实可得性和授权范围。</div></div>
     <div class="method-step"><div class="m-num">2</div><div class="m-body"><h4>核来源与授权链</h4>区分自有数据、持牌征信及第三方数据，逐项记录处理目的、授权依据、共享路径、留存期限与责任方。IV 高低不能代替这一审查。</div></div>
     <div class="method-step"><div class="m-num">3</div><div class="m-body"><h4>剔除泄露字段后重训</h4>不把穿越变量的系数简单置零；在同一验证窗比较重训模型和基线模型，并以真实可获得的申请时点字段回放。没有同窗验证数据就不填写剔除后的 KS 或线上表现。</div></div>
@@ -529,6 +564,9 @@
     <span>信贷风控学习手册 · 模块六</span>
     <span>非机构内部资料 · 独立学习笔记 · 示例数据均为教学构造</span>
   </div>
+
+    </div>
+  </main>
 </div>
 
 <script>
@@ -581,5 +619,7 @@ new Chart(document.getElementById('chartL3'), {
 
 }
 </script>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

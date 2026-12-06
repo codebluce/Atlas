@@ -1,6 +1,600 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>K型分化、社会保障与居民消费学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
 
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>K型分化、社会保障与居民消费学习手册 · 学习路线</title><link href="../../design-system/style.css" rel="stylesheet"/></head><body><header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">K型分化、社会保障与居民消费学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>K型分化、社会保障与居民消费学习手册</h1><p class="sub">从增长与就业脱钩讲到社保、家庭储蓄、房地产与 AI 用电：为什么扩大产出仍不等于居民敢消费。</p></div></header><main class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">按下面四章依次阅读；每章先讲事件与转折，再用事实卡、判断边界和自测巩固。</p></div><div class="roadmap-grid"><a class="module-card linked" href="manual/01-k-shape.html"><div class="card-top"><span class="kicker">模块 01 · 结构</span><span class="tag tag-good">推荐第1步 · 已完成</span></div><h3>产业向上、就业向下 →</h3><ul class="card-points"><li>GDP 韧性与出口/先进制造景气 vs 居民收入体感分化</li><li>K 形两撇背后的产业吸纳就业能力减弱与结构分析</li><li>楼市调整、低物价与供给侧政策惯性对内需的压力</li></ul></a>
-<a class="module-card linked" href="manual/02-household-budget.html"><div class="card-top"><span class="kicker">模块 02 · 消费</span><span class="tag tag-good">推荐第2步 · 已完成</span></div><h3>十五五与保障转向 →</h3><ul class="card-points"><li>“十五五”方向：公共财力从建设投入转向公共服务与社保</li><li>流动人口、农民工与灵活就业人员的保障触达与跨城使用</li><li>参照海外楼市调整周期辨析“渐近底部”的核验指标</li></ul></a>
-<a class="module-card linked" href="manual/03-causal-test.html"><div class="card-top"><span class="kicker">模块 03 · 识别</span><span class="tag tag-good">推荐第3步 · 已完成</span></div><h3>社保消费的地区线索 →</h3><ul class="card-points"><li>跨省相关线索：“社保较强的省份消费率较高”</li><li>控制收入、年龄、住房与人口流动：相关性 ≠ 因果证明</li><li>政策落地检验四要素：扩面资格、跨城、拨付持续与储蓄变化</li></ul></a>
-<a class="module-card linked" href="manual/04-ai-policy.html"><div class="card-top"><span class="kicker">模块 04 · 落地</span><span class="tag tag-good">推荐第4步 · 已完成</span></div><h3>AI、电力与能源冲击 →</h3><ul class="card-points"><li>AI 岗位替代与能源转型对就业及财富分化的双向放大</li><li>美国数据中心扩张面临的电力瓶颈与能源冲击三国比较</li><li>补齐保障短板、激活内需与人民币资产对冲工具配套</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-k-shape.html">✓ 1 K型分化</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-household-budget.html">✓ 2 家庭预算</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-causal-test.html">✓ 3 保障与地区比较</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-ai-policy.html">✓ 4 AI冲击与政策表</a></div><div class="callout warn"><span class="label">核验边界</span>GDP、政策文本、跨省消费相关性和海外机房项目金额要分开核；方向性政策不等于已拨付预算或已实现效果。 <a href="data/SOURCES.md">资料与核验清单</a> · <a href="TOPIC.md">课题规格</a>。</div><section class="part"><div class="part-head"><span class="part-num">STORY</span><h2>四章怎样衔接</h2></div><p class="part-lede">先看先进制造与传统内需的两支走势；再看公共服务、社保和地产如何改变家庭预期；最后检验相关性与 AI、能源冲击。</p></section><div class="page-footer"><span>K型分化、社会保障与居民消费学习手册 · 教学手册，不构成投资或法律建议</span><span>已完成 → <a href="manual/01-k-shape.html">01 结构</a> · <a href="manual/02-household-budget.html">02 消费</a> · <a href="manual/03-causal-test.html">03 识别</a> · <a href="manual/04-ai-policy.html">04 落地</a> · <a href="../../index.html">返回 Atlas</a></span></div></main></body></html>
+<div class="mobile-bar">
+  <span class="mobile-title">K型分化、社会保障与居民消费学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">宏观结构与消费传导</span>
+      <div class="brand-name">K型分化、社会保障与居民消费学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：K型分化与保障传导</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜产业向上、就业向下</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 增长韧性与收入体感</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 K形两撇与就业吸纳</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 需求压力与弹性边界</a></li>
+          <li><a class="toc-link" href="#ch1-4">1.4 概念速查与自测辨析</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜十五五与保障转向</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 从建设投入到公共保障</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 流动人口与四项保障</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 出口外需与楼市周期</a></li>
+          <li><a class="toc-link" href="#ch2-4">2.4 概念速查与自测辨析</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜社保消费的地区线索</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 初次分配与再分配预期</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 跨省相关与干扰因素</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 反事实比较与四项检验</a></li>
+          <li><a class="toc-link" href="#ch3-4">3.4 概念速查与自测辨析</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜AI、电力与能源冲击</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 AI替代与机房瓶颈</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 美欧中能源冲击答卷</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 资金配置与香港债市通</a></li>
+          <li><a class="toc-link" href="#ch4-4">4.4 速查自测与一页纸速查</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 首屏 Hero 区 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">K型分化、社会保障与居民消费学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">宏观结构与居民消费｜K型分化 × 社会保障 × 能源与AI冲击</div>
+        <h1>K型分化、社会保障与居民消费学习手册</h1>
+        <p class="hero-sub">从增长与就业脱钩讲到社会保障、家庭预算、房地产周期与 AI 用电约束：系统拆解为什么扩大产出仍不等于居民敢消费，以及判断消费政策真正生效所需的经验核验标准。</p>
+        <div class="hero-note">
+          <strong>口径与核验边界：</strong>本手册整理自宏观专题演讲与研究梳理（整理日期 2026-08-07），保留全部核心数字、政策解读与待核线索。GDP、正式政策文本、跨省消费相关性和海外机房项目金额须分开核验；方向性政策解读不等于已公布且全额拨付的预算安排，跨省相关性也不自动证明因果。核验路径与公开来源见 <a href="data/SOURCES.md">资料与核验清单</a> 及 <a href="TOPIC.md">课题规格</a>。仅作研究学习参考，不构成投资或法律建议。
+        </div>
+
+        <!-- 内联 SVG 传导图：严格采用 Atlas 暖色系 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜K 型分化结构、社会保障传导与消费释放机制全景图</div>
+          <div class="diagram-sub">展示「产业向上 vs 内需承压」K 形两撇如何拉大收入体感差距，以及公共服务与社保如何经由风险预期影响预防性储蓄与消费</div>
+          <svg viewBox="0 0 860 410" role="img" aria-label="K 型分化结构、社会保障传导与消费释放机制全景图">
+            <defs>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrowBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#766B61" />
+              </marker>
+            </defs>
+
+            <!-- 左侧：宏观总量与 K 形分叉 -->
+            <rect x="12" y="16" width="248" height="378" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="26" y="38" font-size="11.5" font-weight="700" fill="#766B61">一、宏观总量与 K 形两撇</text>
+
+            <rect x="26" y="54" width="220" height="58" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="136" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">总量 GDP 韧性（加总口径）</text>
+            <text x="136" y="94" text-anchor="middle" font-size="10" fill="#5B5147">据估 2026Q2 同比 4.3% · 不映组间差异</text>
+
+            <!-- 向上一撇 -->
+            <rect x="26" y="142" width="220" height="96" rx="8" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.5" />
+            <text x="136" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">K 形向上一撇：先进制造与出口</text>
+            <text x="136" y="183" text-anchor="middle" font-size="10" fill="#5B5147">全球 AI 投资与能源转型带动</text>
+            <text x="136" y="199" text-anchor="middle" font-size="10" fill="#5B5147">技术与资本密集 · 产出增长快</text>
+            <text x="136" y="216" text-anchor="middle" font-size="9.8" fill="#B85A34">普通岗位就业弹性可能偏弱（待核计量）</text>
+
+            <!-- 向下一撇 -->
+            <rect x="26" y="264" width="220" height="110" rx="8" fill="#FFFFFF" stroke="#766B61" stroke-width="1.2" />
+            <text x="136" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">K 形向下一撇：内需与传统服务</text>
+            <text x="136" y="305" text-anchor="middle" font-size="10" fill="#5B5147">地产、传统服务与居民消费</text>
+            <text x="136" y="321" text-anchor="middle" font-size="10" fill="#5B5147">吸纳大量劳动者 · 承受调整压力</text>
+            <text x="136" y="338" text-anchor="middle" font-size="9.8" fill="#766B61">低物价风险 + 供给侧惯性 + 房贷挤压</text>
+            <text x="136" y="355" text-anchor="middle" font-size="9.8" fill="#766B61">楼市 2027 企稳属附条件预测</text>
+
+            <!-- 分叉箭头 -->
+            <path d="M 136 112 L 136 136" fill="none" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBrand)" />
+            <path d="M 246 83 L 254 83 L 254 318 L 248 318" fill="none" stroke="#766B61" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowSoft)" />
+
+            <!-- 中栏：十五五政策转向与家庭预算传导 -->
+            <rect x="280" y="16" width="292" height="378" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="294" y="38" font-size="11.5" font-weight="700" fill="#B85A34">二、公共保障转向与家庭预算传导</text>
+
+            <rect x="296" y="54" width="260" height="68" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="426" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">“十五五”方向：抓生产 → 公共保障</text>
+            <text x="426" y="93" text-anchor="middle" font-size="10" fill="#5B5147">增加公共财力对公共服务与社保支出</text>
+            <text x="426" y="109" text-anchor="middle" font-size="9.8" fill="#766B61">注：属方向性解读，需核正式文件与拨付</text>
+
+            <rect x="296" y="142" width="260" height="92" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="426" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">重点触达人群与四项支出风险</text>
+            <text x="426" y="182" text-anchor="middle" font-size="10" fill="#5B5147">农民 · 农民工 · 灵活就业（粗估三点几亿/有重叠）</text>
+            <text x="426" y="199" text-anchor="middle" font-size="10" fill="#5B5147">① 养老保障  ② 异地医保  ③ 就近入园  ④ 保障住房</text>
+            <text x="426" y="217" text-anchor="middle" font-size="9.8" fill="#B85A34">决定要素：参保资格、跨城使用与待遇到账</text>
+
+            <rect x="296" y="254" width="260" height="120" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="426" y="276" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">家庭决策：降低预防性储蓄</text>
+            <text x="426" y="295" text-anchor="middle" font-size="10" fill="#5B5147">总消费影响 = 初次分配工资 + 再分配保障预期</text>
+            <text x="426" y="313" text-anchor="middle" font-size="10" fill="#5B5147">未来医疗、养老更可预期 → 少留风险备用金</text>
+            <text x="426" y="331" text-anchor="middle" font-size="9.8" fill="#766B61">边界：若房贷挤压现金流，保障加强也难</text>
+            <text x="426" y="347" text-anchor="middle" font-size="9.8" fill="#766B61">保证消费必然逆转（需对照缴费与净口径）</text>
+
+            <path d="M 426 122 L 426 136" fill="none" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowBrand)" />
+            <path d="M 426 234 L 426 248" fill="none" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
+
+            <!-- 右栏：因果检验与外部冲击 -->
+            <rect x="592" y="16" width="256" height="378" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="606" y="38" font-size="11.5" font-weight="700" fill="#766B61">三、经验核验与外部结构冲击</text>
+
+            <rect x="606" y="54" width="228" height="96" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="720" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">跨省相关性 ≠ 因果证明</text>
+            <text x="720" y="94" text-anchor="middle" font-size="10" fill="#5B5147">现象：社保较强省份储蓄较低、消费较高</text>
+            <text x="720" y="111" text-anchor="middle" font-size="10" fill="#5B5147">需控制：收入、年龄、房价与人口流动</text>
+            <text x="720" y="128" text-anchor="middle" font-size="9.8" fill="#B85A34">用处理组/对照组 + 改革前平行趋势检验</text>
+
+            <rect x="606" y="168" width="228" height="104" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.3" />
+            <text x="720" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">AI 岗位与能源冲击放大分化</text>
+            <text x="720" y="208" text-anchor="middle" font-size="10" fill="#5B5147">中美暴露结构不同（40% 等比例待统一口径）</text>
+            <text x="720" y="225" text-anchor="middle" font-size="10" fill="#5B5147">美 AI 机房约 1600 亿搁置及州限制待核</text>
+            <text x="720" y="242" text-anchor="middle" font-size="9.8" fill="#766B61">美储备 3.2 亿桶 / 欧热浪 / 中新能源缓冲</text>
+            <text x="720" y="258" text-anchor="middle" font-size="9.8" fill="#766B61">兜底保障 + 转岗支持决定技术进步可持续性</text>
+
+            <rect x="606" y="290" width="228" height="84" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.2" />
+            <text x="720" y="311" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">资金与配置落点</text>
+            <text x="720" y="330" text-anchor="middle" font-size="10" fill="#5B5147">欧机构看好“向上”资产但虑内需偏弱</text>
+            <text x="720" y="347" text-anchor="middle" font-size="10" fill="#5B5147">香港债市通增对冲/掉期助长期持有</text>
+            <text x="720" y="363" text-anchor="middle" font-size="9.8" fill="#B85A34">补齐保障与内需，方使两撇重聚</text>
+
+            <!-- 跨栏连线 -->
+            <path d="M 246 190 L 290 190" fill="none" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowBrand)" />
+            <path d="M 556 314 L 600 102" fill="none" stroke="#766B61" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowSoft)" />
+            <path d="M 556 314 L 600 332" fill="none" stroke="#D9764A" stroke-width="1.4" marker-end="url(#arrowBrand)" />
+          </svg>
+          <div class="diagram-cap">
+            注：图中标注的数字均出自本专题梳理所涉口径（如 2026Q2 GDP 估算 4.3%、流动及灵活就业群体“三点几亿”粗估、美 AI 机房约 1600 亿美元等），各指标统计机构、时间点与待核条件存在差异，不可混同加总。
+          </div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>产业向上、就业向下：中国的 K 形增长</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：AI 与先进制造景气度高、GDP 仍有韧性，为什么普通家庭的就业和收入感受却偏弱？</div>
+          <div class="lead-q-ans">一句定论：GDP 是全行业产出加总，而 K 形增长把增长集中在技术资本密集的先进制造与出口，劳动密集的地产、传统服务与消费承压，导致产出增长与普通岗位扩张不再同步。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 增长韧性与收入体感</h3>
+        <p><strong>GDP 韧性与普通家庭的收入感受并不相同。</strong>先看一个表面平稳的宏观数字：据估 <span class="num">2026</span> 年二季度 GDP 同比增长 <span class="num">4.3%</span> <span class="ev-tag ev-est">口径估算</span>，低于一季度；叠加同一时期的中东能源冲击，经济总量看起来仍有韧性。但 GDP 是所有部门加总，无法告诉你哪一类家庭拿到了增长。这里的“K”不只表示有人向上、有人向下，还表示向上与向下两端对就业的贡献不对称。</p>
+        <div class="boundary-note">口径提示：4.3% 为 2026 年二季度增长估算读数，分析时应对照国家统计局正式季度核算数据，并区分产出总量、行业增加值与家庭人均可支配收入。</div>
+
+        <h3 id="ch1-2">1.2 K形两撇与就业吸纳</h3>
+        <p><strong>K 的两撇分别代表不同的产业与就业吸纳能力。</strong>向上的一撇是受全球 AI 投资、能源转型带动的先进制造和出口，这类业务技术、资本密集，产出很强但不一定创造大量普通岗位；向下的一撇是地产、传统服务、消费等更依赖大量劳动者的内需部门。于是出口每增长一点，居民收入预期和就业的改善可能弱于过去。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">K 形向上一撇</span>
+            <h4 class="card-title">先进制造、AI 投资与出口</h4>
+            <p>受全球 AI 资本开支与能源转型拉动，产出与技术迭代较快；偏技术密集与资本密集，也会产生高质量岗位，但对大范围普通岗位的单位吸纳弹性有待行业数据检验。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">K 形向下一撇</span>
+            <h4 class="card-title">地产、传统服务与居民消费</h4>
+            <p>天然吸纳大量劳动者，直接决定多数家庭的工资预期与安全感；当前受楼市调整、低物价循环风险和偏重生产基建的政策惯性挤压，改善滞后于工业产出。</p>
+          </div>
+        </div>
+
+        <h3 id="ch1-3">1.3 需求压力与弹性边界</h3>
+        <p><strong>楼市调整、低物价风险和偏重供给侧投资的政策惯性，又使内需受到压力；这些是对经济结构的分析，不是 4.3% 一项指标就能证明的因果。</strong></p>
+        <p><strong>就业吸纳力变弱是一项待验证的结构判断。</strong>地产调整、低物价循环风险与长期偏重生产和基建的政策选择可能共同拖慢内需；“每增加一个百分点的增长，更难带来就业”只是就业弹性的推测，还<strong>没有本专题可核对的计量结果</strong> <span class="ev-tag ev-tbd">待核</span>。先进制造也会产生高质量岗位，不能用绝对句说它完全不创造就业。</p>
+        <p><strong>如果只把政策写成“继续扩设备、修厂房”，或许还能支持上半支，却不一定让下半支的家庭敢花钱。</strong>这便引出对“十五五”政策方向的追问：能否让公共资源进入居民生活保障？</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第一章小结与记忆锚点</span>
+          先进制造与出口贡献增长，却不一定同步带来广泛就业；地产和服务消费吸纳大量劳动者，却承受调整压力。只看 GDP 总量看不出两支走势。<strong>核心口诀：先看谁涨，再看谁拿到工资。</strong>
+        </div>
+
+        <h3 id="ch1-4">1.4 概念速查与自测辨析</h3>
+        <details class="faq-item">
+          <summary>第一章核心概念速查表（8 项指标与口径锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>产出：</strong>行业产生的增加值。</li>
+              <li><strong>就业：</strong>人头与工时分开统计，避免只看总人数掩盖工时波动。</li>
+              <li><strong>弹性：</strong>就业增速 ÷ 产出增速（衡量每单位增长带动多少岗位）。</li>
+              <li><strong>工资：</strong>家庭取得的劳动报酬。</li>
+              <li><strong>利润：</strong>企业剩余收益（不等同于家庭可直接支配消费的钱）。</li>
+              <li><strong>分组：</strong>先区分不同行业部门与不同收入家庭，再看变化方向。</li>
+              <li><strong>时间窗：</strong>须在同季度或同年度可比区间内对照。</li>
+              <li><strong>岗位弹性：</strong>比较产出增长与新增就业之间的对应幅度。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：为什么先进制造增长较快时，居民就业感受仍可能偏弱？</summary>
+          <div class="faq-body"><strong>结论：</strong>该结构判断认为先进制造、AI 与出口偏资本和技术密集，而传统内需服务与地产偏劳动力密集；关于岗位吸纳减弱仍属待检验的就业弹性判断，需用实际行业就业数据检验。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：K型分化为什么不能只报一条总GDP？</summary>
+          <div class="faq-body"><strong>结论：</strong>总量汇总会掩盖不同行业与家庭组别之间的方向差异与速度差异。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 数字与口径：2026 年二季度 GDP 增速据估 4.3%，这个总量数字为什么不能告诉你 K 形分化的两侧各吸纳多少就业？</summary>
+          <div class="faq-body"><strong>结论：</strong>GDP 合计了不同部门产出；先进制造资本密集，地产和服务业就业吸纳更强。还须分别看行业就业、工资、家庭收入和消费，不能用总量推断居民就业弹性。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：判断先进制造的增长是否带动家庭消费，分别要看哪些指标？</summary>
+          <div class="faq-body"><strong>结论：</strong>对照产出、就业、工资、可支配收入与实际消费，而不是只看 GDP 总量。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：有人说“先进制造不创造就业”，如何改写才严谨？</summary>
+          <div class="faq-body"><strong>结论：</strong>须限定衡量指标、时间窗口、对照行业和就业质量（先进制造也会创造高质量岗位），不能使用绝对句。</div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>十五五与保障转向：财政、流动人口与楼市</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：为什么“十五五”消费政策重视社会保障，而不是只发一次性消费券或继续加码基建？</div>
+          <div class="lead-q-ans">一句定论：从抓生产建设转向公共服务与社会保障，旨在直接降低流动人口和普通家庭在养老、就医、托幼和住房上的未来不确定性，从而压缩预防性储蓄；但政策方向不等于已全额拨付落地。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 从建设投入到公共保障</h3>
+        <p><strong>“十五五”消费政策方向里，关键问题是：增加公共财力对公共服务与社会保障的支出。</strong>相比过去十多年更侧重生产与基建的财政、信贷安排，政策若转向保障支出，财政支持便可能更直接地触达居民，而不只寄希望于先进制造的利润逐层传导至家庭。这只是对政策方向的理解 <span class="ev-tag ev-rule">政策方向解读</span>，并非已公布且全额拨付的资金分配表；应按正式文件核对表述、发布日期、主管部门与实施细则 <span class="ev-tag ev-tbd">待核</span>。</p>
+
+        <h3 id="ch2-2">2.2 流动人口与四项保障</h3>
+        <p><strong>保障能否触达流动人口，比政策标题更重要。</strong>农民、农民工与灵活就业者是重点人群，有“三点几亿”的粗估但<strong>群体可能重叠</strong> <span class="ev-tag ev-est">口径估算</span>；养老保障、异地医保、子女就近入园、保障性住房分别缓解不同支出风险。工资未涨时，未来医药和养老费用更可预期，家庭也可能减少预防性储蓄；参保缴费、报销与跨地区使用资格决定实际效果。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>保障维度</th>
+                <th>对应家庭风险痛点</th>
+                <th>落地核验核心条件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>养老保障</strong></td>
+                <td>年老收入中断与跨期养老负担</td>
+                <td>参保缴费基数、财政补贴持续性与未来待遇可预期程度</td>
+              </tr>
+              <tr>
+                <td><strong>异地医保</strong></td>
+                <td>外出务工跨省看病垫资与报销受限</td>
+                <td>参保资格、跨地区直接结算范围与实际报销比例</td>
+              </tr>
+              <tr>
+                <td><strong>子女就近入园</strong></td>
+                <td>随迁子女学前教育支出与托育压力</td>
+                <td>常住地公办或普惠学位供给与户籍门槛放宽情况</td>
+              </tr>
+              <tr>
+                <td><strong>保障性住房</strong></td>
+                <td>居住成本挤占日常现金流</td>
+                <td>面向新市民与灵活就业人群的配租配售资格与区位可达性</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-3">2.3 出口外需与楼市周期</h3>
+        <p><strong>为什么要盯“转向公共保障”这一句？</strong>缺内需时继续依赖出口，一方面难以帮助劳动密集部门，另一方面容易遇到海外贸易摩擦。楼市也是并行变量：楼市可能逐渐接近底部，但这不意味着当年就能止跌；收储存量、支持企业融资、降低居民按揭负担等政策，条件满足时才可能在 <span class="num">2027</span> 年逐步企稳 <span class="ev-tag ev-tbd">附条件预测</span>。</p>
+        <p><strong>其他国家的楼市调整也经历过从五六年到十余年的不同周期，提醒“渐近底部”是带条件的判断，不是预测保证。</strong></p>
+        <p><strong>楼市企稳要说清楚是哪一个指标见底。</strong><span class="num">2027</span> 年逐步企稳是<strong>政策及时到位时的预测</strong>，不是房价拐点已到；成交量、价格、库存与违约率可能各走各的。对照其他国家约五六年至十几年的调整历程，还须看开发商融资、家庭按揭成本和租金收益比。</p>
+        <p><strong>社保为何不等于一次性消费券？</strong>下一章从工资和公共保障两方面，看家庭的长期支出预期如何改变。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第二章小结与记忆锚点</span>
+          把公共财力更多投向公共服务与社会保障，是为了让居民消费不只依赖出口和产业投资的间接传导；楼市政策与实施节奏仍须分别观察。<strong>核心口诀：保障减的是担忧，不是凭空发工资。</strong>
+        </div>
+
+        <h3 id="ch2-4">2.4 概念速查与自测辨析</h3>
+        <details class="faq-item">
+          <summary>第二章核心概念速查表（8 项预算与保障锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>工资性收入：</strong>初次分配的一部分（劳动报酬所得）。</li>
+              <li><strong>转移净收入：</strong>家庭可支配收入来源之一（如养老金、补贴等再分配流入）。</li>
+              <li><strong>保费/缴费：</strong>计算净保障效应时须计入净口径，扣除家庭自缴支出。</li>
+              <li><strong>风险备用金：</strong>家庭为未来不确定支出预留的储蓄缓冲。</li>
+              <li><strong>实际消费：</strong>须看住户收支调查，不能用财政支出总额直接替代。</li>
+              <li><strong>预算空间：</strong>减负释放出的可支配余地，不等于家庭已经把钱花掉。</li>
+              <li><strong>保障可及：</strong>异地就医、参保资格及实际使用条件决定政策是否真生效。</li>
+              <li><strong>预防性储蓄：</strong>风险保障水平直接影响家庭留存备用金的比例。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：“增加公共财力对社会保障支出”，等于已公布全国落地时间表吗？</summary>
+          <div class="faq-body"><strong>结论：</strong>不等于。这是对“十五五”文件方向的演讲解读，且具体路线图待观察；养老、异地医保、就近入园、保障住房须分项核对正式政策文本。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：什么是预防性储蓄？</summary>
+          <div class="faq-body"><strong>结论：</strong>家庭为应对未来养老、疾病、失业等不确定支出而预留的缓冲资金。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 复盘：政策提出增加公共服务和社会保障支出，为什么不能直接写成消费已增加？</summary>
+          <div class="faq-body"><strong>结论：</strong>财政安排、覆盖范围、实际拨付、家庭预期转变和消费反应都需要时间及经验数据证据。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：社保覆盖提高，但消费未动，应当重点核查什么？</summary>
+          <div class="faq-body"><strong>结论：</strong>核查个人缴费净负担、待遇是否实际兑现，以及家庭的风险预期是否真正改善。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：同一政策对高储蓄家庭和流动就业家庭能否等效？</summary>
+          <div class="faq-body"><strong>结论：</strong>不一定等效，须核对两类家庭的收入水平、参保资格条件与边际消费倾向差异。</div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>社保消费的地区线索与因果辨析</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：“社保较强的省份消费率较高”能直接证明提高社保就必然拉动消费吗？</div>
+          <div class="lead-q-ans">一句定论：跨省对比只是有价值的经验线索，不能单独证明因果；不控制收入水平、年龄结构、房贷负担与人口流动，就会把富裕省份或结构差异误当成纯社保效应。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 初次分配与再分配预期</h3>
+        <p><strong>“消费是收入的函数”听起来像只需给职工涨工资。</strong>可以把影响消费的收入与保障拆成初次分配所得（工资、经营收入）与再分配之后的可支配资源：社保、医疗保障、公共服务会影响家庭未来要自掏多少钱。没有稳定保障时，今天即使赚到钱也可能为养老、疾病和孩子入学留一笔备用金；提高保障则可能通过降低未来风险，使家庭愿意减少预防性储蓄。</p>
+        <p><strong>机制说得通，不代表社保增加一个百分点就会机械带来相同幅度消费，必须区分政策覆盖、到账、预期与消费变化。</strong></p>
+
+        <h3 id="ch3-2">3.2 跨省相关与干扰因素</h3>
+        <p><strong>“社会保障强的省份储蓄率较低、消费率较高”值得继续研究；但若未控制收入、年龄、住房及人口流动，跨省相关性就不能单独证明因果。</strong>重点人群是农民、农民工及灵活就业者，据称合计“三点几亿” <span class="ev-tag ev-est">粗估有重叠</span>，但定义可能重叠，不应直接当互不重复的精确人口。养老、异地医保、孩子就近入园、保障性住房，所解决的是不同的未来支出不确定性。</p>
+        <div class="boundary-note">人口口径边界：农民工可能同时被计入农民与灵活就业者统计；评估受益规模前，需按同一时点、参保状态和人员唯一标识去重，再区分“新获资格”与“实际待遇到账”。</div>
+
+        <h3 id="ch3-3">3.3 反事实比较与四项检验</h3>
+        <p><strong>省际相关性不能替代同类家庭的反事实比较。</strong>比较不同省份前先统一收入、消费与住房成本口径，再处理人口流动、参保资格与家庭年龄结构。若房贷支出持续挤压现金流，即使保障加强，也<strong>不能假定消费必然逆转</strong>；<span class="num">2027</span> 年楼市企稳仍只是附条件预测 <span class="ev-tag ev-tbd">附条件预测</span>。</p>
+        <p><strong>观察十五五政策效果，不能只记“保障支出变大”，还要看四项落地指标：谁新获得资格、能否跨城使用、财政拨付是否持续，以及同类人群的储蓄和消费有无改变。</strong>否则只看到总量上涨，仍无法判定下半支 K 形是否真的抬起来了。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第三章小结与记忆锚点</span>
+          工资与再分配后的保障共同影响家庭支出选择；农民工和灵活就业者的养老、异地医保、入园与住房安排关系到预防性储蓄。跨省相关性不能单独证明因果。<strong>核心口诀：见相关先找共同原因。</strong>
+        </div>
+
+        <h3 id="ch3-4">3.4 概念速查与自测辨析</h3>
+        <details class="faq-item">
+          <summary>第三章核心概念速查表（8 项因果识别锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>处理组：</strong>先得到保障政策变化的人群或地区。</li>
+              <li><strong>对照组：</strong>基本条件相近但同期未发生该变化者。</li>
+              <li><strong>前后：</strong>在政策实施前后设立统一的观察时间窗口。</li>
+              <li><strong>平行趋势：</strong>改革实施前，处理组与对照组的变化趋势应近似。</li>
+              <li><strong>差分：</strong>用组间前后变化之差剔除宏观共同冲击。</li>
+              <li><strong>干扰项：</strong>工资水平、房价按揭与人口结构等混杂变量。</li>
+              <li><strong>稳健性：</strong>跨多期、多组别与多指标重复核验结果。</li>
+              <li><strong>家庭反事实：</strong>在控制收入、住房与迁徙差异后对比同类家庭。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：保障强的省消费率高，就已证明社保的因果效应吗？</summary>
+          <div class="faq-body"><strong>结论：</strong>不能。可能是更高的居民收入、更轻或不同的房贷压力和产业结构同时推高了消费与财政保障能力；需要政策前趋势与可比家庭反事实分析。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：为什么因果评估中必须要有对照组？</summary>
+          <div class="faq-body"><strong>结论：</strong>用于区分政策自身变化与同期发生的宏观经济共同冲击。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 数字与口径：“农民、农民工和灵活就业者合计三点几亿”为什么不能直接当作三类互不重复的政策受益人口？</summary>
+          <div class="faq-body"><strong>结论：</strong>农民工可能同时被列入农民或灵活就业者，统计口径存在重叠；须先按同一时间、参保状态和人员唯一标识去重，再区分新获资格与实际待遇到账。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：评价异地医保政策效果时，为什么要观察改革前的地区趋势？</summary>
+          <div class="faq-body"><strong>结论：</strong>如果改革前两地消费趋势本就不同，改革后的消费差异就不能简单归因于医保变化。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：评估外出务工者异地医保改革，应重点关注谁与哪些变量？</summary>
+          <div class="faq-body"><strong>结论：</strong>重点关注迁移人群的实际异地使用可及性、条件可比对照组以及不同地区物价水平差异。</div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>AI、电力与能源冲击：技术浪潮为何回到社保？</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：宏观消费专题为什么讲到一半要转去谈 AI 岗位替代、美国机房电力瓶颈、欧中能源和香港债市通？</div>
+          <div class="lead-q-ans">一句定论：AI 与能源转型是“向上一撇”的增长来源，却也可能放大岗位冲击与财富分化；只有当电力供应、社会安全网和金融对冲工具同步跟上，技术进步与资本配置才能持续。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 AI替代与机房瓶颈</h3>
+        <p><strong>AI 与能源并非离题：技术投资和能源转型是中国向上那一撇的机会，却也可能扩大就业与财富分化。</strong>AI 先影响部分专业服务岗位；据称美国专业服务从业者占比较高、中国蓝领与劳动密集服务暴露方式不同。这些 <span class="num">40%</span> 一类比例尚缺可对照的统计口径 <span class="ev-tag ev-tbd">待核口径</span>，不足以给未来失业率下定论。</p>
+        <p><strong>美国数据中心扩张还可能受电力与审批约束。</strong>据估美国约 <span class="num">1600</span> 亿美元 AI 机房项目可能因用电、环境、土地和当地审批被搁置 <span class="ev-tag ev-tbd">待核</span>，并提到纽约州限制建设；具体金额、州法范围和生效日期都要查原始文本。问题在于：除了模型和算力，谁能让电力供应与社会安全网适应技术冲击，谁才能让进步持续。</p>
+        <p><strong>美国算力扩张的具体金额与监管范围仍有争议。</strong>关于上一年约 <span class="num">1600</span> 亿美元项目、约四分之一 AI 投资搁置，以及“纽约州全州暂停一年”的说法，未核实项目定义、法案状态与适用地区，<strong>不能直接写成已经生效的全州禁令</strong>。电网、电价、土地与地方审批可能影响建站进度，但不能单靠这些口述比例判断失业规模。</p>
+
+        <h3 id="ch4-2">4.2 美欧中能源冲击答卷</h3>
+        <p><strong>能源冲击落在各地居民身上的方式并不相同。</strong>再看同一轮能源冲击下的不同地区：美国靠自产与战略储备（据称库存约 <span class="num">3.2</span> 亿桶 <span class="ev-tag ev-est">特定时点数值</span>），欧洲依赖进口并经历高温，中国靠新能源车、发电和储能降低部分外部冲击。所谓美国储备低点、欧洲热浪及空调普及率、中国未出现缺电，都是特定时点的描述；不同国家用能、气候和统计指标不能只靠这一轮对比断言制度优劣。</p>
+        <p><strong>欧洲能源比较中的气候数字只是待核线索。</strong>“一个夏季三次热浪、平均偏高约三度、家庭空调覆盖不足五分之一”<strong>缺明确地区和统计时间</strong> <span class="ev-tag ev-tbd">待核线索</span>，不能直接推广到全欧洲；美国战略储备约 <span class="num">3.2</span> 亿桶也是特定时点数值，不代表缓冲可以无限持续。比较各地韧性还须回到能源价格、用电稳定和居民支出。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>经济体</th>
+                <th>能源冲击承压点与应对</th>
+                <th>统计口径与核验边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>美国</strong></td>
+                <td>靠本土能源自产与战略石油储备缓冲（据称约 <span class="num">3.2</span> 亿桶）；同时 AI 机房受电网、环境与审批约束（据估约 <span class="num">1600</span> 亿美元 / 约四分之一项目搁置）</td>
+                <td>储备数属特定时点，不代表无限缓冲；机房金额与纽约州“暂停一年”说法需核原始项目定义与法案状态</td>
+              </tr>
+              <tr>
+                <td><strong>欧洲</strong></td>
+                <td>能源依赖进口，叠加夏季高温推高用电需求（提及三次热浪、偏高约三度、家庭空调覆盖不足五分之一）</td>
+                <td>气候与空调覆盖缺明确地区和统计时间窗口，不可直接外推至全欧洲</td>
+              </tr>
+              <tr>
+                <td><strong>中国</strong></td>
+                <td>依靠新能源车普及、发电结构与储能体系降低部分外部能源价格传导，期内未出现缺电</td>
+                <td>特定时点描述不能直接等同制度绝对优劣，仍须追踪电价、用能稳定与居民支出影响</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch4-3">4.3 资金配置与香港债市通</h3>
+        <p><strong>最后镜头回到资金。</strong>欧洲机构投资者被认为看好中国 AI、国产化和绿色制造等“向上”资产，但若地产和消费迟迟不能恢复，大盘投资仍难扩散；香港债市通如能增加对冲、掉期与风险管理，可让人民币债券更便于长期持有，而贸易顺差和企业出海又需要海外配置渠道。</p>
+        <p><strong>最后又回到开头：先进部门能吸引资金，不等于多数家庭敢消费；补上保障和内需，才可能让上下两撇重新靠近。</strong></p>
+        <p><strong>人民币资产可配置性还取决于对冲工具。</strong>欧洲养老金和主权基金即使看好中国先进制造，也可能担心地产与消费弱拖累整体配置；香港债市通如果从“能买债”走向方便对冲与掉期管理风险，才可能改善长期持有条件。这是投资渠道判断，<strong>不是已公布的社保支出条款</strong>。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">第四章小结与记忆锚点</span>
+          AI 对就业与机房用电提出新问题；各经济体对能源冲击的承受方式不同。更充足的电力与先进制造不能自动修复居民消费与社会保障缺口。<strong>核心口诀：兜住现在，另修工作。</strong>
+        </div>
+
+        <h3 id="ch4-4">4.4 速查自测与一页纸速查</h3>
+        <details class="faq-item">
+          <summary>第四章核心概念速查表（8 项冲击与兜底锚点）</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>失业暴露：</strong>识别谁真正面临工作消失与收入中断。</li>
+              <li><strong>参保资格：</strong>受冲击劳动者是否具备实际申领待遇的资格。</li>
+              <li><strong>待遇到账：</strong>把纸面政策规定与现金实际到账分开核验。</li>
+              <li><strong>医疗连续：</strong>关注换岗或失业期间社保断缴带来的保障缺口。</li>
+              <li><strong>转岗培训：</strong>培训资金与课程投入不自动等于成功再就业结果。</li>
+              <li><strong>持续就业：</strong>不仅看短期入职率，更看工作稳定性与收入质量。</li>
+              <li><strong>家庭预算：</strong>可用于弹性消费的余地 = 实际收入 − 必要刚性支出。</li>
+              <li><strong>能源约束：</strong>电网容量、审批与地缘价格冲击影响扩产兑现。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>自测 1 · 复盘事件：“美国 AI 项目约 1600 亿美元搁置”是不是本册已核实的官方数据？</summary>
+          <div class="faq-body"><strong>结论：</strong>不是。相关数字缺独立核验；电力、土地、审批是分析归因，具体金额规模和纽约州规则须核对原始项目数据与正式法规文本。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 2 · 复述：过渡保障和再就业支持有什么差别？</summary>
+          <div class="faq-body"><strong>结论：</strong>过渡保障兜住当下的基本生活与风险底线，再就业支持则负责改善劳动者未来的岗位适配与工作机会。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 3 · 复盘：为什么讨论 AI 机房的电力和审批之后，还要回到居民保障？</summary>
+          <div class="faq-body"><strong>结论：</strong>如果经济增长不能兼顾岗位转移与家庭风险缓释，向上的先进产业支与承压的就业消费支就会继续分离。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 4 · 判读：社保名义覆盖率提高但待遇申请失败多，应重点关注什么？</summary>
+          <div class="faq-body"><strong>结论：</strong>重点排查实际可用性、申领资格限制与异地办理门槛。</div>
+        </details>
+        <details class="faq-item">
+          <summary>自测 5 · 迁移：如何严谨评价“社保提高即可让消费回暖”？</summary>
+          <div class="faq-body"><strong>结论：</strong>须设定条件相近的对照组、实测家庭风险预期与实际消费变动，并同时计入缴费负担与财政可持续约束。</div>
+        </details>
+
+        <!-- 一页纸速查：变体 D 命题与核验型 -->
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：K型分化命题拆解与实证核验卡</h3>
+            <span class="op-badge">骨架 D · 命题与核验型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>判断宏观增长能否转化为居民消费，须依次核验三件事——增长落在哪一撇（资本密集 vs 劳动密集）、社保是否降低家庭风险预期（资格、异地与净口径）、楼市与能源冲击是否仍在挤压现金流。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · K型增长与总量盲区</div>
+              <div class="op-core">据估 <span class="num">2026Q2</span> GDP 同比 <strong>4.3%</strong>；先进制造/出口向上，地产与服务业承压</div>
+              <div class="op-bound">核验：拆行业增加值、人头与工时、劳动报酬，勿用 GDP 推就业弹性</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 就业弹性待核命题</div>
+              <div class="op-core">先进制造偏技术资本密集，<strong>并非不创岗</strong>，但普通岗位拉动弱待计量验证</div>
+              <div class="op-bound">核验：对比制造业与服务业新增岗位与工资增速，防止绝对化表述</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 十五五保障转向边界</div>
+              <div class="op-core">重点从生产基建转向<strong>公共服务与社保</strong>；面向农民工/灵活就业（粗估三点几亿）</div>
+              <div class="op-bound">核验：分清方向性解读与正式预算文件；统计受益人群须去重</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 四项保障与预防性储蓄</div>
+              <div class="op-core">养老、异地医保、就近入园、保障住房分别降低未来<strong>不确定支出</strong></div>
+              <div class="op-bound">核验：盯参保门槛、异地使用与个人净缴费，预算空间≠已花钱</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · 楼市企稳附条件预测</div>
+              <div class="op-core">收储、融资与减按揭到位时，楼市或于 <strong>2027 年逐步企稳</strong>（海外调 5–10+ 年）</div>
+              <div class="op-bound">核验：区分成交量、价格、库存与违约率；防房贷挤占现金流</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 跨省消费相关性陷阱</div>
+              <div class="op-core">“社保强省消费高”只是线索，<strong>相关性 ≠ 因果证明</strong></div>
+              <div class="op-bound">核验：用处理/对照组 + 平行趋势，控制收入、年龄、房价与人口流动</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · AI 与电力能源待核线</div>
+              <div class="op-core">美 AI 机房约 <strong>1600 亿美元</strong>搁置、<strong>40%</strong> 岗位比例、美储备 <strong>3.2 亿桶</strong></div>
+              <div class="op-bound">核验：均需核一手来源与统计时点；纽约州暂停与欧热浪缺适用范围</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 外资配置与债市通</div>
+              <div class="op-core">外资看好“向上”资产但虑内需偏弱；<strong>香港债市通</strong>增对冲/掉期助长期持债</div>
+              <div class="op-bound">核验：属金融渠道判断，非社保条款；两撇重聚仍取决于保障与内需落地</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>跟踪核验触发顺序：</strong>查国家统计局收支与季度就业数据 → 核“十五五”正式文件日期、主管部门与财政拨付 → 追踪异地医保与保障房实际兑现率 → 对照楼市量价与家庭预防性储蓄变化。
+          </div>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明与资料边界：本手册整理自宏观专题演讲与公开资料梳理，关键数字、政策文本与跨省线索须以国家统计局、中国政府网正式发布文件及同行评议实证研究为准，不构成任何投资或法律建议。详见 <a href="data/SOURCES.md">data/SOURCES.md</a>。</div>
+          <div class="doc-footer-links"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>

@@ -5,36 +5,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块七 · 进阶与外延（反欺诈/团伙识别/反洗钱/联合贷红线）| 信贷风控学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 07 · 进阶与外延</li></ol></nav>
+<div class="mobile-bar">
+  <span class="mobile-title">模块 07 · 进阶与外延</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 07 / 07</span>
+      <div class="brand-name">信贷风控学习手册</div>
+      <div class="brand-meta">进阶与外延 · 外延</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 痛点：模型稳却仍亏钱</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 风险地图：四类亏损来源</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 反欺诈武器库与拦截链</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 共用设备：线索 vs 定论</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 规则阈值算账与上线边界</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 反洗钱与联合贷红线</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 异常告警到复评的证据链</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 自测五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-scorecard.html">01 · 评分卡体系</a></li>
+        <li><a class="toc-vol-link" href="02-woe.html">02 · 特征工程四件套</a></li>
+        <li><a class="toc-vol-link" href="03-metrics.html">03 · 模型评估指标</a></li>
+        <li><a class="toc-vol-link" href="04-vintage.html">04 · 资产质量分析</a></li>
+        <li><a class="toc-vol-link" href="05-strategy.html">05 · 决策与策略</a></li>
+        <li><a class="toc-vol-link" href="06-compliance.html">06 · 数据与合规边界</a></li>
+        <li><a class="toc-vol-link current" href="07-frontier.html">07 · 进阶与外延</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 07 · 进阶与外延</li></ol></nav>
     <span class="eyebrow">🔭 模块七 · 进阶与外延</span>
     <h1>"模型没问题，为什么还是亏了？"——信用风险之外的那些风险</h1>
     <p class="sub">前六个模块解决的都是同一个问题：<strong>这个人还不还得上</strong>。但真实业务里亏钱的方式不止一种——有人根本不打算还，有人压根不是本人，有人借钱是为了洗钱，还有的时候业务被叫停不是因为坏账，而是因为资金方的一条比例红线。这一模块讲的是<strong>信用风险之外的那三类风险</strong>，以及它们各自需要完全不同的武器。</p>
-  </div>
-</header>
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② 风险地图</a>
-    <a href="#p3">③ 反欺诈武器库</a>
-    <a href="#p4">④ 设备线索</a>
-    <a href="#p5">⑤ 阈值取舍</a>
-    <a href="#p6">⑥ 反洗钱与资金侧</a>
-    <a href="#p7">⑦ 核验与处置</a>
-    <a href="#p8">⑧ 速查表</a>
-    <a href="#p9">⑨ 自测</a>
-  </div>
-</nav>
+      <div class="lead-q">
+        <div class="lead-q-ask">当信用评分卡的 KS 和 PSI 一切正常，为什么资产质量仍可能突然恶化或业务被迫缩量？</div>
+        <div class="lead-q-ans">信用模型只管“还不还得上”，管不了团伙欺诈、洗钱资金异常和资金方集中度/出资比例等外部硬约束。</div>
+      </div>
 
-<div class="wrap">
-
-  <div class="checklist" style="margin-top:32px;">
+<div class="checklist" style="margin-top:32px;">
     <h4>本节读完，你能做到</h4>
     <ul>
       <li>画出一张风险地图：信用风险 / 欺诈风险 / 操作风险 / 洗钱与合规风险各管什么，为什么不能混着治</li>
@@ -54,9 +83,9 @@
     <div class="part" id="p1"><div class="part-head"><span class="part-num">01</span><h2>先说痛点：模型指标平稳，资产变差还可能在哪里？</h2></div>
     <p class="part-lede">KS 和 PSI 只能回答“模型如何排序、输入分布是否变化”，无法直接证明申请人身份真实、设备未被批量使用，也无法替代资金合作与反洗钱审查。</p>
     <h3>先区分信用、身份与资金三类问题</h3>
-    <p><strong class="para-lead">首期逾期异常是排查入口，不是欺诈定论。</strong>先按渠道、放款日与客群切分 FPD1/FPD7/FPD30，再核对身份、设备、IP、进件路径和合同记录；部分人可能是信用能力恶化，也可能因扣款故障出现集中逾期。</p>
-    <p><strong class="para-lead">信用模型的标签覆盖不了全部风险。</strong>用“未来是否逾期”训练的 A 卡可能没有学到冒名申请、团伙共同设备、资金用途异常等机制；信用、反欺诈、反洗钱应由不同证据链判断。</p>
-    <p><strong class="para-lead">放款量还取决于资金方约束。</strong>合作方的监管指标水位、业务规模和集中度须按适用主体及现行规则逐项核查，不能把额度变化归咎于模型表现。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">首期逾期异常是排查入口，不是欺诈定论。</strong>先按渠道、放款日与客群切分 FPD1/FPD7/FPD30，再核对身份、设备、IP、进件路径和合同记录；部分人可能是信用能力恶化，也可能因扣款故障出现集中逾期。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">信用模型的标签覆盖不了全部风险。</strong>用“未来是否逾期”训练的 A 卡可能没有学到冒名申请、团伙共同设备、资金用途异常等机制；信用、反欺诈、反洗钱应由不同证据链判断。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">放款量还取决于资金方约束。</strong>合作方的监管指标水位、业务规模和集中度须按适用主体及现行规则逐项核查，不能把额度变化归咎于模型表现。</p>
 
     <div class="analogy">
       <span class="label">打个比方：体检指标全正常，但来体检的是替考的人</span>
@@ -303,7 +332,7 @@
 
     <div class="callout warn">
       <span class="label">"合规压降"不是风控做错了事</span>
-      <strong class="para-lead">业务量受资金方约束时，先核对适用范围和指标分母。</strong>不能凭一家假设银行的“47.5% 水位”推断实际合作方必须缩量。若真实项目触及有效规则，应由法务与资金合作团队确认分母、时间点和合同安排，再重算渠道、客群及额度的业务配置。
+      <strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">业务量受资金方约束时，先核对适用范围和指标分母。</strong>不能凭一家假设银行的“47.5% 水位”推断实际合作方必须缩量。若真实项目触及有效规则，应由法务与资金合作团队确认分母、时间点和合同安排，再重算渠道、客群及额度的业务配置。
     </div>
 
     <div class="callout good">
@@ -455,7 +484,10 @@
     <span>非机构内部资料 · 独立学习笔记 · 示例数据均为教学构造</span>
   </div>
 
+    </div>
+  </main>
 </div>
 
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

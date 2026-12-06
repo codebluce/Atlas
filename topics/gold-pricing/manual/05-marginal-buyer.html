@@ -2,24 +2,80 @@
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>黄金定价逻辑重估：从"去美元化"到双层框架 | 黄金定价与2026年阶段复盘学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <!-- Chart.js：本地优先，CDN 兜底（离线也能出图）。KEEP，不要删 -->
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head><body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead"><div class="container">
+<div class="mobile-bar">
+  <span class="mobile-title">模块 05 · 定价权迁移与双层框架</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 05 / 07</span>
+      <div class="brand-name">黄金定价与阶段复盘学习手册</div>
+      <div class="brand-meta">定价权迁移与双层框架</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">痛点：同批央行结论为何掉头</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">核心思想：一句话统摄全文</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p3">五维分论点拆解</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p3-1">1｜边际增量买盘定定价权</a></li>
+          <li><a class="toc-link" href="#p3-2">2｜2022–25 央行主导边际</a></li>
+          <li><a class="toc-link" href="#p3-3">3｜2026 交易资金接管边际</a></li>
+          <li><a class="toc-link" href="#p3-4">4｜短期与长期双层逻辑</a></li>
+          <li><a class="toc-link" href="#p3-5">5｜尾部风险：信用事件开关</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p4">逻辑链条串联与大论点</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p5">数据验证：央行购金 19 季度</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p5-1">5.1 最新季度快照（2026Q3）</a></li>
+          <li><a class="toc-link" href="#p5-2">5.2 19 季度完整数据与图G1</a></li>
+          <li><a class="toc-link" href="#p5-3">5.3 吨数降、金额升剪刀差</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p6">数据来源与口径说明</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p7">本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">自测：检验掌握程度</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-price-path.html">01 · 价格路径与时间窗</a></li>
+        <li><a class="toc-vol-link" href="02-rates-and-dollar.html">02 · 实际利率与美元</a></li>
+        <li><a class="toc-vol-link" href="03-oil-geopolitics.html">03 · 地缘、原油与避险</a></li>
+        <li><a class="toc-vol-link" href="04-regime-check.html">04 · 阶段归因与复盘</a></li>
+        <li><a class="toc-vol-link current" href="05-marginal-buyer.html" aria-current="page">05 · 定价权迁移与双层框架</a></li>
+        <li><a class="toc-vol-link" href="06-investment-guide.html">06 · 投资实操指引</a></li>
+        <li><a class="toc-vol-link" href="07-investment-banks.html">07 · 投行框架深度拆解</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+<header class="hero" id="overview">
 <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">黄金定价与2026年阶段复盘学习手册</a></li><li aria-current="page">模块 05 · 定价权迁移</li></ol></nav>
 <span class="eyebrow">🧭 模块 05 · 定价权迁移与双层框架</span>
 <h1>黄金定价逻辑重估：从"去美元化"到双层框架</h1>
 <p class="sub">对浙商银行FICC《黄金定价悄悄重回美元逻辑？》的结构化拆解，并用世界黄金协会 19 季度真实数据做验证。核心思想：金价 = 短期由"谁在边际上交易"决定波动方向，长期由"央行是否还在扫货"决定价格中枢。</p>
-</div></header>
+</header>
 
-<nav class="local-nav"><div class="container">
-<a href="#p1">① 问题</a><a href="#p2">② 核心思想</a><a href="#p3">③ 五维拆解</a><a href="#p4">④ 逻辑链条</a><a href="#p5">⑤ 数据验证</a><a href="#p6">⑥ 来源口径</a><a href="#p7">⑦ 速查</a><a href="#p8">⑧ 自测</a>
-</div></nav>
-
-<div class="wrap">
+<div class="lead-q">
+  <div class="lead-q-ask">问：同一批央行仍在买金，为何黄金的短期定价逻辑却从“脱离美元”重回“跟随美元”？</div>
+  <div class="lead-q-ans">定论：因为定价权由“边际增量买盘”而非存量决定。2022–2025 央行千吨级购金主导边际使负相关趋近 0；2025 年购金降至 864 吨后，ETF 与期货等交易资金接管边际，负相关修复至约 −0.6，而央行存量继续托高长期底部。</div>
+</div>
 
 <div class="checklist" style="margin-top:32px;">
 <h4>本节读完，你能做到</h4>
@@ -37,7 +93,7 @@
 <div class="part" id="p1">
 <div class="part-head"><span class="part-num">01</span><h2>先说痛点：同一批央行在买，结论为何掉头</h2></div>
 <p class="part-lede">布雷顿森林体系解体后，黄金长期建立在美元机会成本框架内，金价与美元指数保持稳定显著负相关。但 2022–2025 出现反常：美元走强，黄金照样一路上涨——市场当时普遍说"黄金已脱离美元体系，去美元化才是主导逻辑"。可最近做黄金投资的人又能感受到：金价好像又开始跟着美国数据走了。</p>
-<p>本模块底本是浙商银行 FICC《黄金定价悄悄重回美元逻辑？》（李能、吕宸昊，2026-11-10）。below 先按原文拆出五个分论点，再用外部权威数据逐条验证。<strong class="para-lead">真正要回答的问题不是"央行买不买"，而是"谁掌握边际增量"。</strong></p>
+<p>本模块底本是浙商银行 FICC《黄金定价悄悄重回美元逻辑？》（李能、吕宸昊，2026-11-10）。below 先按原文拆出五个分论点，再用外部权威数据逐条验证。<strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">真正要回答的问题不是"央行买不买"，而是"谁掌握边际增量"。</strong></p>
 <div class="callout warn"><span class="label">边界声明</span>"边际买盘决定定价权""双层逻辑"是原文的定性分析框架，非行业标准化指标或经回归验证的模型；文中相关性数值为滚动统计描述，非因果检验结论。本模块只做结构化拆解与数据验证，不构成投资建议。</div>
 </div>
 
@@ -59,7 +115,7 @@
 <p class="part-lede">五个分论点并非并列，而是层层递进。每个都按原文的"核心小观点 → 逻辑链条 → 论据与数据"三段展开，价格与数字已用外部权威信源补全。</p>
 
 <!-- 分论点1 -->
-<h3>分论点 1｜定价权由"边际增量买盘"决定（全文总纲）</h3>
+<h3 id="p3-1">分论点 1｜定价权由"边际增量买盘"决定（全文总纲）</h3>
 <div style="border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:14px 0;background:var(--paper);">
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;">核心论点</span>资产价格的短期定价权归属，取决于<strong>谁是新增边际买盘</strong>，而非存量持仓规模。</div>
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;vertical-align:top;">逻辑链条</span><span style="display:inline-block;">
@@ -74,7 +130,7 @@
 </div>
 
 <!-- 分论点2 -->
-<h3>分论点 2｜2022–2025：央行主导边际 → 美元定价框架失效（反常时代）</h3>
+<h3 id="p3-2">分论点 2｜2022–2025：央行主导边际 → 美元定价框架失效（反常时代）</h3>
 <div style="border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:14px 0;background:var(--paper);">
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;">核心论点</span>央行战略购金成为最大边际新增需求，因对实际利率、美元指数缺乏弹性，对冲了利率利空，使传统美元定价模型解释力下降。</div>
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;vertical-align:top;">逻辑链条</span><span style="display:inline-block;line-height:2.1;">
@@ -93,7 +149,7 @@ ECB 数据：黄金占全球官方储备比重从 2023 年底 <strong>16%</stron
 </div>
 
 <!-- 分论点3 -->
-<h3>分论点 3｜2026：交易资金接管边际 → 美元逻辑回归（当下阶段）</h3>
+<h3 id="p3-3">分论点 3｜2026：交易资金接管边际 → 美元逻辑回归（当下阶段）</h3>
 <div style="border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:14px 0;background:var(--paper);">
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;">核心论点</span>边际买盘从央行切换为 ETF、期货、宏观对冲等交易资金，这类资金以美债实际利率和美元指数为估值标尺，使金价重回美元定价框架。</div>
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;vertical-align:top;">逻辑链条</span><span style="display:inline-block;line-height:2.1;">
@@ -111,7 +167,7 @@ ECB 数据：黄金占全球官方储备比重从 2023 年底 <strong>16%</stron
 </div>
 
 <!-- 分论点4 -->
-<h3>分论点 4｜短期与长期是"双层逻辑"并存，非二元对立（方法论）</h3>
+<h3 id="p3-4">分论点 4｜短期与长期是"双层逻辑"并存，非二元对立（方法论）</h3>
 <div style="border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:14px 0;background:var(--paper);">
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;">核心论点</span>不应在"完全脱离美元"与"完全回到过去"间二选一，应承认双层逻辑同时运行、主次随时段切换。</div>
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;vertical-align:top;">逻辑链条</span><span style="display:inline-block;line-height:2.1;">
@@ -126,7 +182,7 @@ ECB 数据：黄金占全球官方储备比重从 2023 年底 <strong>16%</stron
 </div>
 
 <!-- 分论点5 -->
-<h3>分论点 5｜尾部风险：美元信用事件可再度打破相关性（条件分支）</h3>
+<h3 id="p3-5">分论点 5｜尾部风险：美元信用事件可再度打破相关性（条件分支）</h3>
 <div style="border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:14px 0;background:var(--paper);">
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;">核心论点</span>央行购金只是"暂退幕后"，一旦再现美元信用风险，央行大规模扫货将再次夺回边际定价权、打破金价与美元的相关性。</div>
 <div style="padding:12px 0;border-bottom:1px dashed var(--line);"><span style="display:inline-block;min-width:88px;color:var(--brand-dark);font-weight:700;vertical-align:top;">逻辑链条</span><span style="display:inline-block;line-height:2.1;">
@@ -167,7 +223,7 @@ ECB 数据：黄金占全球官方储备比重从 2023 年底 <strong>16%</stron
 <p class="part-lede">用 WGC 官方季度数据（2022Q1–2026Q3）检验上述逻辑，并把购金量折算为美元价值。所有数据均为真实数据，来源见第 6 节。</p>
 <span class="tag tag-real">真实数据</span>
 
-<h3>5.1　最新季度快照（2026 Q3）</h3>
+<h3 id="p5-1">5.1　最新季度快照（2026 Q3）</h3>
 <table class="tbl mobile-stack"><thead><tr><th>口径</th><th>吨数</th><th>美元价值</th><th>说明</th></tr></thead><tbody>
 <tr><td data-label="口径">WGC 估计总需求</td><td data-label="吨数" class="num"><strong>321</strong></td><td data-label="美元价值" class="num"><strong>≈440 亿美元</strong></td><td data-label="说明">含未披露部分，官方采用口径</td></tr>
 <tr><td data-label="口径">其中：已公布净购金</td><td data-label="吨数" class="num">120</td><td data-label="美元价值" class="num">≈164 亿美元</td><td data-label="说明">中国 +63、波兰 +40、哈萨克斯坦/乌兹别克斯坦各 +14</td></tr>
@@ -175,7 +231,7 @@ ECB 数据：黄金占全球官方储备比重从 2023 年底 <strong>16%</stron
 </tbody></table>
 <p style="font-size:12.5px;color:var(--ink-faint);">计价基准：2026 Q3 的 LBMA 午盘均价 <strong>4,262 美元/盎司</strong>（同比 +23%）。</p>
 
-<h3>5.2　19 季度完整数据表</h3>
+<h3 id="p5-2">5.2　19 季度完整数据表</h3>
 <div class="chart-card">
   <div class="chart-title">图G1 · 央行季度净购金量与金价：量价背离</div>
   <div class="chart-sub">蓝柱为央行净购金量（左轴，吨），红线为 LBMA 季均价（右轴，美元/盎司）。可清晰看到金价越高、购金吨数越少的反向关系。</div>
@@ -211,7 +267,7 @@ ECB 数据：黄金占全球官方储备比重从 2023 年底 <strong>16%</stron
 </tbody></table>
 <p style="font-size:12.5px;color:var(--ink-faint);">* 2025Q4 季均价为基于全年与前三季数据的反推估算，仅用于价值折算。</p>
 
-<h3>5.3　年度节奏：吨数降、美元价值升的剪刀差</h3>
+<h3 id="p5-3">5.3　年度节奏：吨数降、美元价值升的剪刀差</h3>
 <div class="chart-card">
   <div class="chart-title">图G2 · 全年购金吨数 vs 美元价值：同名不同实的剪刀差</div>
   <div class="chart-sub">蓝柱为全年净购金吨数（左轴），金线为折算美元价值（右轴，亿美元）。2026 仅含前三季度。</div>
@@ -289,9 +345,9 @@ ECB 数据：黄金占全球官方储备比重从 2023 年底 <strong>16%</stron
 <span>黄金定价与2026年阶段复盘学习手册 · 模块 05 · 拆解底本：浙商银行FICC（2026-11-10）</span>
 <span>真实数据来自 WGC《Gold Demand Trends》，口径见 <a href="../data/SOURCES.md">来源说明</a> · 定性框架非投资建议</span>
 </div>
-
-</div><!-- /wrap -->
-
+    </div>
+  </main>
+</div>
 <script>
 // 全局 defaults 统一配置（§6.2）
 const gridColor = '#EFE7DA';
@@ -334,4 +390,5 @@ new Chart(document.getElementById('chartG2'),{
     }}
 });
 </script>
+<script src="../../../design-system/handbook.js" defer></script>
 </body></html>

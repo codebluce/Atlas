@@ -1,20 +1,648 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>表外融资与风险转移学习手册 · 学习路线</title><link rel="stylesheet" href="../../design-system/style.css"></head><body>
-<header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">表外融资与风险转移学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>表外融资与风险转移学习手册</h1><p class="sub">从现金缺口出发，逐层识别谁借钱、谁用资产、谁兜底、谁最终承担损失。</p></div></header>
-<div class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">横轴按资金缺口→结构→披露→压力测试走；纵轴始终追法律债务、会计列报、经济风险三张表。 四篇模块完整上线，可独立阅读；建议按 ①→④ 学习，再用后面章节回查数据和口径。资料对真实公司交易、评级、现金流和养老金资金链的陈述尚未逐项核对监管申报；课程不据此指称某公司隐瞒债务。“表外”只描述列报位置，不代表经济风险消失，也不自动等于违规。</p></div>
-<div class="roadmap-grid"><a class="module-card linked" href="manual/01-cash-gap.html">
-<div class="card-top"><span class="kicker">模块 01 · 现金</span><span class="tag tag-good">推荐第1步 · 已完成</span></div>
-<h3>资金缺口从哪里来 →</h3><ul class="card-points"><li>把“回购下降”直接读成资不抵债</li><li>把经营与融资的现金流分开</li><li>从现金流而非虚构企业算缺口</li><li>从财报里找真实资金缺口</li></ul></a>
-<a class="module-card linked" href="manual/02-vehicles-and-leases.html">
-<div class="card-top"><span class="kicker">模块 02 · 结构</span><span class="tag tag-good">推荐第2步 · 已完成</span></div>
-<h3>SPV与租赁三条路径 →</h3><ul class="card-points"><li>看到SPV少数股权就断言“可以不并表”</li><li>三张地图回答不同问题</li><li>把资产处置和担保上限写成条件式</li><li>债务主体、租约与残值承诺分三条线</li></ul></a>
-<a class="module-card linked" href="manual/03-look-through.html">
-<div class="card-top"><span class="kicker">模块 03 · 穿透</span><span class="tag tag-good">推荐第3步 · 已完成</span></div>
-<h3>附注穿透与去重 →</h3><ul class="card-points"><li>把债务、租金和担保全加成一个“隐藏万亿”</li><li>先做义务台账，再谈总暴露</li><li>区分未来租金名义额与折现额</li><li>穿透附注时，不把同一现金流反复求和</li></ul></a>
-<a class="module-card linked" href="manual/04-stress-test.html">
-<div class="card-top"><span class="kicker">模块 04 · 压力</span><span class="tag tag-good">推荐第4步 · 已完成</span></div>
-<h3>折旧与私募信贷压力 →</h3><ul class="card-points"><li>把评级或抵押物看成永久保险</li><li>风险从项目走向谁</li><li>偿债覆盖率要包含当期本金</li><li>先沿合同做压力测试，再问谁承担损失</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-cash-gap.html">✓ 1 资金缺口从哪里来</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-vehicles-and-leases.html">✓ 2 SPV与租赁三条路径</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-look-through.html">✓ 3 附注穿透与去重</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-stress-test.html">✓ 4 折旧与私募信贷压力</a></div>
-<div class="callout info"><span class="label">贯穿线索</span>按观察日期、发行人或企业、金融工具及计算口径串联各章；缺少可核验数据时保留问题，不作数值推断。</div>
-<div class="callout info"><span class="label">穿透实务</span>从真实财报的现金流、租约、项目债及担保附注出发；对照相关 <a href="../ai-credit-chain/index.html">AI 私募信贷课题</a> 中的主体和顺位。</div>
-<div class="callout warn"><span class="label">使用范围</span>有日期和口径的读数与机制判断分开阅读；未逐期核对原始机构披露的数值，不作为已验证事实。预测或估计不等于个案结论，取数范围与核查入口见 <a href="TOPIC.md">课题说明</a>。</div>
-<div class="callout info"><span class="label">接着往资金链下游读</span>本册分析借款企业、SPV、租赁与财报披露；如果还想追“谁给项目放贷、基金怎么兑付、LP何时亏”，读 <a href="../ai-credit-chain/index.html">算力基建私募信贷与最终出资人</a>。两册同源，视角不同，不把原视频未核实的项目金额当事实。</div>
-<div class="page-footer"><span>表外融资与风险转移学习手册 · 个人学习笔记，不构成投资建议</span><span>已完成 → <a href="manual/01-cash-gap.html">① 现金</a> · <a href="manual/02-vehicles-and-leases.html">② 结构</a> · <a href="manual/03-look-through.html">③ 穿透</a> · <a href="manual/04-stress-test.html">④ 压力</a> · <a href="../../index.html">返回 Atlas 总目录</a></span></div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>表外融资与风险转移学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">表外融资与风险转移学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">结构穿透与核查手册</span>
+      <div class="brand-name">表外融资与风险转移学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：资金缺口与穿透全景</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜资金缺口从哪里来</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 回购下降与现金流错位</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 经营与资本开支二分法</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 财报现金缺口查证路径</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜SPV与租赁三条路径</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 并表判断与三张地图</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 资产处置与担保条件式</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 巨头路径与担保</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜附注穿透与义务去重</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 避免重复加总现金流</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 名义租金与折现现值</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 四列义务台账与去重法</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜折旧错配与压力测试</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 资产折旧与期限错配</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 DSCR与压力传导</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 一页速查与参考资料</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 首屏与导读 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">表外融资与风险转移学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">结构拆解 × 附注去重 × 压力传导</div>
+        <h1>表外融资与风险转移学习手册</h1>
+        <p class="hero-sub">从现金缺口出发，逐层识别谁借钱、谁用资产、谁兜底、谁最终承担损失。</p>
+        <div class="hero-note">
+          <strong>阅读导引与口径边界：</strong>本手册横轴按「资金缺口 → 融资结构 → 附注穿透与去重 → 折旧与私募信贷压力测试」推进，纵轴始终追<strong>法律债务、会计列报、经济风险</strong>三张表。资料对真实公司交易、评级、现金流和养老金资金链的陈述尚未逐项核对监管申报；课程不据此指称某公司隐瞒债务。<strong>“表外”只描述列报位置，不代表经济风险消失，也不自动等于违规。</strong>有日期和口径的读数与机制判断分开阅读，不使用虚构主体或演练金额；如需继续沿出资人下游追“谁给项目放贷、基金怎么兑付、LP 何时亏”，可接读 <a href="../ai-credit-chain/index.html">算力基建私募信贷与最终出资人学习手册</a>。详见 <a href="data/SOURCES.md">资料与核验边界</a> 与 <a href="TOPIC.md">课题规格</a>。
+        </div>
+
+        <!-- Atlas 暖色内联 SVG 矢量架构对照图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜表外融资、租约担保与风险穿透三张地图</div>
+          <div class="diagram-sub">区分「法律债务人」「会计合并列报」与「合同经济风险」，把同一条现金流画在一条线上，避免把租金、项目债和担保上限重复相加</div>
+          <svg viewBox="0 0 860 390" role="img" aria-label="表外融资、租约担保与风险穿透三张地图">
+            <defs>
+              <marker id="arrowWarm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+            </defs>
+
+            <!-- 左侧阶段 1：资金缺口源头 -->
+            <rect x="14" y="16" width="238" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="28" y="39" font-size="12.5" font-weight="700" fill="#B85A34">① 现金缺口起点（CH 01）</text>
+            <text x="28" y="56" font-size="10" fill="#766B61">利润表增长 ≠ 施工付款周期同步</text>
+
+            <rect x="28" y="70" width="210" height="48" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="133" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">经营现金流 − 全部资本开支</text>
+            <text x="133" y="106" text-anchor="middle" font-size="10" fill="#5B5147">区分维持性投入与机房扩张支出</text>
+
+            <line x1="133" y1="118" x2="133" y2="134" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowWarm)" />
+
+            <rect x="28" y="138" width="210" height="48" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="133" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">初步融资需求与外部工具</text>
+            <text x="133" y="174" text-anchor="middle" font-size="10" fill="#5B5147">加到期旧债、扣可用现金、核回购变化</text>
+
+            <rect x="28" y="198" width="210" height="40" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.1" />
+            <text x="133" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">付款错期催生：公开债 / 租赁 / SPV</text>
+            <text x="133" y="231" text-anchor="middle" font-size="9.5" fill="#5B5147">回购下降不自动等同违约</text>
+
+            <!-- 连接箭头 1 -> 2 -->
+            <line x1="252" y1="134" x2="276" y2="134" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
+
+            <!-- 中间阶段 2：三张地图与三条路径 -->
+            <rect x="280" y="16" width="286" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="294" y="39" font-size="12.5" font-weight="700" fill="#B85A34">② 三张地图与三条结构路径（CH 02）</text>
+            <text x="294" y="56" font-size="10" fill="#766B61">持股比例不等于会计并表，风险不随外壳消失</text>
+
+            <rect x="294" y="70" width="258" height="48" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="423" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">路径 A｜SPV 项目债务人（如 Hyperion）</text>
+            <text x="423" y="106" text-anchor="middle" font-size="10" fill="#5B5147">法律借款人隔离；并表看控制权与回报实质</text>
+
+            <rect x="294" y="128" width="258" height="48" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="423" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">路径 B｜融资租赁与未起租采购承诺</text>
+            <text x="423" y="164" text-anchor="middle" font-size="10" fill="#5B5147">已起租计入负债；未起租与采购看附注披露</text>
+
+            <rect x="294" y="186" width="258" height="52" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.2" />
+            <text x="423" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#B85A34">路径 C｜残值担保与条件式支持</text>
+            <text x="423" y="222" text-anchor="middle" font-size="10" fill="#5B5147">缺口补偿＝min(未偿债额−净回收，担保上限)</text>
+
+            <!-- 连接箭头 2 -> 3 -->
+            <line x1="566" y1="134" x2="590" y2="134" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
+
+            <!-- 右侧阶段 3：附注去重与压力传导 -->
+            <rect x="594" y="16" width="252" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="608" y="39" font-size="12.5" font-weight="700" fill="#B85A34">③ 附注去重与压力传导（CH 03–04）</text>
+            <text x="608" y="56" font-size="10" fill="#766B61">同一资金流不重复求和，顺合同追损失落点</text>
+
+            <rect x="608" y="70" width="224" height="54" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="720" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">去重键：租金 → SPV 偿债来源</text>
+            <text x="720" y="106" text-anchor="middle" font-size="9.8" fill="#5B5147">区分名义合计 vs 现值，禁把租金+债+上限连加</text>
+
+            <line x1="720" y1="124" x2="720" y2="140" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowWarm)" />
+
+            <rect x="608" y="144" width="224" height="46" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="720" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">期限错配：五年算力 vs 二十年债</text>
+            <text x="720" y="180" text-anchor="middle" font-size="9.8" fill="#5B5147">DSCR＝可偿债现金÷(当期应付利息+应还本金)</text>
+
+            <rect x="608" y="198" width="224" height="40" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.1" />
+            <text x="720" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">下游链条：SPV 违约 vs 基金赎回</text>
+            <text x="720" y="231" text-anchor="middle" font-size="9.5" fill="#5B5147">流动性压力与底层信用损失须分开核查</text>
+
+            <!-- 底部核心原则带 -->
+            <rect x="14" y="268" width="832" height="108" rx="12" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.3" />
+            <text x="30" y="291" font-size="12.5" font-weight="700" fill="#B85A34">四列穿透台账铁律：先对齐口径，再谈总暴露</text>
+
+            <rect x="30" y="303" width="194" height="58" rx="8" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.1" />
+            <text x="127" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">1. 法律债务人与付款人</text>
+            <text x="127" y="342" text-anchor="middle" font-size="9.8" fill="#5B5147">谁在合同上签字借钱与付租</text>
+
+            <rect x="234" y="303" width="194" height="58" rx="8" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.1" />
+            <text x="331" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">2. 会计列报与折现口径</text>
+            <text x="331" y="342" text-anchor="middle" font-size="9.8" fill="#5B5147">已确认现值 vs 附注名义承诺</text>
+
+            <rect x="438" y="303" width="194" height="58" rx="8" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.1" />
+            <text x="535" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">3. 触发条件与资金去重</text>
+            <text x="535" y="342" text-anchor="middle" font-size="9.8" fill="#5B5147">或有上限不等于预期已发生损失</text>
+
+            <rect x="642" y="303" width="188" height="58" rx="8" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.2" />
+            <text x="736" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#B85A34">4. 本息覆盖与最终顺位</text>
+            <text x="736" y="342" text-anchor="middle" font-size="9.8" fill="#5B5147">追担保执行、再融资与持仓证据</text>
+          </svg>
+          <div class="diagram-cap">图注：本图仅作结构穿透与核查教学框架展示，不作为对任何具体公司合并报表或合规性的认定。观察日期截止 2026-08-22，真实交易须逐案对照 10-K/10-Q 与发行文件。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>资金缺口从哪里来</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：赚很多钱的公司，为何还要借钱建机房？“回购下降”可以直接读成资不抵债吗？</div>
+          <div class="lead-q-ans">一句定论：经营现金流是进水口，建造投入是出水口，两者时间错配就需要融资；减少回购可能为了加速投资，也可能反映资本约束，其本身不能证明公司现金枯竭。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 回购下降与现金流错位</h3>
+        <p><strong>痛点往往始于把“回购下降”直接读成资不抵债。</strong>减少回购可能为了加速投资，也可能反映资本约束；它本身不能证明公司现金枯竭。分析前应先拆经营现金、维持性投入与扩张性资本开支。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：月入与一次性装修节点</span>
+          家里月入 <span class="num">10</span> 万，计划一次性装修 <span class="num">15</span> 万：账面“挣得多”也会遇到付款节点；借款有可能是时间安排，而不是破产。
+        </div>
+
+        <p>相关资料以云厂商回购变化和 AI 数据中心投资为线索。要检验“需要外部钱”，至少按同一期间对齐经营现金流、资本开支、融资现金流与现金余额。</p>
+
+        <div class="callout warn">
+          <span class="callout-title">先划清边界</span>
+          资料对真实公司交易、评级、现金流和养老金资金链的陈述尚未逐项核对监管申报；课程不据此指称某公司隐瞒债务。“表外”只描述列报位置，不代表经济风险消失，也不自动等于违规。
+        </div>
+
+        <h3 id="ch1-2">1.2 经营与资本开支二分法</h3>
+        <p>利润表可以增长，但付设备款通常要现金。先把两项核心现金流指标分开：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">进水口 · 现金流</span>
+            <h4 class="card-title">经营现金流</h4>
+            <p>主营业务收到的钱减去经营性现金支出；不是账面利润，也可能受营运资金影响。</p>
+            <p><strong>记忆锚：</strong>问今年能拿来用多少。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">出水口 · 长期支出</span>
+            <h4 class="card-title">资本开支</h4>
+            <p>购建长期资产的现金支出，需区分维持现有产能（维持性开支）与新项目扩张（扩张性开支）。</p>
+            <p><strong>记忆锚：</strong>问现金实际花在哪里。</p>
+          </div>
+        </div>
+
+        <p>若供应商先提供设备、公司过几年付款，今天的现金流缺口会变小，但未来承诺增加；时间错配和风险承担要同时写。研究扩张融资需求时，应从同一报表期现金流而非虚构企业算缺口：先找同一报表期的经营现金、维持性投入、扩张开支与期初可用现金。</p>
+
+        <div class="formula-box">
+          初步自由现金流 ＝ 经营现金流 − 全部资本开支<br />
+          说明：实际外部融资需求还须加到期旧债并扣可用现金（以及资产出售、供应商付款安排与流动性要求）
+        </div>
+
+        <p>回购下降不是净债务增加的直接证据；附注、融资租赁与供应商付款安排可让现金时点错开。</p>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>经营现金流 ≥ 扩张开支</strong></td>
+                <td>未必需要新融资，但还要看维持性投入和到期旧债。</td>
+              </tr>
+              <tr>
+                <td><strong>经营现金流 &lt; 总资本开支</strong></td>
+                <td>追查现金余额、延期付款、借款与租赁承诺。</td>
+              </tr>
+              <tr>
+                <td><strong>回购下降但现金余额上升</strong></td>
+                <td>不能只凭回购变化断言信用恶化；查长期投资预算。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch1-3">1.3 财报现金缺口查证路径</h3>
+        <p><strong>从财报里找真实资金缺口。</strong>查同一报告期经营现金流、维持性与扩张性资本开支、现金余额及到期债务；回购减少可能是资源转向机房，不是自动破产信号。</p>
+        <p><strong>查证路径。</strong>把经营产生的现金与资本开支缺口标出来，再追公开债、融资租赁、供应商付款安排等来源。想看披露中的具体发行人、票息与租期，可对照 <a href="../ai-credit-chain/index.html#ch1">AI 私募信贷融资链（第一章）</a>。</p>
+        <p><strong>亚马逊、微软、谷歌、Meta、Oracle 的问题是机房付款节奏与经营现金回流错位。</strong>其中有的企业减少回购，把原本返还股东的现金转为资本开支；即使利润仍高，购地、芯片、电力和施工付款也可能先于云服务收入。</p>
+        <p><strong>回购减少不等于五家公司统一“缺钱”。</strong><span class="ev-tag ev-tbd">待核披露</span> 逐家用同一期间经营现金流减资本开支，再看回购、现金储备及到期债务；关于五家公司回购从 <span class="num">480</span> 亿美元降到 <span class="num">46</span> 亿美元的合计值，尚缺逐期可复现披露，不能当作已经核定的统一现金缺口。</p>
+
+        <div class="boundary-note">本节小结：先问钱什么时候进、什么时候付，再研究钱从哪里补。资产规模或净利润单项都不足以说明缺口。口诀：利润是账，现金是水；先找缺口，再找水管。</div>
+
+        <details class="faq-item">
+          <summary>第一章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>经营现金流</strong>：主营净现金，不等于利润；② <strong>维持性开支</strong>：维持既有服务的投资；③ <strong>扩张性开支</strong>：新增产能与建设投入；④ <strong>自由现金流</strong>：常用经营现金减资本开支，定义要标明；⑤ <strong>融资缺口</strong>：须结合现金储备和到期债；⑥ <strong>回购</strong>：资本配置选择，不是偿债结论；⑦ <strong>时间窗口</strong>：年内支付与长期合同分开；⑧ <strong>核验要点</strong>：严防把会计利润当现金、回购停摆就说违约、或用资本开支总额代替新增负债。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜回购额下降一定是缺钱吗？</strong> 不是。可能转投项目，仍需核对现金流。</li>
+              <li><strong>第 2 题（定义）｜为什么利润表高增长仍可能借款？</strong> 投入付款与收入回收错期。</li>
+              <li><strong>第 3 题（计算）｜看实际财报时，如何识别扩张导致的初步现金缺口？</strong> 对齐同一报告期，以经营现金减全部资本开支作为初步自由现金流，再核维持性投资、期初现金和到期债。</li>
+              <li><strong>第 4 题（判读）｜初步自由现金流为负，能直接说公司必须新增等额借款吗？</strong> 不能。还须查可用现金、资产出售、供应商付款安排、旧债到期与流动性要求。</li>
+              <li><strong>第 5 题（迁移）｜研究真实公司时还要读哪份披露？</strong> 现金流量表与附注。资本开支、租赁及采购承诺要合读。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>SPV与租赁三条路径</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：把债放在另一家公司（如 SPV），风险就搬走了吗？持股 20% 就一定能出表吗？</div>
+          <div class="lead-q-ans">一句定论：读法律主体、合并报表和合同风险时，要同时打开三张地图；法律上持股少不等于没有控制，即便不并表，长期租约与残值担保仍可能让风险留在发起人。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 并表判断与三张地图</h3>
+        <p><strong>不要看到 SPV 少数股权就断言“可以不并表”。</strong>法律上持股少，不等于没有控制；会计并表取决于适用标准下的权力与经济利益等具体事实。即便不并表，长期租约和担保仍可能让风险留在发起人。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：朋友名下的出租屋</span>
+          房子写在朋友名下，但你决定怎么出租、领走大部分租金，还承诺租不出去你来赔：房产证上没你名字，不代表你完全无关。
+        </div>
+
+        <p>资料按 SPV、租赁/其他负债、未开始租期的采购承诺归类。三者的列报规则不同，不能笼统说“都藏债”；查看具体披露前，结构图只作为问题清单。<strong>先锁定法律债务人，再看会计控制，最后问谁承担下行损失。</strong></p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">结构容器 · 法律隔离</span>
+            <h4 class="card-title">特殊目的载体 SPV</h4>
+            <p>为项目隔离和融资设立的法人；是否纳入发起人合并报表，要按适用会计准则与安排实质判断。</p>
+            <p><strong>记忆锚：</strong>壳只是容器，不是结论。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">兜底条款 · 或有义务</span>
+            <h4 class="card-title">残值担保</h4>
+            <p>资产处置所得不足约定门槛时承担差额的合同安排；风险额度与触发条件取决于合同文本。</p>
+            <p><strong>记忆锚：</strong>问跌价谁补。</p>
+          </div>
+        </div>
+
+        <p>融资租赁可能在报表中形成已确认负债，未起租合同与采购承诺可能在附注披露。不要把“在其他负债”误写成“完全不在表内”。</p>
+
+        <h3 id="ch2-2">2.2 资产处置与担保条件式</h3>
+        <p>把资产处置和担保上限写成条件式：分别从实际贷款合同查未偿本金、可实现资产回收值和担保上限。</p>
+
+        <div class="formula-box">
+          担保条件成立时的缺口补偿上限 ＝ min(未偿债额 − 净回收额, 担保合同上限)
+        </div>
+
+        <p>若有优先顺位、税费或其他抵押须另算；会计负债不等于极端情景下的保证上限。</p>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SPV 少数股权</strong></td>
+                <td>查控制、决策权、回报吸收与合并会计判断，不以比例盖章。</td>
+              </tr>
+              <tr>
+                <td><strong>“其他负债”大增</strong></td>
+                <td>回到财报附注核对租赁分类、到期表和总负债范围。</td>
+              </tr>
+              <tr>
+                <td><strong>未来采购合同很大</strong></td>
+                <td>查开始日、最低采购量、终止罚金和付款触发条件。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-3">2.3 巨头路径与担保</h3>
+        <p><strong>债务主体、租约与残值承诺分三条线。</strong>Meta Hyperion 的项目债发行主体与承租关系、上层股权结构和残值支持须分开阅读；是否合并由会计准则下的控制与回报判断，不能只看持股比。</p>
+        <p><strong>查证路径。</strong>按合同找到债权人、租户及担保人，先看约定起租和最低租金，再看退出时的残值支持触发条件。具体公开数字与边界见 <a href="../ai-credit-chain/index.html#ch2">Hyperion 的损失顺位（第二章）</a>。</p>
+        <p><strong>Meta Hyperion 把“借款人”和“租户”拆到了两张合同里。</strong><span class="ev-tag ev-fact">结构分拆</span> 项目主体向投资者融资建设园区，Meta 的核心角色是使用设施并承担约定租金；还需分开查其股权投资、租约和可能触发的残值支持。债券募集额、Meta 股权投资额与担保上限是不同项目，不能用差额直接推算“藏起来的债”。</p>
+        <p><strong>另外几家采用的并不是同一招。</strong>微软的融资租赁与普通债务分列不同科目，谷歌的付款支持取决于合同触发条件，Oracle、亚马逊的已签未起租租约则有不同的确认时点。逐家看会计合并、租约起租、担保和附注，不以“表外”断言违法或没有偿债义务。</p>
+
+        <div class="boundary-note">本节小结：同一工程可以分拆成不同法律主体，但法律债务、合并列报和经济风险并不会自动同步搬家。口诀：债在谁名下，表归谁合并，跌价谁兜底。</div>
+
+        <details class="faq-item">
+          <summary>第二章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>法律债务人</strong>：合同由谁借款；② <strong>控制权</strong>：谁决定关键活动；③ <strong>SPV</strong>：项目融资工具，不自带出表资格；④ <strong>租赁负债</strong>：核查确认与披露口径；⑤ <strong>采购承诺</strong>：看起租、交付与取消条款；⑥ <strong>担保上限</strong>：最大可能赔付 ≠ 已损失；⑦ <strong>债权顺位</strong>：谁先拿回收款；⑧ <strong>核验要点</strong>：严防认为有 SPV 就一定不并表、把在“其他项”列报的租赁负债等于表外、或把担保上限当成已损失。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜持股 20% 就肯定不并表吗？</strong> 不能据此判断。需核对控制、权利和适用会计规则。</li>
+              <li><strong>第 2 题（定义）｜SPV 法律上借款与母公司承担担保是否同一义务？</strong> 不是。借款与担保的触发、列报可能不同。</li>
+              <li><strong>第 3 题（计算）｜资产回收不足以还项目债时，担保人一定补齐全部缺口吗？</strong> 不一定；依合同触发条件、可回收资产净值及上限，最多按 <code>min(缺口, 担保上限)</code> 计算。</li>
+              <li><strong>第 4 题（判读）｜租赁负债出现在“其他负债”，还能称完全表外吗？</strong> 不能。它可能已计入总负债。</li>
+              <li><strong>第 5 题（迁移）｜读公司财报首先提取哪些合同条款？</strong> 付款、触发、终止、追索、控制权。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>附注穿透与义务去重</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：报表上没看到的债，怎样查才不重复算？能把债务、租金和担保全加成一个“隐藏万亿”吗？</div>
+          <div class="lead-q-ans">一句定论：母公司债、租赁、SPV 债与担保可能指向同一条现金流；穿透附注的核心是建四列表台账、区分名义额与现值、剔除同一现金流的重复计数，而不是把所有数字直接相加。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 避免重复加总现金流</h3>
+        <p><strong>切忌把债务、租金和担保全加成一个“隐藏万亿”。</strong>同一项目的租金可能为 SPV 偿债提供现金，担保可能只在低回收情景触发；直接求和会重复计算或混淆现值与名义累计额。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：刷信用卡付水电费</span>
+          同一张水电费你刷信用卡付款，随后又还卡款。把刷卡金额和还款金额都当生活成本加在一起，会把同一笔钱算两次。
+        </div>
+
+        <p>资料列了多家公司不同类别的合同与资产负债表项目。横向汇总前必须记录“义务主体、触发条件、到期、是否已经并表、与其他行是否指向同一现金流”。</p>
+
+        <h3 id="ch3-2">3.2 名义租金与折现现值</h3>
+        <p>先做义务台账，再谈总暴露。用“谁付—何时付—何时触发—已列报在哪”四列把信息拼回去。先区分两个最常被混算的计量口径：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">未折现累计额</span>
+            <h4 class="card-title">最低租赁付款额</h4>
+            <p>未来合同支付的名义合计，与已确认租赁负债现值不是同一个数。</p>
+            <p><strong>记忆锚：</strong>名义额与现值分两列。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">条件式触发</span>
+            <h4 class="card-title">或有义务</h4>
+            <p>满足某些事件才发生的付款，例如资产残值低于保证水平；不等同当下借款。</p>
+            <p><strong>记忆锚：</strong>概率与上限分开记。</p>
+          </div>
+        </div>
+
+        <p>披露里看到总承诺也要剔除能取消、非最低采购量和与已确认债务重合的部分；但剔除不等于认为风险为零。算例应严格使用合同每期租金、付款日和适用折现率，而不填写虚构公司与假想租约：</p>
+
+        <div class="formula-box">
+          租金名义额 ＝ 各期租金之和<br />
+          租金现值 ＝ Σ（当期租金 ÷ (1 + 折现率)^付款期数）
+        </div>
+
+        <p>若 SPV 依赖租金还债，同笔租金、SPV 债、残值担保不应作为三个独立损失全额相加。</p>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>同一项目出现“租金＋SPV债”</strong></td>
+                <td>画资金流：租金是否就是 SPV 还债的来源？</td>
+              </tr>
+              <tr>
+                <td><strong>担保与贷款同时出现</strong></td>
+                <td>看是否为同一笔贷款提供担保，避免全额重复加总。</td>
+              </tr>
+              <tr>
+                <td><strong>报表里找不到承诺总额</strong></td>
+                <td>查附注、到期表和风险因素，再写“暂未发现”，不要写“确定为零”。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch3-3">3.3 四列义务台账与去重法</h3>
+        <p><strong>穿透附注时，不把同一现金流反复求和。</strong>财报上的租赁现值、未来名义租金、项目债余额与担保上限是不同时间、主体和触发条件；若租金正是 SPV 偿债来源，两项不能简单相加。</p>
+        <p><strong>查证路径。</strong>做四列表：债务人、付款人、受款人、同一笔租金是否已用于偿债；再对照附注里的到期表和租约条款。数额尚未核实时，留空比编一个“万亿总负担”有用。</p>
+        <p><strong>Hyperion 的同一笔未来租金会出现在多份文件里。</strong><span class="ev-tag ev-rule">去重边界</span> Meta 支付租金、项目公司偿还债券、基金持有债权可能是同一条现金流的不同位置；若简单把租金名义额、债券本金与担保上限相加，就把相同义务算了数次。</p>
+        <p><strong>微软、谷歌和 Oracle 的数字也要先分清记录方式。</strong>融资租赁负债现值、未来付款承诺、已发债余额和未起租合同分别对应不同确认规则；比总额更关键的是谁实际付款、付款何时开始、能否终止以及最终由谁承受损失。</p>
+
+        <div class="boundary-note">本节小结：查“隐藏负担”最重要的是把义务拆开、标注时间和触发、再去重；一个总额不够表达风险。口诀：一笔钱，别算两遍；一份风险，别漏合同。</div>
+
+        <details class="faq-item">
+          <summary>第三章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>台账单位</strong>：币种、期限统一；② <strong>名义额</strong>：累计未折现付款；③ <strong>现值</strong>：折现后的付款价值；④ <strong>已确认</strong>：报表负债当前口径；⑤ <strong>或有</strong>：要看触发条件；⑥ <strong>去重键</strong>：同一项目、同一债务、同一现金流；⑦ <strong>穿透图</strong>：债权人 → SPV → 项目 → 租户 → 投资者；⑧ <strong>核验要点</strong>：严防把名义额加现值、把上限当预测损失、或看不到就说不存在。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜同一租约的名义租金与折现现值能加总成两项债务吗？</strong> 不能，是同一现金流的两个计量口径。</li>
+              <li><strong>第 2 题（定义）｜担保上限和预计赔付有什么区别？</strong> 上限是合同最大值，预计赔付取决于情景/概率。</li>
+              <li><strong>第 3 题（计算）｜把未来租金折算到今天，需要哪两类合同数据？</strong> 逐期付款金额和日期，以及适用折现率；按 <code>Σ租金/(1+折现率)^期数</code> 计算。</li>
+              <li><strong>第 4 题（判读）｜SPV 债靠租金偿还，可否再把租约名义总额全部加到债上？</strong> 不能。先画付款人与受款人及同一资金流，避免重复。</li>
+              <li><strong>第 5 题（迁移）｜横向比较两家公司“其他负债”，先核什么？</strong> 会计分类、现值/名义额、并表范围与时点。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>折旧错配与压力测试</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：算力资产只用五年，二十年贷款谁来接？项目拥有投资级评级或抵押物，就等于没有现金流风险吗？</div>
+          <div class="lead-q-ans">一句定论：设备更新快而贷款回收慢，会形成资产与负债的期限错配；评级与初始抵押估值不是永久保险，必须用包含当期本金的 DSCR、续租残值与资金顺位逐段做压力测试。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 资产折旧与期限错配</h3>
+        <p><strong>不要把评级或抵押物看成永久保险。</strong>机房土地、建筑与 GPU 的寿命不一样；合同租金也可能取决于续租和技术迭代。不能只看初始抵押估值和票息。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：二十年租金买五年换代的车</span>
+          用未来二十年的租金买一辆五年要换代的车：不是必然亏，但得写清第六年靠什么继续付月供。
+        </div>
+
+        <p>资料将 AI 项目与历史次贷类比。类比只帮助寻找脆弱点，不意味着规模、银行敞口和传染机制已经相同；要按资金来源和偿付顺序做压力测试。资产侧是使用率、租约、残值；负债侧是利息、本金、期限；中间是担保和再融资。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">偿付测度 · 必须含本</span>
+            <h4 class="card-title">债务服务覆盖倍数 DSCR</h4>
+            <p>可用于偿债的现金流 ÷ 当期本息；低于 <span class="num">1</span> 说明当期现金流不足以覆盖约定偿债额（仍可另行融资）。</p>
+            <p><strong>记忆锚：</strong>只算利息会高估安全垫。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">双重时钟 · 续约检验</span>
+            <h4 class="card-title">期限错配</h4>
+            <p>资产价值/合同现金流的可靠期限短于债务回收期限，需换设备、续约或再融资。</p>
+            <p><strong>记忆锚：</strong>问第六年怎么办。</p>
+          </div>
+        </div>
+
+        <p>最终出资人可能经私募信贷基金、保险、养老金等多个节点承担风险，实际链条需查基金持仓和资金来源披露，不能由行业归属推断每个养老金都有敞口。</p>
+
+        <h3 id="ch4-2">4.2 DSCR与压力传导</h3>
+        <p>偿债覆盖率要包含当期本金：从真实项目的现金流和偿债计划提取同一期数值。</p>
+
+        <div class="formula-box">
+          DSCR ＝ 可用于偿债的现金流 ÷（当期应付利息 ＋ 应还本金）
+        </div>
+
+        <p>借款到期是否能续、租户能否续租和残值能回收多少，均不能由单期 DSCR 直接推断。</p>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DSCR 高于 1 但设备即将换代</strong></td>
+                <td>检查未来技术投入、续租条款、残值与期末大额本金。</td>
+              </tr>
+              <tr>
+                <td><strong>DSCR 跌至 0.75</strong></td>
+                <td>拆违约/补现金/再融资三种路径，追最终承担者。</td>
+              </tr>
+              <tr>
+                <td><strong>基金遇赎回但贷款尚未违约</strong></td>
+                <td>区分流动性风险和底层信用损失，关注资产折价出售。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>先沿合同做压力测试，再问谁承担损失。</strong>比较承租人现金流、债务本息、资产处置值与担保触发条款；GPU 使用周期与长期项目债期限可能错配，评级也不能代替实际现金回款。</p>
+        <p><strong>查证路径。</strong>分别追租金不足、项目 SPV 违约、担保执行及基金赎回路径。基金流动性问题与底层债权违约可以同时存在但不是同一事件；可对照 <a href="../ai-credit-chain/index.html#ch4">传导链与反方理由（第四章）</a>。</p>
+        <p><strong>压力从设备寿命与债券期限不匹配开始。</strong><span class="ev-tag ev-est">情景推演</span> 若 GPU 迭代快于项目债到期，园区租金、续租与设备残值未必同时支持偿本；“科技企业能赚钱”只能解释租金来源，不能保证每一种压力情景的再融资价格。</p>
+        <p><strong>风险沿项目公司、私募基金再到最终出资人传递。</strong>项目违约先看合同下租户、担保人及债权人的顺位；基金投资者的赎回压力是另一条流动性链，保险和养老金是否最终持有某笔债还须查基金文件及实际持仓，不能仅凭管理人名单宣称公众已承担损失。</p>
+
+        <div class="boundary-note">本节小结：资产变旧和贷款到期是两只不同的时钟；当它们不合拍时，用覆盖倍数、残值和资金链追到最终持有人。口诀：别只看抵押品今天值多少，要算每年能还多少。</div>
+
+        <details class="faq-item">
+          <summary>第四章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>租金现金</strong>：先扣必要运营支出；② <strong>DSCR</strong>：可偿债现金 / 当期本息；③ <strong>设备寿命</strong>：不同资产拆开估；④ <strong>气球债</strong>：期末大额本金须再融资；⑤ <strong>担保</strong>：看上限与触发；⑥ <strong>私募信贷</strong>：看资金来源、杠杆与赎回安排；⑦ <strong>压力测试</strong>：收入↓、残值↓、利率↑组合；⑧ <strong>核验要点</strong>：严防只算利息不算本金、拿今天残值线性外推二十年、或把行业风险等同系统性危机。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜项目有投资级评级就没有现金流风险吗？</strong> 不是。评级不是未来回款保证。</li>
+              <li><strong>第 2 题（定义）｜DSCR 为何要把本金也算进去？</strong> 合同约定的本息都需要现金偿付。</li>
+              <li><strong>第 3 题（计算）｜如何区分利息覆盖率与包含还本的 DSCR？</strong> <code>DSCR＝可用于偿债的现金÷同一期应付利息与本金</code>；若只用利息作分母会高估覆盖。</li>
+              <li><strong>第 4 题（信号）｜租金下降但贷款未违约，基金大额赎回，先看哪两类风险？</strong> 底层信用和基金流动性。不可混为一谈。</li>
+              <li><strong>第 5 题（迁移）｜“AI 版次贷”类比至少需额外比较哪三个维度？</strong> 市场规模、杠杆集中、跨机构传染机制。</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 通用一页纸速查：变体 C（链条与传导型） -->
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：表外融资与风险传导链</h3>
+            <span class="op-badge">骨架 C · 链条与传导型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>沿「现金缺口 → 法律壳与租约 → 附注去重 → 期限错配与资金顺位」单向穿透，同一条现金流只记一次，风险随合同而非外壳走。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 上游起点｜资金缺口与回购</div>
+              <div class="op-core"><strong>初步自由现金流 = 经营现金 − 全部资本开支</strong>；付款早于云收入催生外融</div>
+              <div class="op-bound">边界：回购下降≠资不抵债，须加到期旧债、扣可用现金再核</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 结构拆分｜SPV 与三张地图</div>
+              <div class="op-core">分别看<strong>法律债务人、会计并表控制权、经济损失承担方</strong></div>
+              <div class="op-bound">红线：20% 少数股权不自带出表；“其他负债”大增可能已在表内</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 兜底条款｜残值担保条件式</div>
+              <div class="op-core"><strong>缺口补偿上限 = min(未偿债额 − 净回收额, 担保合同上限)</strong></div>
+              <div class="op-bound">边界：担保上限是最大可能赔付，不等同当下已发生或预测损失</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 计量纠偏｜名义额与折现现值</div>
+              <div class="op-core"><strong>最低租赁付款额（名义）</strong> vs <strong>折现现值 Σ租金/(1+r)^t</strong></div>
+              <div class="op-bound">去重：两口径分两列记录，严禁把名义额与现值相加成两项债</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · 链条去重｜租金偿债闭环</div>
+              <div class="op-core">承租人付租 → <strong>SPV 偿债</strong> → 基金收息；四列表标明同一资金流</div>
+              <div class="op-bound">红线：租金若为 SPV 还款源，禁把租金、SPV 债与上限连加</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 期限瓶颈｜算力五年 vs 债二十年</div>
+              <div class="op-core"><strong>DSCR = 可偿债现金 ÷ (当期应付利息 + 应还本金)</strong>；严防气球债</div>
+              <div class="op-bound">边界：只算利息高估安全垫；DSCR 跌至 0.75 须拆违约/补血/续借</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 下游落点｜赎回与信用两条线</div>
+              <div class="op-core">区分<strong>基金份额赎回（流动性）</strong>与<strong>项目 SPV 违约（底层信用）</strong></div>
+              <div class="op-bound">边界：养老金/保险敞口须查基金实际持仓，禁凭管理人名单推论</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 跨册接力｜债务人侧到出资人侧</div>
+              <div class="op-core">本册查借款人、租约与附注；下游催缴与损失顺位见 <strong>ai-credit-chain</strong></div>
+              <div class="op-bound">边界：次贷类比仅作脆弱点索引，须比规模、杠杆集中与传染链</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>穿透核验三步触发动作：</strong>① 对齐 <code>10-K/10-Q</code> 同报告期现金流与回购，核查真实缺口 → ② 用「债务人—付款人—受款人—是否偿债」四列表给租赁、SPV 债与担保去重 → ③ 用含本息的 DSCR 与第 6 年续租/残值条件测试压力顺位。
+          </div>
+        </div>
+
+        <h3 id="ch4-3">4.3 参考文献与核验来源</h3>
+        <ul>
+          <li><strong>起点文件与观察窗口：</strong>整理自 <code>DailyDigest/202609120023_消失的万亿债务深度分析报告.html</code>（数据观察截止日期：<code>2026-08-22</code>）。仅提炼论点与核查框架，不复制原文全文或其图片。</li>
+          <li><strong>本课题资料与规格文件：</strong><a href="data/SOURCES.md">资料与核验边界（SOURCES.md）</a> · <a href="TOPIC.md">课题规格（TOPIC.md）</a> · <a href="narrative.json">跨章口径登记（narrative.json）</a>。</li>
+          <li><strong>下游衔接课题：</strong><a href="../ai-credit-chain/index.html">算力基建私募信贷与最终出资人学习手册</a>（具体对接章节：<a href="../ai-credit-chain/index.html#ch1">融资链与资金来源</a> · <a href="../ai-credit-chain/index.html#ch2">Hyperion 损失顺位</a> · <a href="../ai-credit-chain/index.html#ch4">传导链与反方理由</a>）。</li>
+          <li><strong>核验范围说明：</strong>真实交易应逐案对照公司 10-K/10-Q、财报租赁/担保/采购承诺附注、SPV 协议、评级报告并核对适用会计准则；未逐项核对监管申报前，不将报告陈述作为已验证违规结论。</li>
+        </ul>
+
+        <footer class="doc-footer">
+          <div>免责声明：表外融资与风险转移学习手册仅作结构剖析与事实核查教学梳理，为个人学习笔记，不构成任何投资、法律或会计意见；真实交易须以原始监管申报与合同文本为准。</div>
+          <div class="doc-footer-links">数据观察截止 <code>2026-08-22</code> · <a href="data/SOURCES.md">资料说明</a> · <a href="TOPIC.md">课题规格</a> · <a href="../ai-credit-chain/index.html">下游：AI 私募信贷手册</a> · <a href="../../index.html">← 返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>

@@ -5,39 +5,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块五 · 决策与策略（额度/定价/AB/阈值）| 信贷风控学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <!-- Chart.js：本地优先，CDN 兜底（离线也能出图） -->
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 05 · 决策与策略</li></ol></nav>
+<div class="mobile-bar">
+  <span class="mobile-title">模块 05 · 决策与策略</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 05 / 07</span>
+      <div class="brand-name">信贷风控学习手册</div>
+      <div class="brand-meta">决策与策略 · 决策</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 痛点：好模型≠好生意</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 核心框架：利润最大化+约束</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 手算：628 分客户定额收支</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 切点选择：各档收支与约束</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 AB 测试：科学对比策略</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 冠军挑战者：切换门槛</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 拒绝推断与增益模型</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 自测五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-scorecard.html">01 · 评分卡体系</a></li>
+        <li><a class="toc-vol-link" href="02-woe.html">02 · 特征工程四件套</a></li>
+        <li><a class="toc-vol-link" href="03-metrics.html">03 · 模型评估指标</a></li>
+        <li><a class="toc-vol-link" href="04-vintage.html">04 · 资产质量分析</a></li>
+        <li><a class="toc-vol-link current" href="05-strategy.html">05 · 决策与策略</a></li>
+        <li><a class="toc-vol-link" href="06-compliance.html">06 · 数据与合规边界</a></li>
+        <li><a class="toc-vol-link" href="07-frontier.html">07 · 进阶与外延</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 05 · 决策与策略</li></ol></nav>
     <span class="eyebrow">🎯 模块五 · 决策与策略</span>
     <h1>评分之后：额度、利率和新策略怎么定？</h1>
     <p class="sub">分数高就多放款吗？本章用同一份教学频数表算额度与切点，区分定价规则和教学参数，再看怎样用可比样本验证新策略；<strong>计算示意不等于真实业务收益</strong>。</p>
-  </div>
-</header>
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② 核心概念</a>
-    <a href="#p3">③ 利率与额度</a>
-    <a href="#p4">④ 约束与权衡</a>
-    <a href="#p5">⑤ AB 测试</a>
-    <a href="#p6">⑥ 冠军挑战者</a>
-    <a href="#p7">⑦ 拒绝推断与增益</a>
-    <a href="#p8">⑧ 速查表</a>
-    <a href="#p9">⑨ 自测</a>
-  </div>
-</nav>
+      <div class="lead-q">
+        <div class="lead-q-ask">评分卡区分度很高（KS=0.46），为什么直接按 KS 最高点切分却未必是最赚钱的放款策略？</div>
+        <div class="lead-q-ans">KS 峰值只代表好坏排序分离度最大，不考虑利率收益、坏账损失与资金容量约束；放款切点与额度必须按边际期望利润核算。</div>
+      </div>
 
-<div class="wrap">
-
-  <div class="checklist" style="margin-top:32px;">
+<div class="checklist" style="margin-top:32px;">
     <h4>本节读完，你能做到</h4>
     <ul>
       <li>说清"好模型 ≠ 好策略"的道理——为什么 KS 最高的切点不是利润最高的切点</li>
@@ -70,7 +99,7 @@
     <p>切点需要先确定<strong>实际适用的合规、资金与风险约束</strong>，再比较可选档位的收益与损失。本题 Part 4 只演示教学约束内如何比较，不代表实际可放范围。</p>
 
     <h3>痛点二：阈值定了之后，没人管额度给多少</h3>
-    <p><strong class="para-lead">通过与拒绝只决定进不进门，额度还决定风险敞口。</strong>同一借款人在不同额度下的使用、还款与违约风险可能不同；不能把固定 PD 的教学公式直接当作额度策略。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">通过与拒绝只决定进不进门，额度还决定风险敞口。</strong>同一借款人在不同额度下的使用、还款与违约风险可能不同；不能把固定 PD 的教学公式直接当作额度策略。</p>
     <div class="callout warn">
       <span class="label">一个反直觉的"额度恒正"陷阱</span>
       按 PD×LGD×EAD 的边际公式算，每多给 1 万 EAD，新增利息 1800 元，新增 ECL 却只有 84 元——<strong>边际净利润恒正</strong>。照这个式子，应该一路给满。
@@ -105,7 +134,7 @@
       <li><strong>ECL</strong>（预期信用损失） = 通过人数 × 当期通过人群的坏账率（PD） × 敞口（EAD） × 违约损失率（LGD）</li>
       <li><strong>固定成本</strong> = 获客 + 资金 + 运营 + 渠道成本的每人分摊额</li>
     </ul>
-    <p><strong class="para-lead">本章的 18% 利率、45% LGD 和 50 元固定成本都是可复算的教学输入。</strong>下文表格沿用“期望净利润”的旧列名，实际只算了<strong>利息减 ECL 与 50 元固定成本的简化收支</strong>，未计资金、获客、税费等，不可当作真实净利润；利率须按主体、现金流和适用规则核对，24%/36% 不是通用上限。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">本章的 18% 利率、45% LGD 和 50 元固定成本都是可复算的教学输入。</strong>下文表格沿用“期望净利润”的旧列名，实际只算了<strong>利息减 ECL 与 50 元固定成本的简化收支</strong>，未计资金、获客、税费等，不可当作真实净利润；利率须按主体、现金流和适用规则核对，24%/36% 不是通用上限。</p>
 
     <h3>四个和"决策"直接相关的概念</h3>
     <div class="concept-grid">
@@ -201,7 +230,7 @@
     </div>
 
     <h3>第四步：重新定价前先划清适用规则</h3>
-    <p><strong class="para-lead">本章的切点计算固定名义利率 18%，没有足够数据画出“提高利率后 PD 如何变化”的收益曲线。</strong>调整利率或额度会改变用户选择、还款现金流和风险敞口；有真实样本时才重估收益，并按机构、产品、合同费用与现行规则核对定价。不能用一根“24% 法定红线”替代这些步骤。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">本章的切点计算固定名义利率 18%，没有足够数据画出“提高利率后 PD 如何变化”的收益曲线。</strong>调整利率或额度会改变用户选择、还款现金流和风险敞口；有真实样本时才重估收益，并按机构、产品、合同费用与现行规则核对定价。不能用一根“24% 法定红线”替代这些步骤。</p>
   </div>
 
   <!-- ============ PART 4 红线 + 权衡：切点不是公式最优，是"红线内的业务权衡" ============ -->
@@ -264,7 +293,7 @@
         <div class="c-def">累计坏账率 1.33%，按本题简化计算比第 7 档<strong>少 760 万</strong>。KS 衡量区分度；具体额度和切点还要结合真实风险、成本与约束，本例不能推出业务普遍应放到第 7 档。</div>
       </div>
     </div>
-    <p><strong class="para-lead">本题的切点由教学约束和简化收支共同决定。</strong>第 6 档是 KS 峰值，第 7 档是在本题可选范围内的收支峰值；两者错开一档。<strong>KS 不告诉我们真实业务“该放到哪”</strong>，而这组示例数字也不代替真实机构的完整净收益测算。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">本题的切点由教学约束和简化收支共同决定。</strong>第 6 档是 KS 峰值，第 7 档是在本题可选范围内的收支峰值；两者错开一档。<strong>KS 不告诉我们真实业务“该放到哪”</strong>，而这组示例数字也不代替真实机构的完整净收益测算。</p>
   </div>
   <!-- ============ PART 5 AB 测试 ============ -->
 
@@ -324,8 +353,8 @@
     </div>
 
     <h3>哪条路在实质走偏？</h3>
-    <p><strong class="para-lead">后测差与差分回答的问题不同。</strong>后测差 +0.33pp 忽略了前测差 +0.55pp；DID 算得 −0.22pp，但因果解释还取决于分流、同期变化和事前平行趋势。两种读法都不能直接下投产指令。</p>
-    <p><strong class="para-lead">DID 依赖“若不干预，两组原本会沿相似趋势变化”的假设。</strong>一次前测无法验证这一点；还要看更早时段、同期政策和人群变化。若随机分流成立，优先按预注册方案做同窗对比；若基线差明显，先查分流和抽样误差，不能用 DID 自动修复。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">后测差与差分回答的问题不同。</strong>后测差 +0.33pp 忽略了前测差 +0.55pp；DID 算得 −0.22pp，但因果解释还取决于分流、同期变化和事前平行趋势。两种读法都不能直接下投产指令。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">DID 依赖“若不干预，两组原本会沿相似趋势变化”的假设。</strong>一次前测无法验证这一点；还要看更早时段、同期政策和人群变化。若随机分流成立，优先按预注册方案做同窗对比；若基线差明显，先查分流和抽样误差，不能用 DID 自动修复。</p>
 
     <div class="callout info">
       <span class="label">怎样做投产判断</span>
@@ -336,10 +365,10 @@
   <!-- ============ PART 6 冠军挑战者 ============ -->
 
     <div class="part" id="p6"><div class="part-head"><span class="part-num">06</span><h2>冠军挑战者：老模型 9 个月了，该让它退休了吗？</h2></div>
-    <p class="part-lede"><strong class="para-lead">延续模块③的教学数列：旧模型 KS 从 0.46 设为 0.38，PSI 设为 0.179；挑战者离线 KS 设为 0.51。</strong>这些不是已上线的对照实验，不能仅凭离线得分决定是否切换；还要检查时点可得性、同期样本、标签成熟度和净损益。</p>
+    <p class="part-lede"><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">延续模块③的教学数列：旧模型 KS 从 0.46 设为 0.38，PSI 设为 0.179；挑战者离线 KS 设为 0.51。</strong>这些不是已上线的对照实验，不能仅凭离线得分决定是否切换；还要检查时点可得性、同期样本、标签成熟度和净损益。</p>
 
     <h3>先把可比性做实，再谈是否切换</h3>
-    <p><strong class="para-lead">离线 KS 上升，只说明某份样本上的排序变化。</strong>挑战者同时改变了模型、切点和额度时，仅比较两组坏账率，无法分清改善来自哪里。上线前应冻结策略版本和人群口径，记录分流、准入规则、定价与额度，再让两组在同一观察窗比较。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">离线 KS 上升，只说明某份样本上的排序变化。</strong>挑战者同时改变了模型、切点和额度时，仅比较两组坏账率，无法分清改善来自哪里。上线前应冻结策略版本和人群口径，记录分流、准入规则、定价与额度，再让两组在同一观察窗比较。</p>
     <div class="concept-grid">
       <div class="concept-card">
         <div class="c-name">分流与窗口</div>
@@ -350,7 +379,7 @@
         <div class="c-def">用同一风险口径看<strong>成熟坏账、核准人数、额度使用、回收与净收益</strong>，附样本量和不确定区间。被拒客户没有放款表现标签，“误伤率”不能从已批样本直接数出来。</div>
       </div>
     </div>
-    <p><strong class="para-lead">只要损益、风险或可解释性证据还不完整，就不能宣布“冠军退位”。</strong>若挑战者看似降低坏账却减少核准量，要在同一客群、同一成本口径下比较净收益；若组间差异落在不确定区间内，延长观察或调整试验，而不是按固定百分点作切换指令。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">只要损益、风险或可解释性证据还不完整，就不能宣布“冠军退位”。</strong>若挑战者看似降低坏账却减少核准量，要在同一客群、同一成本口径下比较净收益；若组间差异落在不确定区间内，延长观察或调整试验，而不是按固定百分点作切换指令。</p>
     <div class="callout info">
       <span class="label">模块③的悬案能得到什么结论？</span>
       KS 从 0.46 降到 0.38、PSI 从 0.02 升到 0.179，足以触发<strong>客群漂移与策略复核</strong>，却不足以证明新模型已胜出。先查时点变量、漂移来源和标签，再评估是否更换、重训或调整规则；上线之后也需要持续监控。
@@ -362,8 +391,8 @@
     <p class="part-lede">本模块里好几个结论背后都藏着同一个问题——<strong>"被模型拒掉的人，我们永远不知道他们要是批了会怎样"</strong>。这就是风控数据中最典型、也最容易被忽略的"标签缺失"。这一 Part 只讲两个"看不见"，每个"看不见"给一个最常用的对策。</p>
 
     <h3>看不见①：被拒客户没有放款表现标签</h3>
-    <p><strong class="para-lead">被拒样本缺少这笔贷款的事后表现。</strong>本题的 AUC 0.79、KS 0.46 不代表真实业务已经覆盖所有申请人。训练只用已批人群时，新模型在被拒域的表现需单独验证；<strong>不能凭空假定拒绝率为 90%</strong>。</p>
-    <p><strong class="para-lead">拒绝推断不能把缺失标签变成已知事实。</strong>近邻填充、风险分层加权和合规可控的小范围探索都依赖可检验的假设；探索也须经过风险预算与授权审批。先记录谁被拒、为何被拒，再检查推断能覆盖哪个范围。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">被拒样本缺少这笔贷款的事后表现。</strong>本题的 AUC 0.79、KS 0.46 不代表真实业务已经覆盖所有申请人。训练只用已批人群时，新模型在被拒域的表现需单独验证；<strong>不能凭空假定拒绝率为 90%</strong>。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">拒绝推断不能把缺失标签变成已知事实。</strong>近邻填充、风险分层加权和合规可控的小范围探索都依赖可检验的假设；探索也须经过风险预算与授权审批。先记录谁被拒、为何被拒，再检查推断能覆盖哪个范围。</p>
     <div class="callout info">
       <span class="label">拒绝推断的保守红线</span>
       拒绝推断填充的标签是<strong>有假设的估计，不是借款人的真实表现</strong>。若开展随机探索，应先限定风险敞口和合规条件，并等待标签成熟；“0.1%”不是通用比例，也不能只凭推断标签声称新模型得到验证。
@@ -380,8 +409,8 @@
         <tr><td data-label="客群">🐶 Sleeping dogs（睡狗，勿扰）</td><td class="num" data-label="触达后响应">0</td><td class="num" data-label="未触达响应">1</td><td class="num" data-label="Uplift"><strong>−1</strong></td><td data-label="该打扰吗"><strong>千万别打扰</strong>，发券 / 打电话会让他反感、一生气就走了</td></tr>
       </tbody>
     </table>
-    <p><strong class="para-lead">Sleeping dogs 提醒我们：触达可能有负增益。</strong>上表的 0/1 是潜在结果的概念示意，<strong>同一客户不能同时观察“触达”和“不触达”的结果</strong>；只能用随机对照等方法估计群体增益，不能看一条记录就认定某个人被推走了。</p>
-    <p><strong class="para-lead">触达预算应与可验证的增量挂钩。</strong>先做对照测试，再结合成本、投诉与不确定区间考虑是否触达预测正增益客群；没有实验数据，不能承诺“省一个数量级”。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">Sleeping dogs 提醒我们：触达可能有负增益。</strong>上表的 0/1 是潜在结果的概念示意，<strong>同一客户不能同时观察“触达”和“不触达”的结果</strong>；只能用随机对照等方法估计群体增益，不能看一条记录就认定某个人被推走了。</p>
+    <p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65;">触达预算应与可验证的增量挂钩。</strong>先做对照测试，再结合成本、投诉与不确定区间考虑是否触达预测正增益客群；没有实验数据，不能承诺“省一个数量级”。</p>
   </div>
 
     <div class="part" id="p8"><div class="part-head"><span class="part-num">08</span><h2>速查表：一张卡片打包一个"决策"知识点</h2></div>
@@ -501,6 +530,8 @@
     <span>非机构内部资料 · 独立学习笔记 · 示例数据均为教学构造</span>
   </div>
 
+    </div>
+  </main>
 </div>
 
 <script>
@@ -550,5 +581,7 @@ new Chart(document.getElementById('chartD2'), {
 
 }
 </script>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

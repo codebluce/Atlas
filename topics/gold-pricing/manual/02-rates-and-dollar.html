@@ -2,15 +2,60 @@
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>利率上升金价必跌？先把“利率”问清楚 | 黄金定价与2026年阶段复盘学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 </head><body>
-<header class="masthead"><div class="container">
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">模块 02 · 实际利率与美元</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 02 / 07</span>
+      <div class="brand-name">黄金定价与阶段复盘学习手册</div>
+      <div class="brand-meta">实际利率与美元</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">痛点：名义利率涨≠金价跌</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">概念：名义、实际与美元</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">手算：美元价换算本币价</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">证据：机会成本与汇率渠道</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">自测：合上答案试一试</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-price-path.html">01 · 价格路径与时间窗</a></li>
+        <li><a class="toc-vol-link current" href="02-rates-and-dollar.html" aria-current="page">02 · 实际利率与美元</a></li>
+        <li><a class="toc-vol-link" href="03-oil-geopolitics.html">03 · 地缘、原油与避险</a></li>
+        <li><a class="toc-vol-link" href="04-regime-check.html">04 · 阶段归因与复盘</a></li>
+        <li><a class="toc-vol-link" href="05-marginal-buyer.html">05 · 定价权迁移与双层框架</a></li>
+        <li><a class="toc-vol-link" href="06-investment-guide.html">06 · 投资实操指引</a></li>
+        <li><a class="toc-vol-link" href="07-investment-banks.html">07 · 投行框架深度拆解</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+<header class="hero" id="overview">
 <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">黄金定价与2026年阶段复盘学习手册</a></li><li aria-current="page">模块 02 · 实际利率与美元</li></ol></nav>
 <span class="eyebrow">💵 模块 02 · 实际利率与美元</span>
 <h1>利率上升金价必跌？先把“利率”问清楚</h1><p class="sub">黄金不生息，但利率有名义与实际之分；美元计价还带来另一层价格变换。</p>
-</div></header>
-<nav class="local-nav"><div class="container"><a href="#p1">痛点</a><a href="#p2">概念</a><a href="#p3">手算</a><a href="#p4">资料</a><a href="#p5">速查</a><a href="#p6">自测</a></div></nav>
-<div class="wrap"><div class="checklist" style="margin-top:32px"><h4>本节读完，你能做到</h4>
+</header>
+
+<div class="lead-q">
+  <div class="lead-q-ask">问：10 年期美债名义收益率上升时，金价一定会下跌吗？</div>
+  <div class="lead-q-ans">定论：不一定。黄金的机会成本对应的是扣除预期通胀后的“实际利率”而非名义利率；同时美元金价与本币金价之间还隔着同日汇率与交易成本。</div>
+</div>
+
+<div class="checklist" style="margin-top:32px"><h4>本节读完，你能做到</h4>
 <ul><li>解释：实际利率 与 美元计价 的区别。</li>
 <li>手算：美元金价不变时的本币金价。</li><li>判断：实际收益率显著上升、美元走强 情景应追查哪条数据。</li>
 <li>辨别可核验的观察值、计算式和仍需查证的观点。</li></ul></div>
@@ -25,7 +70,7 @@
 <p>两期变化应分别拆美元报价和汇率；还有买卖点差与税费。这个恒等式不能说明美元金价为何变化。</p><h3>遇到以下真实读数，下一步查什么</h3><table class="tbl mobile-stack"><thead><tr><th>核验情形</th><th>应做什么</th></tr></thead><tbody><tr><td data-label="核验情形">名义收益率上行、通胀预期同幅上行</td><td data-label="应做什么">实际利率近似不变，勿单凭名义10Y解释金价。</td></tr>
 <tr><td data-label="核验情形">实际收益率显著上升、美元走强</td><td data-label="应做什么">通常提高持金机会成本；仍需检查避险需求。</td></tr>
 <tr><td data-label="核验情形">美元金价跌而本币金价稳</td><td data-label="应做什么">分解美元报价变化与汇率变化。</td></tr></tbody></table></div>
-<div class="part" id="p4"><div class="part-head"><span class="part-num">04</span><h2>分别检验机会成本与汇率渠道</h2></div><p><strong class="para-lead">分别检验机会成本与汇率渠道。</strong>用同一期名义国债收益率减去同期限通胀预期，得到实际率的代理；再核美元黄金报价与本币兑美元汇率。两个机制影响的价格不是同一个：美元报价与本币计价持有回报须分开。</p><p><strong class="para-lead">查证路径。</strong>若名义利率上升伴随通胀预期同幅上升，实际率不一定同步上行；即使黄金美元价不变，本币价格也可能因汇率改变。判断具体日期必须补齐同日读数和交易成本。</p><p><strong class="para-lead">利率与黄金可能同涨，因为“名义”和“实际”利率并非一回事。</strong>若国债名义收益率随预期通胀上升，持金的实际机会成本未必上行；还要检查避险需求、央行购金、期限溢价和美元变化，不能用单日同涨判定利率规律失效。</p><p><strong class="para-lead">美元报价与本币持有回报也是两道题。</strong>美元计价黄金涨跌，与人民币或其他本币投资者最终收益还差一个汇率与交易成本；若要论证 2026 年某一阶段的美元压制减弱，必须并列同日 DXY、金价及观察窗口，而不能只引用一段市场评论。</p></div>
+<div class="part" id="p4"><div class="part-head"><span class="part-num">04</span><h2>分别检验机会成本与汇率渠道</h2></div><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">分别检验机会成本与汇率渠道。</strong>用同一期名义国债收益率减去同期限通胀预期，得到实际率的代理；再核美元黄金报价与本币兑美元汇率。两个机制影响的价格不是同一个：美元报价与本币计价持有回报须分开。</p><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">查证路径。</strong>若名义利率上升伴随通胀预期同幅上升，实际率不一定同步上行；即使黄金美元价不变，本币价格也可能因汇率改变。判断具体日期必须补齐同日读数和交易成本。</p><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">利率与黄金可能同涨，因为“名义”和“实际”利率并非一回事。</strong>若国债名义收益率随预期通胀上升，持金的实际机会成本未必上行；还要检查避险需求、央行购金、期限溢价和美元变化，不能用单日同涨判定利率规律失效。</p><p><strong style="display:block;margin-bottom:4px;padding:0;background:none;color:var(--ink);line-height:1.65">美元报价与本币持有回报也是两道题。</strong>美元计价黄金涨跌，与人民币或其他本币投资者最终收益还差一个汇率与交易成本；若要论证 2026 年某一阶段的美元压制减弱，必须并列同日 DXY、金价及观察窗口，而不能只引用一段市场评论。</p></div>
 <div class="part" id="p5"><div class="part-head"><span class="part-num">05</span><h2>本节速查表</h2></div><div class="cheat-grid"><div class="cheat-card"><div class="cc-name">名义利率</div><div class="cc-detail">市场券到期收益率。</div></div>
 <div class="cheat-card"><div class="cc-name">预期通胀</div><div class="cc-detail">事前购买力变量。</div></div>
 <div class="cheat-card"><div class="cc-name">实际近似</div><div class="cc-detail">名义−预期通胀。</div></div>
@@ -43,5 +88,9 @@
 <div class="next-card"><div><div class="n-label">下一步 · 模块 3</div><div class="n-title"><a href="03-oil-geopolitics.html">油价大涨时，黄金为何有时不跟涨？ →</a></div></div><div class="n-arrow">→</div></div>
 <p style="text-align:center"><a href="../index.html">← 返回黄金定价与2026年阶段复盘学习手册目录</a></p>
 <div class="page-footer"><span>黄金定价与2026年阶段复盘学习手册 · 模块 02 · 数值与口径按本章资料说明核验</span>
-<span>数据观察截止 2026-09-17 · 来源与核验范围见 <a href="../TOPIC.md">课题说明</a> · 不构成投资建议</span></div></div>
+<span>数据观察截止 2026-09-17 · 来源与核验范围见 <a href="../TOPIC.md">课题说明</a> · 不构成投资建议</span></div>
+    </div>
+  </main>
+</div>
+<script src="../../../design-system/handbook.js" defer></script>
 </body></html>

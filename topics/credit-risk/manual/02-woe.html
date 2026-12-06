@@ -4,40 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块二 · 特征工程四件套（分箱/WOE/IV/单调性）| 信贷风控学习手册</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <!-- Chart.js：本地优先，CDN 兜底（离线也能出图） -->
 <script src="../../../design-system/vendor/chart.umd.min.js"></script>
 <script>window.Chart||document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');</script>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 02 · 特征工程四件套</li></ol></nav>
+<div class="mobile-bar">
+  <span class="mobile-title">模块 02 · 特征工程四件套</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 02 / 07</span>
+      <div class="brand-name">信贷风控学习手册</div>
+      <div class="brand-meta">特征工程四件套 · 手艺</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 痛点：原始特征的硬伤</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p2">02 核心概念：分箱在做什么</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 指标图鉴：4 个核心概念</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 手算 WOE：近 3 个月申请</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p5">05 手算 IV 与筛选标准</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p6">06 非单调与 U 型分布处理</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 建模期稳定性体检</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 分箱与入模验证顺序</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p10">10 自测五题</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（7 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-scorecard.html">01 · 评分卡体系</a></li>
+        <li><a class="toc-vol-link current" href="02-woe.html">02 · 特征工程四件套</a></li>
+        <li><a class="toc-vol-link" href="03-metrics.html">03 · 模型评估指标</a></li>
+        <li><a class="toc-vol-link" href="04-vintage.html">04 · 资产质量分析</a></li>
+        <li><a class="toc-vol-link" href="05-strategy.html">05 · 决策与策略</a></li>
+        <li><a class="toc-vol-link" href="06-compliance.html">06 · 数据与合规边界</a></li>
+        <li><a class="toc-vol-link" href="07-frontier.html">07 · 进阶与外延</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../../index.html">Atlas</a></li><li><a href="../index.html">信贷风控学习手册</a></li><li aria-current="page">模块 02 · 特征工程四件套</li></ol></nav>
     <span class="eyebrow">🛠️ 模块二 · 特征工程四件套</span>
     <h1>分箱 / WOE / IV / 单调性：风控建模最日常的手活</h1>
     <p class="sub">逻辑回归喜欢线性关系，但原始特征几乎从不听话——年龄和风险不是直线关系，类别变量没法直接乘系数。分箱+WOE就是把任何"不听话"的特征，捏成模型能用的样子。</p>
-  </div>
-</header>
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 痛点</a>
-    <a href="#p2">② 核心概念</a>
-    <a href="#p3">③ 指标图鉴</a>
-    <a href="#p4">④ 算WOE</a>
-    <a href="#p5">⑤ 算IV筛选</a>
-    <a href="#p6">⑥ 单调性</a>
-    <a href="#p7">⑦ 特征稳定性</a>
-    <a href="#p8">⑧ 入模顺序</a>
-    <a href="#p9">⑨ 速查表</a>
-    <a href="#p10">⑩ 自测</a>
-  </div>
-</nav>
+      <div class="lead-q">
+        <div class="lead-q-ask">为什么不能把年龄、婚姻状况、申请次数等原始字段直接丢进逻辑回归模型？</div>
+        <div class="lead-q-ans">原始特征常呈非线性或类别型，且对异常值敏感；分箱 + WOE 能把各类特征统一拉成可比较的对数优势比。</div>
+      </div>
 
-<div class="wrap">
-
-  <div class="checklist" style="margin-top:32px;">
+<div class="checklist" style="margin-top:32px;">
     <h4>本节读完，你能做到</h4>
     <ul>
       <li>解释清楚为什么原始特征不能直接扔进逻辑回归</li>
@@ -436,6 +465,8 @@
     <span>示例数据均为教学演示用途，非真实业务数据</span>
   </div>
 
+    </div>
+  </main>
 </div>
 
 <script>
@@ -525,5 +556,6 @@ new Chart(document.getElementById('chartW3'), {
 }
 </script>
 
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

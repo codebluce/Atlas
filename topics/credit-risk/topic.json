@@ -1,6 +1,7 @@
 {
   "slug": "credit-risk",
   "title": "信贷风控学习手册",
+  "mode": "multi-2.0",
   "prototype": "compute-model",
   "status": "active",
   "order_note": "推荐学习顺序固定：③①②④⑤⑥⑦（order 字段即推荐顺序）",

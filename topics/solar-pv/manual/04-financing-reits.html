@@ -4,22 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块4 · 融资租赁与ABS发行路径 | 光伏产业链与电站资产证券化</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <style>
-.local-nav{overflow-x:visible}
-.local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
 @media (max-width:640px){
-  .local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
-  .local-nav a{font-size:12.5px;padding:5px 8px}
   table.tbl.mobile-stack td::before{display:inline;margin-right:6px}
 }
 .chart-wrap{height:auto}
 </style>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
+<div class="mobile-bar">
+  <span class="mobile-title">模块 04 · 融资租赁与 ABS 发行路径</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 04 / 06</span>
+      <div class="brand-name">光伏产业链与电站资产证券化</div>
+      <div class="brand-meta">模块 04 · 融资租赁与ABS发行路径</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 九种融资工具地图</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p2">02 直租两种形态对照</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p2-s1">模式一：A 公司直租</a></li>
+          <li><a class="toc-link" href="#p2-s2">模式二：SPV 直租</a></li>
+          <li><a class="toc-link" href="#p2-s3">交易结构与法律关系</a></li>
+          <li><a class="toc-link" href="#p2-s4">风险、报表与成本</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p3">03 直租模式选择与合规</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p3-s1">三条合规提示</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p4">04 售后回租比例反转</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p5">05 保理与证券化谱系</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p5-s1">电费与国补保理</a></li>
+          <li><a class="toc-link" href="#p5-s2">五类产品本质差别</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p6">06 光伏 ABS 发行与定价</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p6-s1">两种组包路径</a></li>
+          <li><a class="toc-link" href="#p6-s2">四笔真实 ABS 条款</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p7">07 债权 vs 权益视角</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p7-s1">国泰海通债权视角</a></li>
+          <li><a class="toc-link" href="#p7-s2">财通资管权益视角</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p9">09 自测练习</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-chain-cycle.html">01 · 产业链与四轮周期</a></li>
+        <li><a class="toc-vol-link" href="02-policy-supply.html">02 · 政策、供需与价格</a></li>
+        <li><a class="toc-vol-link" href="03-economics-owners.html">03 · 电站经济性与持有主体</a></li>
+        <li><a class="toc-vol-link current" href="04-financing-reits.html">04 · 融资租赁与 ABS 发行路径</a></li>
+        <li><a class="toc-vol-link" href="05-inter-reits.html">05 · 机构间 REITs 实务</a></li>
+        <li><a class="toc-vol-link" href="06-risk-qa-action.html">06 · 风险、29问与行动建议</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
     <nav class="breadcrumb" aria-label="当前位置"><ol>
       <li><a href="../../../index.html">Atlas</a></li>
       <li><a href="../index.html">光伏产业链与电站资产证券化</a></li>
@@ -28,23 +95,13 @@
     <span class="eyebrow">🏗️ 模块 04 · 租赁与 ABS</span> <span class="tag tag-real">真实数据</span>
     <h1>直租的两种做法，差的不是一层壳</h1>
     <p class="sub">同样叫“融资租赁直租”，A 公司直接买设备和 A 公司设 SPV 买设备，在风险隔离、报表占用、监管指标、后续能否证券化上，是完全两笔生意。</p>
-  </div>
-</header>
+  
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 工具地图</a>
-    <a href="#p2">② 直租两种形态</a>
-    <a href="#p3">③ 怎么选</a>
-    <a href="#p4">④ 回租与反转</a>
-    <a href="#p5">⑤ 保理与谱系</a>
-    <a href="#p6">⑥ ABS 发行</a>
-    <a href="#p7">⑦ 两种视角</a>
-    <a href="#p8">⑧ 速查自测</a>
-  </div>
-</nav>
-
-<div class="wrap">
+      <div class="lead-q">
+        <div class="lead-q-ask">光伏融资工具多达九种，为什么实务中却卡在“20 年资产配 3 年资金”的死结上？</div>
+        <div class="lead-q-ans">银行贷与传统直租/回租仍以主体信用和短久期债务为主，难以同时实现“长久期匹配”与“资产出表”；真正在建设期隔离风险、运营期打通退出的，是 SPV 直租向 ABS 与权益型 REITs 的接力。</div>
+      </div>
 
 <div class="checklist" style="margin-top:32px;">
   <h4>本节读完，你能做到</h4>
@@ -88,13 +145,13 @@
   <div class="part-head"><span class="part-num">02</span><h2>直租的两种形态：三方交易与四方交易</h2></div>
   <p class="part-lede">直租都是“租赁公司买设备、租给电站”，差别在于谁当出租人。模式一是租赁公司自己当出租人，模式二是它先设一家项目公司，由项目公司当出租人。</p>
 
-  <h3>模式一：A 公司直接购买设备出租</h3>
+  <h3 id="p2-s1">模式一：A 公司直接购买设备出租</h3>
   <p>出租人是 A 公司本体，设备所有权自始登记在 A 名下。流程是：A 向供应商支付设备款并取得所有权 → 设备直发电站现场验收 → A 与 B 签融资租赁合同，B 付租金 → 期满 B 支付象征性留购价，设备所有权转给 B。</p>
 
-  <h3>模式二：A 公司设立 SPV 持有设备出租</h3>
+  <h3 id="p2-s2">模式二：A 公司设立 SPV 持有设备出租</h3>
   <p>A 先出资设立（全资或控股）SPV 并注资 → SPV 向供应商付款买设备 → SPV 与 B 签租赁合同、B 向 SPV 付租金 → SPV 以分红或还本付息把钱回流给 A → 期满由 SPV 把设备转给 B。<b>项目风险封闭在 SPV 这一层，不直接传导到 A 母公司。</b></p>
 
-  <h3>逐项对照：交易结构与法律关系</h3>
+  <h3 id="p2-s3">逐项对照：交易结构与法律关系</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>维度</th><th>模式一：A 公司直租</th><th>模式二：A 设 SPV 直租</th></tr></thead>
@@ -109,7 +166,7 @@
   </table>
   </div>
 
-  <h3>逐项对照：风险、报表与成本</h3>
+  <h3 id="p2-s4">逐项对照：风险、报表与成本</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>维度</th><th>模式一：A 公司直租</th><th>模式二：A 设 SPV 直租</th></tr></thead>
@@ -149,7 +206,7 @@
     </div>
   </div>
 
-  <h3 style="margin-top:28px;">三条合规提示</h3>
+  <h3 id="p3-s1" style="margin-top:28px;">三条合规提示</h3>
   <ul>
     <li><b>SPV 设立要合规：</b>需符合融资租赁公司监督管理相关规定，关注地方金融监管部门对 SPV 设立数量、注册地及业务范围的要求，<b>避免单纯为规避集中度指标而设立</b>。</li>
     <li><b>设备与不动产的权属要理清：</b>发电设备附着于电站不动产，需提前确认设备所有权、抵押权与电站备案/并网主体（通常是 B）之间的关系，避免权属与收益权冲突。</li>
@@ -176,7 +233,7 @@
 
 <div class="part" id="p5">
   <div class="part-head"><span class="part-num">05</span><h2>保理与证券化谱系：先分清“股”和“债”</h2></div>
-  <h3>保理：电费与国补能不能分开？</h3>
+  <h3 id="p5-s1">保理：电费与国补能不能分开？</h3>
   <ul>
     <li><b>法律上可以分：</b>已经进入国补目录、挂在报表上的“应收国补”，是真实存在的债权，可以与未来电费收费权分开保理。</li>
     <li><b>未来的国补很难分：</b>未来国补的前提是“持续发电”，与电费收费权绑定，单独保理难度大。</li>
@@ -184,7 +241,7 @@
     <li><b>风险定价：</b>国补不会“灭失”，但会“拖延”（历史上 2—3 年，现在 1—1.5 年）。无追索保理必须按到账时间定价，有追索保理则看主体。</li>
   </ul>
 
-  <h3 style="margin-top:26px;">五类产品的本质差别</h3>
+  <h3 id="p5-s2" style="margin-top:26px;">五类产品的本质差别</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>维度</th><th>公募 REITs</th><th>机构间 REITs</th><th>类 REITs</th><th>传统 ABS</th><th>银行贷款</th></tr></thead>
@@ -210,7 +267,7 @@
   <div class="part-head"><span class="part-num">06</span><h2>光伏 ABS：两种组包路径，四笔真实定价</h2></div>
   <p class="part-lede">在做 REITs 之前，多数租赁公司会先发一单 ABS 试水。光伏 ABS 的结构不复杂，难的是解决“资产 20 年、证券 3 年”的天然错配。</p>
 
-  <h3>两种组包路径</h3>
+  <h3 id="p6-s1">两种组包路径</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>路径</th><th>资产构成</th><th>适用主体</th></tr></thead>
@@ -240,7 +297,7 @@
     </div>
   </div>
 
-  <h3 style="margin-top:30px;">四笔已发行光伏 ABS 的真实条款</h3>
+  <h3 id="p6-s2" style="margin-top:30px;">四笔已发行光伏 ABS 的真实条款</h3>
   <p>下面四单都是市场上真实发行过的产品。看三件事：优先级利率、期限、以及增信安排——利率最低的那单，靠的是 AAA 集团兜底。</p>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
@@ -323,7 +380,7 @@
   <p class="part-lede">两场交流最大的价值，不是各自讲了多少知识点，而是同一件事被两种完全不同的职业视角拆开讲了一遍。</p>
   <p><b>国泰海通（上午场）</b>站在“债权人 + 产品结构”的角度，关心钱怎么放出去、怎么收回来、怎么证券化。<b>财通资管（下午场）</b>站在“产业链 + 投资人”的角度，关心资产从哪来、值多少钱、未来谁能接。</p>
 
-  <h3 style="margin-top:24px;">国泰海通：把电站当成一笔“有抵押的现金流”</h3>
+  <h3 id="p7-s1" style="margin-top:24px;">国泰海通：把电站当成一笔“有抵押的现金流”</h3>
   <ol>
     <li><b>业务形态随政策摆动：</b>新政前直租为主（7:3），新政后回租为主（3:7）；不是租赁公司不想做直租，是新开工没了。</li>
     <li><b>直租的抓手是“建成”：</b>证照、批复、EPC、组件供应、并网，五件事决定项目能不能形成资产；早年央企租赁公司几乎零不良，靠的就是这套抓手 + 集团回购。</li>
@@ -332,7 +389,7 @@
     <li><b>风控从“看建设”转向“看运营”：</b>现在要判断电价、限电率、运维、主体，而不是只看可研。</li>
   </ol>
 
-  <h3 style="margin-top:24px;">财通资管：把电站当成“产业链末端的金融产品”</h3>
+  <h3 id="p7-s2" style="margin-top:24px;">财通资管：把电站当成“产业链末端的金融产品”</h3>
   <ol>
     <li><b>产业链是从沙子到组件：</b>越上游越重、越集中、越周期；越下游越轻、越分散、越卷。</li>
     <li><b>历史是四轮周期：</b>欧洲补贴→国补→531→双碳；每一轮都有人暴富，也有人破产。</li>
@@ -419,7 +476,10 @@
   <span>光伏产业链与电站资产证券化 · 模块 4</span>
   <span>产品条款来自国泰海通、财通资管 2026 年 11 月交流材料，不构成投资建议</span>
 </div>
-
+    </div>
+  </main>
 </div>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

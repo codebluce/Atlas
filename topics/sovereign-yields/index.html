@@ -1,19 +1,672 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>主权债与利率分化学习手册 · 学习路线</title><link rel="stylesheet" href="../../design-system/style.css"></head><body>
-<header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">主权债与利率分化学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>主权债与利率分化学习手册</h1><p class="sub">同样叫“国债”，价格为什么可以涨跌不一？从价格算术走到政策、供需和跨国比较。</p></div></header>
-<div class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">横向看定价→国别机制→中国比较→验证；纵向拆短端预期、通胀、期限溢价和市场结构。 四篇模块完整上线，可独立阅读；建议按 ①→④ 学习，再用后面章节回查数据和口径。资料中的国别归因和政策展望是观点，不等于因果证明；跨国收益率须同期限、同日期、同币种与可比口径。</p></div>
-<div class="roadmap-grid"><a class="module-card linked" href="manual/01-price-yield.html">
-<div class="card-top"><span class="kicker">模块 01 · 定价</span><span class="tag tag-good">推荐第1步 · 已完成</span></div>
-<h3>价格与收益率 →</h3><ul class="card-points"><li>把低违约风险误当成“无价格波动”</li><li>票息不动，市场收益率会动</li><li>固定现金流如何映射交易价</li><li>用固定现金流解释真实收益率变动</li></ul></a>
-<a class="module-card linked" href="manual/02-three-engines.html">
-<div class="card-top"><span class="kicker">模块 02 · 机制</span><span class="tag tag-good">推荐第2步 · 已完成</span></div>
-<h3>日美英三种上行机制 →</h3><ul class="card-points"><li>把同方向走势硬塞进同一个故事</li><li>给收益率拆成不同来源</li><li>把长端变化拆成可核实的问题</li><li>日本、美国、英国用不同证据解释长端</li></ul></a>
-<a class="module-card linked" href="manual/03-china-divergence.html">
-<div class="card-top"><span class="kicker">模块 03 · 中国</span><span class="tag tag-good">推荐第3步 · 已完成</span></div>
-<h3>中国为什么不同步 →</h3><ul class="card-points"><li>看见海外抛售就预测国内利率同步上行</li><li>债市“隔离”到底隔的是什么</li><li>高息不等于本币投资回报更高</li><li>中美收益率背离，要承认缺少可比中国实测值</li></ul></a>
-<a class="module-card linked" href="manual/04-monitoring.html">
-<div class="card-top"><span class="kicker">模块 04 · 验证</span><span class="tag tag-good">推荐第4步 · 已完成</span></div>
-<h3>验证与监测 →</h3><ul class="card-points"><li>用单日收益率证明长期制度变迁</li><li>建一张“能被推翻”的看板</li><li>高收益率怎样逐步进入财政付息</li><li>把债务新闻变成可追溯的三张表</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-price-yield.html">✓ 1 价格与收益率</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-three-engines.html">✓ 2 日美英三种上行机制</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-china-divergence.html">✓ 3 中国为什么不同步</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-monitoring.html">✓ 4 验证与监测</a></div>
-<div class="callout info"><span class="label">贯穿线索</span>按观察日期、发行人或企业、金融工具及计算口径串联各章；缺少可核验数据时保留问题，不作数值推断。</div>
-<div class="callout info"><span class="label">动手复核</span>美国10年期国债收益率的已核快照：<a href="data/us10y-verified.csv">下载 CSV</a>。中国10Y未取得本账号数据权限，切勿把资料读数当已核验值。</div>
-<div class="callout warn"><span class="label">使用范围</span>有日期和口径的读数与机制判断分开阅读；未逐期核对原始机构披露的数值，不作为已验证事实。预测或估计不等于个案结论，取数范围与核查入口见 <a href="TOPIC.md">课题说明</a>。</div>
-<div class="page-footer"><span>主权债与利率分化学习手册 · 个人学习笔记，不构成投资建议</span><span>已完成 → <a href="manual/01-price-yield.html">① 定价</a> · <a href="manual/02-three-engines.html">② 机制</a> · <a href="manual/03-china-divergence.html">③ 中国</a> · <a href="manual/04-monitoring.html">④ 验证</a> · <a href="../../index.html">返回 Atlas 总目录</a></span></div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>主权债与利率分化学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">主权债与利率分化学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">定价与跨国核验手册</span>
+      <div class="brand-name">主权债与利率分化学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：利率分化与口径全景</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜价格与收益率定价</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 低违约不等于零波动</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 票息与到期收益率拆解</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 固定现金流与真实变动</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜日美英三种上行机制</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 同向走势背后的不同因</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 短端预期与期限溢价</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 日美英长端实证线索</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜中国为什么不同步</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 海外抛售与债市隔离门</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 本币回报与汇率公式</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 中美背离与缺数边界</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜新闻核验与动态监测</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 能被推翻的监测看板</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 滚动融资与三张核验表</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 一页速查与数据来源</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 首屏与导读 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">主权债与利率分化学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">债券算术 × 国别驱动 × 可证伪监测</div>
+        <h1>主权债与利率分化学习手册</h1>
+        <p class="hero-sub">同样叫“国债”，价格为什么可以涨跌不一？从固定现金流算术走到货币政策、供需结构、跨国汇率比较与可证伪监测。</p>
+        <div class="hero-note">
+          <strong>阅读导引与数据核验边界：</strong>本手册横向按「定价算术 → 日美英上行机制 → 中国市场独立性 → 滚动验证与监测」推进，纵向始终拆解<strong>现金流、货币政策、期限溢价、投资者结构</strong>四条线。原报告中的国别归因和政策展望属于观点，不等于因果证明；跨国收益率比较必须对齐同期限、同日期、同币种与可比口径。美国 10 年期国债收益率已核快照见 <a href="data/us10y-verified.csv">美国 10Y 已核 CSV（Wind G0000891）</a>；中债 10Y（<code>S0059749</code>）因无权限未取得核验读数，本手册不把未核中国收益率当作已复核事实，缺少可核验数据时保留空白与问题、不作数值推断。详见 <a href="TOPIC.md">课题规格</a>。
+        </div>
+
+        <!-- Atlas 暖色内联 SVG 矢量机制对照图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜主权债定价、国别驱动分化与跨国核验框架图</div>
+          <div class="diagram-sub">把「单一国债现价算术」「日美英三条不同上行驱动」与「中美跨币种/缺数边界」拆成独立坐标，防止把同方向结果硬塞进同一故事</div>
+          <svg viewBox="0 0 860 390" role="img" aria-label="主权债定价、国别驱动分化与跨国核验框架图">
+            <defs>
+              <marker id="arrowWarm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+            </defs>
+
+            <!-- 左框：定价基础 -->
+            <rect x="14" y="16" width="246" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="28" y="39" font-size="12.5" font-weight="700" fill="#B85A34">① 债券定价基座（CH 01）</text>
+            <text x="28" y="56" font-size="10" fill="#766B61">低违约风险 ≠ 中途卖出价格固定</text>
+
+            <rect x="28" y="70" width="218" height="48" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="137" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">票面利率（契约固定现金流）</text>
+            <text x="137" y="106" text-anchor="middle" font-size="10" fill="#5B5147">不随二级市场报价同步改写</text>
+
+            <line x1="137" y1="118" x2="137" y2="134" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowWarm)" />
+
+            <rect x="28" y="138" width="218" height="48" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="137" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">市场到期收益率（折现分母）</text>
+            <text x="137" y="174" text-anchor="middle" font-size="10" fill="#5B5147">1bp = 0.01 个百分点；久期放大长端波动</text>
+
+            <rect x="28" y="198" width="218" height="40" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.1" />
+            <text x="137" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">长端 ≈ 预期短端均值 + 期限溢价</text>
+            <text x="137" y="231" text-anchor="middle" font-size="9.5" fill="#5B5147">单日报价不能无模型唯一拆解两项</text>
+
+            <!-- 箭头 1 -> 2 -->
+            <line x1="260" y1="134" x2="282" y2="134" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
+
+            <!-- 中框：日美英三种机制 -->
+            <rect x="286" y="16" width="286" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="300" y="39" font-size="12.5" font-weight="700" fill="#B85A34">② 日美英三条上行机制（CH 02）</text>
+            <text x="300" y="56" font-size="10" fill="#766B61">同涨不同因：不可统称为同一场财政危机</text>
+
+            <rect x="300" y="70" width="258" height="48" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="429" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">日本｜货币正常化与 YCC 调整</text>
+            <text x="429" y="106" text-anchor="middle" font-size="10" fill="#5B5147">2023 放宽控制；查央行购债与政策路径</text>
+
+            <rect x="300" y="128" width="258" height="48" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="429" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">美国｜政策预期、赤字供给与溢价</text>
+            <text x="429" y="164" text-anchor="middle" font-size="10" fill="#5B5147">2022 加息 + 2023 逼近 5%；查拍卖尾差</text>
+
+            <rect x="300" y="186" width="258" height="52" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.2" />
+            <text x="429" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#B85A34">英国｜结构性买家与 LDI 保证金链</text>
+            <text x="429" y="222" text-anchor="middle" font-size="10" fill="#5B5147">2022 迷你预算触发养老金被迫卖债</text>
+
+            <!-- 箭头 2 -> 3 -->
+            <line x1="572" y1="134" x2="594" y2="134" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
+
+            <!-- 右框：中国不同步与跨国边界 -->
+            <rect x="598" y="16" width="248" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="612" y="39" font-size="12.5" font-weight="700" fill="#B85A34">③ 中国市场与可比边界（CH 03）</text>
+            <text x="612" y="56" font-size="10" fill="#766B61">门窄非墙：暂时不同步不等于永久免疫</text>
+
+            <rect x="612" y="70" width="220" height="50" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="722" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">本地持有结构与企业价格</text>
+            <text x="722" y="106" text-anchor="middle" font-size="9.8" fill="#5B5147">银行保险配人民币负债；PPI ≠ 核心 CPI</text>
+
+            <rect x="612" y="130" width="220" height="50" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="722" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">未套保本币回报（汇率换算）</text>
+            <text x="722" y="166" text-anchor="middle" font-size="9.8" fill="#5B5147">(1+外币债回报)×(1+汇率变动)−1</text>
+
+            <rect x="612" y="190" width="220" height="48" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.1" />
+            <text x="722" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">已核 vs 缺数：严格区分口径</text>
+            <text x="722" y="225" text-anchor="middle" font-size="9.5" fill="#5B5147">美10Y G0000891已核｜中债S0059749缺权限</text>
+
+            <!-- 底部框：三张监测表 -->
+            <rect x="14" y="268" width="832" height="108" rx="12" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.3" />
+            <text x="30" y="291" font-size="12.5" font-weight="700" fill="#B85A34">可证伪监测看板（CH 04）：把“债务风暴”新闻拆成三张可追溯的核验表</text>
+
+            <rect x="30" y="303" width="256" height="58" rx="8" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.1" />
+            <text x="158" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">表 1｜客观读数台账</text>
+            <text x="158" y="342" text-anchor="middle" font-size="9.8" fill="#5B5147">市场 + 期限 + 日期 + 单位 + 代码 + 来源</text>
+
+            <rect x="302" y="303" width="256" height="58" rx="8" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.1" />
+            <text x="430" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">表 2｜机制假说与反证信号</text>
+            <text x="430" y="342" text-anchor="middle" font-size="9.8" fill="#5B5147">拍卖倍数/尾差/预期/溢价模型交叉印证</text>
+
+            <rect x="574" y="303" width="256" height="58" rx="8" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.2" />
+            <text x="702" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#B85A34">表 3｜存量到期与再融资增量</text>
+            <text x="702" y="342" text-anchor="middle" font-size="9.8" fill="#5B5147">年息增量 ≈ 到期重借额 × (新借 − 旧借)</text>
+          </svg>
+          <div class="diagram-cap">图注：本图汇总定价算术、国别驱动机制与监测验证框架。数据观察截止 2026-09-11，美国 10Y 已核快照核验日期为 2026-09-25；原报告展望与假说须另行证伪检验。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>价格与收益率定价</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：国债违约风险很低，为什么买入后中途卖出还会亏？票息固定，市价也会波动吗？</div>
+          <div class="lead-q-ans">一句定论：名义本金与票息有契约约定，不代表中途二级市场的交易价格被保证；当新债给出更高到期收益率时，固定现金流的老债必须通过折价才能匹配市场折现率。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 低违约不等于零波动</h3>
+        <p><strong>痛点往往始于把低违约风险误当成“无价格波动”。</strong>假如你用 <span class="num">100</span> 元买一张到期给 <span class="num">103</span> 元的债；今天新债可以给出更高收益率，老债若仍卖 <span class="num">100</span> 元就没人买。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：旧电影票的固定座位与转卖价</span>
+          电影院旧票写着固定座位，新片上映后座位不变，转卖的票价却会变；票面现金流是座位，交易价格是转卖价。
+        </div>
+
+        <p>资料展示多国收益率的分岔；讨论原因前，必须先明确比较的是同种券、同期限的到期收益率，还是发行时票息。<strong>上涨 <span class="num">1</span> 个百分点等于 <span class="num">100</span> 个基点，不等于债券价格只跌 <span class="num">1%</span>。</strong></p>
+
+        <div class="callout warn">
+          <span class="callout-title">先划清边界</span>
+          资料中的国别归因和政策展望是观点，不等于因果证明；跨国收益率须同期限、同日期、同币种与可比口径。
+        </div>
+
+        <h3 id="ch1-2">1.2 票息与到期收益率拆解</h3>
+        <p>票息不动，市场收益率会动。把两种核心“率”拆开，后面的国别比较才不会串线：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">契约约定 · 不随行就市</span>
+            <h4 class="card-title">票面利率</h4>
+            <p>发行时约定的息票，不随二级市场报价同步改写。</p>
+            <p><strong>记忆锚：</strong>记合同里写了什么。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">交易定价 · 随市价倒算</span>
+            <h4 class="card-title">到期收益率</h4>
+            <p>在给定价格和未来现金流下倒算的年化收益率；买入时点和剩余期限会改变结果。</p>
+            <p><strong>记忆锚：</strong>记今天多少钱买。</p>
+          </div>
+        </div>
+
+        <p>对零息债，收益率越高，未来一笔钱折现后的现价越低；有息债也遵循这个方向，但要逐期折现。映射交易价前，先找具体债券下一期或到期现金流、剩余期限及市场要求收益率：</p>
+
+        <div class="formula-box">
+          一年期单笔支付的现值 ＝ 约定到期现金流 ÷ (1 + 当期要求收益率)<br />
+          注：1bp = 0.01 个百分点；券种、票息、期限和税费不同，不能用这条单期公式替代实际十年期债券价格
+        </div>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>收益率不变</strong></td>
+                <td>核对票息、剩余期限与购买价格，仍有信用/流动性/通胀风险。</td>
+              </tr>
+              <tr>
+                <td><strong>收益率上升 0.5 个百分点</strong></td>
+                <td>先按久期估算价格影响，再查政策预期、供给和期限溢价。</td>
+              </tr>
+              <tr>
+                <td><strong>不同期限同涨</strong></td>
+                <td>对照曲线斜率：短端政策预期与长端供需可能混在一起。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch1-3">1.3 固定现金流与真实变动</h3>
+        <p><strong>用固定现金流解释真实收益率变动。</strong>债券未来票息与到期偿还按契约约定，交易价则随着市场要求回报变化。美国十年期收益率的 Wind <code>G0000891</code> 有 <code>2026-09</code> 的历史观察值，但它不是任何一张具体债券的发行价。</p>
+        <p><strong>查证路径。</strong>分析真实债价时找券号、剩余期限、票息与当日成交价格；收益率上行通常压低已有固定现金流的现值，久期越长价格敏感性越强。</p>
+
+        <div class="boundary-note">本节小结：债券现金流固定不等于持仓价格固定。先辨票息、市价、到期收益率，再看期限与分解机制。口诀：债券先看谁付钱，再看何时付，最后看今天值几钱。</div>
+
+        <details class="faq-item">
+          <summary>第一章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>票息</strong>：合同约定，不追随报价变；② <strong>市价</strong>：未来现金流的现值；③ <strong>收益率</strong>：使现值等于当前价格的折现率；④ <strong>基点</strong>：<code>1bp = 0.01</code> 个百分点；⑤ <strong>久期</strong>：对收益率小变动的价格敏感度近似；⑥ <strong>凸性</strong>：解释大幅波动时线性近似误差；⑦ <strong>同口径</strong>：同币种、期限、日期再比较；⑧ <strong>核验要点</strong>：严防把票息当最新收益率、把收益率百分点当价格百分点、或把国债当零风险。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜票息固定，持有期间市价能变吗？</strong> 能。二级市场要求收益率变化会改变折现价格。</li>
+              <li><strong>第 2 题（定义）｜到期收益率是央行当日直接发布的政策利率吗？</strong> 不是。它由当前交易价格和该债未来现金流倒算。</li>
+              <li><strong>第 3 题（计算）｜一张固定现金流的债券，市场要求收益率升高时，今天的价格怎样变化？</strong> 约定到期现金流不变，<code>现值＝未来现金流/(1+要求收益率)</code>；分母变大时价格下降。</li>
+              <li><strong>第 4 题（读信号）｜长端涨 50bp、短端几乎不动，可直接断定央行加息吗？</strong> 不能。应查期限溢价、通胀预期、发债和需求。</li>
+              <li><strong>第 5 题（迁移）｜比较中美 10Y 时还需注明什么？</strong> 同日、币种、收益率口径及汇率风险。“两国谁高”不是套利结论。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>日美英三种上行机制</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：日本、美国、英国国债收益率都涨，原因却是同一场“财政危机”吗？</div>
+          <div class="lead-q-ans">一句定论：收益率上行只是结果而非原因，货币政策退出（日本）、加息与久期供给（美国）、养老金 LDI 杠杆与保证金卖盘（英国）对应三条完全不同的机制，不能把同向走势硬塞进同一个故事。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 同向走势背后的不同因</h3>
+        <p><strong>痛点在于把同方向走势硬塞进同一个故事。</strong>收益率上行是一种结果，不是原因。货币政策退出、久期供给、养老金杠杆冲击都可能让曲线上移。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：三辆同时减速的车</span>
+          三辆车都减速：一辆踩了刹车、一辆正在上坡、一辆前方堵车。速度计能看到减速结果，却不能替你诊断发动机。
+        </div>
+
+        <p>资料分别提出日本货币正常化、美国财政供给、英国结构性买家变化三条主线；这些是研究假说，必须用政策利率、拍卖供需、通胀补偿及交易结构逐一检验。</p>
+
+        <h3 id="ch2-2">2.2 短端预期与期限溢价</h3>
+        <p>下列分解是诊断工具，不能从一条观测值无条件识别因果。把收益率拆成两个来源：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">政策敏感 · 均值项</span>
+            <h4 class="card-title">预期短端利率</h4>
+            <p>未来一串短期利率的市场预期均值；政策转向通常先影响这一部分。</p>
+            <p><strong>记忆锚：</strong>先看政策路径。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">供需补偿 · 模型估计</span>
+            <h4 class="card-title">期限溢价</h4>
+            <p>持有长债承担期限与供需风险所要求的额外补偿；需借助模型估计。</p>
+            <p><strong>记忆锚：</strong>再看长端额外报酬。</p>
+          </div>
+        </div>
+
+        <p>对跨国比较应额外注明货币、期限、投资者结构、监管约束；同涨不同因，不能用单一新闻解释。把长端变化拆成可核实的问题时，预期短端和期限溢价可以作为分析框架，后者依模型估计：</p>
+
+        <div class="formula-box">
+          长期收益率 ≈ 未来短端利率的预期平均值 ＋ 期限溢价<br />
+          边界约束：只有单日十年期读数时，不能唯一反推出两项数值；央行政策、供给和避险需求可能相互抵消
+        </div>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>短端与长端同涨</strong></td>
+                <td>先检验加息预期、通胀及经济增长预期。</td>
+              </tr>
+              <tr>
+                <td><strong>只有长端明显上行</strong></td>
+                <td>再检验期限溢价、久期供给、拍卖尾差与机构需求。</td>
+              </tr>
+              <tr>
+                <td><strong>短时收益率跳涨伴随被迫卖出</strong></td>
+                <td>调查保证金/杠杆链，如 LDI 风险，不当作长期均衡变化。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-3">2.3 日美英长端实证线索</h3>
+        <p><strong>日本、美国、英国用不同证据解释长端。</strong>日本先查央行收益率控制与购债节奏；美国对照国债供给、拍卖和期限溢价模型；英国还须看养老金负债匹配、保证金与被迫卖盘。</p>
+        <p><strong>查证路径。</strong>同一个“国债收益率上涨”并不说明三国都有同一场财政危机。每国分别列短端利率预期、供给与资金流；期限溢价是估计，不是可直接从单日十年期报价读出的独立成交价。</p>
+        <p><strong>日本的核心转折是退出长期压低长端利率的操作。</strong><span class="ev-tag ev-fact">政策节点</span> 日本央行曾以收益率曲线控制（YCC）和购债影响十年期收益率，<code>2023</code> 年放宽控制的阶段可作为政策预期变化的观察点；但政策退出、通胀预期与期限溢价各贡献多少，不能凭单日十年期报价反推。</p>
+        <p><strong>美国的核心争议是政策预期和国债供给如何同时定价。</strong><span class="ev-tag ev-est">多因交织</span> <code>2022</code> 年加息使短端预期重新抬升，<code>2023</code> 年长期国债收益率逼近 <span class="num">5%</span> 的阶段，还需要对照国债拍卖、久期供给和期限溢价估计。不能把加息、财政赤字与某一次拍卖结果合并成一项因果证据。</p>
+        <p><strong>英国的 <code>2022</code> 年迷你预算暴露了养老金 LDI 的保证金链条。</strong><span class="ev-tag ev-fact">结构机制</span> 收益率急涨使使用杠杆对冲负债的养老金补充抵押品、卖债，可能进一步推高收益率；以后即使英国长债再次上涨，也须另查买家结构和政策风险，不能说每次都是同一场 LDI 危机。</p>
+
+        <div class="boundary-note">本节小结：同一条收益率曲线可以由不同力量推动；把国家名换成“政策、供需、结构”三列，证据才会清楚。口诀：先拆期限，再拆驱动，最后问谁买单。</div>
+
+        <details class="faq-item">
+          <summary>第二章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>日本观察</strong>：货币政策转向与央行资产负债表；② <strong>美国观察</strong>：发债供给、长端买家、期限溢价；③ <strong>英国观察</strong>：养老金 LDI、杠杆与结构性买家；④ <strong>短端</strong>：政策路径敏感；⑤ <strong>长端</strong>：供需与期限补偿也敏感；⑥ <strong>拍卖</strong>：尾差与投标分布，单次噪声大；⑦ <strong>结论级别</strong>：观察、机制假说、验证结果分开写；⑧ <strong>核验要点</strong>：严防把模型估计当实测、把财政赤字直接等同违约、或跨国曲线混用期限（如英国 30Y 与日本 10Y 直接对比）。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜三国 10Y 同涨能证明同时有财政危机吗？</strong> 不能。同向结果需要不同机制证据。</li>
+              <li><strong>第 2 题（定义）｜期限溢价能否直接从单日 10Y 收益率中读出？</strong> 不能。需要模型估计与假设。</li>
+              <li><strong>第 3 题（计算）｜能只凭单日十年期收益率，把短端预期与期限溢价分别精确读出来吗？</strong> 不能。期限溢价须借助模型估计；把两个部分写成分析框架而非观测拆账。</li>
+              <li><strong>第 4 题（信号）｜长端跳涨而短端平稳，先查什么？</strong> 供需、期限溢价与流动性。不能立刻断言加息。</li>
+              <li><strong>第 5 题（迁移）｜英国 30Y 与日本 10Y 直接比孰高有何漏洞？</strong> 期限不齐。需先统一期限和取数时点。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>中国为什么不同步</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：海外国债跳水，中国债券为何可能不跟？海外收益率高，换回本币就一定赚得更多吗？</div>
+          <div class="lead-q-ans">一句定论：跨境资本约束、本地机构负债匹配需求与内部物价环境构成了“隔离门”（门不是墙，仍可经汇率与预期传导），同时跨国高息必须扣除汇率变动与套保成本；因中债 10Y 缺核验权限，目前不将未核读数作实证结论。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 海外抛售与债市隔离门</h3>
+        <p><strong>痛点在于看见海外抛售就预测国内利率同步上行。</strong>汇率、跨境资本约束和本地配置需求，会隔开两个国债市场；但“暂时不同步”不是永久免疫。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：两间门宽不同的教室</span>
+          两间教室都听见警报，一间门敞开、另一间门较窄；同一声音传进室内的速度和力度不一样。门不是墙，仍会有传导。
+        </div>
+
+        <p>资料把中国相对独立归因于本地投资者结构、资本流动条件及经济价格环境；这是一组待验证的渠道，不宜写成“管制保证国债不会下跌”。外部冲击可经汇率、进口价格、资产组合流动传播，但未必一比一进入本币国债曲线。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">买盘基石 · 负债匹配</span>
+            <h4 class="card-title">本地持有结构</h4>
+            <p>银行、保险、基金及政策性需求形成国内买盘；具体权重随时期变化。</p>
+            <p><strong>记忆锚：</strong>问边际买家是谁。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">价格传导 · 工业 vs 终端</span>
+            <h4 class="card-title">企业价格环境</h4>
+            <p>PPI 的变化可影响工业利润和融资负担，但不等于 CPI 或国债通胀补偿同步变化。</p>
+            <p><strong>记忆锚：</strong>问涨价能不能传到终端。</p>
+          </div>
+        </div>
+
+        <p>“海外收益率高 → 国内资金必走”还需考虑资本流动限制、对冲成本、汇率风险、信用与负债匹配。</p>
+
+        <h3 id="ch3-2">3.2 本币回报与汇率公式</h3>
+        <p>高息不等于本币投资回报更高。投资回报须同时记录海外债实际持有收益和同期间外币兑本币变化：</p>
+
+        <div class="formula-box">
+          未套保的本币回报 ＝ (1 + 外币债回报) × (1 + 外币对本币回报) − 1<br />
+          边界约束：还要计套保、交易成本、税费和跨境限制；未获得中国同日十年期数据时，不计算虚构的中美净利差
+        </div>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>海外 10Y 上行，国内 10Y 稳定</strong></td>
+                <td>对照净跨境流量、汇率、国内配置需求与增长预期。</td>
+              </tr>
+              <tr>
+                <td><strong>PPI 转正，核心通胀平稳</strong></td>
+                <td>分辨上游输入涨价和下游需求扩张，不能直接推央行转向。</td>
+              </tr>
+              <tr>
+                <td><strong>汇率与国内长端同时波动</strong></td>
+                <td>核查外部冲击经资金、预期或输入成本的哪条路径进入。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch3-3">3.3 中美背离与缺数边界</h3>
+        <p><strong>中美收益率背离，要承认缺少可比中国实测值。</strong><span class="ev-tag ev-tbd">权限待核</span> Wind <code>G0000891</code> 可查美国部分十年期读数；中国十年期 <code>S0059749</code> 当时未获得相应数据权限，因此本章不能把任何中国具体收益率写成已复核的同日事实。</p>
+        <p><strong>查证路径。</strong>先按同一日、期限、币种与报价类型取得两国数据，再核国内配置需求、财政供给、增长预期、汇率和跨境资金限制。海外名义高息不等于换回本币后的无风险收益更高。</p>
+        <p><strong>中国国债能否与海外同向，先拆开本币资产的买家与用途。</strong>境内银行、保险等以人民币匹配负债，海外高收益率并不自动形成可无成本套利：兑换、对冲、监管限制和资金期限都可能吞掉票面差异。</p>
+        <p><strong><code>2026</code> 年中国 PPI 变化是检验“低通胀支撑债市”的反例。</strong><span class="ev-tag ev-est">整理读数</span> 整理数据给出 <code>2026</code> 年 <span class="num">2</span> 月 PPI 同比 <span class="num">−0.9%</span>、<span class="num">6</span> 月 <span class="num">+4.1%</span>，但“工业品涨价”不等于居民消费或下游需求同步转强。中国同日十年期收益率尚缺可独立复核序列，因此目前不能用这两个点断言债市已经或没有发生明确的量化响应。</p>
+
+        <div class="boundary-note">本节小结：跨国比较先对齐期限和币种，再沿政策、供需、价格与汇率的传导渠道逐项核实；不同步是待解释现象。口诀：对齐期限，算完汇率；背离是问题，不是答案。</div>
+
+        <details class="faq-item">
+          <summary>第三章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>币种</strong>：收益先以本币还是外币计？② <strong>期限</strong>：<code>10Y</code> 对 <code>10Y</code>；③ <strong>汇率</strong>：实现汇率与套保成本分开；④ <strong>PPI</strong>：偏工业出厂端价格；⑤ <strong>核心 CPI</strong>：帮助识别终端涨价范围；⑥ <strong>边际买家</strong>：新增供给由谁接？⑦ <strong>证据层级</strong>：背离是观察，渠道是待验证假说；⑧ <strong>核验要点</strong>：严防把名义收益率当无汇率回报、把 PPI 当所有物价、或把一次背离说成永远独立。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜海外收益率高就一定赚得更多吗？</strong> 不一定。还要算汇率与套保成本。</li>
+              <li><strong>第 2 题（定义）｜PPI 同比上升能直接代表居民通胀吗？</strong> 不能。指标覆盖的商品/环节不同。</li>
+              <li><strong>第 3 题（计算）｜未套保海外债回报换成本币时，必须合并哪两个变量？</strong> 持有期外币债回报与同期汇率回报相乘：<code>(1+外币回报)×(1+外币对本币变动)−1</code>，并扣费用。</li>
+              <li><strong>第 4 题（信号）｜国内 PPI 转正但国债收益率不涨，可以断定数据错吗？</strong> 不能。还要看终端需求、配置需求和政策预期。</li>
+              <li><strong>第 5 题（迁移）｜国内指标无法复核时如何表述？</strong> 注明“资料读数，当前未复核”。不给出已核验标签。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>新闻核验与动态监测</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：新闻说“债务风暴”或“2027 临界点”，该怎样自己核验？长端收益率为何不会在一天内把全部存量债重定价？</div>
+          <div class="lead-q-ans">一句定论：每个听起来笃定的归因都要写得出“什么读数会推翻我”；用事实表、机制反证表、存量到期与再融资表三张表拆解新闻，新利率只按到期滚动重借额度与新旧利差逐步进入财政付息。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 能被推翻的监测看板</h3>
+        <p><strong>痛点在于用单日收益率证明长期制度变迁。</strong>一根冲高的日线可能来自发行供给、流动性、政策预期或避险回撤；证据比标题更重要。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：心率与完整病历</span>
+          医生不会只拿一次心率判定病因；要连着看血压、化验单、用药和症状，解释才能变得可检验。
+        </div>
+
+        <p>资料的“全球债务超级周期”是研究框架；“<code>2027</code> 临界点”等预判不能当既定结果。写监测笔记时分开事实表、机制假说与反证信号。先记观察值，再给机制打标签，最后写反证：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">利率构成 · 先看谁动</span>
+            <h4 class="card-title">名义利率与通胀</h4>
+            <p>国债名义收益率可拆为实际利率、预期通胀及多种风险/期限补偿；单个差值不等于全部。</p>
+            <p><strong>记忆锚：</strong>看谁先动。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">到期结构 · 逐步传导</span>
+            <h4 class="card-title">滚动融资压力</h4>
+            <p>新发债的利率变化影响再融资成本；存量固定票息债通常不在一天内全部重定价。</p>
+            <p><strong>记忆锚：</strong>看何时到期。</p>
+          </div>
+        </div>
+
+        <p>还可以追踪拍卖认购倍数、一级交易商份额、买卖价差与期限溢价模型，避免把一个异常点当定论。</p>
+
+        <h3 id="ch4-2">4.2 滚动融资与三张核验表</h3>
+        <p>高收益率怎样逐步进入财政付息？必须核存量债务本期实际到期并重新融资的金额，以及新旧两笔债的融资利差：</p>
+
+        <div class="formula-box">
+          再融资引起的年息增量 ≈ 本期到期重借额 × (新借利率 − 旧借利率)<br />
+          说明：不同期限和浮息债有不同重置节奏；十年期现价上涨不等于全部存量债即时重定价
+        </div>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>10Y 单日大涨</strong></td>
+                <td>先查同期政策、拍卖、流动性与通胀预期，单次不下定论。</td>
+              </tr>
+              <tr>
+                <td><strong>连续数月高息且大量旧债到期</strong></td>
+                <td>重算新发平均融资成本与利息占收入比例。</td>
+              </tr>
+              <tr>
+                <td><strong>高息但融资顺畅、期限拉长</strong></td>
+                <td>“马上违约”的说法缺乏支持，继续观察需求与财政收支。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>把债务新闻变成可追溯的三张表。</strong><span class="ev-tag ev-fact">已核快照</span> Wind <code>G0000891</code>：美国十年期收益率 <code>2026-09-01</code> 为 <span class="num">4.79%</span>，<code>09-16</code> 为 <span class="num">5.01%</span>，<code>09-24</code> 为 <span class="num">5.18%</span>；这些是市场观察，不是“无人购买”的证明（完整快照见 <a href="data/us10y-verified.csv">data/us10y-verified.csv</a>）。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>观察日期</th>
+                <th>美国 10Y 收益率（%）</th>
+                <th>指标代码</th>
+                <th>数据来源</th>
+                <th>核验日期</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">2026-09-01</td>
+                <td class="mono">4.79</td>
+                <td class="mono">G0000891</td>
+                <td>Wind EDB / 美国财政部</td>
+                <td class="mono">2026-09-25</td>
+              </tr>
+              <tr>
+                <td class="mono">2026-09-16</td>
+                <td class="mono">5.01</td>
+                <td class="mono">G0000891</td>
+                <td>Wind EDB / 美国财政部</td>
+                <td class="mono">2026-09-25</td>
+              </tr>
+              <tr class="hl">
+                <td class="mono">2026-09-24</td>
+                <td class="mono">5.18</td>
+                <td class="mono">G0000891</td>
+                <td>Wind EDB / 美国财政部</td>
+                <td class="mono">2026-09-25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>查证路径。</strong>第一张表记录日期、发行人、期限与收益率；第二张表对照拍卖需求、短端预期与期限溢价估计；第三张表核存量债到期、再融资成本及利息占收入比。不能把当天收益率涨幅直接乘整个存量债。</p>
+        <p><strong>判断“发债难”应先区分存量、增量和续发。</strong>当天十年期收益率只是边际报价；政府已有的固定票息债并不会在这一天全部按新利率重定价。把到期本金、当期赤字、借新还旧需求分别列示，再核每一期新券的发行金额与实际票息。</p>
+        <p><strong>拍卖薄弱也要看多次、同期限比较。</strong>可核对投标倍数、尾差、间接竞标者占比以及当日避险交易；一次收益率跳升只能提示需求与风险偏好改变，不能推出“没有人买国债”或财政已违约。</p>
+
+        <div class="boundary-note">本节小结：一张债市看板应把“价格发生了什么”与“为什么”拆开，并把证据和反证放在一起。口诀：先记数据，再写机制；敢写反证，才敢下结论。</div>
+
+        <details class="faq-item">
+          <summary>第四章速查词条与自测辨析（8 项核心要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>事实</strong>：代码 + 单位 + 日期 + 数据源；② <strong>归因</strong>：需多个独立佐证；③ <strong>反证</strong>：写明什么现象不应出现；④ <strong>新发债</strong>：按当期市场利率定价；⑤ <strong>存量固定息</strong>：在到期前维持约定票息；⑥ <strong>浮息债</strong>：重置周期不同；⑦ <strong>利息压力</strong>：看再融资量与利差的乘积；⑧ <strong>核验要点</strong>：严防把存量债一日重计息、把相关说成因果、或把单个观点包装成定律。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜10Y 一天上行就说明国债要违约吗？</strong> 不能。价格变化并不唯一对应违约风险。</li>
+              <li><strong>第 2 题（定义）｜为什么要查存量债到期结构？</strong> 新利率只逐步影响到期后续借的部分。</li>
+              <li><strong>第 3 题（计算）｜收益率抬升后，为何不能把新息差直接乘整个存量债？</strong> 本期主要影响到期重借部分；初步增量利息 ≈ 重借额 × 新旧利差，其他债的利率重置时间不同。</li>
+              <li><strong>第 4 题（信号）｜高息而拍卖需求持续强，能否支持“无人购买”？</strong> 不能。需要重新审视归因与供给渠道。</li>
+              <li><strong>第 5 题（迁移）｜如何写一行可追溯的观察记录？</strong> 市场 + 期限 + 日期 + 单位 + 代码 + 来源。如美国 10Y Wind <code>G0000891</code>。</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 通用一页纸速查：变体 D（命题与核验型） -->
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：主权债核心命题与核验看板</h3>
+            <span class="op-badge">骨架 D · 命题与核验型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>把每一句宏观断言都拆成「可追溯观察值（市场/期限/日期/代码）× 驱动机制假说 × 可证伪反例条件」，不以单日报价下制度定论。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 定价命题｜安全资产亦会亏市价</div>
+              <div class="op-core">票息契约固定，但要求收益率上行直接压低折现现值（<strong>1bp = 0.01%</strong>）</div>
+              <div class="op-bound">核验：区分“收益率涨 1 百分点”与“价格跌 1%”，按久期与剩余期限算</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 分解命题｜短端预期与期限溢价</div>
+              <div class="op-core"><strong>长端 ≈ 预期短端均值 + 期限溢价</strong>；短端定政策路径，长端含供需补偿</div>
+              <div class="op-bound">证伪线：单日 10Y 读数无法唯一拆账；须查政策利率与期限溢价模型</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 国别命题｜日美英同涨不同因</div>
+              <div class="op-core">日本看 <strong>YCC 退出</strong>（2023）；美国看<strong>加息/供给/5% 关口</strong>；英国看 <strong>LDI 杠杆</strong>（2022）</div>
+              <div class="op-bound">反例核查：英国 30Y 不可直接比日本 10Y；历次跳涨须另核买家与杠杆链</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 分化命题｜中国债市门窄非墙</div>
+              <div class="op-core">本币负债买盘与跨境约束隔出独立性，但<strong>汇率与进口成本仍可传导</strong></div>
+              <div class="op-bound">证伪跟踪：2026 年 2 月 PPI −0.9% → 6 月 +4.1%，看核心 CPI 与配置盘响应</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · 回报命题｜高息≠本币回报更高</div>
+              <div class="op-core"><strong>未套保本币回报 = (1+外币债回报)×(1+外币对本币回报)−1</strong></div>
+              <div class="op-bound">边界：扣除套保费用、税负与跨境额度，不把名义利差当无风险套利</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 数据铁律｜美已核 vs 中缺权限</div>
+              <div class="op-core">美 10Y（<strong>G0000891</strong>）：2026-09-01 <strong>4.79%</strong> → 09-16 <strong>5.01%</strong> → 09-24 <strong>5.18%</strong></div>
+              <div class="op-bound">红线：中债 10Y（S0059749）无权限未核验，严禁编造或混用未核利差</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 付息命题｜增量重借渐进传导</div>
+              <div class="op-core"><strong>再融资年息增量 ≈ 到期重借额 × (新借利率 − 旧借利率)</strong></div>
+              <div class="op-bound">证伪：存量固定票息债不在单日重定价；看借新还旧量与利息占收入比</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 风暴命题｜无人购买须看拍卖</div>
+              <div class="op-core">“全球债务超级周期 / 2027 临界点”属<strong>研究假说</strong>，非既定因果结论</div>
+              <div class="op-bound">推翻条件：若连续高息下拍卖投标倍数高、尾差稳且期限拉长，则驳回崩盘论</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>日常监测三表复核动作：</strong>① 写入可追溯事实行（市场 + 期限 + 日期 + 代码 + 单位 + 来源，如 <a href="data/us10y-verified.csv">us10y-verified.csv</a>）→ ② 核对拍卖认购倍数、尾差与长短端斜率，写出具体反证条件 → ③ 按到期日历重算当期滚动再融资利息增量。
+          </div>
+        </div>
+
+        <h3 id="ch4-3">4.3 参考文献与数据来源</h3>
+        <ul>
+          <li><strong>起点文件与观察窗口：</strong>整理自 <code>DailyDigest/202609120000_中美国债深度分析报告.html</code>（整理与观察截止日期：<code>2026-09-11</code>）。仅提炼论点与核查框架，不复制原文全文或其图片。</li>
+          <li><strong>已核数据快照与口径文件：</strong><a href="data/us10y-verified.csv">美国 10 年期国债收益率已核快照 CSV（Wind EDB G0000891，2026-09-01 至 2026-09-24，核验日期 2026-09-25）</a> · <a href="TOPIC.md">课题规格（TOPIC.md）</a> · <a href="narrative.json">跨章口径登记（narrative.json）</a>。</li>
+          <li><strong>权限与未核验说明：</strong>Wind EDB 美国 10 年期国债收益率 <code>G0000891</code>（来源：美国财政部，单位 <code>%</code>）已取到部分历史值；中债 10Y <code>S0059749</code> 因无权限未核验，不将任何未核中国具体收益率当作已复核事实。</li>
+        </ul>
+
+        <footer class="doc-footer">
+          <div>免责声明：主权债与利率分化学习手册仅作定价机制与事实核查教学梳理，为个人学习笔记，不构成任何投资或交易建议；原报告国别归因与展望须结合官方财政与央行公开数据交叉验证。</div>
+          <div class="doc-footer-links">数据观察截止 <code>2026-09-11</code>（美国 10Y 核验 <code>2026-09-25</code>）· <a href="data/us10y-verified.csv">美国 10Y CSV</a> · <a href="TOPIC.md">课题规格</a> · <a href="../../index.html">← 返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>

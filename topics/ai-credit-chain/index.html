@@ -1,5 +1,521 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>算力基建私募信贷与最终出资人学习手册 · 学习路线</title><link href="../../design-system/style.css" rel="stylesheet"/></head><body><header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">算力基建私募信贷与最终出资人学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>算力基建私募信贷与最终出资人学习手册</h1><p class="sub">巨头为何找项目融资，Meta Hyperion 的债怎样走向 Blue Owl、PIMCO、保险和养老金；基金赎回不等于贷款违约。</p></div></header><main class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">按下面四章依次阅读；每章先讲事件与转折，再用事实卡、判断边界和自测巩固。</p></div><div class="roadmap-grid"><a class="module-card linked" href="manual/01-capital-calls.html"><div class="card-top"><span class="kicker">模块 01 · 筹资</span><span class="tag tag-good">推荐第1步 · 已完成</span></div><h3>Blue Owl 的资金来源 →</h3><ul class="card-points"><li>云厂回购缩减、AI 资本开支增速超越经营现金流</li><li>公开债发行加速与新放贷机构面临的旧贷款赎回压力</li><li>项目融资、租赁与私募信贷链条的头尾资金追索</li></ul></a>
-<a class="module-card linked" href="manual/02-loss-waterfall.html"><div class="card-top"><span class="kicker">模块 02 · 顺位</span><span class="tag tag-good">推荐第2步 · 已完成</span></div><h3>Hyperion 与损失顺位 →</h3><ul class="card-points"><li>Hyperion 项目公司举债与 Meta 表外并表边界判断</li><li>关联承租主体付租流向与最高约 280 亿美元残值支持条款</li><li>A+ 评级挂钩机制与退出时非现金抵押品的折价风险</li></ul></a>
-<a class="module-card linked" href="manual/03-redemption.html"><div class="card-top"><span class="kicker">模块 03 · 赎回</span><span class="tag tag-good">推荐第3步 · 已完成</span></div><h3>基金赎回与 GPU 抵押 →</h3><ul class="card-points"><li>Blue Owl 赎回压力：份额流动性冲击 vs 底层 SaaS 违约</li><li>新标的三件套：机房、租约与 GPU 抵押品首损顺位</li><li>不同融资工具权责划分及 Blue Owl 与 PIMCO 的交集</li></ul></a>
-<a class="module-card linked" href="manual/04-contagion.html"><div class="card-top"><span class="kicker">模块 04 · 传染</span><span class="tag tag-good">推荐第4步 · 已完成</span></div><h3>次贷论辩与退休账户 →</h3><ul class="card-points"><li>Oracle 信用利差重定价与 GPU 报价/会计折旧/抵押残值三本账</li><li>微软折旧与租赁口径变化及反方对 2008 年类比的质疑</li><li>“长债短卡”期限错配与私募信贷传导至退休账户的争议</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-capital-calls.html">✓ 1 钱从哪里来</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-loss-waterfall.html">✓ 2 谁先承担损失</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-redemption.html">✓ 3 基金流动性</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-contagion.html">✓ 4 从个案到系统</a></div><div class="callout warn"><span class="label">核验边界</span>项目债、租约承诺、LP 未缴资本、基金赎回和养老金敞口不能加总；先核持仓、损失顺位与实际支付。 <a href="data/SOURCES.md">资料与核验清单</a> · <a href="TOPIC.md">课题规格</a>。</div><div class="callout info"><span class="label">与旧课题怎样分工</span>想先学企业怎么通过SPV、租赁和担保安排融资，读 <a href="../hidden-liabilities/index.html">表外融资与风险转移</a>；本册从债权人、基金与LP一侧接着往下追，不重复其会计穿透章节。</div><section class="part"><div class="part-head"><span class="part-num">STORY</span><h2>四章怎样衔接</h2></div><p class="part-lede">从回购与公开债成本变动看资金缺口；顺着 Meta Hyperion 项目债与租金追还款，再追 Blue Owl/PIMCO、GPU 抵押和最终出资人。</p></section><div class="page-footer"><span>算力基建私募信贷与最终出资人学习手册 · 教学手册，不构成投资或法律建议</span><span>已完成 → <a href="manual/01-capital-calls.html">01 筹资</a> · <a href="manual/02-loss-waterfall.html">02 顺位</a> · <a href="manual/03-redemption.html">03 赎回</a> · <a href="manual/04-contagion.html">04 传染</a> · <a href="../../index.html">返回 Atlas</a></span></div></main></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>算力基建私募信贷与最终出资人学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">算力基建私募信贷与最终出资人学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">算力基建私募信贷链</span>
+      <div class="brand-name">算力基建私募信贷与最终出资人学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：私募信贷传导全景</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜Blue Owl 的资金来源</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 回购缩减与外部融资缺口</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 公开债承压与旧贷款赎回</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 私募信贷与出资链条边界</a></li>
+          <li><a class="toc-link" href="#ch1-4">1.4 速查卡与自测核验</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜Hyperion 与损失顺位</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 举债主体与并表边界</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 租约期限与残值支持条款</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 同业租约与项目对比</a></li>
+          <li><a class="toc-link" href="#ch2-4">2.4 速查卡与自测核验</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜基金赎回与 GPU 抵押</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 SaaS 赎回与流动性冲击</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 机房租约与 GPU 抵押分层</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 最终出资人与闸门规则</a></li>
+          <li><a class="toc-link" href="#ch3-4">3.4 速查卡与自测核验</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜次贷论辩与退休账户</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 利差重定价与折旧三账</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 反方论据与“AI 版次贷”</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 五层穿透与风险转移</a></li>
+          <li><a class="toc-link" href="#ch4-4">4.4 速查、自测与一页纸速查</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 首屏 Hero 区 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">算力基建私募信贷与最终出资人学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">算力信贷链｜SPV 项目债 × 私募信贷 × 损失顺位 × 最终出资人</div>
+        <h1>算力基建私募信贷与最终出资人学习手册</h1>
+        <p class="hero-sub">从科技巨头回购缩减与公开债成本上升切入，顺着 Meta Hyperion 项目债、租金与残值担保追到 Blue Owl、PIMCO、GPU 抵押融资、ABS/SRT 与保险养老金等最终出资人，辨清「基金赎回流动性的压力」与「底层贷款违约损失」的界线。</p>
+        <div class="hero-note">
+          <strong>口径边界与相邻课题分工：</strong>本手册整理日期为 2026-09-25（基于 2026-08-22 专题素材与公开资料整理），查证顺序与公开资料入口见 <a href="data/SOURCES.md">资料与核验清单</a> 与 <a href="TOPIC.md">课题规格</a>。<strong>硬性口径约束：</strong>回购与开支预测、272.9 亿项目债、280 亿担保上限、LP 未缴资本、基金赎回申请与 CDS 价格属于不同口径，不能直接相加并据此宣告已发生万亿损失。想先从借款企业视角学 SPV、租赁与会计穿透，读 <a href="../hidden-liabilities/index.html">表外融资与风险转移</a>；巨头股权与算力订单网络见 <a href="../ai-capital-network/index.html">AI巨头投资与资本循环</a>；开支增速与水位检验见 <a href="../ai-funding-water-level/index.html">AI资金链水位与业绩外推</a>。本册从债权人、基金与 LP 一侧往下追，不重复会计穿透章节；仅作学习框架，不构成投资或法律建议。
+        </div>
+
+        <!-- 内联 SVG 矢量传导图：严格使用 Atlas 暖色系 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜算力基建私募信贷资金传导与五层损失穿透全景图</div>
+          <div class="diagram-sub">自左向右展示资金如何从最终出资人流向算力项目 SPV，以及需求受压时损失顺位如何逐层回传与隔离</div>
+          <svg viewBox="0 0 860 440" role="img" aria-label="算力基建私募信贷资金传导与五层损失穿透全景图">
+            <defs>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrowBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowBrandDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85A34" />
+              </marker>
+              <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B5147" />
+              </marker>
+            </defs>
+
+            <!-- 第一层：资金缺口源头 -->
+            <rect x="12" y="12" width="836" height="78" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="26" y="30" font-size="11" font-weight="700" fill="#766B61">上游动机｜科技巨头回购缩减与公开债发行加速（推动转向项目融资、租赁与私募信贷）</text>
+
+            <rect x="26" y="38" width="268" height="42" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="160" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">五家巨头回购与开支预测</text>
+            <text x="160" y="71" text-anchor="middle" font-size="9.6" fill="#5B5147">季回购 480 亿→46 亿 · 2028 前外部缺口约 1.5 万亿</text>
+
+            <rect x="308" y="38" width="268" height="42" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.3" />
+            <text x="442" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#B85A34">公开债放量与认购/利差承压</text>
+            <text x="442" y="71" text-anchor="middle" font-size="9.6" fill="#5B5147">2025 约 1083 亿 → 2026 年 7 月近 2000 亿</text>
+
+            <rect x="590" y="38" width="244" height="42" rx="6" fill="#FFFFFF" stroke="#5B5147" stroke-width="1.2" />
+            <text x="712" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">旧资产迁移：SaaS 信贷压力</text>
+            <text x="712" y="71" text-anchor="middle" font-size="9.6" fill="#5B5147">软件基金两季约 40% 赎回申请 · 兑付 &lt;15%</text>
+
+            <!-- 第二层：项目主体与租约担保 -->
+            <rect x="12" y="108" width="836" height="96" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="26" y="126" font-size="11" font-weight="700" fill="#B85A34">资产与项目端｜SPV 项目举债、短期租约与残值支持（例：Hyperion 与 Sopaipilla）</text>
+
+            <rect x="26" y="134" width="276" height="58" rx="6" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.5" />
+            <text x="164" y="153" text-anchor="middle" font-size="11.2" font-weight="700" fill="#B85A34">Hyperion 项目主体（SPV）</text>
+            <text x="164" y="169" text-anchor="middle" font-size="9.5" fill="#5B5147">发债约 272.9 亿（6.581%，2049 到期，24 年期）</text>
+            <text x="164" y="183" text-anchor="middle" font-size="9.3" fill="#766B61">Blue Owl 持上层约 63%/产权 80% · Meta 占 20%</text>
+
+            <rect x="316" y="134" width="260" height="58" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="446" y="153" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2B2622">承租与残值支持条款</text>
+            <text x="446" y="169" text-anchor="middle" font-size="9.5" fill="#5B5147">Meta 初始租约约 4 年（2029–2033）付租还本息</text>
+            <text x="446" y="183" text-anchor="middle" font-size="9.3" fill="#766B61">残值支持上限约 280 亿（A+ 评级挂钩，非现金）</text>
+
+            <rect x="590" y="134" width="244" height="58" rx="6" fill="#FFFFFF" stroke="#5B5147" stroke-width="1.2" />
+            <text x="712" y="153" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2B2622">其他工具与抵押标的分层</text>
+            <text x="712" y="169" text-anchor="middle" font-size="9.5" fill="#5B5147">Sopaipilla 125 亿（7.534%）· GPU 抵押贷款</text>
+            <text x="712" y="183" text-anchor="middle" font-size="9.3" fill="#766B61">数据中心 ABS 约 340 亿 · 银行 SRT 转移首损</text>
+
+            <!-- 第三层：中介资管层 -->
+            <rect x="12" y="222" width="836" height="82" rx="10" fill="#FBF8F3" stroke="#D9764A" stroke-width="1.2" />
+            <text x="26" y="240" font-size="11" font-weight="700" fill="#B85A34">资管与资金中介层｜募资承诺 ≠ 已拨付现金；赎回闸门限制流动性 ≠ 资产立刻归零</text>
+
+            <rect x="26" y="248" width="394" height="46" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="223" y="266" text-anchor="middle" font-size="11.2" font-weight="700" fill="#B85A34">Blue Owl / PIMCO 等私募信贷管理人</text>
+            <text x="223" y="282" text-anchor="middle" font-size="9.6" fill="#5B5147">Hyperion、GPU 抵押与 Oracle 密歇根项目交集 · 区分承诺与实缴</text>
+
+            <rect x="436" y="248" width="398" height="46" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="635" y="266" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2B2622">资金载体与申赎结构差异</text>
+            <text x="635" y="282" text-anchor="middle" font-size="9.6" fill="#5B5147">私募基金 / BDC / 区间基金规则各异 · 基金银行借款优先受偿</text>
+
+            <!-- 第四层：最终出资人 -->
+            <rect x="12" y="322" width="836" height="58" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="430" y="343" text-anchor="middle" font-size="11.2" font-weight="700" fill="#B85A34">最终出资人（LP）｜保险年金 · 养老金 · 主权基金 · 其他有限合伙人</text>
+            <text x="430" y="364" text-anchor="middle" font-size="10" fill="#5B5147">养老金近 1000 亿未缴承诺 ≠ 即时损失；须逐层穿透具体基金持仓、优先/次级顺位与赎回规则</text>
+
+            <!-- 底部：五层穿透顺序 -->
+            <rect x="12" y="394" width="836" height="36" rx="8" fill="#2B2622" />
+            <text x="430" y="416" text-anchor="middle" font-size="11" font-weight="700" fill="#FCEBD9">损失穿透顺序：终端需求落空 → 租户付款能力 → 项目 SPV 与残值担保 → 债券持有人 → 基金份额与保险/养老金</text>
+
+            <!-- 箭头 -->
+            <line x1="160" y1="80" x2="160" y2="130" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <line x1="442" y1="80" x2="442" y2="130" stroke="#D9764A" stroke-width="1.4" marker-end="url(#arrowBrand)" />
+            <line x1="712" y1="80" x2="712" y2="130" stroke="#5B5147" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowSoft)" />
+
+            <line x1="223" y1="248" x2="223" y2="196" stroke="#B85A34" stroke-width="1.5" marker-end="url(#arrowBrandDark)" />
+            <line x1="635" y1="248" x2="635" y2="196" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+
+            <line x1="260" y1="322" x2="260" y2="298" stroke="#D9764A" stroke-width="1.4" marker-end="url(#arrowBrand)" />
+            <line x1="600" y1="322" x2="600" y2="298" stroke="#5B5147" stroke-width="1.4" marker-end="url(#arrowSoft)" />
+            <line x1="430" y1="380" x2="430" y2="392" stroke="#B85A34" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowBrandDark)" />
+          </svg>
+          <div class="diagram-cap">图例说明：由下至上的实线表示 LP 资金经由资管机构/基金载体流入项目债与 GPU 抵押贷款；顶部至中部的箭头展示巨头资本缺口与 SaaS 信贷压力如何推动新资产供给。核验某只养老金是否受损，必须顺着底部五层穿透顺序逐层确认。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>Blue Owl 的资金来源</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：Blue Owl 为什么从软件（SaaS）信贷转向 AI 机房融资，投进去的钱究竟是谁的？</div>
+          <div class="lead-q-ans">先导定论：科技巨头回购缩减、公开债发行加速触发评级与认购约束，叠加部分软件信贷基金遭遇高比例赎回，使私募信贷机构带着 LP 的承诺资金与杠杆转向 AI 机房与项目债；但承诺额度不等于今天已拨付进账。</div>
+        </div>
+
+        <p>读完本章应把握四条主线：顺着人物、机构与事件复述巨头资金缺口到私募信贷介入的脉络；区分当事人说法、已发生事件与尚待验证推断；说明回购、发债与赎回比例对应的时间、主体和口径；定位判断仍缺少哪些基金合同与披露记录。</p>
+
+        <h3 id="ch1-1">1.1 回购缩减与外部融资缺口</h3>
+        <p><strong>先看科技巨头把钱用到了哪里。</strong>据称五家科技公司季度回购合计由 <span class="num">2021 年</span>末约 <span class="num">480 亿美元</span>降至 <span class="num">2026 年</span>初约 <span class="num">46 亿</span> <span class="ev-tag ev-est">口径估算</span>：不是「钱都消失了」，而是原本返还股东的现金转向数据中心。</p>
+        <p><strong>AI 资本开支增速远高于经营现金流，才出现外部融资需求。</strong>接下来是一组预测：经营现金流年增速约 <span class="num">23%</span>、AI 资本开支约 <span class="num">70%</span>，<span class="num">2028 年</span>前数据中心开支预测约 <span class="num">2.9 万亿美元</span>，自有现金可能仅覆盖约 <span class="num">1.4 万亿</span>，约 <span class="num">1.5 万亿</span>需外部资金 <span class="ev-tag ev-est">口径估算</span>。以上回购合计与未来预测来自第三方估算，不是巨头签好的借款总额。</p>
+
+        <h3 id="ch1-2">1.2 公开债承压与旧贷款赎回</h3>
+        <p><strong>新放贷机构也受到旧贷款赎回压力。</strong>据称 Blue Owl 一只软件贷款基金连续两个季度收到约 <span class="num">40%</span> 的赎回申请、实际兑付不到 <span class="num">15%</span> <span class="ev-tag ev-tbd">待核</span>；关于 SaaS 借款人的研究估计，约 <span class="num">60%</span> 同时向七家以上机构举债，约 <span class="num">11%</span> 软件贷款在 <span class="num">2027 年</span>底前、约 <span class="num">20%</span> 在 <span class="num">2028 年</span>底前到期 <span class="ev-tag ev-est">口径估算</span>。统计范围和基金条款需分别核；这解释转向新资产的动机，却<strong>不意味着借款人已经集体违约</strong>。</p>
+        <p><strong>公开债发行加快，也可能遇到认购与评级约束。</strong>据称五家发债规模从 <span class="num">2020—24 年</span>均约 <span class="num">280 亿美元</span>快速上升，到 <span class="num">2025 年</span>约 <span class="num">1083 亿</span>、<span class="num">2026 年</span>七月已近 <span class="num">2000 亿</span> <span class="ev-tag ev-est">口径估算</span>；亚马逊某些债券超额认购率由 <span class="num">5.3 倍</span>落到 <span class="num">1.6 倍</span>，新发溢价据估从 <span class="num">2.25 基点</span>抬到约 <span class="num">12 基点</span>；Oracle 年资本开支据估由约 <span class="num">212 亿</span>升到 <span class="num">557 亿美元</span>，评级因此承压。</p>
+        <p><strong>正式债券文件的用途措辞，与电话会议的表述须分开读。</strong>把 Meta 和 Oracle 债券文件里的「资金用途」与电话会上「建设 AI」的表述对照，提示审慎阅读正式文件；这不等于证明招股书违法隐瞒。公开债会进入公司财务指标，成本与评级关系到保险和养老金能否购买。</p>
+
+        <h3 id="ch1-3">1.3 私募信贷与出资链条边界</h3>
+        <p><strong>巨头于是寻找项目融资、租赁与私募信贷等渠道。</strong>Blue Owl 由此进入这条融资链，不是因为它创造了机房需求，而是它有资管资金、能作为 SPV 股东或债权资金中介；下一章用 Meta Hyperion 把这笔钱到底怎么流过账表讲清楚。</p>
+        <p><strong>出资链的头尾不能只凭基金名字猜。</strong>Blue Owl、PIMCO 可能在某个项目分别作出资人、债权方或竞争对手；保险公司、养老金和主权基金可能通过基金间接持有，<strong>也可能根本不持有相关项目</strong>。英伟达与资管机构讨论撬动最多 <span class="num">5000 亿美元</span>第三方资本或残值支持，属于条件性目标 <span class="ev-tag ev-tbd">待核</span>，不是对所有项目统一兜底。</p>
+
+        <h3 id="ch1-4">1.4 速查卡与自测核验</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">LP</div><div class="cc-detail">基金的有限合伙出资人</div></div>
+          <div class="cheat-card"><div class="cc-name">承诺资本</div><div class="cc-detail">将来可催缴的额度</div></div>
+          <div class="cheat-card"><div class="cc-name">实缴资本</div><div class="cc-detail">已支付的资金</div></div>
+          <div class="cheat-card"><div class="cc-name">未缴额</div><div class="cc-detail">承诺−实缴</div></div>
+          <div class="cheat-card"><div class="cc-name">基金借款</div><div class="cc-detail">需偿还的杠杆</div></div>
+          <div class="cheat-card"><div class="cc-name">已投资产</div><div class="cc-detail">贷款或证券</div></div>
+          <div class="cheat-card"><div class="cc-name">现金</div><div class="cc-detail">可立即动用的余额</div></div>
+          <div class="cheat-card"><div class="cc-name">最终出资人</div><div class="cc-detail">基金名称不能推断养老金持仓</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第一章小结</span>
+          巨头缩减回购、公开债成本走高后，机房建设需要更多长期资金。Blue Owl 与 PIMCO 等管理人把资金从不同出资人引向项目融资，承诺金额不等于已拨付金额。<strong>记忆锚点：签了承诺不等于今天进账。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第一章自测（5 问）：LP 承诺 vs 基金借款、赎回动机与养老金核实</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. Blue Owl 的基金为什么关心 SaaS 贷款和 AI 机房？</strong>用 SaaS 基金赎回压力与 AI 项目融资需求解释资金迁移；此为对原因的一种解释，并不说明所有 SaaS 贷款违约或每家基金都转型。</li>
+              <li><strong>2. LP 承诺和基金银行借款的区别是什么？</strong>权益承担剩余风险，借款有偿还义务与优先次序。</li>
+              <li><strong>3. Blue Owl 一只基金赎回请求高，能否由此推出其数据中心贷款已违约？</strong>不能；基金流动性与底层资产信用是两件事，须先核基金持仓和兑付记录。</li>
+              <li><strong>4. Blue Owl 筹集投资者承诺后，为什么还要单独检查已拨资金？</strong>LP 承诺不是立即到账，项目债到期付款需靠真实缴款、信贷额度与资产现金流。</li>
+              <li><strong>5. 怎样核实养老金是否持有相关项目债权？</strong>核具体基金 LP 名单、保险产品/养老金持仓和敞口比例。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>Hyperion 与损失顺位</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：Meta Hyperion 的租金和最高约 280 亿残值担保，能保证债权人不亏吗？</div>
+          <div class="lead-q-ans">先导定论：项目主体发行约 272.9 亿美元长期债而初始租约仅约四年，Meta 通过不并表的股权隔离与条件性残值支持参与现金流；约 273 亿项目债与上限 280 亿担保不能相加成 553 亿债务，退出时非现金抵押品仍受设备残值折价约束。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 举债主体与并表边界</h3>
+        <p><strong>Hyperion 的发行人是项目主体，Meta 另有投资。</strong>Meta 要建设 Hyperion 园区，据称项目主体发行约 <span class="num">272.9 亿美元</span>（约 <span class="num">273 亿</span>）、票息 <span class="num">6.581%</span>、到期 <span class="num">2049 年</span>的债 <span class="ev-tag ev-est">口径估算</span>；Meta 自身账上有约 <span class="num">23.7 亿美元</span>与之相关的投资。</p>
+        <p><strong>项目公司举债与 Meta 的合并判断，是债务显隐的分界。</strong>关键不是「差额凭空消失」，而是债由项目公司发行，据称 Blue Owl 关联方持上层项目股权约 <span class="num">63%</span>、相关产权主体约 <span class="num">80%</span>，与 Meta 的约 <span class="num">20%</span> 权益相对；这些比例需逐层查合并和控制关系。按该结构的会计判断，Meta 未主导关键经营决策且不是主要受益人，因此没有把整笔项目债并入自己的有息债。</p>
+
+        <h3 id="ch2-2">2.2 租约期限与残值支持条款</h3>
+        <p><strong>钱却仍会绕回 Meta：它的关联承租主体从合同起租时付租，园区业主收到租金后支付债务本息。</strong>项目债期限约 <span class="num">24 年</span>而初始租约仅约<span class="num">四年</span>，据称 <span class="num">2029 年</span>起租，初始期约到 <span class="num">2033 年</span>；如果承租人之后退出，债权人要问机房还能卖给谁。</p>
+        <p><strong>据称 Meta 设有最高约 280 亿美元的残值支持条款，并将信用评级 A+ 与 Meta 自身评级联系起来。</strong>担保上限不是今天已经支付的 <span class="num">280 亿美元</span>；是否赔、赔多少取决于触发条款、资产残值与当时债务。</p>
+        <p><strong>退出时的抵押物不是一笔随时可兑的现金。</strong>机房土地、设备与租约权益可能构成追索来源；GPU 更新很快，据称 H100 用到第三年的二手报价约为新品的 <span class="num">45%</span> <span class="ev-tag ev-est">口径估算</span>，但单一型号报价<strong>不能代替清算时所有设备的回收率</strong>。Meta 的残值支持有约 <span class="num">280 亿美元</span>上限，仍须核触发条件与可执行性。</p>
+        <p><strong>更高的项目票息不等于严格可比的全年额外成本。</strong>比较 Meta 自发公开债约 <span class="num">5.5%</span> 的票息与项目债 <span class="num">6.581%</span> 的票息，据此粗算项目结构每年利息可能多约 <span class="num">3 亿美元</span>；这只是依赖期限、税费与现金流假设的粗算。</p>
+
+        <h3 id="ch2-3">2.3 同业租约与项目对比</h3>
+        <p><strong>其他科技巨头的租约和担保，不能套用 Meta 的会计结论。</strong>后续还出现约 <span class="num">125 亿美元</span>的 Sopaipilla 项目债、微软融资租赁据称由约 <span class="num">271 亿</span>到 <span class="num">629 亿美元</span>、谷歌付款担保约 <span class="num">169 亿</span>到 <span class="num">438 亿美元</span>。<strong>尚未起租的合同也不能统称为现有债务</strong>：据称 Oracle 与亚马逊分别有约 <span class="num">2600 亿</span>与 <span class="num">1063 亿美元</span>未起租租约及采购承诺；各家合同主体、会计准则和起租时间不同，应逐项核对附注。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>主体 / 项目</th>
+                <th>披露或估算规模</th>
+                <th>结构与关键条款</th>
+                <th>核验边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>Hyperion 项目债（Meta 园区）</strong></td>
+                <td class="mono">约 272.9 亿（6.581%，2049 年）；Meta 投 23.7 亿</td>
+                <td>24 年债 vs 4 年初始租约（2029–2033）；残值支持上限 280 亿</td>
+                <td>273 亿债与 280 亿担保上限不可相加为 553 亿债务 <span class="ev-tag ev-est">口径估算</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sopaipilla 项目债</strong></td>
+                <td class="mono">约 125 亿美元（票息约 7.534%）</td>
+                <td>独立项目主体融资</td>
+                <td>不可与 Hyperion 并作同一发行人 <span class="ev-tag ev-tbd">待核</span></td>
+              </tr>
+              <tr>
+                <td><strong>微软 / 谷歌</strong></td>
+                <td class="mono">微软融资租赁 271 亿→629 亿；谷歌付款担保 169 亿→438 亿</td>
+                <td>融资租赁与条件性付款担保</td>
+                <td>会计科目与触发条件各自独立 <span class="ev-tag ev-est">口径估算</span></td>
+              </tr>
+              <tr>
+                <td><strong>Oracle / 亚马逊</strong></td>
+                <td class="mono">Oracle 约 2600 亿；亚马逊约 1063 亿</td>
+                <td>未起租租约及采购承诺</td>
+                <td>尚未起租不等于现有账面债务 <span class="ev-tag ev-tbd">待核</span></td>
+              </tr>
+              <tr>
+                <td><strong>跨公司汇总估算</strong></td>
+                <td class="mono">租约约 8310 亿；承诺约 2.13 万亿美元</td>
+                <td>跨主体口径合计</td>
+                <td>须逐项剔除重叠、起租时点与范围差异 <span class="ev-tag ev-est">口径估算</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>各家公司租约与采购承诺不能简单相加。</strong>跨公司口径估算曾给出约 <span class="num">8310 亿美元</span>租约和约 <span class="num">2.13 万亿美元</span>承诺；统计范围、是否重叠、起租时点与公司各自财报仍须逐项核对。<strong>Sopaipilla 是另一笔融资，不能并到 Hyperion 的同一发行人上</strong>：据称它发行约 <span class="num">125 亿美元</span>项目债、票息约 <span class="num">7.534%</span>；比较两笔项目债，应分别查发行人、承租人、担保条款和到期日。</p>
+
+        <h3 id="ch2-4">2.4 速查卡与自测核验</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">优先债</div><div class="cc-detail">回款先分配</div></div>
+          <div class="cheat-card"><div class="cc-name">次级债</div><div class="cc-detail">先吸收不足额</div></div>
+          <div class="cheat-card"><div class="cc-name">处置成本</div><div class="cc-detail">卖资产要扣费用</div></div>
+          <div class="cheat-card"><div class="cc-name">担保</div><div class="cc-detail">看触发及上限</div></div>
+          <div class="cheat-card"><div class="cc-name">净回收</div><div class="cc-detail">实际可分配现金</div></div>
+          <div class="cheat-card"><div class="cc-name">总损失</div><div class="cc-detail">债权面值−净回收</div></div>
+          <div class="cheat-card"><div class="cc-name">持有层级</div><div class="cc-detail">基金到底持哪层</div></div>
+          <div class="cheat-card"><div class="cc-name">租约期限</div><div class="cc-detail">初始租期与债期分开核</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第二章小结</span>
+          Hyperion 由项目主体举债，Meta 通过租金与残值支持参与现金流。约 273 亿项目债与最多约 280 亿担保上限不能直接相加成当期已偿还债务。<strong>记忆锚点：先排顺位，再谈谁亏。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第二章自测（5 问）：553 亿误区、净回收、租期错配与穿透确认</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. Meta Hyperion 约 273 亿项目债与上限 280 亿残值担保可相加为 553 亿已发生债务吗？</strong>不能。债、股权投入、租金和条件担保会有重叠且义务主体不同；须先读 SPV 合同与 Meta 披露。</li>
+              <li><strong>2. 什么是净回收？</strong>扣处置费用后可按合同分配的现金。</li>
+              <li><strong>3. Meta 初始租期短于项目债期限时，债权人最关心哪两件事？</strong>后续租金能否持续，以及退租后残值担保是否触发且能覆盖缺口。</li>
+              <li><strong>4. Meta 的残值支持最高约 280 亿美元，什么条件下才可能真正付款？</strong>要看租约届满后的资产价值、剩余债务、触发条款及支持上限；承诺额不是已发生支出。</li>
+              <li><strong>5. Meta Hyperion 项目债的最终投资者是谁，应怎样穿透确认？</strong>核实际持有层级、基金份额与持有人损失吸收能力。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>基金赎回与 GPU 抵押</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：Blue Owl 基金遭遇高比例赎回申请，为什么不等于底层 AI 或 SaaS 贷款已经违约？</div>
+          <div class="lead-q-ans">先导定论：赎回闸门约束的是基金份额与底层贷款期限错配下的流动性，并不自动代表资产信用违约或净值归零；同时，项目融资、GPU 抵押、ABS 与 SRT 锁定不同首损顺位，不能混成同一只基金的风险。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 SaaS 赎回与流动性冲击</h3>
+        <p><strong>Blue Owl 的赎回压力把项目风险带回资金提供方。</strong>视线从 Meta 转向出资人：Blue Owl 一只原投 SaaS 的基金据述连续两个季度收到约 <span class="num">40%</span> 的赎回申请、兑付比例不到 <span class="num">15%</span>，其股价据述从约 <span class="num">24 美元</span>跌至 <span class="num">9 美元</span>，软件股价格疲软 <span class="ev-tag ev-est">口径估算</span>；与此同时，M365、ServiceNow、Salesforce 等若干业务当期营收并未同步崩溃。</p>
+        <p><strong>基金赎回多，不等于底层 SaaS 全部违约，可能是份额流动性和投资者情绪先出问题。</strong>有约 <span class="num">60%</span> 的借款人同时向七家以上机构借款的估算，又称约 <span class="num">11%</span> 软件贷款在 <span class="num">2027 年</span>底前、约 <span class="num">20%</span> 在 <span class="num">2028 年</span>底前到期，提出需要转向新的贷款标的。</p>
+
+        <h3 id="ch3-2">3.2 机房租约与 GPU 抵押分层</h3>
+        <p><strong>新标的是机房、租约和 GPU。</strong><span class="num">2025 年</span>末 Blue Owl 据述因承销标准拒绝 Oracle 某项目，PIMCO 随后以不同价格介入；CoreWeave 等用显卡抵押的云商，借款利率据估从约 <span class="num">15%</span> 落至约 <span class="num">5.9%</span> <span class="ev-tag ev-est">口径估算</span>，甚至出现用推理芯片作主要抵押物的交易。</p>
+        <p><strong>不同融资工具锁定的抵押品和首损顺位不同。</strong>项目融资、GPU 抵押贷款、ABS（据称存量约 <span class="num">340 亿美元</span>）把租约切分出售、SRT 转移首损风险，是不同层级，不能把它们当成同一只基金的资产。英伟达据称与资管机构拟动员最多约 <span class="num">5000 亿美元</span>外部融资并可能为部分项目提供最多 <span class="num">25%</span> 的残值支持，属于宣布的目标和条件安排 <span class="ev-tag ev-tbd">待核</span>，不是已经投入的钱。</p>
+        <p><strong>Blue Owl 与 PIMCO 的交集不止一座机房。</strong>据称两者同时涉及 Hyperion、某笔 GPU 抵押贷款，又在 Oracle 密歇根项目发生前者退出、后者介入，并在 Blue Owl 自身融资中相遇。这提示不同基金可能面对共同抵押品与赎回压力，但仍<strong>须逐笔核协议和持仓</strong>，不能据此宣布任何一家机构已经倒闭。</p>
+
+        <h3 id="ch3-3">3.3 最终出资人与闸门规则</h3>
+        <p><strong>资金继续往上追：Blue Owl、PIMCO 等使用的资金可能来自保险年金、养老金、主权基金和其他有限合伙人。</strong>「养老金近 <span class="num">1000 亿美元</span>未缴承诺」的估算是承诺额度而非全部即时损失 <span class="ev-tag ev-est">口径估算</span>；要识别最终承担风险的人，须看资金来源、基金杠杆、信用增级、锁定期和赎回条款。</p>
+        <p><strong>赎回闸门约束的是基金份额的流动性。</strong>私募基金、BDC 和区间基金的申赎规则<strong>并不相同</strong>；某只基金暂停或分批兑付，不等于所有私募信贷都有同一季限额，也不等于投资者份额价值立刻归零。要结合已缴资本、基金杠杆与次级份额看最终损失。</p>
+
+        <h3 id="ch3-4">3.4 速查卡与自测核验</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">现金</div><div class="cc-detail">当期真实余额</div></div>
+          <div class="cheat-card"><div class="cc-name">回款</div><div class="cc-detail">可预计但可能延迟</div></div>
+          <div class="cheat-card"><div class="cc-name">赎回申请</div><div class="cc-detail">LP 请求金额</div></div>
+          <div class="cheat-card"><div class="cc-name">兑付上限</div><div class="cc-detail">合同或董事会规则</div></div>
+          <div class="cheat-card"><div class="cc-name">流动性缺口</div><div class="cc-detail">当期需要−可用</div></div>
+          <div class="cheat-card"><div class="cc-name">折价出售</div><div class="cc-detail">早卖可能更亏</div></div>
+          <div class="cheat-card"><div class="cc-name">LP公平</div><div class="cc-detail">赎回与留存者利益</div></div>
+          <div class="cheat-card"><div class="cc-name">申赎条款</div><div class="cc-detail">申请、兑付与净值三笔账</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第三章小结</span>
+          SaaS 信贷的到期与赎回压力促使基金寻找机房和 GPU 抵押品；ABS、SRT、GPU 贷款是不同风险层，不应混成一笔交易。<strong>记忆锚点：资产在账，不等于钱在手。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第三章自测（5 问）：赎回差额是否损失本金、净值 vs 现金及准确转述口径</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. 某基金申请赎回 156 亿美元、实际支付 59 亿，余额就是已经损失的本金吗？</strong>不是。赎回限额和流动性时点可能导致延期；底层违约和最终减值要另核，且两个数字属于口述估算。</li>
+              <li><strong>2. 贷款净值与可用现金为何不同？</strong>贷款估值不能立即变成现金。</li>
+              <li><strong>3. 赎回申请高于可用现金但项目照常收租，基金面临的首先是什么问题？</strong>份额赎回的时点与底层贷款期限不匹配，不等同立即发生本金损失。</li>
+              <li><strong>4. 请求额激增但资产回款正常，先查什么？</strong>赎回条款、出售价格与融资成本。</li>
+              <li><strong>5. 「某基金只兑付 15%」如何对外准确转述？</strong>写明日期、请求额、实际支付额、基金名称及合同上限，先看正式申报文件。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>次贷论辩与退休账户</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：「AI 版次贷」的争论里，为什么有人觉得远不如 2008 年危险，有人却紧盯「长债短卡」？</div>
+          <div class="lead-q-ans">先导定论：项目规模占债市比例、银行杠杆约束与租户现金流使系统性传染尚不能直接类比 2008 年次贷，但「长租约/长债 vs 短寿命芯片」、折旧年限拉长与 ABS/SRT/非银机构互联仍构成真实警讯，判断「养老金最终买单」必须逐层穿透五道合同关卡。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 利差重定价与折旧三账</h3>
+        <p><strong>风险是否会演变为系统性危机，仍有两面争论。</strong>警示方引用 Oracle 的 CDS 价格据估达到约 <span class="num">203 基点</span> <span class="ev-tag ev-est">口径估算</span>、机房长租与 GPU 技术淘汰速度不匹配、融资层层包装和养老金间接持有：如果实际客户收入不足，租金先受压，项目债估值走低，基金赎回与再融资互相强化。但 <strong>Oracle 的信用价格上涨也可被解释为债权人重新定价资本开支，而不能单独当作违约预测。</strong></p>
+        <p><strong>GPU 报价、会计折旧与抵押品残值是三种账。</strong>有 H100 第三年二手价约为新品 <span class="num">45%</span> 的说法，也有芯片折旧年限从约三年延至六七年、某些建筑从十五年延至二十五年的描述。<strong>二手成交价不决定财报折旧</strong>，折旧也不自动成为贷款清算回收率；比较时须核设备代际、公司政策和抵押协议。</p>
+
+        <h3 id="ch4-2">4.2 反方论据与“AI 版次贷”</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">正方反驳 · 不似 2008 次贷</span>
+            <h4 class="card-title">盘子、银行杠杆与租户现金流三条防线</h4>
+            <p>反方认为项目规模占整个债市盘子的比例、银行监管约束、租户现金流与当年的次贷链不同；只要算力需求持续，机房可能通过合同回款（但仍须查实际收款）。此外，<strong>微软的折旧与租赁口径变化不能被当作「创造利润」的证据</strong>：有人将其资本开支估计从约 <span class="num">1900 亿</span>改为 <span class="num">1750 亿美元</span>；同期股价变化还与 Azure 增长有关，须分清会计口径与业务收入。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">警示三线 · 仍须盯防</span>
+            <h4 class="card-title">长债短卡、折旧延伸与非银互联</h4>
+            <p>长租/长债期限匹配短技术周期设备；会计折旧延长改变当期利润表感官；非银机构通过多层份额交叉持有。芯片约三年回本、ROIC 接近 <span class="num">30%</span> 是一方估计 <span class="ev-tag ev-est">口径估算</span>，不能跨所有项目套用。</p>
+          </div>
+        </div>
+
+        <h3 id="ch4-3">4.3 五层穿透与风险转移</h3>
+        <p><strong>要回答「谁最后买单」，按需求落空 → 租户付款 → 项目 SPV → 债券持有人 → 基金份额与保险养老金的次序追合同。</strong>某一步有人兜底，可能降低上一环损失，也可能把风险集中在兜底人；没有违约不能提前写成养老金已损失。风险被切成许多不同人的资产，不能因为一家科技公司报表上没显示全部项目负债，就认为社会层面的杠杆已经消失。</p>
+        <p><strong>ABS 和银行风险转移不能相加为同一笔债。</strong>数据中心 ABS 据估约 <span class="num">340 亿美元</span>，是以未来租金分层融资；银行的 SRT 则可能是银行仍保留贷款，却把一部分首损风险出售给基金。两者基础资产与投资者<strong>可能重叠</strong>，穿透养老资金须找到具体基金持仓、优先/次级顺位与费率；OFR（美国金融研究办公室）指出的潜在传导不等于某只养老金已经亏损或必获救助。</p>
+
+        <h3 id="ch4-4">4.4 速查、自测与一页纸速查</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">项目层</div><div class="cc-detail">现金回收和抵押物</div></div>
+          <div class="cheat-card"><div class="cc-name">基金NAV</div><div class="cc-detail">各资产减负债</div></div>
+          <div class="cheat-card"><div class="cc-name">LP份额</div><div class="cc-detail">实际出资与持仓</div></div>
+          <div class="cheat-card"><div class="cc-name">保险链</div><div class="cc-detail">保单资产配置需穿透</div></div>
+          <div class="cheat-card"><div class="cc-name">银行链</div><div class="cc-detail">基金授信及抵押</div></div>
+          <div class="cheat-card"><div class="cc-name">共因</div><div class="cc-detail">同一客户/电力/资金面</div></div>
+          <div class="cheat-card"><div class="cc-name">缓冲</div><div class="cc-detail">准备金与分散化</div></div>
+          <div class="cheat-card"><div class="cc-name">抵押品残值</div><div class="cc-detail">二手价不等于清算回款</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第四章小结</span>
+          「AI 版次贷」既有反方理由：盘子相对小、银行杠杆不同、租户有现金流；也有长债短设备、资金层层分拆及养老金间接暴露的担忧。<strong>记忆锚点：每过一层算份额，别把总损失塞给每个人。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第四章自测（5 问）：养老金买单条件、四层穿透、CDS 与次贷类比检验</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. 「养老金最终买单」要满足哪几层条件？</strong>先要项目现金流/担保不足，再确认实际基金与 LP 敞口、损失顺位和养老产品持仓；不等于所有养老金或纳税人已受损。</li>
+              <li><strong>2. 哪几层需要穿透？</strong>项目、基金、LP、最终受益人。</li>
+              <li><strong>3. 养老金何时才可能实际承受某笔 GPU 抵押贷款的损失？</strong>必须证明其持有相关基金或债权，并经过担保与各层损失吸收后仍有净损失。</li>
+              <li><strong>4. Oracle CDS 一度约 203 基点，能否直接预测其会违约？</strong>不能；信用价格反映市场定价与风险预期，仍要核债务期限、偿债现金流及合同进度。</li>
+              <li><strong>5. 怎样检验「AI 版次贷」类比？</strong>核规模、杠杆、评级/抵押、银行与非银互联及承压时间线。</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 通用一页纸速查：变体 C 链条与传导型 -->
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：算力私募信贷链条与损失顺位核验卡</h3>
+            <span class="op-badge">骨架 C · 链条与传导型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>追踪「消失的债务」切进谁的资产，只需沿链条盯紧三点——<strong>项目钱从哪级来（承诺 vs 实缴/杠杆）</strong>、<strong>风险被切给谁（SPV/租约/残值/ABS/SRT）</strong>、<strong>流动性闸门 vs 信用本金损失</strong>。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 回购转向与外部融资缺口</div>
+              <div class="op-core">五家季回购 <strong>480 亿→46 亿</strong>；2028 前开支约 <strong>2.9 万亿</strong>，缺口约 <strong>1.5 万亿</strong>；公开债 2026 年 7 月近 <strong>2000 亿</strong></div>
+              <div class="op-bound">边界：第三方预测非已签借款总额；亚马逊认购 5.3x→1.6x 催生项目融资</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · SaaS 旧账与赎回压力</div>
+              <div class="op-core">Blue Owl 软件基金两季 <strong>40% 赎回申请</strong>（兑付 <strong>&lt;15%</strong>）；11% 贷款 2027 年、20% 2028 年到期</div>
+              <div class="op-bound">边界：份额流动性压力不等于底层借款人集体违约</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · Hyperion 结构与不并表</div>
+              <div class="op-core">SPV 发债 <strong>272.9 亿</strong>（6.581%，2049 年）；Blue Owl 持上层 63%/产权 80%，Meta 20% 权益</div>
+              <div class="op-bound">边界：未并入 Meta 有息债；不可将 273 亿债与 280 亿担保相加为 553 亿</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 租约错配与同业对比</div>
+              <div class="op-core">24 年债 vs 4 年租约（2029–2033）；Sopaipilla <strong>125 亿</strong>（7.534%）；跨公司承诺估算 <strong>2.13 万亿</strong></div>
+              <div class="op-bound">边界：未起租租约（Oracle 2600 亿/亚马逊 1063 亿）不可当现有债务</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · GPU 抵押与工具有别</div>
+              <div class="op-core">CoreWeave 利率 15%→5.9%；H100 三年二手约 <strong>45%</strong>；ABS 约 <strong>340 亿</strong>、SRT 转移首损</div>
+              <div class="op-bound">边界：ABS 与 SRT 可能重叠且不可相加；英伟达 5000 亿/25% 支持属条件目标</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 折旧三本账与信用定价</div>
+              <div class="op-core">Oracle CDS 约 <strong>203 基点</strong>；芯片折旧 3 年延至 6–7 年、建筑 15 年延至 25 年</div>
+              <div class="op-bound">边界：二手价 ≠ 财报折旧 ≠ 清算回收率；ROIC 30% 为单方估计</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 赎回闸门 vs 净值归零</div>
+              <div class="op-core">私募基金 / BDC / 区间基金规则各异；申请 156 亿仅付 59 亿属流动性错配</div>
+              <div class="op-bound">边界：先查基金合同上限、折价出售压力与银行授信优先次序</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 最终出资人五层穿透</div>
+              <div class="op-core">需求落空 → 租户付款 → 项目 SPV → 债券持有人 → 基金与保险/养老金</div>
+              <div class="op-bound">边界：养老金近 1000 亿未缴承诺≠损失；需证明具体持仓与净损失</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>逐层穿透触发动作：</strong>遇到「万亿私募算力债」传闻时，依次核验 ① 发行人与 SPV 招股文件/募集条款 → ② 初始租约与残值担保触发线 → ③ 具体基金 LP 名单与赎回上限 → ④ 保险/养老金真实持仓比例。
+          </div>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明与资料边界：本手册整理自 2026-08-22 专题素材与公开资料（整理日期 2026-09-25），特定数字、日期与争议主张未逐项对照一手合同与基金申报文件，仅作学习研究框架，不构成任何投资或法律建议。详见 <a href="data/SOURCES.md">data/SOURCES.md</a> 与 <a href="TOPIC.md">TOPIC.md</a>。</div>
+          <div class="doc-footer-links"><a href="../../index.html">← 返回 Atlas 首页</a> · <a href="../hidden-liabilities/index.html">相邻课题：表外融资与风险转移 →</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>

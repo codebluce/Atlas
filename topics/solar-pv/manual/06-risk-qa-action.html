@@ -4,20 +4,85 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模块6 · 风险图谱、29问与行动建议 | 光伏产业链与电站资产证券化</title>
-<link rel="stylesheet" href="../../../design-system/style.css">
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
 <style>
 @media (max-width:640px){
-  .local-nav{overflow-x:visible}
-  .local-nav .container{flex-wrap:wrap;white-space:normal;gap:2px 6px}
-  .local-nav a{font-size:12.5px;padding:5px 8px}
   table.tbl.mobile-stack td::before{display:inline;margin-right:6px}
 }
 </style>
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 
-<header class="masthead">
-  <div class="container">
+<div class="mobile-bar">
+  <span class="mobile-title">模块 06 · 风险图谱、29问与行动建议</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <span class="brand-kicker">模块 06 / 06</span>
+      <div class="brand-name">光伏产业链与电站资产证券化</div>
+      <div class="brand-meta">模块 06 · 风险图谱、29问与行动建议</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">本卷导读</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p1">01 制造端五大风险</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p2">02 电站与户用风险</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p2-s1">户用五个“老大难”</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p3">03 金融端出表风险</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p4">04 尽调清单（29 问）</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p4-s1">行业共性（Q1—Q8）</a></li>
+          <li><a class="toc-link" href="#p4-s2">户用分布式（Q9—Q13）</a></li>
+          <li><a class="toc-link" href="#p4-s3">风险审核侧（Q14—Q26）</a></li>
+          <li><a class="toc-link" href="#p4-s4">租赁业务专项（Q27—Q29）</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p5">05 我方行动建议</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p5-s1">资产选择三条主线</a></li>
+          <li><a class="toc-link" href="#p5-s2">租赁 + REITs 双轮</a></li>
+          <li><a class="toc-link" href="#p5-s3">风控十条硬指标</a></li>
+          <li><a class="toc-link" href="#p5-s4">推进路线图</a></li>
+          <li><a class="toc-link" href="#p5-s5">能力建设三件事</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#p6">06 附录：口径与来源</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#p6-s1">会议与材料</a></li>
+          <li><a class="toc-link" href="#p6-s2">公开资料</a></li>
+          <li><a class="toc-link" href="#p6-s3">口径说明</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#p7">07 本节速查表</a></li>
+      <li class="toc-item"><a class="toc-link" href="#p8">08 自测练习</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-chain-cycle.html">01 · 产业链与四轮周期</a></li>
+        <li><a class="toc-vol-link" href="02-policy-supply.html">02 · 政策、供需与价格</a></li>
+        <li><a class="toc-vol-link" href="03-economics-owners.html">03 · 电站经济性与持有主体</a></li>
+        <li><a class="toc-vol-link" href="04-financing-reits.html">04 · 融资租赁与 ABS 发行路径</a></li>
+        <li><a class="toc-vol-link" href="05-inter-reits.html">05 · 机构间 REITs 实务</a></li>
+        <li><a class="toc-vol-link current" href="06-risk-qa-action.html">06 · 风险、29问与行动建议</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="hero" id="overview">
     <nav class="breadcrumb" aria-label="当前位置"><ol>
       <li><a href="../../../index.html">Atlas</a></li>
       <li><a href="../index.html">光伏产业链与电站资产证券化</a></li>
@@ -26,22 +91,13 @@
     <span class="eyebrow">🧭 模块 06 · 风险与落地</span>
     <h1>风险不在一个点上，而在四条链上同时发生</h1>
     <p class="sub">制造端怕过剩，电站端怕电价，户用端怕合同，金融端怕出不了表。四个方向的风险会互相传导，所以风控不能只看单笔，要看整条链。</p>
-  </div>
-</header>
+  
+      </header>
 
-<nav class="local-nav">
-  <div class="container">
-    <a href="#p1">① 制造端</a>
-    <a href="#p2">② 电站与户用</a>
-    <a href="#p3">③ 金融端</a>
-    <a href="#p4">④ 29 问</a>
-    <a href="#p5">⑤ 行动建议</a>
-    <a href="#p6">⑥ 附录</a>
-    <a href="#p7">⑦ 速查自测</a>
-  </div>
-</nav>
-
-<div class="wrap">
+      <div class="lead-q">
+        <div class="lead-q-ask">为什么光伏尽调不能只看单笔电站财务模型，而必须跨四条链穿透？</div>
+        <div class="lead-q-ans">制造端过剩会悬空组件 20 年质保，电站端电价与限电直接击穿现金流，户用端合同瑕疵会锁死整包证券化，金融端增信越界则导致出表失败——四条链的风险会逐级向最终持有人传导。</div>
+      </div>
 
 <div class="checklist" style="margin-top:32px;">
   <h4>本节读完，你能做到</h4>
@@ -86,7 +142,7 @@
   </table>
   </div>
 
-  <h3 style="margin-top:30px;">户用专项：五个“老大难”</h3>
+  <h3 id="p2-s1" style="margin-top:30px;">户用专项：五个“老大难”</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>风险</th><th>具体表现</th><th>缓释手段</th></tr></thead>
@@ -136,7 +192,7 @@
   </ul>
     <p style="font-size:14px;color:var(--ink-faint);">注：上方总览与逐题标记有一题出入（Q24 原报告计入“部分涉及”），逐题以 Q 后的标记为准。</p>
 
-  <h3 style="margin-top:30px;">行业共性（Q1—Q8）</h3>
+  <h3 id="p4-s1" style="margin-top:30px;">行业共性（Q1—Q8）</h3>
 
   <div class="callout info"><span class="label">Q1 ◐ 建设期与运营期的融资工具及占比</span>
   建设期：资本金 20%—30%，银行项目贷/融资租赁直租 70%—80%，供应链金融补充设备采购。运营期：银行项目贷仍是主体（约 50%—60%），售后回租 20%—30%，ABS/REITs 5%—10%，保理与供应链金融约 5%。行业无统一统计，以上为会上口径与公开案例的估算。</div>
@@ -162,7 +218,7 @@
   <div class="callout info"><span class="label">Q8 ◐ 136 号文对“全自发自用”增量有无影响</span>
   影响最小，甚至是受益者。自用电量替代的是用户侧高价电，收益锚定用户电价而非上网电价；自用比例越高，受市场化电价冲击越小。真正受冲击的是“全额上网”项目。</div>
 
-  <h3 style="margin-top:30px;">户用分布式（Q9—Q13）</h3>
+  <h3 id="p4-s2" style="margin-top:30px;">户用分布式（Q9—Q13）</h3>
 
   <div class="callout warn"><span class="label">Q9 ○ 租金逾期与恶意拖欠，如何催收</span>
   三层机制：一是支付机制，优先银行代扣、线上自动扣款，减少现金交易；二是渠道机制，让区域经销商/运维商承担回购或担保责任，把“散客风险”变成“渠道风险”；三是法律机制，批量诉讼、支付令、纳入征信。单户金额小，纯靠人工催收不经济，必须靠“渠道兜底 + 保险”。</div>
@@ -179,7 +235,7 @@
   <div class="callout warn"><span class="label">Q13 ○ 台风、冰雹等自然灾害如何处置</span>
   保险是主力：财产一切险、营业中断险、安装工程一切险；选址避开灾害高发带，支架与基础按当地风压/雪压设计；灾后凭气象证明快速理赔。对户用而言，还要确认屋顶结构安全与保险受益人安排。</div>
 
-  <h3 style="margin-top:30px;">风险审核侧（Q14—Q26）</h3>
+  <h3 id="p4-s3" style="margin-top:30px;">风险审核侧（Q14—Q26）</h3>
 
   <div class="callout good"><span class="label">Q14 ✅ 光伏行业定义与细分</span>
   光伏是利用光生伏特效应把太阳能转化为电能。细分：按环节分硅料、硅片、电池、组件、辅材、系统、电站；按电站分集中式、工商业分布式、户用。</div>
@@ -220,7 +276,7 @@
   <div class="callout warn"><span class="label">Q26 ○ 中小工商业离网光储的融资模式与底层资产偏好</span>
   模式：设备融资租赁、EMC、业主自投 + 绿色贷款、融资租赁 + 储能收益分成。偏好：100kW—MW 级、业主经营稳定、用电负荷可测、有 EMS 监控、屋顶/场地权属清晰；离网项目还要看储能循环寿命与替代柴油的经济性。</div>
 
-  <h3 style="margin-top:30px;">租赁业务专项（Q27—Q29）</h3>
+  <h3 id="p4-s4" style="margin-top:30px;">租赁业务专项（Q27—Q29）</h3>
 
   <div class="callout good"><span class="label">Q27 ✅ 光伏融资租赁的模式、规模、期限、成本、风控、尽调</span>
   模式：直租（建设期，设备所有权）与回租（运营期，债务置换）。期限：直租 8—12 年，回租 3—8 年。成本：3.3%—3.8%。风控：设备所有权、押品折扣、账户监管、主体担保、建设期节点控制。尽调：证照/批复、EPC 合同、组件质量、并网条件、电价与限电率、主体征信。市场空间：新开工萎缩，增量转向存量置换与工商业分布式。</div>
@@ -235,7 +291,7 @@
 <div class="part" id="p5">
   <div class="part-head"><span class="part-num">05</span><h2>对我方的行动建议：三条主线、双轮驱动</h2></div>
 
-  <h3>资产选择：三条主线</h3>
+  <h3 id="p5-s1">资产选择：三条主线</h3>
   <div class="concept-grid">
     <div class="concept-card">
       <div class="c-name">主线一 · 531 前存量集中式</div>
@@ -260,14 +316,14 @@
     </div>
   </div>
 
-  <h3 style="margin-top:30px;">交易结构：租赁 + REITs 双轮</h3>
+  <h3 id="p5-s2" style="margin-top:30px;">交易结构：租赁 + REITs 双轮</h3>
   <ul>
     <li><b>前端：</b>用融资租赁（直租/回租）切入，获取设备所有权与现金流；对优质项目可设 SPV，为后续证券化预留空间。</li>
     <li><b>中端：</b>用保理盘活电费/国补应收账款，改善现金流；对国补部分做有追索保理，控制久期。</li>
     <li><b>后端：</b>用机构间 REITs 退出，实现“投—融—建—管—退”闭环；对成熟资产可衔接公募 REITs。</li>
   </ul>
 
-  <h3 style="margin-top:30px;">风控清单：十条硬指标</h3>
+  <h3 id="p5-s3" style="margin-top:30px;">风控清单：十条硬指标</h3>
   <ol>
     <li>电站近 12 个月实际结算电价（不是可研电价）；</li>
     <li>当地限电率/弃光率（第三方数据交叉验证）；</li>
@@ -281,7 +337,7 @@
     <li>保险覆盖（财产、营业中断、安装质量）。</li>
   </ol>
 
-  <h3 style="margin-top:30px;">推进路线图</h3>
+  <h3 id="p5-s4" style="margin-top:30px;">推进路线图</h3>
   <div class="table-scroll">
   <table class="tbl mobile-stack">
     <thead><tr><th>阶段</th><th>时间</th><th>重点动作</th></tr></thead>
@@ -293,14 +349,14 @@
   </table>
   </div>
 
-  <h3 style="margin-top:30px;">能力建设：三件事</h3>
+  <h3 id="p5-s5" style="margin-top:30px;">能力建设：三件事</h3>
   <p><b>电价与限电率的独立判断能力：</b>不能只听开发商，要有自己的数据渠道。<b>运营管理能力：</b>REITs 存续期需要主动管理，不能只做财务投资。<b>销售能力：</b>机构间 REITs“以销定产”，谁掌握资金端，谁就有发行权。</p>
 </div>
 
 <div class="part" id="p6">
   <div class="part-head"><span class="part-num">06</span><h2>附录：数据口径与资料来源</h2></div>
 
-  <h3>会议与材料</h3>
+  <h3 id="p6-s1">会议与材料</h3>
   <ul>
     <li>2026 年 11 月 4 日上午：《光伏电站融资租赁与资产证券化业务交流》录音转录（国泰海通团队主讲）。</li>
     <li>2026 年 11 月 4 日下午：《光伏全产业链分析与 REITs 融资及投资布局研讨》录音转录（财通资管团队主讲）。</li>
@@ -309,7 +365,7 @@
     <li>《光伏行业券商交流问题清单 1029》。</li>
   </ul>
 
-  <h3>公开资料</h3>
+  <h3 id="p6-s2">公开资料</h3>
   <ul>
     <li>国家能源局：2025 年及 2026 年 1—6 月全国电力统计数据。</li>
     <li>TrendForce 集邦咨询、数字新能源 DataBM.com：2026 年 10 月产业链价格。</li>
@@ -319,7 +375,7 @@
     <li>沪深交易所：2026 年 7 月《资产支持证券挂牌条件确认/审核指引（2026 年修订）》。</li>
   </ul>
 
-  <h3>口径说明</h3>
+  <h3 id="p6-s3">口径说明</h3>
   <ul>
     <li>除特别注明外，金额单位为人民币；“GW”为吉瓦，“元/W”为每瓦价格，“元/kg”为每公斤价格。</li>
     <li>装机数据来自国家能源局，与 CPIA 口径可能略有差异。</li>
@@ -393,7 +449,10 @@
   <span>光伏产业链与电站资产证券化 · 模块 6</span>
   <span>内容基于 2026-11-04 两场机构交流与公开资料，不构成投资建议</span>
 </div>
-
+    </div>
+  </main>
 </div>
+
+<script src="../../../design-system/handbook.js" defer></script>
 </body>
 </html>

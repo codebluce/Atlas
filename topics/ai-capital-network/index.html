@@ -1,5 +1,546 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>AI巨头投资、算力订单与资本循环学习手册 · 学习路线</title><link href="../../design-system/style.css" rel="stylesheet"/></head><body><header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">AI巨头投资、算力订单与资本循环学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>AI巨头投资、算力订单与资本循环学习手册</h1><p class="sub">沿着芯片、云、模型、应用四层，追微软、软银、英伟达、AMD 和 Stargate 的资金、订单与风险。</p></div></header><main class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">按下面四章依次阅读；每章先讲事件与转折，再用事实卡、判断边界和自测巩固。</p></div><div class="roadmap-grid"><a class="module-card linked" href="manual/01-four-layers.html"><div class="card-top"><span class="kicker">模块 01 · 地图</span><span class="tag tag-good">推荐第1步 · 已完成</span></div><h3>四层链上的真实玩家 →</h3><ul class="card-points"><li>四层图谱：芯片、云厂商、模型公司与应用层的供货与持股</li><li>供应链隐蔽节点与两家核心模型公司融资口径拆解</li><li>芯片份额、产量宣传口径与“投钱又签单”双重绑定</li></ul></a>
-<a class="module-card linked" href="manual/02-deals.html"><div class="card-top"><span class="kicker">模块 02 · 合同</span><span class="tag tag-good">推荐第2步 · 已完成</span></div><h3>微软、软银与多方入局 →</h3><ul class="card-points"><li>微软早投（约 130 亿/27%）vs 软银后入（超 600 亿/13%）对比</li><li>孙正义减持英伟达筹资与计算资源/优先权折算</li><li>亚马逊、谷歌、英伟达及马斯克传闻的投资上限与合同边界</li></ul></a>
-<a class="module-card linked" href="manual/03-circular-flows.html"><div class="card-top"><span class="kicker">模块 03 · 回流</span><span class="tag tag-good">推荐第3步 · 已完成</span></div><h3>AMD 权证与订单回流 →</h3><ul class="card-points"><li>英伟达投资客户与 OpenAI 战略合作的谈判版本</li><li>AMD—OpenAI/Meta 附条件认股权证换取算力采购锁定</li><li>不走 GPU 链条的订单与 OpenAI 万亿算力承诺 vs 募资</li></ul></a>
-<a class="module-card linked" href="manual/04-network-risk.html"><div class="card-top"><span class="kicker">模块 04 · 风险</span><span class="tag tag-good">推荐第4步 · 已完成</span></div><h3>Stargate 与连环船 →</h3><ul class="card-points"><li>Stargate 建设愿景、拟议四方出资额与真实到账口径</li><li>OpenAI、甲骨文与软银围绕设计使用权和主导权的争议</li><li>国际园区对照、连环船现金流共振与交付核验清单</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-four-layers.html">✓ 1 四层产业链</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-deals.html">✓ 2 投资与订单</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-circular-flows.html">✓ 3 资本循环</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-network-risk.html">✓ 4 治理与共振</a></div><div class="callout warn"><span class="label">核验边界</span>投资意向、交割资金、潜在股权和算力订单是不同口径；计划规模不能当已到位融资或已建成机房。 <a href="data/SOURCES.md">资料与核验清单</a> · <a href="TOPIC.md">课题规格</a>。</div><section class="part"><div class="part-head"><span class="part-num">STORY</span><h2>四章怎样衔接</h2></div><p class="part-lede">四层产业地图 → 微软和软银的不同投入时点 → AMD 权证及云采购回流 → Stargate 的建设、使用权与治理争议。</p></section><div class="callout info"><span class="label">相邻课题</span>本册画AI巨头的股权与采购网络；项目层债权资金如何传给基金投资者，见 <a href="../ai-credit-chain/index.html">算力基建私募信贷与最终出资人</a>。</div><div class="callout info"><span class="label">延伸报告</span>用 Anthropic 2026 年 10 月的招股书做一次对抗性检验：单位算力产出、807 亿亏损、900% 留存、6,370 亿照付不议合同，以及三条被忽略的线索（毛利率、经营现金流、自建产能）。 <a href="reports/anthropic-ipo-2026.html">2.08 是真的吗 →</a></div><div class="page-footer"><span>AI巨头投资、算力订单与资本循环学习手册 · 教学手册，不构成投资或法律建议</span><span>已完成 → <a href="manual/01-four-layers.html">01 地图</a> · <a href="manual/02-deals.html">02 合同</a> · <a href="manual/03-circular-flows.html">03 回流</a> · <a href="manual/04-network-risk.html">04 风险</a> · <a href="../../index.html">返回 Atlas</a></span></div></main></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI巨头投资、算力订单与资本循环学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">AI巨头投资、算力订单与资本循环学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">AI 资本循环与关联交易</span>
+      <div class="brand-name">AI巨头投资、算力订单与资本循环学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：四层资本循环全景</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜四层链上的真实玩家</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 四层地图与隐蔽节点</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 融资口径与芯片份额边界</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 速查卡与自测核验</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜微软、软银与多方入局</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 早投微软 vs 后入软银</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 亚马逊、谷歌与英伟达谈判</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 马斯克与采购传闻边界</a></li>
+          <li><a class="toc-link" href="#ch2-4">2.4 速查卡与自测核验</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜AMD 权证与订单回流</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 英伟达投资与订单回流</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 AMD 附条件认股权证</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 自研替代与万亿承诺拆解</a></li>
+          <li><a class="toc-link" href="#ch3-4">3.4 速查卡与自测核验</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜Stargate 与连环船</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 四方出资与治理分歧</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 国际计划与双边租约转向</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 连环船风险与核验清单</a></li>
+          <li><a class="toc-link" href="#ch4-4">4.4 速查、自测与一页纸速查</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 首屏 Hero 区 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">AI巨头投资、算力订单与资本循环学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">AI 资本关系｜芯片 × 云厂商 × 模型公司 × 联合基建</div>
+        <h1>AI巨头投资、算力订单与资本循环学习手册</h1>
+        <p class="hero-sub">沿着芯片、云、模型、应用四层结构，追踪英伟达、AMD、微软、软银、亚马逊、谷歌、甲骨文、OpenAI、Anthropic 与 Stargate 之间的资金注入、算力采购回流、权证绑定与联合治理争议。</p>
+        <div class="hero-note">
+          <strong>口径边界与相邻课题：</strong>本手册整理日期为 2026-09-25（基于 2026-08-02 深度分析素材与公开报道整理），核验清单与查证顺序见 <a href="data/SOURCES.md">资料与核验清单</a> 与 <a href="TOPIC.md">课题规格</a>。<strong>硬性口径约束：</strong>投资意向、实际交割资金、潜在股权/权证上限与算力订单是不同口径；计划规模不能直接当作已到位融资或已建成机房，「订单超万亿」不能直接记作到期债务。项目层债权资金如何传导给基金、保险与养老金，见 <a href="../ai-credit-chain/index.html">算力基建私募信贷与最终出资人</a>；大厂开支增速与供应链业绩外推见 <a href="../ai-funding-water-level/index.html">AI资金链水位与业绩外推</a>；延伸阅读对抗性检验见 <a href="reports/anthropic-ipo-2026.html">2.08 是真的吗 · Anthropic 招股书检验</a>。仅作学习研究框架，不构成投资或法律建议。
+        </div>
+
+        <div class="callout neutral">
+          <span class="callout-title">延伸专题报告｜用招股书做一次对抗性检验</span>
+          结合 Anthropic 2026 年 10 月 Form S-1 招股书，对照核验单位算力产出（2.08）、807 亿亏损、900% 留存、6,370 亿照付不议合同，以及毛利率、经营现金流与自建产能三条被忽略的线索 → <a href="reports/anthropic-ipo-2026.html">阅读《2.08 是真的吗 · Anthropic 招股书的七个对抗性检验》 →</a>
+        </div>
+
+        <!-- 内联 SVG 矢量传导图：严格使用 Atlas 暖色系 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜AI 四层产业结构、资本循环与 Stargate 风险传导全景图</div>
+          <div class="diagram-sub">实线展示产品/算力供货与长期采购订单，虚线展示战略股权投资、权证激励与联合基建分流路径；同一家巨头可同时跨越多个层级</div>
+          <svg viewBox="0 0 860 440" role="img" aria-label="AI 四层产业结构、资本循环与 Stargate 风险传导全景图">
+            <defs>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrowBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowBrandDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85A34" />
+              </marker>
+              <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B5147" />
+              </marker>
+            </defs>
+
+            <!-- 第一层：芯片层 -->
+            <rect x="12" y="12" width="836" height="82" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="26" y="30" font-size="11" font-weight="700" fill="#766B61">第一层｜芯片与加速器层（供货 + 投资客户 + 权证绑定）</text>
+
+            <rect x="26" y="38" width="268" height="46" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="160" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">英伟达（NVIDIA）</text>
+            <text x="160" y="73" text-anchor="middle" font-size="9.8" fill="#5B5147">加速器口径约 80%–90% · 谈千亿上限 / 300 亿意向</text>
+
+            <rect x="308" y="38" width="268" height="46" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="442" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">AMD（第二供应来源）</text>
+            <text x="442" y="73" text-anchor="middle" font-size="9.8" fill="#5B5147">OpenAI / Meta 各约 6 GW · 最多 1.6 亿股权证</text>
+
+            <rect x="590" y="38" width="244" height="46" rx="6" fill="#FFFFFF" stroke="#5B5147" stroke-width="1.2" />
+            <text x="712" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">自研 TPU &amp; 博通 ASIC 链</text>
+            <text x="712" y="73" text-anchor="middle" font-size="9.8" fill="#5B5147">谷歌 TPU / Meta ASIC / OpenAI 自研合作</text>
+
+            <!-- 第二层：云与机房层 -->
+            <rect x="12" y="114" width="836" height="84" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="26" y="132" font-size="11" font-weight="700" fill="#B85A34">第二层｜云厂商、机房建设与资本方（既出钱占股，又提供云算力并签长期租约）</text>
+
+            <rect x="26" y="140" width="192" height="48" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="122" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">微软 Azure</text>
+            <text x="122" y="175" text-anchor="middle" font-size="9.6" fill="#5B5147">早投约 130 亿 · 持股约 27%</text>
+
+            <rect x="230" y="140" width="192" height="48" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="326" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">亚马逊 AWS &amp; 谷歌云</text>
+            <text x="326" y="175" text-anchor="middle" font-size="9.6" fill="#5B5147">双边投 Anthropic · 自研与供货并存</text>
+
+            <rect x="434" y="140" width="198" height="48" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="533" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">甲骨文 Oracle</text>
+            <text x="533" y="175" text-anchor="middle" font-size="9.6" fill="#5B5147">隐蔽云节点 · Stargate 主导权争议</text>
+
+            <rect x="644" y="140" width="190" height="48" rx="6" fill="#FFFFFF" stroke="#5B5147" stroke-width="1.2" />
+            <text x="739" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">软银 &amp; MGX</text>
+            <text x="739" y="175" text-anchor="middle" font-size="9.6" fill="#5B5147">软银追投超 600 亿（约 13%）</text>
+
+            <!-- 第三层：模型层与联合基建 -->
+            <rect x="12" y="218" width="836" height="92" rx="10" fill="#FBF8F3" stroke="#D9764A" stroke-width="1.2" />
+            <text x="26" y="236" font-size="11" font-weight="700" fill="#B85A34">第三层｜大模型靶心与联合基建（股权募资与万亿算力承诺同框，治理争议触发双边分流）</text>
+
+            <rect x="26" y="244" width="268" height="54" rx="6" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.5" />
+            <text x="160" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">OpenAI（资本与订单核心枢纽）</text>
+            <text x="160" y="281" text-anchor="middle" font-size="9.6" fill="#5B5147">估值讨论约 8500 亿 · 募资约 1100 亿 · 订单超万亿</text>
+
+            <rect x="308" y="244" width="256" height="54" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="436" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">Anthropic &amp; Gemini</text>
+            <text x="436" y="281" text-anchor="middle" font-size="9.6" fill="#5B5147">多方同时押注 · SpaceX 传闻约 22 万颗 GPU</text>
+
+            <rect x="578" y="244" width="256" height="54" rx="6" fill="#FCEBD9" stroke="#B85A34" stroke-width="1.4" />
+            <text x="706" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">Stargate（5000 亿愿景）</text>
+            <text x="706" y="281" text-anchor="middle" font-size="9.6" fill="#5B5147">四方拟出资 190/191/70/70 亿 → 双边租约分流</text>
+
+            <!-- 第四层：应用与终端验真 -->
+            <rect x="12" y="330" width="836" height="44" rx="8" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="430" y="356" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">第四层｜应用与独立终端客户：真正决定「资本循环」能否落地为外部现金回款与续费的终极标尺</text>
+
+            <!-- 底部风险提示条 -->
+            <rect x="12" y="390" width="836" height="38" rx="8" fill="#2B2622" />
+            <text x="430" y="413" text-anchor="middle" font-size="11" font-weight="700" fill="#FCEBD9">连环船传导风险：单点伙伴履约延迟 / 需求不及承诺 / 电力受限 / 融资成本抬升 → 沿长期最低采购底线串联放大</text>
+
+            <!-- 连接箭头（走间隙，不压字） -->
+            <line x1="160" y1="84" x2="160" y2="136" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <line x1="442" y1="84" x2="442" y2="136" stroke="#5B5147" stroke-width="1.4" marker-end="url(#arrowSoft)" />
+            <line x1="712" y1="84" x2="326" y2="138" stroke="#5B5147" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowSoft)" />
+
+            <line x1="122" y1="188" x2="122" y2="240" stroke="#D9764A" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowBrand)" />
+            <line x1="326" y1="188" x2="436" y2="240" stroke="#D9764A" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowBrand)" />
+            <line x1="533" y1="188" x2="660" y2="240" stroke="#B85A34" stroke-width="1.5" marker-end="url(#arrowBrandDark)" />
+            <line x1="739" y1="188" x2="739" y2="240" stroke="#B85A34" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowBrandDark)" />
+
+            <line x1="160" y1="298" x2="160" y2="326" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <line x1="436" y1="298" x2="436" y2="326" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <line x1="706" y1="298" x2="706" y2="386" stroke="#B85A34" stroke-width="1.5" marker-end="url(#arrowBrandDark)" />
+          </svg>
+          <div class="diagram-cap">图例说明：炭墨实线表示芯片/云算力交付与业务传导；赭橙虚线表示股权投资、附条件权证激励与多方资金注入；深赭箭头表示 Stargate 与长期订单向连环船风险的传导路径。逐笔核验须分清「投资意向」「已交割出资」「算力承诺」与「实际交付」。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>四层链上的真实玩家</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：英伟达、三大云和两家模型公司既合作又竞争，为什么不能只按单一标签给他们分类？</div>
+          <div class="lead-q-ans">先导定论：芯片、云、模型、应用四层不是公司的固定身份，而是观察「一笔投资会不会流回自己生意」的地图——同一家巨头常跨越多层，必须按具体交易分别标明货物流、现金流与股权流。</div>
+        </div>
+
+        <p>读完本章应把握四条要点：顺着人物、机构与事件复述四层关系的完整脉络；区分当事人说法、已发生事件与尚待验证推断；说明核心数字对应的时间、主体和口径；定位判断仍缺少哪些合同、披露或执行记录。</p>
+
+        <h3 id="ch1-1">1.1 四层地图与隐蔽节点</h3>
+        <p><strong>先认清谁卖什么，才看得懂他们为何互相投钱。</strong>先把纷繁交易拆成四层：<strong>芯片层</strong>有英伟达、AMD、自研 TPU 和博通；<strong>数据中心及云层</strong>有微软 Azure、亚马逊 AWS、谷歌云和甲骨文；<strong>模型层</strong>有 OpenAI、Anthropic、谷歌 Gemini；上面才是<strong>应用层</strong>。分层并非所有公司的固定标签——谷歌既有云又有模型，微软既有云又有应用；它是观察一笔投资会不会「回到自己的生意」的地图。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">隐蔽节点 01 · 供应链</span>
+            <h4 class="card-title">甲骨文与博通的卡位</h4>
+            <p>供应链上还有两个常被四层图遮住的节点：<strong>甲骨文</strong>向模型公司提供云资源，<strong>博通</strong>参与 Google TPU 和 Meta 自研芯片相关的 ASIC 链条。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">隐蔽节点 02 · 多重身份</span>
+            <h4 class="card-title">谷歌的双轨布局与资金靶心</h4>
+            <p><strong>谷歌既自研 Gemini，也与 Anthropic 有算力及投资关系</strong>；同一家企业可占多层，箭头须按具体交易画。Gemini 背靠谷歌，OpenAI 与 Anthropic 既有顶尖模型和客户，也有外部战略融资需求，因此成为资金聚集点；微软早期支持 OpenAI，亚马逊、谷歌等与 Anthropic 建立投资和算力合作，英伟达则与多家模型公司合作。</p>
+          </div>
+        </div>
+
+        <h3 id="ch1-2">1.2 融资口径与芯片份额边界</h3>
+        <p><strong>Anthropic 的融资传闻有多组不能拼接的数字。</strong>估值与年化经常性收入（ARR）增长的讨论中，有「<span class="num">15 个月</span>增 <span class="num">30 倍</span>」「4 月约 <span class="num">300 亿</span>、5 月约 <span class="num">470 亿</span>」的口述数字 <span class="ev-tag ev-tbd">待核</span>，也有融资后估值约 <span class="num">9650 亿美元</span>、OpenAI 约 <span class="num">8500 亿美元</span>的另一组说法 <span class="ev-tag ev-est">口径估算</span>。这里的<strong>单位、对应指标、估值时点和是否完成融资都尚未核实</strong>，不可把它们当成同一张财报，更不能直接当已实现收入。</p>
+        <p><strong>芯片份额和产量的宣传量级同样要定口径。</strong>英伟达加速器约占 <span class="num">80%—90%</span>、TPU 年产约 <span class="num">300 万颗</span>等说法<strong>缺少同一市场、时期及产品范围</strong> <span class="ev-tag ev-tbd">待核</span>，不能据此推导任何一家公司的收入、确定的独占份额或长期合同锁定。</p>
+        <div class="boundary-note">口径边界：这个故事并非「几家公司相互持股」那么简单——投钱的人可能同时卖芯片、租算力、提供云；收钱的人会签未来订单。不同来源的 ARR、融资估值与芯片产量口径不能混用或相除推算利润。</div>
+
+        <h3 id="ch1-3">1.3 速查卡与自测核验</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">芯片</div><div class="cc-detail">卖加速器及配套</div></div>
+          <div class="cheat-card"><div class="cc-name">云</div><div class="cc-detail">供算力与托管</div></div>
+          <div class="cheat-card"><div class="cc-name">模型</div><div class="cc-detail">训练/推理能力</div></div>
+          <div class="cheat-card"><div class="cc-name">应用</div><div class="cc-detail">面向终端用户</div></div>
+          <div class="cheat-card"><div class="cc-name">货物流</div><div class="cc-detail">服务如何交付</div></div>
+          <div class="cheat-card"><div class="cc-name">现金流</div><div class="cc-detail">谁实际付款</div></div>
+          <div class="cheat-card"><div class="cc-name">股权流</div><div class="cc-detail">谁承担剩余权益风险</div></div>
+          <div class="cheat-card"><div class="cc-name">跨层公司</div><div class="cc-detail">逐笔标投资、云与硬件订单</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第一章小结</span>
+          芯片、云和机房、模型、应用四层参与者既有竞争也有供需关系。投资模型公司时，云商和芯片商同时争取未来算力订单。<strong>记忆锚点：先画产业楼，再画三种箭头。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第一章自测（5 问）：四层分工、ARR vs 估值及多重身份判读</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. 为什么谷歌同时做 Gemini 又与 Anthropic 合作？</strong>自研模型与云/TPU 供货、战略投资可并存；合作既可能对冲模型风险又能卖算力，具体投资与订单仍看合同。</li>
+              <li><strong>2. 四层划分的用处是什么？</strong>快速定位供需，再标多重关系。</li>
+              <li><strong>3. 「15 个月 ARR 增 30 倍」和「融资后估值约 9650 亿美元」为何不能当成同一指标？</strong>前者说的是一段期间的年化经常性收入变化，后者是某时点融资估值；两者的统计口径、币种、日期和可核实程度不同，不能相除推出真实利润。</li>
+              <li><strong>4. 微软投资 OpenAI 后，哪些账能体现云服务是否真正产生外部需求？</strong>分别看微软云收入、OpenAI 的采购承诺、无关联客户的收入及现金回款。</li>
+              <li><strong>5. 一家同时做芯片和云的公司，该画在哪一层？</strong>把不同业务画在不同层，用具体交易标明身份。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>微软、软银与多方入局</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：微软早投（约 130 亿/27%）与软银后来上车（超 600 亿/13%），为什么不是同一笔账？</div>
+          <div class="lead-q-ans">先导定论：进入时点、估值基数、出资形式（现金 vs 算力抵扣）与权益定义完全不同；同时，多方传闻的「投资上限」和「谈判意向」不能直接加总成已到账融资。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 早投微软 vs 后入软银</h3>
+        <p><strong>微软早期押注、软银晚期追价：同投一家为何收益不同。</strong>把微软与软银并排看：微软累计投入据估约 <span class="num">130 亿美元</span>、持 OpenAI 约 <span class="num">27%</span> <span class="ev-tag ev-est">口径估算</span>；软银后来投入超过 <span class="num">600 亿美元</span>、持约 <span class="num">13%</span> <span class="ev-tag ev-est">口径估算</span>。若采用约 <span class="num">8500 亿美元</span>的估值假设，微软对应权益约 <span class="num">2290 亿美元</span>，据此粗算账面回报约 <span class="num">17 倍</span>。</p>
+        <p><strong>这些数字依赖持股比例、交易日期和权益定义，绝非已实现现金回报；投资中也可能包含计算资源和优先权，不能只拿「投入 ÷ 持股」复算合同条款。</strong></p>
+        <p><strong>孙正义卖掉英伟达股票为后续投资筹资的情节，凸显后发投资者必须在现有芯片收益与昂贵的模型公司股权之间取舍。</strong>微软与 OpenAI 早期绑定，但微软仍可与 Anthropic 做云业务；据称亚马逊在 <span class="num">2023</span>、<span class="num">2024 年</span>分别对 Anthropic 投入约 <span class="num">40 亿美元</span> <span class="ev-tag ev-est">口径估算</span>。</p>
+
+        <h3 id="ch2-2">2.2 亚马逊、谷歌与英伟达谈判</h3>
+        <p><strong>各方「同时押注」的金额，多数先是上限或谈判。</strong>亚马逊并未只围着一家模型公司布局，据称在既有对 Anthropic 投资之外，另谈对 OpenAI 最多 <span class="num">500 亿美元</span>、Anthropic 最多 <span class="num">250 亿美元</span> <span class="ev-tag ev-tbd">待核</span>。谷歌也被卷入资金与算力的双向谈判：既做 Gemini，也向 Anthropic 提供约百万颗 TPU / <span class="num">1 GW</span> 算力，并谈最高 <span class="num">400 亿美元</span>投资及五年 <span class="num">5 GW</span> 合作 <span class="ev-tag ev-tbd">待核</span>。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>投资/合作方</th>
+                <th>标的与传闻/估算金额</th>
+                <th>算力/附加绑定</th>
+                <th>口径属性与核验边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>微软</strong></td>
+                <td class="mono">累计约 130 亿美元（约 27%）</td>
+                <td>OpenAI 云合作与算力/优先权</td>
+                <td>按 8500 亿假设权益约 2290 亿（约 17 倍账面），非已变现回报 <span class="ev-tag ev-est">口径估算</span></td>
+              </tr>
+              <tr>
+                <td><strong>软银</strong></td>
+                <td class="mono">超 600 亿美元（约 13%）</td>
+                <td>售英伟达持仓筹资，高位追投</td>
+                <td>需核实际分期交割进度与权益定义 <span class="ev-tag ev-est">口径估算</span></td>
+              </tr>
+              <tr>
+                <td><strong>亚马逊</strong></td>
+                <td class="mono">2023、2024 各约 40 亿；另谈最多 500 亿（OpenAI）/ 250 亿（Anthropic）</td>
+                <td>AWS 云与自研芯片合作</td>
+                <td>既有投资与新谈判上限须分列，不可相加 <span class="ev-tag ev-tbd">待核</span></td>
+              </tr>
+              <tr>
+                <td><strong>谷歌</strong></td>
+                <td class="mono">谈最高 400 亿美元（Anthropic）</td>
+                <td>约百万颗 TPU / 1 GW 及五年 5 GW 合作</td>
+                <td>自研 Gemini 与对外供算力并行，须核正式协议 <span class="ev-tag ev-tbd">待核</span></td>
+              </tr>
+              <tr>
+                <td><strong>英伟达</strong></td>
+                <td class="mono">OpenAI：1000 亿上限 / 300 亿意向；Anthropic：或达 100 亿</td>
+                <td>股权投资与未来 GPU 需求绑定</td>
+                <td>上限与意向分开记录，不得等同已交割出资 <span class="ev-tag ev-tbd">待核</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>英伟达的合作金额应把上限与意向分开。</strong>英伟达对 OpenAI 的金额曾有 <span class="num">1000 亿</span>上限与 <span class="num">300 亿</span>意向，对 Anthropic 的潜在金额或达 <span class="num">100 亿</span>。各笔数字均须按当时公告、合同与交割记录分别核对，不应相加为已到账融资或已交付算力。</p>
+
+        <h3 id="ch2-3">2.3 马斯克与采购传闻边界</h3>
+        <p><strong>马斯克的公开批评与 SpaceX 的采购传闻，须分成不同证据看。</strong>马斯克在 <span class="num">2026 年</span> 2 月批评 Anthropic；据称 SpaceX 约 <span class="num">70 天</span>后、同年 5 月又与其达成涉及约 <span class="num">22 万</span>颗 GPU 的合作 <span class="ev-tag ev-tbd">待核</span>。<strong>公开言论、采购意向、合同签署和设备安装不是同一件事</strong>；没有各方公告及履约记录，就不能把设备量写成已经交付，也不能据此断定马斯克本人改变了立场。</p>
+
+        <h3 id="ch2-4">2.4 速查卡与自测核验</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">上限</div><div class="cc-detail">承诺最多而非全部到账</div></div>
+          <div class="cheat-card"><div class="cc-name">交割</div><div class="cc-detail">实际支付与取得股权</div></div>
+          <div class="cheat-card"><div class="cc-name">履约</div><div class="cc-detail">有算力交付或验收</div></div>
+          <div class="cheat-card"><div class="cc-name">采购</div><div class="cc-detail">接受服务并付款</div></div>
+          <div class="cheat-card"><div class="cc-name">取消权</div><div class="cc-detail">未必形成不可撤销义务</div></div>
+          <div class="cheat-card"><div class="cc-name">关联方</div><div class="cc-detail">云商与出资人关系</div></div>
+          <div class="cheat-card"><div class="cc-name">双向资金</div><div class="cc-detail">两端分别记账</div></div>
+          <div class="cheat-card"><div class="cc-name">估值口径</div><div class="cc-detail">估值增长不是现金回报</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第二章小结</span>
+          微软早期支持 OpenAI、软银后期大额追投；投入资金、持股比例与纸面估值不是同一种回报。亚马逊、谷歌和英伟达也会与不同模型厂商合作。<strong>记忆锚点：公告看上限，现金看交割。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第二章自测（5 问）：账面倍数、筹资取舍与合同核对边界</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. 微软累计投入约 130 亿美元、持股约 27% 的估算，能算出已兑现的投资收益吗？</strong>不能。两个时点、股权定义与估值可能不同，折算约 17 倍只是按时点估值的账面推演，不是已变现收益。</li>
+              <li><strong>2. 交割与采购分别是什么？</strong>一个是取得权益的出资，一个是买服务。</li>
+              <li><strong>3. 孙正义出售英伟达持仓筹资、又在较晚阶段买入模型公司股权，承担的风险与微软早期投资有什么不同？</strong>前者可能以既有芯片投资收益换高估值入场，后者早期承担更高不确定性但进入价格较低；交易条款、现金出资与持股比例仍须分别核对。</li>
+              <li><strong>4. 投资人也是云商时，会自动要求独家采购吗？</strong>不一定，须查已公开的合同条款。</li>
+              <li><strong>5. 微软与 OpenAI 的股权投资和云采购，应该查哪些不同合同？</strong>不能只看投资总额，需分别查股权交割和云服务合同的期限、价格、实际采购及退出条件。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>AMD 权证与订单回流</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：英伟达和 AMD 投资或绑定客户后，订单如何流回芯片商？这一定代表虚假循环吗？</div>
+          <div class="lead-q-ans">先导定论：芯片商以战略投资或附条件权证换取买方的未来算力订单与第二供应来源，投资与采购双向相关，但并不自动等于虚假交易——真伪取决于独立终端客户回款与不可取消义务。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 英伟达投资与订单回流</h3>
+        <p><strong>到了英伟达，视线从「投了谁」改为「投完之后谁向谁买什么」。</strong>芯片厂出资或约定战略合作，大模型公司回签采购 GPU 的订单；云厂出资并许诺算力，大模型公司又在这些云上训练推理。投资是一笔资金流，采购是一项未来义务；两者相关，不代表同一笔现金无限循环，也不意味着没有真实终端用户。</p>
+        <p><strong>英伟达与 OpenAI 的战略合作金额有不同谈判版本。</strong>据称上限曾为约 <span class="num">1000 亿美元</span>，后来谈及约 <span class="num">300 亿美元</span>意向 <span class="ev-tag ev-tbd">待核</span>；两笔金额都不等于已交割投资。AMD 则通过算力供应和附条件权证与模型公司建立另一类关系。</p>
+
+        <h3 id="ch3-2">3.2 AMD 附条件认股权证</h3>
+        <p><strong>对 AMD 而言，稀释潜在股权换锁定大订单；对买方而言，用未来购买与股权潜力换第二个供应来源，减轻只靠英伟达的风险。</strong>「<span class="num">6 GW</span>」是计划或约定量，不是已经交付的电力；权证也不是签约时已经发出的全部股票。</p>
+        <p><strong>AMD 的认股权证是附条件的潜在稀释。</strong>有关 OpenAI 及 Meta 各约 <span class="num">6 GW</span> 合作的说法，把「最多 <span class="num">1.6 亿股</span>、每股行权价 <span class="num">0.01 美元</span>」和「约一成潜在稀释」放在一起看 <span class="ev-tag ev-est">口径估算</span>，仍需核协议的装机里程碑、授予条件与实际行权股数；<strong>最高可拿多少，不能写成签约当天已拿到多少</strong>。</p>
+
+        <h3 id="ch3-3">3.3 自研替代与万亿承诺拆解</h3>
+        <p><strong>还要看不走同一条 GPU 供应链的订单。</strong>OpenAI 与博通等自研芯片合作须看设计、采购和量产里程碑；宣布自研不等于英伟达芯片已被替代。相互投资和互相采购也<strong>不自动意味着交易虚假</strong>，重要的是关联关系、回款、终端客户与不可取消采购义务。</p>
+        <p><strong>据称 OpenAI 未来算力订单总额超过万亿美元，同时获得约 1100 亿美元融资，这使「募资」与「花钱承诺」必须放在一起读。</strong>数字需要拆成合同承诺、选择权、可能执行的里程碑与会计负债，而不能把意向书逐笔相加当成到期债务 <span class="ev-tag ev-est">口径估算</span>。正是为了锁定更大规模、更长时间的算力，下一章的联合建设计划才登场。</p>
+
+        <h3 id="ch3-4">3.4 速查卡与自测核验</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">投资人</div><div class="cc-detail">出资取得权益</div></div>
+          <div class="cheat-card"><div class="cc-name">供应商</div><div class="cc-detail">提供算力取得销售收入</div></div>
+          <div class="cheat-card"><div class="cc-name">独立客户</div><div class="cc-detail">第三方终端需求</div></div>
+          <div class="cheat-card"><div class="cc-name">服务验收</div><div class="cc-detail">确认算力确实交付</div></div>
+          <div class="cheat-card"><div class="cc-name">现金覆盖</div><div class="cc-detail">客户款÷当期云费</div></div>
+          <div class="cheat-card"><div class="cc-name">续费</div><div class="cc-detail">观察需求持久性</div></div>
+          <div class="cheat-card"><div class="cc-name">关联披露</div><div class="cc-detail">审阅双方公告与财报</div></div>
+          <div class="cheat-card"><div class="cc-name">条件权证</div><div class="cc-detail">最高股数不等于实际行权</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第三章小结</span>
+          AMD 以未来算力供给和潜在股权换客户订单；英伟达及云商的投资也可能与采购相互绑定。意向、合同与已交付算力必须分开。<strong>记忆锚点：两边各记账，外部客验真。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第三章自测（5 问）：AMD 权证口径、外部回款与财报核查位置</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. AMD 给 OpenAI 的 1.6 亿股认股权证是否代表当期全部交割？</strong>不能。「最多」与行权价 0.01 美元是口述估算的潜在安排；必须核里程碑、实际发行和购买 6 GW 的交付。</li>
+              <li><strong>2. 为什么外部客户回款是另一把尺？</strong>它不来自融资循环，能检验需求可持续性。</li>
+              <li><strong>3. AMD 与 OpenAI 的 6 GW 计划、最多约 1.6 亿股权证和 0.01 美元行权价分别是什么口径？</strong>6 GW 是计划供应的算力规模，不是已经交付的电力；股数是上限，行权价是权证条件的一部分，具体归属和行权须看里程碑，不能把上限股数当成当期已发行股份。</li>
+              <li><strong>4. OpenAI 获得投资并签算力订单后，为什么仍需看外部回款？</strong>关联投资与采购不等于最终产品市场已验证；外部客户续费决定链条能否持续。</li>
+              <li><strong>5. 财报里有哪些位置能找资金回流？</strong>现金流量表、关联交易、采购承诺与收入确认附注。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>Stargate 与连环船</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心真问题：Stargate 为什么会被说「治理失灵」，相互绑定的「连环船」到底怕什么？</div>
+          <div class="lead-q-ans">先导定论：多方对设计权、主导权与投资回报的诉求冲突使联合体转向双边租约，但联合治理受阻不等于园区取消；真正的系统压力来自需求不及承诺、电力瓶颈或单点违约通过最低采购条款引发的现金流共振。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 四方出资与治理分歧</h3>
+        <p><strong>Stargate 公布的是建设愿景，不是已经建成的园区。</strong><span class="num">2025 年</span>白宫宣布 OpenAI、软银、甲骨文与 MGX 参与同一项目愿景，总目标据称约 <span class="num">5000 亿美元</span> <span class="ev-tag ev-tbd">待核</span>。</p>
+        <p><strong>拟议的四方出资额不能等同于到账资金。</strong>软银据称拟出资 <span class="num">190 亿</span>、OpenAI <span class="num">191 亿</span>、甲骨文与 MGX 各约 <span class="num">70 亿美元</span> <span class="ev-tag ev-est">口径估算</span>；这些数字需要按公告、融资和建设进度分别核对。</p>
+        <p><strong>为什么投资人关注？</strong>OpenAI 要长时间用机房，甲骨文要签建设和云服务大合同，软银要投资回报，各有部分收益取决于其他合作者是否履约。随后据媒体披露的谈判分歧：<strong>OpenAI 希望掌握设计与使用权，甲骨文主张谁建谁主导，软银强调回报</strong>。联合主体因此难以决定「谁说了算」，部分需求退回 OpenAI 对云商的双边租用或采购。联合治理方案遇阻，不等于所有数据中心取消建设；联合项目宣称规模、实际项目进度与媒体谈判报道须分别核查。</p>
+
+        <h3 id="ch4-2">4.2 国际计划与双边租约转向</h3>
+        <p><strong>Stargate 的国际计划与美国园区要逐地对照。</strong>阿联酋、英国、挪威等地也曾被列入计划讨论；四方初始拟出资加总远低于 <span class="num">5000 亿美元</span>总愿景。谈判分歧可能使 OpenAI 与甲骨文或 AWS 分别签双边租约，却<strong>不能据此认定各地机房都停工</strong>，或终端算力需求已经消失。</p>
+        <p><strong>甲骨文股价的变化不等于工程项目的竣工记录。</strong>股价因建设预期上涨、又因治理争论回落<strong>只是一种市场解释</strong>；项目推进慢还可能涉及选址、电力、融资与施工。每处园区应分别对照云合同、资产投建与资本开支指引，不能仅凭谈判报道把计划写成法律意义上的取消。</p>
+
+        <h3 id="ch4-3">4.3 连环船风险与核验清单</h3>
+        <p><strong>相互绑定可能保供应，也可能串联彼此的现金流风险。</strong>这就是所谓的「连环船」风险，也是「互相抵押命根子」的风险：模型公司借投资换算力，却把未来收入押给长期订单；英伟达等供应商出资本质上也赌客户用得起机器；甲骨文则可能先扩产再等客户兑现。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">立场 A · 供应链协同</span>
+            <h4 class="card-title">绑定降低供应不确定性</h4>
+            <p>长期算力采购、芯片投资与联合园区建设有助于模型公司提前锁定紧缺产能与电力，避免训练/推理瓶颈；芯片商与云商则以订单换取长期扩产确定性。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">立场 B · 信用与需求共振</span>
+            <h4 class="card-title">把伙伴现金流连成一条链</h4>
+            <p>一旦出现<strong>需求不及预期</strong>、<strong>电力与选址共因受阻</strong>或<strong>融资成本抬升</strong>，不可取消最低采购底线会把单点延迟迅速传导给扩产方与出资方。</p>
+          </div>
+        </div>
+
+        <p><strong>当下不能仅凭支票金额选答案，应追五项实操证据：</strong>已交付算力、真实终端付费、合同最低采购、建设融资和退出条款——若其中一处兑现延迟，才知道损失先落在哪一家。</p>
+
+        <h3 id="ch4-4">4.4 速查、自测与一页纸速查</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card"><div class="cc-name">单点风险</div><div class="cc-detail">谁单独掉链子</div></div>
+          <div class="cheat-card"><div class="cc-name">共因风险</div><div class="cc-detail">需求/电力/资金成本</div></div>
+          <div class="cheat-card"><div class="cc-name">最低采购</div><div class="cc-detail">不可取消支出底线</div></div>
+          <div class="cheat-card"><div class="cc-name">现金缓冲</div><div class="cc-detail">能撑几期负现金</div></div>
+          <div class="cheat-card"><div class="cc-name">替代供应</div><div class="cc-detail">切换期限与迁移成本</div></div>
+          <div class="cheat-card"><div class="cc-name">治理权</div><div class="cc-detail">谁有最终决定权</div></div>
+          <div class="cheat-card"><div class="cc-name">退出条款</div><div class="cc-detail">合作关系如何终止</div></div>
+          <div class="cheat-card"><div class="cc-name">项目状态</div><div class="cc-detail">分清宣布、签约、建成与出租</div></div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">第四章小结</span>
+          Stargate 同时牵涉建造、融资、设计和长期使用权；联合治理谈判受阻并不等于所有园区取消。长期订单把模型公司与云和芯片供应商连接成共同风险链。<strong>记忆锚点：合同看下限，共振看同因。</strong>
+        </div>
+
+        <details class="faq-item">
+          <summary>第四章自测（5 问）：治理转向、最低采购底线与大项目核验</summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>1. Stargate 谈判分歧能推出全部园区取消了吗？</strong>不能。共同治理受阻的说法与工地继续建设可能同时成立；需看具体地点、合同、已投资和组织结构。</li>
+              <li><strong>2. 什么是不可取消采购底线？</strong>需求下降仍须支付的最低合同金额。</li>
+              <li><strong>3. OpenAI 从参与联合建设转向双边租用，在风险分担上发生什么变化？</strong>联合股东治理转为租户与供应商之间的合同关系；建设融资、使用权和违约责任需重新按协议分配。</li>
+              <li><strong>4. 供应商断供时先看哪一类信息？</strong>备用产能、合同救济与迁移成本。</li>
+              <li><strong>5. 如何核「超大基建项目已失败」？</strong>逐项核公告项目范围、实际开工、融资到位与参与者退出记录。</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 通用一页纸速查：变体 C 链条与传导型 -->
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：AI 资本循环与关联订单核验卡</h3>
+            <span class="op-badge">骨架 C · 链条与传导型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>看穿 AI 资本循环只需盯住三条流向——<strong>钱从谁账上出（交割 vs 上限）</strong>、<strong>算力/芯片向谁回流（关联采购 vs 权证里程碑）</strong>、<strong>压力落在谁的合同底线上（联合治理 vs 双边租约）</strong>。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 四层链条与跨层身份</div>
+              <div class="op-core">芯片（英伟达/AMD/博通）→ 云（Azure/AWS/GCP/甲骨文）→ 模型（OpenAI/Anthropic/Gemini）→ 应用</div>
+              <div class="op-bound">边界：谷歌、微软跨多层，不可用单一标签替代逐笔交易箭头</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 靶心指标口径隔离</div>
+              <div class="op-core">传闻 Anthropic「15 个月 ARR 30 倍 / 300 亿→470 亿」、估值约 <strong>9650 亿</strong>（OpenAI 约 <strong>8500 亿</strong>）</div>
+              <div class="op-bound">待核：ARR、估值时点与英伟达 80%–90%/TPU 300 万颗产量均不可拼接</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 早投微软 vs 后入软银</div>
+              <div class="op-core">微软约 <strong>130 亿/27%</strong>（8500 亿估值折算约 2290 亿/17 倍）；软银超 <strong>600 亿/13%</strong></div>
+              <div class="op-bound">边界：含算力与优先权，非已变现现金回报；售英伟达筹资体现估值取舍</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 多方押注上限与传闻</div>
+              <div class="op-core">亚马逊谈最多 500 亿/250 亿；谷歌谈 400 亿/5 GW；英伟达谈千亿上限/300 亿意向</div>
+              <div class="op-bound">边界：上限≠交割；马斯克 2 月批评与 SpaceX 5 月 22 万 GPU 传闻分证</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · AMD 条件权证与自研</div>
+              <div class="op-core">OpenAI/Meta 各约 <strong>6 GW</strong>，最多 <strong>1.6 亿股</strong>（<strong>0.01 美元</strong>行权、约一成稀释）</div>
+              <div class="op-bound">边界：6 GW 是计划量；博通自研合作未即刻替代 GPU；万亿订单≠到期债</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · Stargate 出资与分流</div>
+              <div class="op-core">2025 白宫愿景 <strong>5000 亿</strong>；四方拟出资 <strong>190/191/70/70 亿</strong>，设计/主导/回报分歧退回双边租约</div>
+              <div class="op-bound">边界：阿联酋/英国/挪威逐地核；治理遇阻≠全部停工，股价波动≠竣工</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 独立终端验真标尺</div>
+              <div class="op-core">关联投资与采购不自动等于虚假，须追独立客户现金覆盖（客户款 ÷ 当期云费）与续费</div>
+              <div class="op-bound">核查点：现金流量表、关联交易、采购承诺与收入确认附注</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 连环船共振与延伸报告</div>
+              <div class="op-core">共因风险（需求/电力/资金成本）+ 最低采购底线，决定延迟时损失先落哪一家</div>
+              <div class="op-bound">延伸验证：Anthropic S-1 招股书实证检验见 reports/anthropic-ipo-2026.html</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>逐笔查证触发动作：</strong>先查公告与 SEC 10-K/10-Q 确认「交割股权」与「采购承诺上限」，再按机房地点核开工/电力投运，最后用独立第三方客户回款检验闭环可持续性。
+          </div>
+        </div>
+
+        <div class="callout neutral">
+          <span class="callout-title">延伸对抗性检验报告</span>
+          希望用一线 SEC Form S-1 招股书把「资本循环」落到具体财务比率？继续阅读 <a href="reports/anthropic-ipo-2026.html">《2.08 是真的吗 · Anthropic 招股书的七个对抗性检验》 →</a>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明与资料边界：本手册整理自 2026-08-02 专题素材与公开市场资料（整理日期 2026-09-25），特定数字、日期与争议主张未逐项对照一手正式合同，仅作学习研究框架，不构成任何投资或法律建议。详见 <a href="data/SOURCES.md">data/SOURCES.md</a> 与 <a href="TOPIC.md">TOPIC.md</a>。</div>
+          <div class="doc-footer-links"><a href="../../index.html">← 返回 Atlas 首页</a> · <a href="../ai-credit-chain/index.html">相邻课题：算力基建私募信贷 →</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>
