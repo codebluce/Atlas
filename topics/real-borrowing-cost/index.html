@@ -1,19 +1,728 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>中美企业实际借贷成本学习手册 · 学习路线</title><link rel="stylesheet" href="../../design-system/style.css"></head><body>
-<header class="masthead"><div class="container"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="../../index.html">Atlas</a></li><li aria-current="page">中美企业实际借贷成本学习手册</li></ol></nav><span class="eyebrow">🗂️ 课题目录 · 学习路线</span><h1>中美企业实际借贷成本学习手册</h1><p class="sub">同一笔贷款，名义利率降了，企业的债务负担也一定变轻吗？把利率、价格口径与融资渠道分开算。</p></div></header>
-<div class="wrap"><div class="part" style="margin-top:36px"><div class="part-head"><span class="part-num">MAP</span><h2>怎么用这本手册</h2></div><p class="part-lede">横向从公式→中国→美国→冲击归因；纵向始终对齐名义融资工具、价格篮子和时间窗。 四篇模块完整上线，可独立阅读；建议按 ①→④ 学习，再用后面章节回查数据和口径。“名义利率−同期PPI/CPI”是便于解释的事后近似指标，不等于企业签约时可锁定的实际融资成本；PPI仅部分匹配工业企业售价，不能推广至全部行业。</p></div>
-<div class="roadmap-grid"><a class="module-card linked" href="manual/01-which-inflation.html">
-<div class="card-top"><span class="kicker">模块 01 · 口径</span><span class="tag tag-good">推荐第1步 · 已完成</span></div>
-<h3>PPI、CPI还是GDP平减 →</h3><ul class="card-points"><li>套用一个物价指标回答三个问题</li><li>先决定要衡量什么</li><li>事后与事前口径不是同一个答案</li><li>实际成本先选借款人与价格篮子</li></ul></a>
-<a class="module-card linked" href="manual/02-china.html">
-<div class="card-top"><span class="kicker">模块 02 · 中国</span><span class="tag tag-good">推荐第2步 · 已完成</span></div>
-<h3>中国制造业视角 →</h3><ul class="card-points"><li>只盯贷款利率，不看卖货价格</li><li>把变化拆成两列</li><li>手算一遍：2021Q4—2023Q2 事后代理的跳升</li><li>中国两期的真实表格读数能说明什么</li></ul></a>
-<a class="module-card linked" href="manual/03-united-states.html">
-<div class="card-top"><span class="kicker">模块 03 · 美国</span><span class="tag tag-good">推荐第3步 · 已完成</span></div>
-<h3>美国Baa与Prime的差别 →</h3><ul class="card-points"><li>拿美国债券收益率直接对比中国银行贷款</li><li>美国融资价格并非一条线</li><li>手算一遍：两个美国融资代理的事后PPI口径</li><li>美国 Baa 与 Prime 回答不同融资问题</li></ul></a>
-<a class="module-card linked" href="manual/04-decomposition.html">
-<div class="card-top"><span class="kicker">模块 04 · 归因</span><span class="tag tag-good">推荐第4步 · 已完成</span></div>
-<h3>冲击归因与数据复算 →</h3><ul class="card-points"><li>把复合指标的曲线当政策证据</li><li>把一条线拆成两次减法</li><li>手算一遍：实际代理变化的算术归因</li><li>跨国归因必须保留缺数和代理差异</li></ul></a></div><div class="order-strip"><strong>推荐学习顺序：</strong><a class="chip done-chip" href="manual/01-which-inflation.html">✓ 1 PPI、CPI还是GDP平减</a><span class="arrow">→</span><a class="chip done-chip" href="manual/02-china.html">✓ 2 中国制造业视角</a><span class="arrow">→</span><a class="chip done-chip" href="manual/03-united-states.html">✓ 3 美国Baa与Prime的差别</a><span class="arrow">→</span><a class="chip done-chip" href="manual/04-decomposition.html">✓ 4 冲击归因与数据复算</a></div>
-<div class="callout info"><span class="label">贯穿线索</span>按观察日期、发行人或企业、金融工具及计算口径串联各章；缺少可核验数据时保留问题，不作数值推断。</div>
-<div class="callout info"><span class="label">动手复算</span>资料附录转录：<a href="data/china-quarterly.csv">中国26期 CSV</a> · <a href="data/us-quarterly.csv">美国26期 CSV</a>；两份都只做了逐行算术校验，原始系列尚待独立复核。<a href="data/SOURCES.md">查看数据说明</a>。</div>
-<div class="callout warn"><span class="label">使用范围</span>有日期和口径的读数与机制判断分开阅读；未逐期核对原始机构披露的数值，不作为已验证事实。预测或估计不等于个案结论，取数范围与核查入口见 <a href="TOPIC.md">课题说明</a>。</div>
-<div class="page-footer"><span>中美企业实际借贷成本学习手册 · 个人学习笔记，不构成投资建议</span><span>已完成 → <a href="manual/01-which-inflation.html">① 口径</a> · <a href="manual/02-china.html">② 中国</a> · <a href="manual/03-united-states.html">③ 美国</a> · <a href="manual/04-decomposition.html">④ 归因</a> · <a href="../../index.html">返回 Atlas 总目录</a></span></div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中美企业实际借贷成本学习手册 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">中美企业实际借贷成本学习手册</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文章目录">
+    <div class="brand">
+      <span class="brand-kicker">计算与口径核查手册</span>
+      <div class="brand-name">中美企业实际借贷成本学习手册</div>
+      <div class="brand-meta">Atlas 2.0 单册版 · 四章完整体系</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：口径坐标与对照全景</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜物价分母与事后口径</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 套用单一物价的误区</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 事后代理与事前口径</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 借款人与价格篮子</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜中国制造业借贷视角</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 利率与出厂价背离</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 跳升窗口手算推导</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 真实读数与反转检验</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜美国Baa与Prime</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 双重融资代理差异</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 事后PPI口径手算</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 跨国可比性与读数</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜冲击归因与一页速查</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 复合指标算术分解</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 缺数保留与跨国归因</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 参考文献与数据来源</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 首屏与导读 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">中美企业实际借贷成本学习手册</li>
+        </ol></nav>
+        <div class="hero-badge">口径辨析 × 算术复算 × 跨国比较边界</div>
+        <h1>中美企业实际借贷成本学习手册</h1>
+        <p class="hero-sub">同一笔贷款，名义利率降了，企业的债务负担也一定变轻吗？把名义融资工具、物价篮子与事前/事后时点分开算。</p>
+        <div class="hero-note">
+          <strong>阅读导引与数据口径边界：</strong>本手册横向按「口径选择 → 中国制造业视角 → 美国 Baa 与 Prime 代理 → 冲击归因与数据复算」推进，纵向始终对齐<strong>名义融资渠道、物价篮子、事前/事后时点</strong>，不使用虚构主体或演练金额。需严守两条核心边界：①「名义利率 − 同期 PPI/CPI」是便于解释的<strong>事后近似指标</strong>，不等于企业签约时可锁定的实际融资成本，PPI 也仅部分匹配工业企业售价，不能推广至全部行业；② 附录 <a href="data/china-quarterly.csv">中国 26 期 CSV</a> 与 <a href="data/us-quarterly.csv">美国 26 期 CSV</a>（范围 <code>2020Q1—2026Q2</code>）逐格转录自用户报告附录，仅做了逐行减法算术复核，未向人民银行、统计局或 FRED 等原始发布机构独立核验每个观测值，缺失的 <code>2025Q4</code> 美国 CPI 与派生列保持空白、不作插值。有日期和口径的读数与机制判断分开阅读，详见 <a href="data/SOURCES.md">历史数据说明</a> 与 <a href="TOPIC.md">课题规格</a>。
+        </div>
+
+        <!-- Atlas 暖色内联 SVG 矢量概念对照图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜中美企业实际借贷成本代理与口径对照图</div>
+          <div class="diagram-sub">清晰对照「中国制造业视角」「美国企业双重代理视角」与「事后代理 vs 事前预期」三层边界，避免把代理差直接当政策差</div>
+          <svg viewBox="0 0 860 390" role="img" aria-label="中美企业实际借贷成本代理与口径对照图">
+            <defs>
+              <marker id="arrowWarm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+            </defs>
+
+            <!-- 左框：中国制造业视角 -->
+            <rect x="14" y="14" width="406" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="30" y="38" font-size="12.5" font-weight="700" fill="#B85A34">中国制造业视角（单一加权代理）</text>
+            <text x="30" y="55" font-size="10.5" fill="#766B61">对齐：银行一般贷款统计均值 vs 工业品出厂端价格</text>
+
+            <rect x="30" y="68" width="374" height="44" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="217" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">名义代理 i：金融机构一般贷款加权平均利率</text>
+            <text x="217" y="103" text-anchor="middle" font-size="10" fill="#5B5147">央行统计平均代理，非单家制造业企业合同成交价</text>
+
+            <text x="217" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">− （减去同期价格变化）</text>
+
+            <rect x="30" y="138" width="374" height="44" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="217" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">价格篮子 π：工业品出厂价格 PPI 同比</text>
+            <text x="217" y="173" text-anchor="middle" font-size="10" fill="#5B5147">部分匹配工业售价（另有 CPI / GDP 平减指数可对照）</text>
+
+            <line x1="217" y1="182" x2="217" y2="198" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowWarm)" />
+
+            <rect x="30" y="200" width="374" height="38" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.2" />
+            <text x="217" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">事后近似代理 = 一般贷款利率 − PPI（拆解 Δ名义 − ΔPPI）</text>
+
+            <!-- 右框：美国企业视角 -->
+            <rect x="440" y="14" width="406" height="236" rx="12" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.3" />
+            <text x="456" y="38" font-size="12.5" font-weight="700" fill="#B85A34">美国企业视角（双渠道分离代理）</text>
+            <text x="456" y="55" font-size="10.5" fill="#766B61">工具与借款人分层：不可合并为同一条“企业利率”</text>
+
+            <rect x="456" y="68" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="546" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">穆迪 Baa 公司债收益率</text>
+            <text x="546" y="102" text-anchor="middle" font-size="9.5" fill="#5B5147">含信用利差、期限与流动性</text>
+
+            <rect x="650" y="68" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="740" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">Prime 优惠贷款利率</text>
+            <text x="740" y="102" text-anchor="middle" font-size="9.5" fill="#5B5147">银行基准标价，非平均成交价</text>
+
+            <text x="643" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">− （减去同一美国价格篮子）</text>
+
+            <rect x="456" y="138" width="374" height="44" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.2" />
+            <text x="643" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">价格篮子 π：美国最终需求 PPI 同比</text>
+            <text x="643" y="173" text-anchor="middle" font-size="10" fill="#5B5147">亦可对照 CPI（2025Q4 缺 1 月保留空白）与 GDP 平减</text>
+
+            <line x1="643" y1="182" x2="643" y2="198" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrowWarm)" />
+
+            <rect x="456" y="200" width="374" height="38" rx="8" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.2" />
+            <text x="643" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">双事后代理：Baa − PPI 与 Prime − PPI（差值反映工具差）</text>
+
+            <!-- 中间连接箭头与不可直比提示 -->
+            <line x1="420" y1="132" x2="440" y2="132" stroke="#2B2622" stroke-width="1.4" stroke-dasharray="3 2" />
+
+            <!-- 底部框：事后代理 vs 事前预期口径差 -->
+            <rect x="14" y="266" width="832" height="110" rx="12" fill="#FCEBD9" stroke="#EBC3A6" stroke-width="1.3" />
+            <text x="30" y="289" font-size="12.5" font-weight="700" fill="#B85A34">核心口径差：事后近似代理（Ex-Post Proxy） vs 事前实际利率（Ex-Ante Real）</text>
+
+            <rect x="30" y="300" width="388" height="62" rx="8" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.1" />
+            <text x="44" y="320" font-size="11.5" font-weight="700" fill="#2B2622">事后近似：i − π（精确式：(1+i)/(1+π) − 1）</text>
+            <text x="44" y="338" font-size="10" fill="#5B5147">使用已发生的同期物价同比，属于「历史测温」，</text>
+            <text x="44" y="353" font-size="10" fill="#5B5147">不能代表企业签约时锁定的未来成本或单家工厂毛利。</text>
+
+            <rect x="442" y="300" width="388" height="62" rx="8" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.2" />
+            <text x="456" y="320" font-size="11.5" font-weight="700" fill="#B85A34">事前决策与跨国对齐：预期通胀 E[π] + 合同四维</text>
+            <text x="456" y="338" font-size="10" fill="#5B5147">签约决策看预期价格变化，跨国比较须先统一：</text>
+            <text x="456" y="353" font-size="10" fill="#5B5147">借款人信用质量 · 期限结构 · 融资工具与抵押 · 费用与税负。</text>
+          </svg>
+          <div class="diagram-cap">图注：本图展示口径对齐框架，不构成具体企业融资定价或国别政策结论。跨章始终沿用「观察日期 × 融资工具 × 价格篮子 × 事前/事后时点」四维核查。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>物价分母与事后口径</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：名义贷款 4%，实际成本到底是多少？套用一个物价指标回答所有行业，会错在哪？</div>
+          <div class="lead-q-ans">核心结论：必须先问「谁在借、用什么工具借、卖什么产品、何时观察」。“名义利率 − 同期物价同比”只是事后历史测温，不能等同于签约时的事前实际成本，工业 PPI 也不能代表服务业或全部企业售价。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 套用单一物价的误区</h3>
+        <p>工厂贷款扩产时，能否提价主要影响收入；居民房贷购买力却更接近生活消费价格。<strong>把两者都减 CPI，容易讲错机制。</strong></p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：跑步机与三条不同速度的传送带</span>
+          跑步机显示速度是名义利率；你往前跑多快，还要看传送带往后走多快。<strong>工业品（PPI）、消费品（CPI）和全社会产出（GDP 平减指数）</strong>，是三条不同速度的传送带。
+        </div>
+
+        <p>源报告把中国一般贷款利率、美国穆迪 Baa 收益率分别当名义代理，减去同期间 PPI、CPI 或 GDP 平减同比。<strong>它是探索性比较，不等于每家企业真实借款合同的事前回报。</strong></p>
+
+        <div class="callout warn">
+          <span class="callout-title">先划清边界</span>
+          “名义利率 − 同期 PPI/CPI”是便于解释的<strong>事后近似指标</strong>，不等于企业签约时可锁定的实际融资成本；PPI 仅部分匹配工业企业售价，不能推广至全部行业。
+        </div>
+
+        <h3 id="ch1-2">1.2 事后代理与事前口径</h3>
+        <p>算式会写，但分母和时点选错会把读者带到另一条轨道。先区分两种截然不同的“实际利率”定义：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">概念 A · 事后测温</span>
+            <h4 class="card-title">事后近似实际利率</h4>
+            <p>把已发生的某期名义融资利率减掉同期价格同比，读作“按该价格篮子衡量的历史负担代理”。</p>
+            <p><strong>记忆锚：</strong>历史测温，不是买到的保单。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">概念 B · 签约决策</span>
+            <h4 class="card-title">事前实际利率</h4>
+            <p>签合同时用<strong>预期价格变化</strong>测未来成本；同时还需考虑期限、信用利差与各项费用。</p>
+            <p><strong>记忆锚：</strong>决策看预期，不偷看答案。</p>
+          </div>
+        </div>
+
+        <p>精确的一年实际回报按 <code>(1+i)/(1+π)−1</code> 计算；当利率与通胀数值不大时，<code>i−π</code> 是常用近似。但分母可以是 PPI、CPI 或 GDP 平减指数，含义各不相同；且事后近似与事前预期并非同一个答案。</p>
+
+        <div class="formula-box">
+          事后近似 ＝ 名义利率 − 已发生的价格变化 ＝ i − π<br />
+          精确口径 ＝ (1 + 名义利率) / (1 + 价格变化) − 1 ＝ (1 + i) / (1 + π) − 1<br />
+          手算核对（不编企业名）：名义贷款 4% 遇到工业品降价 2%（π = −2%）→ 近似口径 4% − (−2%) = 6%；精确口径 (1 + 0.04)/(1 − 0.02) − 1 ≈ 6.12%（先选定企业实际融资利率与对应售价指标再套式）
+        </div>
+
+        <h4>遇到以下真实读数，下一步查什么</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核验情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>制造企业产品价格快速下行</strong></td>
+                <td>优先检查本行业出厂价格和现金收入，PPI 只是较粗代理。</td>
+              </tr>
+              <tr>
+                <td><strong>服务业企业融资</strong></td>
+                <td>避免直接拿工业 PPI 当售价；找行业价格与合同定价。</td>
+              </tr>
+              <tr>
+                <td><strong>跨国宏观总债务比较</strong></td>
+                <td>可参考 GDP 平减指数，但要对齐频率与发布修订。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch1-3">1.3 借款人与价格篮子</h3>
+        <p><strong>实际成本先选借款人与价格篮子。</strong>用报告附录中的中国一般贷款加权利率及 PPI/CPI、美国 Baa 与 Prime 等资料，先问是谁借、以什么工具借、卖什么产品；工业 PPI 不能替所有服务业定义售价。</p>
+        <p><strong>查证路径。</strong>事后近似 ＝ 同期名义利率 − 对应价格变动；签约时应看预期价格、合同期限和费用。<span class="ev-tag ev-est">口径估算</span> 数据表仅作来源报告的算术复核，未逐期独立核对发布机构。</p>
+        <p><strong>工业企业、居民和服务业面对的“物价”不是同一篮子。</strong>工业 PPI 更接近部分制造业出厂端价格，CPI 描述居民消费价格，GDP 平减指数覆盖更广却发布较晚且常修订；同一家企业还要看自己卖价与原料成本，不能把全国 PPI 当作它的合同销售涨幅。</p>
+        <p><strong>选择分母和时点比套公式更重要。</strong>这组季度数据的“名义利率减同期物价同比”属于事后近似；企业签约时未必知道将来价格，债券二级收益率也不是企业每笔贷款的签约利率。</p>
+
+        <div class="boundary-note">本节小结：所谓“真实成本”必须先回答对哪种价格而言、何时观察。公式简单，口径很难。口诀：先问谁在借、卖什么、何时还，再减那把价格尺。</div>
+
+        <details class="faq-item">
+          <summary>模块 01 速查词条与自测辨析（8 项口径要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>名义 i</strong>：合同/市场代理利率；② <strong>通胀 π</strong>：明确价格篮子与时间窗；③ <strong>近似实际</strong>：<code>i − π</code>；④ <strong>精确实际</strong>：<code>(1+i)/(1+π) − 1</code>；⑤ <strong>PPI</strong>：工业价格代理，不是企业利润；⑥ <strong>CPI</strong>：居民消费价格篮子；⑦ <strong>GDP 平减</strong>：总体产出价格，季度且常修订；⑧ <strong>核验避坑点</strong>：严防把同期通胀当未来预测、用 PPI 代表全部公司、把近似公式当精确公式。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜工业企业的事后实际融资代理为何不能只看名义利率？</strong> 须同时考虑与企业售价相符的价格变化；近似用名义利率减同期价格变化。</li>
+              <li><strong>第 2 题（定义）｜事后与事前实际利率有什么不同？</strong> 历史已实现物价 vs 签约时预期。</li>
+              <li><strong>第 3 题（计算）｜近似事后实际利率与精确换算式分别是什么？</strong> 近似为 <code>名义利率 − 价格变化</code>；精确为 <code>(1+名义利率)/(1+价格变化) − 1</code>。</li>
+              <li><strong>第 4 题（判读）｜一家纯服务企业收入按合同收费，直接减 PPI 合适吗？</strong> 未必，需要更贴近其行业价格和合同定价的指标。</li>
+              <li><strong>第 5 题（迁移）｜比较两国时还需统一什么？</strong> 借款人信用、期限、融资工具、价格篮子和时点。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>中国制造业借贷视角</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：2021Q4—2023Q2 一般贷款名义利率缓慢下降，为何工业企业按 PPI 算出的实际代理反而大幅跳升？</div>
+          <div class="lead-q-ans">核心结论：差值的变化 = 名义利率变化 − PPI 变化。期间一般贷款名义利率仅降 0.71 个百分点，但 PPI 同比从 12.23% 跌至 −4.53%（变动 −16.76 点），使事后代理从 −7.04% 跳升至 9.01%（上行 16.05 个百分点）。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 利率与出厂价背离</h3>
+        <p><strong>痛点：只盯贷款利率，不看卖货价格。</strong>企业名义融资成本变低，若出厂价下降得更快，单位产品收入能抵的债更少。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：超市降房租与商品大降价</span>
+          超市把房租降了，但你卖的商品降价更多：租金账单好看了，货卖出去却更不经花。
+        </div>
+
+        <p>按资料附录（未逐项复核原始系列）<span class="ev-tag ev-est">报告转录</span>，<code>2021Q4</code> 一般贷款名义 <code>5.19%</code>、PPI 同比 <code>12.23%</code>；<code>2023Q2</code> 名义 <code>4.48%</code>、PPI <code>−4.53%</code>。这里是两组历史代理读数，不是对 2026 年的实时预测。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">名义代理</span>
+            <h4 class="card-title">一般贷款加权利率</h4>
+            <p>人民银行一般贷款统计，是平均代理值，不是所有制造业企业的合同成本。</p>
+            <p><strong>记忆锚：</strong>平均不等于你的价格。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">价格代理</span>
+            <h4 class="card-title">工业品出厂价 PPI</h4>
+            <p>工业产品出厂端价格变化，和某家企业的销售收入价格或利润率不同。制造业内部仍有上游资源与下游加工差异；PPI 涨未必代表下游利润涨，成本与售价的传导方向要分别核查。</p>
+            <p><strong>记忆锚：</strong>行业均值不等于售价。</p>
+          </div>
+        </div>
+
+        <h3 id="ch2-2">2.2 跳升窗口手算推导</h3>
+        <p>直接采用报告附录两期数字（未独立复核）：<code>2021Q4</code> 名义 <code>5.19%</code>、PPI <code>12.23%</code>；<code>2023Q2</code> 名义 <code>4.48%</code>、PPI <code>−4.53%</code>，单位均为百分比。</p>
+
+        <div class="formula-box">
+          2021Q4 事后代理 ＝ 5.19 − 12.23 ＝ −7.04%<br />
+          2023Q2 事后代理 ＝ 4.48 − (−4.53) ＝ 9.01%<br />
+          跨期总变化 ＝ 9.01% − (−7.04%) ＝ +16.05 个百分点<br />
+          分项拆解：名义利率变化 ＝ 4.48 − 5.19 ＝ −0.71 个百分点；PPI 变化 ＝ −4.53 − 12.23 ＝ −16.76 个百分点<br />
+          算术验证：差值变化 ＝ −0.71 − (−16.76) ＝ +16.05 个百分点（名义贡献 −0.71 点，PPI 贡献 +16.76 点）
+        </div>
+
+        <p>可见名义利率只变动 <code>−0.71</code> 个百分点，PPI 变化 <code>−16.76</code> 个百分点。<strong>它解释报告表中“实际利率代理”的形状，不证明企业所有融资合同的实际成本都上行了 16 点。</strong></p>
+
+        <h4>读数 → 下一步，不靠拍脑袋</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>观察情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PPI 跌、贷款利率稳</strong></td>
+                <td>企业收入价格压力可能放大代理实际负担；分行业核实。</td>
+              </tr>
+              <tr>
+                <td><strong>PPI 回升但下游售价不涨</strong></td>
+                <td>不要把工业平均 PPI 改善当作全行业利润修复。</td>
+              </tr>
+              <tr>
+                <td><strong>名义贷款利率下降</strong></td>
+                <td>仍要查期限、抵押、费用及实际借款人可得性。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-3">2.3 真实读数与反转检验</h3>
+        <p><strong>中国两期的真实表格读数能说明什么。</strong>来源报告附录的 <code>2021Q4</code> 名义利率 <code>5.19%</code>、PPI 同比 <code>12.23%</code>；<code>2023Q2</code> 分别为 <code>4.48%</code> 和 <code>−4.53%</code>。事后代理从 <code>−7.04%</code> 到 <code>9.01%</code>，相差 <code>16.05</code> 个百分点。</p>
+        <p><strong>查证路径。</strong>名义变化 <code>−0.71</code> 点、PPI 变化 <code>−16.76</code> 点；差值贡献分别为 <code>−0.71</code> 与 <code>+16.76</code>。先检验企业实际成交利率与本行业售价，不能把总量代理解释成每家企业融资负担。</p>
+        <p><strong>2026 年二季度又出现一次反转，不能沿用 2023 年结论。</strong>整理表中的 <code>2026Q2</code> 中国一般贷款名义利率为 <code>3.51%</code>，PPI 同比 <code>+3.60%</code>，两者相减的事后代理为 <code>−0.09%</code>；同一季度减 CPI（<code>1.13%</code>）与 GDP 平减指数（<code>1.50%</code>）分别约 <code>2.38%</code>、<code>2.01%</code>。</p>
+        <p><strong>负数只说明选定价格篮子涨得比名义利率快。</strong>它不表示企业真的免费融资，也无法说明服务业或具体工厂的售价涨了 <code>3.60%</code>；原始统计序列和各行业实际融资合同仍待对照。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>季度</th>
+                <th>一般贷款加权利率</th>
+                <th>PPI 同比</th>
+                <th>CPI 同比</th>
+                <th>GDP 平减同比</th>
+                <th>事后 PPI 代理</th>
+                <th>事后 CPI 代理</th>
+                <th>事后平减代理</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">2021Q4</td>
+                <td class="mono">5.19%</td>
+                <td class="mono">12.23%</td>
+                <td class="mono">1.77%</td>
+                <td class="mono">5.62%</td>
+                <td class="mono">−7.04%</td>
+                <td class="mono">3.42%</td>
+                <td class="mono">−0.43%</td>
+              </tr>
+              <tr class="hl">
+                <td class="mono">2023Q2</td>
+                <td class="mono">4.48%</td>
+                <td class="mono">−4.53%</td>
+                <td class="mono">0.10%</td>
+                <td class="mono">−0.59%</td>
+                <td class="mono">9.01%</td>
+                <td class="mono">4.38%</td>
+                <td class="mono">5.07%</td>
+              </tr>
+              <tr>
+                <td class="mono">2026Q2</td>
+                <td class="mono">3.51%</td>
+                <td class="mono">3.60%</td>
+                <td class="mono">1.13%</td>
+                <td class="mono">1.50%</td>
+                <td class="mono">−0.09%</td>
+                <td class="mono">2.38%</td>
+                <td class="mono">2.01%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="boundary-note">数据来源：逐格转录自 <a href="data/china-quarterly.csv">data/china-quarterly.csv</a>（2020Q1—2026Q2 共 26 期中的三个核心转折期，仅作逐行减法算术复核，原始序列尚待向人民银行与统计局核对）。本节口诀：贷款价降了，货价跌更快，负担照样上来。</div>
+
+        <details class="faq-item">
+          <summary>模块 02 速查词条与自测辨析（8 项读数与贡献要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <code>2021Q4</code> 名义 <code>5.19%</code>；② <code>2021Q4</code> PPI <code>12.23%</code>；③ <code>2023Q2</code> 名义 <code>4.48%</code>；④ <code>2023Q2</code> PPI <code>−4.53%</code>；⑤ 代理变化 <code>−7.04% → 9.01%</code>；⑥ 名义贡献 <code>−0.71</code> 百分点；⑦ PPI 贡献 <code>+16.76</code> 百分点；⑧ <strong>核验避坑点</strong>：不可把表中数据当实时读数、把工业 PPI 等同于单家公司毛利、或按 PPI 算出负数就说免费借钱。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜贷款率下降，就一定能减轻工厂真实负担吗？</strong> 不一定。若销售价格降更快，代理负担可上升。</li>
+              <li><strong>第 2 题（定义）｜一般贷款加权利率是每家工厂的签约利率吗？</strong> 不是。它是统计平均代理。</li>
+              <li><strong>第 3 题（计算）｜4.48% − (−4.53%) 是多少？</strong> <code>9.01%</code>。</li>
+              <li><strong>第 4 题（判读）｜为何不能用 PPI 上升证明下游企业利润上升？</strong> 成本与自身售价可能不同步。</li>
+              <li><strong>第 5 题（迁移）｜用附录 CSV 前先做哪两步？</strong> 复算减法；再向原始发布来源核对口径和最新修订。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>美国Baa与Prime</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：美国企业借贷成本能拿一个利率代表，或直接拿美国 Baa 债券收益率对比中国银行贷款吗？</div>
+          <div class="lead-q-ans">核心结论：不能。美国穆迪 Baa 收益率是有信用门槛的债券市场代理，Prime 是银行公布的优惠贷款基准；同一物价减数下的差距首先是融资工具与借款人差异，而非国别政策效果。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 双重融资代理差异</h3>
+        <p><strong>痛点：拿美国债券收益率直接对比中国银行贷款。</strong>美国穆迪 Baa 收益率衡量某类公司债的市场融资价格，Prime 是银行公布的优惠贷款基准，都不是“全美企业实际贷款利率”。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：城市打车均价 vs 长途包车报价</span>
+          城市平均打车价格和长途包车报价都是“出行成本”，但车型、行程、客户资质不同；不能只挑更低的一个作两国比较。
+        </div>
+
+        <p>资料选 Baa 作为美国名义融资代理，同时展示 Prime 口径；<strong>Baa 比基准利率多了信用补偿、期限与市场流动性，Prime 也不是所有企业真实成交价。</strong></p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">市场债券代理</span>
+            <h4 class="card-title">Baa 公司债收益率</h4>
+            <p>评级为 Baa 的发行人债券市场收益率综合代理；成分、期限、信用利差（相对无信用风险利率的补偿）随时间变化。</p>
+            <p><strong>记忆锚：</strong>更像有信用门槛的市场券。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">银行信贷基准</span>
+            <h4 class="card-title">Prime 优惠贷款利率</h4>
+            <p>银行公布的优惠信贷基准，浮动/信贷额度合同可围绕它加减点定价；平均利率样本构成会变，Prime 本身不是人人成交价。</p>
+            <p><strong>记忆锚：</strong>更像标价，不是人人成交价。</p>
+          </div>
+        </div>
+
+        <p>做跨国比较时最好准备期限匹配的中国企业债或美国银行贷款样本；选不同代理须在标题里明说“对比什么”。</p>
+
+        <h3 id="ch3-2">3.2 事后PPI口径手算</h3>
+        <p>资料 <code>2023Q4</code> 数据（未独立复核）：Baa <code>6.19%</code>、Prime <code>8.50%</code>、美国最终需求 PPI 同比 <code>1.00%</code>。</p>
+
+        <div class="formula-box">
+          2023Q4 Baa 事后 PPI 口径 ＝ Baa − 最终需求 PPI ＝ 6.19 − 1.00 ＝ 5.19%<br />
+          2023Q4 Prime 事后 PPI 口径 ＝ Prime − 最终需求 PPI ＝ 8.50 − 1.00 ＝ 7.50%<br />
+          双代理差 ＝ 7.50% − 5.19% ＝ 2.31 个百分点
+        </div>
+
+        <p>两者相差 <code>2.31</code> 个百分点，但不能说“同一个企业改用银行一定贵 <code>2.31</code> 点”：它们不对应同一借款人、期限、抵押与信用质量。事后近似值也不能代替签约时预期通胀。</p>
+
+        <h4>读数 → 下一步，不靠拍脑袋</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>观察情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Baa 收益率上行而 Prime 不动</strong></td>
+                <td>核对信用利差、期限风险和公司债市场流动性。</td>
+              </tr>
+              <tr>
+                <td><strong>Prime 阶段性大幅跳升</strong></td>
+                <td>核对政策利率传导、浮息合同重置日期。</td>
+              </tr>
+              <tr>
+                <td><strong>两国代理差扩大</strong></td>
+                <td>先统一工具、期限、信用和价格篮子，再讨论政策差异。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch3-3">3.3 跨国可比性与读数</h3>
+        <p><strong>美国 Baa 与 Prime 回答不同融资问题。</strong>报告附录 <code>2023Q4</code> 的 Baa <code>6.19%</code>、Prime <code>8.50%</code> 与最终需求 PPI <code>1.00%</code>，算出事后代理分别为 <code>5.19%</code> 与 <code>7.50%</code>；数据及定义仍须对照原始发布方。</p>
+        <p><strong>查证路径。</strong>同一物价减数下的 <code>2.31</code> 点差距首先是融资工具与借款人的区别，不自动是国别政策效果。中美比较时须对齐信用、期限、担保、费用与借款时点（以及工具、客户、时期、行业与币种）。</p>
+        <p><strong>2026 年二季度，美国两种名义代理仍不能合并成“企业利率”。</strong>按整理表 Baa 为 <code>6.04%</code>、Prime 为 <code>6.75%</code>、最终需求 PPI 为 <code>5.72%</code>；算术差分别是 <code>0.32%</code> 与 <code>1.03%</code>（<span class="ev-tag ev-est">舍入差提示</span> 表内 Baa 派生列记 <code>0.33%</code>，可能是未展示小数的舍入差，须查原序列）。</p>
+        <p><strong>同一物价减数不能消除融资工具差异。</strong>Baa 反映特定公司债市场报价，Prime 是银行报价基准；实际借款人面对的信用溢价、合同费用与期限需要另取成交数据，不能只凭两者差异评估美国所有企业的负担。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>季度</th>
+                <th>Baa 收益率</th>
+                <th>Prime 利率</th>
+                <th>最终需求 PPI</th>
+                <th>CPI 同比</th>
+                <th>GDP 平减同比</th>
+                <th>Baa−PPI</th>
+                <th>Prime−PPI</th>
+                <th>Baa−CPI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">2023Q4</td>
+                <td class="mono">6.19%</td>
+                <td class="mono">8.50%</td>
+                <td class="mono">1.00%</td>
+                <td class="mono">3.24%</td>
+                <td class="mono">2.70%</td>
+                <td class="mono">5.19%</td>
+                <td class="mono">7.50%</td>
+                <td class="mono">2.94%</td>
+              </tr>
+              <tr>
+                <td class="mono">2025Q4</td>
+                <td class="mono">5.83%</td>
+                <td class="mono">7.02%</td>
+                <td class="mono">3.02%</td>
+                <td class="mono">—（缺失）</td>
+                <td class="mono">3.30%</td>
+                <td class="mono">2.81%</td>
+                <td class="mono">4.00%</td>
+                <td class="mono">—（缺失）</td>
+              </tr>
+              <tr class="hl">
+                <td class="mono">2026Q2</td>
+                <td class="mono">6.04%</td>
+                <td class="mono">6.75%</td>
+                <td class="mono">5.72%</td>
+                <td class="mono">3.86%</td>
+                <td class="mono">4.37%</td>
+                <td class="mono">0.33%</td>
+                <td class="mono">1.03%</td>
+                <td class="mono">2.18%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="boundary-note">数据来源：逐格转录自 <a href="data/us-quarterly.csv">data/us-quarterly.csv</a>（2020Q1—2026Q2 共 26 期中的关键窗口）。<code>2025Q4</code> 原报告缺 1 个月 CPI，该列及派生列保持空白不插值；<code>2026Q2</code> 的 <code>6.04 − 5.72 = 0.32</code> 与表内派生列 <code>0.33%</code> 存在 0.01 个百分点舍入差。本节口诀：先问谁借什么债，再问减哪种物价。</div>
+
+        <details class="faq-item">
+          <summary>模块 03 速查词条与自测辨析（8 项代理与可比要点 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>Baa</strong>：某评级债券市场收益率代理；② <strong>Prime</strong>：银行优惠利率基准；③ <strong>信用利差</strong>：相对无信用风险利率的补偿；④ <strong>期限</strong>：长期债与短期贷不同；⑤ <strong>平均利率</strong>：样本构成会变；⑥ <strong>PPI 最终需求</strong>：美国所用物价篮子；⑦ <strong>同类比较</strong>：统一工具、客户、时期、币种；⑧ <strong>核验避坑点</strong>：不可把 Prime 当平均成交利率、把公司债等同于贷款、或把跨国数据差当成政策差。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜Baa 收益率就是所有美国企业合同贷款率吗？</strong> 不是。它是特定债券市场代理。</li>
+              <li><strong>第 2 题（定义）｜Prime 与实际银行贷款成交价一样吗？</strong> 未必。客户合同可能加减点。</li>
+              <li><strong>第 3 题（计算）｜2023Q4 6.19 − 1.00 和 8.50 − 1.00 分别是？</strong> <code>5.19%</code> 与 <code>7.50%</code>。</li>
+              <li><strong>第 4 题（判读）｜两种代理相差 2.31 点，能得出政策差 2.31 点吗？</strong> 不能。客户和工具不同。</li>
+              <li><strong>第 5 题（迁移）｜如何设计更可比的中美企业样本？</strong> 统一信用质量、期限、工具、行业与物价定义。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>冲击归因与一页速查</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">核心设问：两国“实际利率代理”同时上涨，就能说两国货币或融资政策相同吗？</div>
+          <div class="lead-q-ans">核心结论：不能。净变化同步可能来自完全不同的名义利率与物价分量贡献；必须用 Δ(名义 − 物价) = Δ名义 − Δ物价 先做算术分解，并严格保留缺失值与代理差异，政策因果还需独立证据。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 复合指标算术分解</h3>
+        <p><strong>痛点：把复合指标的曲线当政策证据。</strong>“名义 − 物价”的结果变化，可能是利率上行、物价下行，或者两者一起变。只有拆开两项，才看得到机制。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">一个类比：两家公司净利润都增 10 元</span>
+          两家公司净利润都增 <code>10</code> 元，一家是涨价增收，另一家是裁员降本；只看净利润，会把两套经营逻辑弄混。
+        </div>
+
+        <p>资料认为 <code>2021—2023</code> 年中美 PPI 口径代理的转向原因不同；<span class="ev-tag ev-rule">证据层级红线</span> “政策失误”之类价值判断需政策会议记录与信息集支持，不能由曲线形状反推。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">步骤 A · 算术分解</span>
+            <h4 class="card-title">变动分解</h4>
+            <p>对比两个时点，给名义和价格变化分别记正负贡献（正贡献抬高实际代理，负贡献拉低实际代理）；这是算术，不是识别政策因果。</p>
+            <p><strong>记忆锚：</strong>先把账算对。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">步骤 B · 稳健检验</span>
+            <h4 class="card-title">可比性敏感性</h4>
+            <p>替换价格或利率代理，看结论是否稳健；若大幅变样，就缩小叙述范围。不能用美国 Baa 与中国一般贷款一条线直接判断哪国企业“普遍融资更贵”，最好补行业、信用质量、期限分层，并跟踪数据修订。</p>
+            <p><strong>记忆锚：</strong>再检查换尺会怎样。</p>
+          </div>
+        </div>
+
+        <p>以资料中国两期为例（<code>2021Q4</code> 名义 <code>5.19</code>、PPI <code>12.23</code>；<code>2023Q2</code> 名义 <code>4.48</code>、PPI <code>−4.53</code>，按百分比点相减）：</p>
+
+        <div class="formula-box">
+          通用分解式：Δ(名义 − 物价) ＝ Δ名义 − Δ物价<br />
+          中国 2021Q4—2023Q2 算术归因：Δ真实代理 ＝ (4.48 − 5.19) − (−4.53 − 12.23) ＝ −0.71 − (−16.76) ＝ +16.05 个百分点
+        </div>
+
+        <p>同样算术可以对美国 Baa / Prime 各做一次。政策归因还要查同期信息集、信用利差、期限与价格冲击；<strong>“原因来自 X”属于另一个证据层级。</strong></p>
+
+        <h3 id="ch4-2">4.2 缺数保留与跨国归因</h3>
+        <h4>读数 → 下一步，不靠拍脑袋</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>观察情形</th>
+                <th>应做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>结果接近但分项变化相反</strong></td>
+                <td>不能用同一机制解释；分别记录名义与物价贡献。</td>
+              </tr>
+              <tr>
+                <td><strong>换成 Prime 结论变化很大</strong></td>
+                <td>说明代理选择重要，报告只适用于限定的融资渠道。</td>
+              </tr>
+              <tr>
+                <td><strong>某期价格缺数</strong></td>
+                <td>保留空值，禁止线性插值后装成原始观测。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>跨国归因必须保留缺数和代理差异。</strong>中国和美国附录覆盖 <code>2020Q1—2026Q2</code> 各 <code>26</code> 期；两位小数的减法可逐行复算，报告表按已四舍五入的原始数据计算，<code>0.01</code> 个百分点误差不构成数据篡改；缺失的美国 <code>2025Q4</code> CPI（原报告缺一个月，CSV 中两处空白保持原状）不用插值装成观测。</p>
+        <p><strong>查证路径。</strong>对每一组变化写 <code>Δ名义 − Δ物价</code>，再分别试 PPI 与 GDP 平减指数；若 Baa 和 Prime 的方向不同，先检查融资渠道，而不是先断言两国采取了同一政策。</p>
+        <p><strong>中国 2021Q4 到 2023Q2 的代理上行，主要由 PPI 回落驱动。</strong>名义一般贷款利率变动 <code>−0.71</code> 个百分点，PPI 同比变动 <code>−16.76</code> 个百分点，差值上行 <code>16.05</code> 点；不能据此说贷款名义定价提高了 <code>16</code> 点。</p>
+        <p><strong>美国的 Baa 与 Prime 会随着加息预期、信用价差和借款结构变化。</strong>即使两国某一阶段“实际利率代理”方向接近，也要分别检查名义利率与物价两个分量；<code>2025Q4</code> 美国 CPI 列缺数，不能把两国所有季度的 CPI 代理强行并行。</p>
+
+        <div class="boundary-note">本节小结：同向净变化未必同因。先把名义、物价分项贡献算明白，再用额外证据检验政策归因。口诀：看一条结果不够，拆两条来源才行。</div>
+
+        <details class="faq-item">
+          <summary>模块 04 速查词条与自测辨析（8 项归因与缺数规范 + 5 道自测问答）</summary>
+          <div class="faq-body">
+            <p><strong>速查要点：</strong>① <strong>Δ公式</strong>：<code>Δ实际 ≈ Δ名义 − Δ物价</code>；② <strong>正贡献</strong>：抬高实际代理；③ <strong>负贡献</strong>：拉低实际代理；④ <strong>数据窗口</strong>：两国各 <code>26</code> 个季度；⑤ <strong>源表地位</strong>：报告转录值，非原始机构复核；⑥ <strong>容差</strong>：原始两位小数可能差 <code>0.01</code> 个百分点；⑦ <strong>因果问题</strong>：另要政策与市场独立证据；⑧ <strong>核验避坑点</strong>：不可用算术归因冒充因果归因、只看一把价格尺、或自动补齐缺失值。</p>
+            <p><strong>自测问答：</strong></p>
+            <ul>
+              <li><strong>第 1 题（辨析）｜名义利率下降，实际代理上涨必然矛盾吗？</strong> 不矛盾。PPI 跌得更快可以抵消。</li>
+              <li><strong>第 2 题（定义）｜Δ实际代理与政策效果可以画等号吗？</strong> 不能。前者只是减法算术。</li>
+              <li><strong>第 3 题（计算）｜Δ名义 −0.71、ΔPPI −16.76，Δ实际是多少？</strong> <code>−0.71 − (−16.76) = +16.05</code> 个百分点。</li>
+              <li><strong>第 4 题（判读）｜Prime 与 Baa 结论冲突说明什么？</strong> 融资渠道/口径影响结果，需限定结论。</li>
+              <li><strong>第 5 题（迁移）｜源表缺一期 CPI，复算程序应如何处理？</strong> 保留缺失，跳过涉及该列的验证，不伪造观测。</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 通用一页纸速查：变体 B（公式与指标型） -->
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：公式与口径卡</h3>
+            <span class="op-badge">骨架 B · 公式与指标型</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>先对齐「借款主体 × 融资工具 × 价格篮子 × 时点」，再算事后减法并拆解 Δ名义 与 Δ物价，最后才谈行业或跨国机制。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 事后近似与精确公式</div>
+              <div class="op-core">近似 <strong>i − π</strong>；精确 <strong>(1+i)/(1+π) − 1</strong>（例：名义 4% 遇 −2% → 6% / 6.12%）</div>
+              <div class="op-bound">陷阱：事后测温不等于签约锁定的事前实际成本</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 变动算术分解公式</div>
+              <div class="op-core"><strong>Δ(名义 − 物价) = Δ名义 − Δ物价</strong>（分摊名义与价格贡献）</div>
+              <div class="op-bound">边界：仅算术拆解，不代表政策因果或政策失误判断</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 三类物价分母篮子</div>
+              <div class="op-core"><strong>PPI</strong>（工业出厂）、<strong>CPI</strong>（居民消费）、<strong>GDP 平减</strong>（总体产出）</div>
+              <div class="op-bound">陷阱：PPI 仅部分匹配工业售价，禁推至服务业与单厂毛利</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 中国制造业代理读数</div>
+              <div class="op-core">一般贷款减 PPI：21Q4 <strong>−7.04%</strong> → 23Q2 <strong>9.01%</strong>（+16.05 点）</div>
+              <div class="op-bound">26Q2 反转：代理 −0.09%（非免费借钱），PPI 贡献 +16.76 点</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · 美国双融资代理口径</div>
+              <div class="op-core"><strong>Baa 债率</strong>（含信用/期限利差）vs <strong>Prime</strong>（银行优惠标价）</div>
+              <div class="op-bound">23Q4 差 2.31 点系工具差；26Q2 Baa−PPI 现 0.32/0.33 舍入差</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 跨国比较四维对齐</div>
+              <div class="op-core">统一<strong>信用质量 × 期限 × 融资工具 × 价格篮子</strong>（+ 担保/费用/币种）</div>
+              <div class="op-bound">敏感性：换用 Prime 或平减指数若变样，须缩窄结论范围</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 缺数与舍入容差铁律</div>
+              <div class="op-core"><strong>2025Q4 美国 CPI</strong> 缺 1 月保留空白；两位小数容差 <strong>0.01</strong> 点</div>
+              <div class="op-bound">红线：严禁线性插值伪造观测，跳过缺数列跨国并行对比</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 证据分层与修订核验</div>
+              <div class="op-core"><strong>报告转录值</strong>（2020Q1–2026Q2 各 26 期）仅通过逐行减法复核</div>
+              <div class="op-bound">边界：历史原序列、最新修订及政策动机须查央行/统计局/FRED</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>季度数据更新复算三步：</strong>① 先写明取数日期、指标口径与发布机构权限状态 → ② 逐行复算 <code>i − π</code> 与 <code>Δ名义 − Δ物价</code>（保留缺数空值、允许 <code>0.01</code> 百分点四舍五入容差）→ ③ 替换备用价格/利率代理做敏感性核对，核验前不作跨国因果外推。
+          </div>
+        </div>
+
+        <h3 id="ch4-3">4.3 参考文献与数据来源</h3>
+        <ul>
+          <li><strong>起点文件与观察窗口：</strong>用户 <code>DailyDigest/202609121457_中美企业实际借贷成本综合分析.html</code>（整理与观察截止日期：<code>2026-09-12</code>）。仅提炼论点与核查框架，不复制原文全文或其图片。</li>
+          <li><strong>附录数据与口径文件：</strong><a href="data/china-quarterly.csv">中国 26 期季度 CSV</a>（<code>2020Q1—2026Q2</code>）· <a href="data/us-quarterly.csv">美国 26 期季度 CSV</a>（<code>2020Q1—2026Q2</code>，保留 <code>2025Q4</code> 美国 CPI 两处空白）· <a href="data/SOURCES.md">历史数据说明（SOURCES.md）</a> · <a href="TOPIC.md">课题规格（TOPIC.md）</a> · <a href="narrative.json">跨章口径登记（narrative.json）</a>。</li>
+          <li><strong>原始发布机构查验说明：</strong>两份 CSV 仅做了逐行算术减法复核，历史原始系列、统计口径定义与最新修订仍需分别向中国人民银行、国家统计局、美联储经济数据库（FRED）等来源核验；本仓库不对原始数据作 Wind 已核验声明。</li>
+        </ul>
+
+        <footer class="doc-footer">
+          <div>免责声明：中美企业实际借贷成本学习手册仅作教学与事实核查框架梳理，为个人学习笔记，不构成任何投资建议或具体融资决策依据；未逐期核对原始机构披露的数值，不作为已验证事实。</div>
+          <div class="doc-footer-links">数据观察截止 <code>2026-09-12</code> · <a href="data/SOURCES.md">历史数据说明</a> · <a href="TOPIC.md">课题规格</a> · <a href="../../index.html">← 返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>
