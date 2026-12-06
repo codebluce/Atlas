@@ -977,8 +977,8 @@
         <!-- SVG 图 1：中国银行、券商与基金投资业务宏观全景图（四层网状架构） -->
         <div class="diagram-box">
           <div class="diagram-title">图 1｜中国银行、券商与基金投资业务宏观全景图（四层网状架构）</div>
-          <div class="diagram-sub">自上而下的「资金直投 / 委托流（赭橙与炭墨实线）」与自下而上的「卖方基础设施 / 顾问服务流（青灰虚线）」，还原银基直连、银信直连与并行分工</div>
-          <svg viewBox="0 0 840 468" role="img" aria-label="中国银行、券商与基金投资业务宏观全景图（四层网状架构）">
+          <div class="diagram-sub">自上而下的「资金直投 / 委托流（赭橙与炭墨实线）」与自下而上的「卖方基础设施 / 顾问服务流（青灰虚线）」，完整区分代客与自有、直投/委外与卖方赋能</div>
+          <svg viewBox="0 0 860 516" role="img" aria-label="中国银行、券商与基金投资业务宏观全景图（四层网状架构）">
             <defs>
               <marker id="arrowBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
@@ -992,136 +992,186 @@
             </defs>
 
             <!-- 层级背景带 -->
-            <rect x="8" y="10" width="824" height="92" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
-            <text x="20" y="28" font-size="11.5" font-weight="700" fill="#8C8177">第一层｜资金供给与负债端（钱从哪来）</text>
+            <rect x="8" y="20" width="836" height="96" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="22" y="37" font-size="11" font-weight="700" fill="#8C8177">第一层｜资金供给与负债端（钱从哪来）</text>
 
-            <rect x="8" y="122" width="824" height="128" rx="8" fill="#FCEBD9" stroke="#EBC3A6" />
-            <text x="20" y="140" font-size="11.5" font-weight="700" fill="#B85A34">第二层｜平行持牌买方与受托机构层（直连为主 · 非单一串联通道）</text>
+            <rect x="8" y="136" width="836" height="132" rx="8" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="22" y="153" font-size="11" font-weight="700" fill="#B85A34">第二层｜平行持牌买方、受托机构与券商自有盘（直连为主 · 严格隔离自有与代客）</text>
 
-            <rect x="8" y="274" width="824" height="68" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
-            <text x="20" y="292" font-size="11.5" font-weight="700" fill="#8C8177">第三层｜底层金融市场与基础资产（资金最终去向）</text>
+            <rect x="8" y="294" width="836" height="72" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="22" y="311" font-size="11" font-weight="700" fill="#8C8177">第三层｜底层金融市场与基础资产（资金最终去向）</text>
 
-            <rect x="8" y="366" width="824" height="94" rx="8" fill="#E8F1F5" stroke="#3E7E96" stroke-width="1.1" />
-            <text x="20" y="384" font-size="11.5" font-weight="700" fill="#3E7E96">第四层｜卖方基础设施与顾问赋能底座（不碰资金 · 向上服务全市场买方）</text>
+            <rect x="8" y="394" width="836" height="112" rx="8" fill="#E8F1F5" stroke="#3E7E96" stroke-width="1.1" />
+            <text x="22" y="411" font-size="11" font-weight="700" fill="#3E7E96">第四层｜卖方基础设施与顾问赋能底座（不替代买方决策 · 向上服务全市场买方）</text>
 
-            <!-- 第一层：3 个资金供给端节点 -->
-            <rect x="20" y="36" width="256" height="58" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
-            <text x="148" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">商业银行表内自营（金融市场部）</text>
-            <text x="148" y="70" text-anchor="middle" font-size="10.5" fill="#5B5147">自有资金 · 受 RWA 与资本充足率约束</text>
-            <text x="148" y="85" text-anchor="middle" font-size="10" fill="#B85A34">直投利率债 + 万亿级免税定制公募债基</text>
+            <!-- 第一层：4 个资金供给端节点 -->
+            <rect x="22" y="44" width="224" height="62" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="134" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">商业银行表内自营（金融市场部）</text>
+            <text x="134" y="78" text-anchor="middle" font-size="10" fill="#5B5147">自有资金 · 受 RWA 与资本充足率约束</text>
+            <text x="134" y="94" text-anchor="middle" font-size="9.8" fill="#B85A34">直投利率债 + 万亿级免税定制公募债基</text>
 
-            <rect x="292" y="36" width="268" height="58" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.6" />
-            <text x="426" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">银行理财子公司（30.71万亿）</text>
-            <text x="426" y="70" text-anchor="middle" font-size="10.5" fill="#5B5147">表外代客资金 · 穿透前委外占比超50%</text>
-            <text x="426" y="85" text-anchor="middle" font-size="10" fill="#D9764A">全品类委外核心金主（不耗母行资本金）</text>
+            <rect x="258" y="44" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.6" />
+            <text x="378" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">银行理财子公司（30.71万亿）</text>
+            <text x="378" y="78" text-anchor="middle" font-size="10" fill="#5B5147">表外代客资金 · 约半自主直投 + 半委外</text>
+            <text x="378" y="94" text-anchor="middle" font-size="9.8" fill="#D9764A">全品类委外主力（不耗母行 RWA）</text>
 
-            <rect x="576" y="36" width="244" height="58" rx="6" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.2" />
-            <text x="698" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">零售 / 高净值与机构 LP</text>
-            <text x="698" y="70" text-anchor="middle" font-size="10.5" fill="#5B5147">居民储蓄 · 险资 / 社保 / 引导基金</text>
-            <text x="698" y="85" text-anchor="middle" font-size="10" fill="#8C8177">认购公募、私募证券、PE 与券商资管</text>
+            <rect x="510" y="44" width="198" height="62" rx="6" fill="#FFFFFF" stroke="#E9E1D6" stroke-width="1.2" />
+            <text x="609" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">零售 / 高净值与机构 LP</text>
+            <text x="609" y="78" text-anchor="middle" font-size="10" fill="#5B5147">居民储蓄 · 险资 / 社保 / 引导基金</text>
+            <text x="609" y="94" text-anchor="middle" font-size="9.8" fill="#8C8177">直购公募、私募证券、PE 与资管</text>
 
-            <!-- 第二层：平行持牌买方与受托层（4 个模块，右侧以隔离墙分隔） -->
-            <rect x="52" y="150" width="184" height="88" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
-            <text x="144" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">公募基金（39.32万亿）</text>
-            <text x="144" y="187" text-anchor="middle" font-size="10.5" fill="#5B5147">纯债 / 指数 / 固收+底仓</text>
-            <text x="144" y="203" text-anchor="middle" font-size="10" fill="#D9764A">价差免增值税 · 分红免所得税</text>
-            <text x="144" y="219" text-anchor="middle" font-size="10" fill="#8C8177">资管新规豁免嵌套计数</text>
+            <rect x="720" y="44" width="114" height="62" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="777" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">券商自有资本</text>
+            <text x="777" y="80" text-anchor="middle" font-size="9.8" fill="#5B5147">净资本 100%/500%</text>
+            <text x="777" y="95" text-anchor="middle" font-size="9.8" fill="#8C8177">自营与另类子出资</text>
 
-            <rect x="248" y="150" width="176" height="88" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
-            <text x="336" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">信托 &amp; 保险资管</text>
-            <text x="336" y="187" text-anchor="middle" font-size="10.5" fill="#5B5147">理财前十大重仓信托 80.4%</text>
-            <text x="336" y="203" text-anchor="middle" font-size="10" fill="#5B5147">资产服务信托（开户/运营代办）</text>
-            <text x="336" y="219" text-anchor="middle" font-size="10" fill="#8C8177">标债（银行间/交易所）· 非标/长久期</text>
+            <!-- 第二层：4 个代客买方 + 隔离墙 + 1 个券商自有盘 -->
+            <rect x="46" y="162" width="148" height="96" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="120" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">公募基金（39.32万亿）</text>
+            <text x="120" y="199" text-anchor="middle" font-size="10" fill="#5B5147">纯债 / 指数 / 固收+底仓</text>
+            <text x="120" y="216" text-anchor="middle" font-size="9.8" fill="#D9764A">价差免增值税·分红免税</text>
+            <text x="120" y="233" text-anchor="middle" font-size="9.8" fill="#8C8177">豁免资管新规嵌套计数</text>
+            <text x="120" y="249" text-anchor="middle" font-size="9.5" fill="#8C8177">支持银行 RWA 穿透计量</text>
 
-            <rect x="436" y="150" width="182" height="88" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
-            <text x="527" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">券商资管 &amp; 期货资管</text>
-            <text x="527" y="187" text-anchor="middle" font-size="10.5" fill="#5B5147">券商受托净值 10.21万亿</text>
-            <text x="527" y="203" text-anchor="middle" font-size="10" fill="#D9764A">BOF 银证联创 · FOF / MOM母盘</text>
-            <text x="527" y="219" text-anchor="middle" font-size="10" fill="#8C8177">主动固收+、可转债与多资产</text>
+            <rect x="206" y="162" width="150" height="96" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="281" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">信托 &amp; 保险资管</text>
+            <text x="281" y="199" text-anchor="middle" font-size="10" fill="#5B5147">理财前十大重仓信托 80.4%</text>
+            <text x="281" y="216" text-anchor="middle" font-size="9.8" fill="#5B5147">资产服务信托（开户运营）</text>
+            <text x="281" y="233" text-anchor="middle" font-size="9.8" fill="#8C8177">标债（银行间/交易所）</text>
+            <text x="281" y="249" text-anchor="middle" font-size="9.5" fill="#8C8177">合规管理信托·非标/长久期</text>
 
-            <!-- 隔离墙竖线 -->
-            <line x1="628" y1="146" x2="628" y2="244" stroke="#2B2622" stroke-width="1.2" stroke-dasharray="3 3" />
-            <text x="628" y="139" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2B2622">三层隔离墙</text>
+            <rect x="368" y="162" width="150" height="96" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="443" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">券商 &amp; 期货资管</text>
+            <text x="443" y="199" text-anchor="middle" font-size="10" fill="#5B5147">券商受托净值 10.21万亿</text>
+            <text x="443" y="216" text-anchor="middle" font-size="9.8" fill="#D9764A">BOF联创 · FOF / MOM母盘</text>
+            <text x="443" y="233" text-anchor="middle" font-size="9.8" fill="#8C8177">固收+、可转债与多资产</text>
+            <text x="443" y="249" text-anchor="middle" font-size="9.5" fill="#8C8177">代客受托 · 买者自负</text>
 
-            <rect x="638" y="150" width="182" height="88" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
-            <text x="729" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">私募基金 &amp; 券商自有/PE</text>
-            <text x="729" y="187" text-anchor="middle" font-size="10.2" fill="#5B5147">私募证券 9.13万亿（量化/CTA）</text>
-            <text x="729" y="203" text-anchor="middle" font-size="10" fill="#D9764A">作 MOM 子投顾 / 接券商 PB 服务</text>
-            <text x="729" y="219" text-anchor="middle" font-size="10" fill="#8C8177">券商自营 · 另类子跟投 · 私募子</text>
+            <rect x="530" y="162" width="148" height="96" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="604" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">私募与券商私募子</text>
+            <text x="604" y="199" text-anchor="middle" font-size="10" fill="#5B5147">私募证券 9.13万亿（量化/CTA）</text>
+            <text x="604" y="216" text-anchor="middle" font-size="9.8" fill="#D9764A">作 MOM 子投顾 / FOF 子基金</text>
+            <text x="604" y="233" text-anchor="middle" font-size="9.8" fill="#8C8177">私募股权/创投 16.44万亿</text>
+            <text x="604" y="249" text-anchor="middle" font-size="9.5" fill="#8C8177">券商私募子（LP 出资 PE）</text>
 
-            <!-- 第三层：底层金融市场 -->
-            <rect x="20" y="300" width="186" height="34" rx="17" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
-            <text x="113" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">银行间债市（CIBM）</text>
+            <!-- 隔离墙竖线（严格分隔代客/受托业务与券商自有盘） -->
+            <line x1="690" y1="158" x2="690" y2="262" stroke="#2B2622" stroke-width="1.5" stroke-dasharray="4 3" />
+            <rect x="665" y="142" width="50" height="15" rx="4" fill="#2B2622" />
+            <text x="690" y="153" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FFFFFF">隔离墙</text>
 
-            <rect x="220" y="300" width="204" height="34" rx="17" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
-            <text x="322" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">交易所股债与场内外衍生品</text>
+            <rect x="702" y="162" width="132" height="96" rx="6" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.4" />
+            <text x="768" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">券商自有资金盘</text>
+            <text x="768" y="199" text-anchor="middle" font-size="10" fill="#5B5147">自营部门（二级股债/FICC）</text>
+            <text x="768" y="216" text-anchor="middle" font-size="9.8" fill="#B85A34">行业第一大营收（34.24%）</text>
+            <text x="768" y="233" text-anchor="middle" font-size="9.8" fill="#5B5147">另类子公司（一级直投）</text>
+            <text x="768" y="249" text-anchor="middle" font-size="9.5" fill="#8C8177">科创板跟投 2%–5%·锁24月</text>
 
-            <rect x="438" y="300" width="194" height="34" rx="17" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
-            <text x="535" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">非标债权 / REITs / 同业存单</text>
+            <!-- 第三层：4 枚资产市场胶囊（中间留出清晰间隙供虚线正交穿过） -->
+            <rect x="22" y="320" width="206" height="36" rx="18" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="125" y="336" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2B2622">银行间债市（CIBM）</text>
+            <text x="125" y="350" text-anchor="middle" font-size="9.5" fill="#8C8177">利率债 · 信用债 · 同业存单</text>
 
-            <rect x="646" y="300" width="174" height="34" rx="17" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
-            <text x="733" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">一级未上市股权（PE/VC）</text>
+            <rect x="242" y="320" width="218" height="36" rx="18" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="351" y="336" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2B2622">交易所股债与场内外衍生品</text>
+            <text x="351" y="350" text-anchor="middle" font-size="9.5" fill="#8C8177">股票 · 债券 · 公募REITs · 期权期货</text>
+
+            <rect x="474" y="320" width="196" height="36" rx="18" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="572" y="336" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2B2622">非标债权与银行存款</text>
+            <text x="572" y="350" text-anchor="middle" font-size="9.5" fill="#8C8177">非标项目 · 协议/同业存款</text>
+
+            <rect x="684" y="320" width="150" height="36" rx="18" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="759" y="336" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2B2622">一级未上市股权</text>
+            <text x="759" y="350" text-anchor="middle" font-size="9.5" fill="#8C8177">PE / VC · 科创板跟投</text>
 
             <!-- 第四层：卖方基础设施底座 -->
-            <rect x="20" y="392" width="320" height="58" rx="6" fill="#FFFFFF" stroke="#3E7E96" stroke-width="1.2" />
-            <text x="180" y="411" text-anchor="middle" font-size="12" font-weight="700" fill="#3E7E96">银行卖方与渠道基础设施</text>
-            <text x="180" y="428" text-anchor="middle" font-size="10.5" fill="#5B5147">客户资金三方存管 · APP 开户导流（20%–60%新客）</text>
-            <text x="180" y="443" text-anchor="middle" font-size="10" fill="#8C8177">公募/券商资管代销货架 · 商业银行基金托管</text>
+            <rect x="22" y="420" width="318" height="76" rx="6" fill="#FFFFFF" stroke="#3E7E96" stroke-width="1.2" />
+            <text x="181" y="439" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3E7E96">银行卖方与渠道基础设施</text>
+            <text x="181" y="457" text-anchor="middle" font-size="10.2" fill="#5B5147">客户资金三方存管 · APP 开户导流（20%–60%新客）</text>
+            <text x="181" y="473" text-anchor="middle" font-size="10.2" fill="#5B5147">公募/券商资管零售代销货架 · 商业银行基金托管</text>
+            <text x="181" y="488" text-anchor="middle" font-size="9.5" fill="#8C8177">赚取存管沉淀、托管费与代销尾随佣金</text>
 
-            <rect x="356" y="392" width="464" height="58" rx="6" fill="#FFFFFF" stroke="#3E7E96" stroke-width="1.3" />
-            <text x="588" y="411" text-anchor="middle" font-size="12" font-weight="700" fill="#3E7E96">券商卖方服务五线 &amp; 投顾矩阵（向全市场买方输出）</text>
-            <text x="588" y="428" text-anchor="middle" font-size="10.5" fill="#5B5147">研究分仓（15%上限）· 券结与托管外包 · 代销（股指保有占52.09%）· 私募PB/两融</text>
-            <text x="588" y="443" text-anchor="middle" font-size="10" fill="#B85A34">机构债券投顾（≤25%、资金不离户、严禁代操）｜ 零售管理型基金投顾（授权调仓）</text>
+            <rect x="356" y="420" width="478" height="76" rx="6" fill="#FFFFFF" stroke="#3E7E96" stroke-width="1.3" />
+            <text x="595" y="439" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3E7E96">券商卖方服务五线 &amp; 投顾矩阵（向全市场买方输出）</text>
+            <text x="595" y="457" text-anchor="middle" font-size="10.2" fill="#5B5147">研究分仓（15%上限）· 券结与托管外包 · 基金代销（股指保有占52.09%）</text>
+            <text x="595" y="473" text-anchor="middle" font-size="10.2" fill="#5B5147">私募 PB 一揽子服务 · 两融券源与场外衍生品对手方</text>
+            <text x="595" y="488" text-anchor="middle" font-size="9.8" fill="#B85A34">机构债券投顾（≤25%、资金不离户、严禁代操）｜ 零售管理型基金投顾（授权调仓）</text>
 
-            <!-- 资金流：第一层 → 第二层 / 第三层（实线） -->
-            <!-- 表内直投银行间债市（最左侧通道） -->
-            <path d="M 32 94 L 32 296" fill="none" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
-            <text x="37" y="114" font-size="9.5" font-weight="600" fill="#2B2622">表内直投</text>
+            <!-- 资金流 1：第一层 → 第二层 / 第三层（均沿间隙走，不穿过任何文字或卡片） -->
+            <!-- 表内直投银行间债市（最左侧通道 x=32） -->
+            <path d="M 32 106 L 32 316" fill="none" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrowDark)" />
+            <text x="36" y="128" font-size="9.2" font-weight="600" fill="#2B2622">表内直投</text>
 
             <!-- 表内 → 公募基金（免税定制债基） -->
-            <line x1="144" y1="94" x2="144" y2="146" stroke="#D9764A" stroke-width="1.8" marker-end="url(#arrowBrand)" />
-            <text x="150" y="115" font-size="9.5" font-weight="600" fill="#B85A34">免税债基</text>
+            <line x1="120" y1="106" x2="120" y2="158" stroke="#D9764A" stroke-width="1.9" marker-end="url(#arrowBrand)" />
+            <text x="125" y="128" font-size="9.2" font-weight="600" fill="#B85A34">免税债基</text>
+
+            <!-- 理财子 → 自主直投银行间债市/存款（走 x=200 公募与信托间隙） -->
+            <path d="M 272 106 L 272 126 L 200 126 L 200 316" fill="none" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <text x="234" y="123" text-anchor="middle" font-size="9" font-weight="600" fill="#2B2622">半自主直投</text>
 
             <!-- 理财子 → 公募 / 信托（粗实线） / 券商资管 -->
-            <line x1="350" y1="94" x2="205" y2="147" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBrand)" />
-            <line x1="395" y1="94" x2="352" y2="146" stroke="#D9764A" stroke-width="2.4" marker-end="url(#arrowBrand)" />
-            <line x1="475" y1="94" x2="515" y2="146" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBrand)" />
+            <path d="M 304 106 L 164 158" fill="none" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBrand)" />
+            <line x1="336" y1="106" x2="294" y2="158" stroke="#D9764A" stroke-width="2.4" marker-end="url(#arrowBrand)" />
+            <line x1="418" y1="106" x2="438" y2="158" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBrand)" />
 
-            <!-- 零售/LP → 公募 / 券商资管 / 私募与PE -->
-            <path d="M 620 94 L 560 146" fill="none" stroke="#2B2622" stroke-width="1.2" marker-end="url(#arrowDark)" />
-            <line x1="715" y1="94" x2="725" y2="146" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <!-- 零售/LP → 公募（经层间横向走廊 y=130）、券商资管、私募与PE -->
+            <path d="M 530 106 L 530 130 L 182 130 L 182 158" fill="none" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <line x1="560" y1="106" x2="492" y2="158" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <line x1="609" y1="106" x2="609" y2="158" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+
+            <!-- 券商自有资本 → 券商自有资金盘（自营/另类子） -->
+            <line x1="777" y1="106" x2="777" y2="158" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
 
             <!-- 券商/期货资管 → 私募证券（MOM/FOF） -->
-            <line x1="618" y1="194" x2="635" y2="194" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrowBrand)" />
+            <line x1="518" y1="210" x2="527" y2="210" stroke="#D9764A" stroke-width="1.7" marker-end="url(#arrowBrand)" />
 
-            <!-- 第二层 → 第三层底层市场 -->
-            <line x1="115" y1="238" x2="115" y2="296" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
-            <line x1="185" y1="238" x2="265" y2="296" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
-            <line x1="275" y1="238" x2="170" y2="296" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
-            <line x1="322" y1="238" x2="318" y2="296" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
-            <line x1="375" y1="238" x2="500" y2="296" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
-            <line x1="510" y1="238" x2="355" y2="296" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
-            <line x1="685" y1="238" x2="405" y2="296" stroke="#2B2622" stroke-width="1.2" marker-end="url(#arrowDark)" />
-            <line x1="745" y1="238" x2="745" y2="296" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <!-- 资金流 2：第二层 → 第三层底层市场 -->
+            <!-- 公募 → 银行间 & 交易所 -->
+            <line x1="100" y1="258" x2="100" y2="316" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <line x1="158" y1="258" x2="262" y2="316" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
 
-            <!-- 第四层 → 上层：服务流（青灰虚线向上） -->
-            <path d="M 110 392 L 110 354 L 160 354 L 160 242" fill="none" stroke="#3E7E96" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
-            <path d="M 480 392 L 480 354 L 535 354 L 535 242" fill="none" stroke="#3E7E96" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
-            <path d="M 690 392 L 690 354 L 718 354 L 718 242" fill="none" stroke="#3E7E96" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
-            <path d="M 820 421 L 836 421 L 836 18 L 278 48" fill="none" stroke="#3E7E96" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
+            <!-- 信托 & 保险资管 → 银行间、交易所、非标与存款 -->
+            <line x1="250" y1="258" x2="152" y2="316" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <line x1="286" y1="258" x2="316" y2="316" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+            <line x1="330" y1="258" x2="494" y2="316" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrowDark)" />
+
+            <!-- 券商/期货资管 → 银行间债市 & 交易所 -->
+            <line x1="406" y1="258" x2="214" y2="316" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <line x1="444" y1="258" x2="380" y2="316" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+
+            <!-- 私募与券商私募子 → 交易所 & 一级股权 -->
+            <line x1="566" y1="258" x2="424" y2="316" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+            <line x1="636" y1="258" x2="720" y2="316" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+
+            <!-- 券商自有盘（自营/另类子） → 银行间、交易所 & 一级股权 -->
+            <path d="M 720 258 L 720 276 L 194 276 L 194 316" fill="none" stroke="#2B2622" stroke-width="1.2" marker-end="url(#arrowDark)" />
+            <path d="M 744 258 L 744 282 L 444 282 L 444 316" fill="none" stroke="#2B2622" stroke-width="1.2" marker-end="url(#arrowDark)" />
+            <line x1="788" y1="258" x2="788" y2="316" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrowDark)" />
+
+            <!-- 服务流：第四层 → 上层（严格正交穿过第三层胶囊间隙 x=235 / 467 / 679 及右外走廊 x=850） -->
+            <!-- 银行底座服务公募/资管代销与托管（走 x=235 间隙） -->
+            <path d="M 235 420 L 235 288 L 136 288 L 136 262" fill="none" stroke="#3E7E96" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
+            <!-- 券商底座服务公募与券商资管研究分仓/券结（走 x=467 间隙） -->
+            <path d="M 467 420 L 467 288 L 486 288 L 486 262" fill="none" stroke="#3E7E96" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
+            <path d="M 467 378 L 170 378 L 170 288" fill="none" stroke="#3E7E96" stroke-width="1.1" stroke-dasharray="4 3" />
+            <!-- 券商底座服务私募 PB / 两融 / 衍生品（走 x=679 间隙） -->
+            <path d="M 679 420 L 679 288 L 604 288 L 604 262" fill="none" stroke="#3E7E96" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
+            <!-- 券商机构债券投顾直接向第一层银行表内与理财子账户输出建议（沿最右外侧 x=850 至顶边 y=8 正交接入，绝不穿卡） -->
+            <path d="M 834 458 L 850 458 L 850 8 L 378 8 L 378 40" fill="none" stroke="#3E7E96" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
+            <path d="M 378 8 L 134 8 L 134 40" fill="none" stroke="#3E7E96" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowInfo)" />
           </svg>
-          <div class="diagram-cap">图例说明：赭橙/炭墨实线表示资金直投或委外配置方向（其中理财子→信托与银行→公募为主干直连通道）；右侧青灰虚线绕行至顶部，表示券商债券投顾直接向银行自营/理财账户输出交易建议、资金不离户且不经由私募。</div>
+          <div class="diagram-cap">图例说明：赭橙/炭墨实线代表资金直投或委外配置方向（包括表内直投、理财半自主直投以及银基/银信直连主干通道）；青灰虚线穿行于第三层市场间隙及外侧走廊，表示银行存管/托管/代销与券商研究分仓/券结/PB/债券投顾向上赋能买方，其中顶部青灰虚线直达银行表内与理财子账户，表示“资金不离户、严禁代操”的顾问服务流。</div>
         </div>
 
         <div class="callout">
           <span class="callout-title">为什么会形成这样的四层网状结构？五大内生驱动力拆解</span>
           真实的银行—券商—基金传导路径并非人为设计出的“单向流水线”，而是由监管约束、税制差异、能力边界与盈利模式共同塑造的均衡结果：
           <ol style="margin:8px 0 0;padding-left:20px;">
-            <li><strong>资本监管与 RWA 约束（决定表内 vs 表外分流）：</strong>银行表内金融市场部动用自有资金，每投一笔非标、权益或复杂资管产品都要计提<strong>风险加权资产（RWA）</strong>、消耗宝贵的资本充足率，因此表内天然向低风险权重的利率债、同业存单及合规免税公募集中；而表外理财子公司是独立持牌资管法人，不消耗母行资本金，得以成为横跨多资产委外的核心金主。</li>
-            <li><strong>债市税收制度红利（催生“银基直连”万亿通道）：</strong>按现行税制，银行表内直投信用债需缴纳约 6% 增值税及 25% 企业所得税；而公募基金买卖债券价差免征增值税、向机构投资者分红免征企业所得税（详见 <a href="#ch2-4">2.4 节算账</a>）。这一显著的税后收益差，驱动银行表内自营与理财直接跳过券商中间层，大规模直购或定制公募债基。</li>
-            <li><strong>牌照壁垒与投研能力不对称（决定平行专业分工）：</strong>商业银行强在负债端获客与银行间固收，短板在二级权益、高频量化、衍生品对冲与一级股权；公募擅长标准化信用债与指数工具，券商擅长做市、衍生品及 BOF 交易创设，私募擅长细分 Alpha 策略，各机构按各自牌照与投研长板在第二层平行承接资金。</li>
-            <li><strong>合规嵌套上限、净值化诉求与隔离墙（重塑信托、MOM 与投顾路径）：</strong>2018 年资管新规禁绝多层通道与监管套利后，理财子面对净值化“低波稳健”考核以及交易所开户/估值人手短板，选择<strong>银信直连</strong>（依托资产服务信托完成账户运营，或通过合规管理信托配置非标）；想要对接私募量化又不能突破一层嵌套时，则借道券商/期货资管设立单层 <strong>MOM</strong>；不愿资金离户的中小银行，则由券商输出<strong>机构债券投顾</strong>（单券 ≤25%、严禁代操）；券商自身“花自己的钱（自营/另类子）”与“管别人的钱（资管/私募子）”之间则竖起法人、账户、信息三层隔离墙。</li>
-            <li><strong>卖方基础设施的独立盈利闭环（解释底座为何横向赋能）：</strong>银行的三方存管、代销货架与托管，以及券商的研究分仓、券结、私募 PB 与两融衍生品，本质上是全市场通用的基础设施。它们放在第四层向上服务所有买方机构，以轻资本中间业务收入盈利，并不要求买方资金必须经过同一张资产负债表。</li>
+            <li><strong>资本监管与 RWA 约束（决定表内 vs 表外分流）：</strong>银行表内金融市场部动用自有资金，每投一笔非标、权益或复杂资管产品都要计提<strong>风险加权资产（RWA）</strong>并消耗资本充足率；依据 2024 年《商业银行资本管理办法》，表内配置公募债基若能做到高频持仓穿透并适用穿透法（LTA）或授权基础法（MBA），可大幅压低风险权重（无法穿透则面临 1250% 惩罚性权重）。表外理财子公司作为独立法人不消耗母行 RWA，虽自身仍受《理财子公司净资本管理办法》约束，但得以成为横跨多资产委外的主力。</li>
+            <li><strong>债市税收制度红利（区分表内与理财的“银基直连”逻辑）：</strong>如 <a href="#ch2-4">2.4 节算账</a> 所示，银行表内直投信用债需承担 6% 增值税及 25% 企业所得税，借道公募债基可同时享受买卖价差免增值税与机构分红免企业所得税；而表外理财运营端本就不缴企业所得税、增值税为 3% 简易征收，其大规模直配公募纯债/指数债基的核心动机是<strong>省去 3% 价差增值税 + 豁免资管新规嵌套计数 + 获取标准化流动性</strong>。</li>
+            <li><strong>牌照壁垒与投研能力不对称（决定平行专业分工）：</strong>商业银行强在负债端获客与银行间固收（表内直投及理财半自主直投），短板在二级权益、高频量化、衍生品对冲与一级股权；公募擅长标准化信用债与指数工具，券商擅长做市、衍生品及 BOF 交易创设，私募擅长细分 Alpha 策略，各机构按牌照与投研长板在第二层平行承接资金。</li>
+            <li><strong>合规嵌套上限、净值化诉求与隔离墙（重塑信托、MOM 与投顾路径）：</strong>资管新规禁绝多层通道后，理财子面对净值化“低波稳健”考核以及交易所开户/运营人手短板，选择<strong>银信直连</strong>（依托资产服务信托代办开户估值，或通过合规管理信托投向标债与非标）；对接私募量化又不能突破一层嵌套时，借道券商/期货资管设立单层 <strong>MOM</strong>；不愿资金离户的中小银行，则由券商输出<strong>机构债券投顾</strong>（单券 ≤25%、严禁代操）；券商自有资金盘（自营/另类子）与代客业务（资管/私募子）之间则竖起法人、账户、信息三层隔离墙。</li>
+            <li><strong>卖方基础设施的独立盈利闭环（解释底座为何横向赋能）：</strong>银行的三方存管、代销货架与基金托管，以及券商的研究分仓、券结、私募 PB 与两融衍生品，本质上是全市场通用的基础设施。它们在第四层并不替代买方投资决策，而是向上服务所有买方机构，以轻资本中间业务或信用/托管服务收入独立盈利。</li>
           </ol>
         </div>
       </header>
