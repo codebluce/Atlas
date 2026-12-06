@@ -92,15 +92,21 @@ def collect_topics() -> list[dict]:
             })
         extras = [p for p in sorted(d.glob("*.html")) if p.name != "index.html"]
         done = sum(1 for m in modules if m.get("state") in ("done", "current"))
+        mode = meta.get("mode", "multi")
+        if mode == "single":
+            progress = "单册 · 完整手册"
+        else:
+            progress = f"{done} / {len(modules)}" if modules else "尚无正文"
         topics.append({
             "slug": d.name,
             "title": title,
-            "status": meta.get("status", "planning" if not modules else "active"),
+            "mode": mode,
+            "status": meta.get("status", "planning" if (not modules and mode != "single") else "active"),
             "href": f"topics/{d.name}/index.html",
             "modules": modules,
             "extras": [{"title": page_title(p), "href": f"topics/{d.name}/{p.name}",
                         "updated": git_date(p)} for p in extras],
-            "progress": f"{done} / {len(modules)}" if modules else "尚无正文",
+            "progress": progress,
             "updated": max([m["updated"] for m in modules if m["updated"]] +
                            [git_date(index)]),
         })
@@ -121,7 +127,8 @@ def collect_docs() -> list[dict]:
 def collect_search(topics: list[dict]) -> list[dict]:
     pages = []
     for t in topics:
-        targets = [(t["href"], t["title"] + " · 目录")]
+        idx_label = t["title"] if t.get("mode") == "single" else t["title"] + " · 目录"
+        targets = [(t["href"], idx_label)]
         targets += [(m["href"], None) for m in t["modules"] if m["live"]]
         targets += [(e["href"], None) for e in t["extras"]]
         for href, forced in targets:
@@ -161,10 +168,13 @@ CATALOG_CSS = """
 
 
 def render_catalog(topics: list[dict], docs: list[dict], built: str) -> str:
-    n_live = sum(1 for t in topics for m in t["modules"] if m["live"])
+    n_live = sum(1 for t in topics for m in t["modules"] if m["live"]) + sum(
+        1 for t in topics if t.get("mode") == "single")
     recent = sorted(
         [(m["updated"], t["title"], m["title"], m["href"]) for t in topics
          for m in t["modules"] if m["live"]] +
+        [(t["updated"], t["title"], "完整手册（单册直达）", t["href"]) for t in topics
+         if t.get("mode") == "single"] +
         [(e["updated"], t["title"], e["title"].split("|")[0].strip(), e["href"])
          for t in topics for e in t["extras"]],
         reverse=True)[:8]
@@ -186,16 +196,22 @@ def render_catalog(topics: list[dict], docs: list[dict], built: str) -> str:
                         f"{esc(e['title'].split('|')[0].strip())}</a></td>"
                         f"<td><span class=\"tag tag-info\">伴读</span></td>"
                         f"<td class=\"muted\">{e['updated']}</td></tr>")
+        if t.get("mode") == "single" and not rows:
+            rows.append(
+                f"<tr><td>全册</td><td><a href=\"{t['href']}\">📘 {esc(t['title'])}</a></td>"
+                f"<td><span class=\"tag tag-good\">已完成</span></td>"
+                f"<td class=\"muted\">{t['updated']}</td></tr>")
         body = (f"<div class=\"table-scroll\"><table class=\"tbl\"><thead><tr><th>#</th>"
                 f"<th>模块</th><th>状态</th><th>更新</th></tr></thead><tbody>"
                 f"{''.join(rows)}</tbody></table></div>") if rows else \
             "<p class=\"part-lede\">课题入口已创建，章节尚在规划。</p>"
+        entry_label = "进入完整手册" if t.get("mode") == "single" else "进入课题目录"
         sections.append(
             f"<div class=\"part\" id=\"t-{t['slug']}\"><div class=\"part-head\">"
             f"<span class=\"part-num\">{esc(t['progress'])}</span>"
             f"<h2><a href=\"{t['href']}\">{esc(t['title'])} →</a></h2></div>"
             f"<p class=\"part-lede\">最近更新 {t['updated']} · "
-            f"<a href=\"{t['href']}\">进入课题目录</a></p>{body}</div>")
+            f"<a href=\"{t['href']}\">{entry_label}</a></p>{body}</div>")
 
     recent_html = "".join(
         f"<tr><td class=\"muted\">{d}</td><td>{esc(tt)}</td><td><a href=\"{h}\">{esc(mt)}</a></td></tr>"

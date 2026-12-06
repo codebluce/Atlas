@@ -1,7 +1,7 @@
 # 银行与券商投资业务全景科普（专题说明）
 
 ## 性质
-Atlas 2.0（v2.1）高密度参考手册标杆专题，主正文位于 `guide.html`，外链共享 `../../design-system/handbook.css` 与 `../../design-system/handbook.js`，保留原稿全部七章内容、表格、SVG 架构图与交互式左侧目录导航，同时内建章首真问题引导（`.lead-q`）与文末 2 列「一页纸速查」锚点卡（`.one-pager`）。
+Atlas 2.0（v2.1）单册高密度参考手册标杆专题：不设中间过渡页，直接由 `index.html` 承载完整七章手册正文（外链共享 `../../design-system/handbook.css` 与 `../../design-system/handbook.js`），从 Atlas 首页卡片一键直达阅读，内建左栏 Scroll-Spy、章首真问题引导（`.lead-q`）与文末 2 列「一页纸速查」锚点卡（`.one-pager`）。
 
 ## 内容范围
 1. **导读**：资金端到产品端的全景脉络图与核心量级看板（银行理财、公募基金、私募基金、券商资管与自营）。

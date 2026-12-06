@@ -11,10 +11,10 @@ Atlas 2.0 面向「高信息密度 + 随时回查 + 思维牵引」的专题研�
 
 按体量自动分两档，禁止单页硬塞超长文档：
 
-| 档位 | 适用体量 | 左栏导航组织方式 |
+| 档位 | 适用体量 | 入口与左栏导航组织方式 |
 |---|---|---|
-| **单册版** | ≤ 2.5 万字且目录 ≤ 25 项（如「银行与券商投资」） | 全册单页 `guide.html`，左栏展开两级目录（`H2` + `H3`） |
-| **多卷版** | > 2.5 万字或含大量独立图表（如大型模型/产业链课题） | 复用相同 `handbook.css` 双栏；左栏仅展开**当前卷**目录，其余卷用 `.toc-vol` 折叠为卷名链接 |
+| **单册版** | ≤ 2.5 万字且目录 ≤ 25 项（如「银行与券商投资」） | **不设中间过渡页**，直接以 `topics/<slug>/index.html` 承载完整手册正文，由首页卡片一键直达；左栏展开两级目录（`H2` + `H3`） |
+| **多卷版** | > 2.5 万字或需要分卷分册（如大型模型/产业链课题） | `topics/<slug>/index.html` 作为分卷导览过渡页；各卷正文复用相同 `handbook.css` 双栏，左栏仅展开**当前卷**目录，其余卷用 `.toc-vol` 折叠为卷名链接 |
 
 ---
 
@@ -74,5 +74,5 @@ Atlas 2.0 面向「高信息密度 + 随时回查 + 思维牵引」的专题研�
 ## 7. 构建与校验接入
 
 - 引入 `../../design-system/handbook.css` 与 `../../design-system/handbook.js`（加 `defer`）；
-- 新建 `topics/<slug>/index.html` 与 `TOPIC.md`，并在根目录 `index.html` 对应 `data-domain` 分组内新增带 `.card-points` 与 `.card-progress` 的入口卡；
+- **单册专题**直接将完整手册写为 `topics/<slug>/index.html` 并附极简 `topic.json`（设置 `"mode": "single", "status": "done", "modules": []`），不额外加过渡目录页；**多卷专题**才将 `index.html` 设为分卷导览过渡页，并在根目录 `index.html` 对应 `data-domain` 分组内新增带 `.card-points` 与 `.card-progress` 的入口卡；
 - 运行 `python3 tools/check_handbook.py`（0 FAIL）与 `python3 tools/build_site.py`，确认全站索引 `catalog.html` 与全文检索 `search-index.json` 自动收录。
