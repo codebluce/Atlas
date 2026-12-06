@@ -51,6 +51,7 @@ masthead(breadcrumb+eyebrow+h1+sub) → local-nav → wrap
 | 提示框 | `.callout.good/bad/warn/info` | 反直觉点、落地方案、案例备注 |
 | 提醒卡（可选） | `.pitfall` > `.pit-title` | 实质风险不能在正文自然交代时使用；不必凑成独立“三个坑”part |
 | 概念卡 | `.concept-grid` > `.concept-card` > `.c-name/.c-en/.c-def/.c-formula/.c-mnemonic` | 名词速览、双方案对比 |
+| 课题/模块卡要点 | `.roadmap-grid` > `.module-card` > `.card-points` | 首页课题卡与课题目录卡内的子章节/要点列表 |
 | 手算步骤 | `.method-step` > `.m-num/.m-body`（可含 `.calc-box > .eq`） | 手算案例 |
 | 案例步骤 | `.case-step` > `.step-badge/.step-body`（`.result` 为结果行） | 实战案例流水 |
 | 图表卡 | `.chart-card` > `.chart-title/.chart-sub/.chart-wrap/.legend-note/.chart-footnote` | 所有 Chart.js 图 |

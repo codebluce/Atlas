@@ -28,43 +28,43 @@
     <a class="module-card linked" href="manual/01-scorecard.html">
       <div class="card-top"><span class="kicker">模块一 · 骨架</span><span class="tag tag-good">推荐第③步 · 已完成</span></div>
       <h3>评分卡体系 →</h3>
-      <p>A卡 / B卡 / C卡是什么，为什么逻辑回归是主流，评分卡怎么从"概率"变成"分数"。</p>
+      <ul class="card-points"><li>为什么不直接用&quot;概率&quot;，非要转成&quot;分数&quot;</li><li>三张卡：贷前、贷中、贷后</li><li>评分卡建模全流程，一共几步</li><li>为什么是逻辑回归，不是更强的树模型/神经网络</li><li>手算一遍：概率怎么变成分数</li><li>用一组分箱得分，算出总分</li></ul>
     </a>
 
     <a class="module-card linked" href="manual/02-woe.html">
       <div class="card-top"><span class="kicker">模块二 · 手艺</span><span class="tag tag-good">推荐第②步 · 已完成</span></div>
       <h3>特征工程四件套 →</h3>
-      <p>分箱、WOE、IV、单调性约束——风控建模里最日常、也最容易踩坑的手活。</p>
+      <ul class="card-points"><li>原始特征直接扔进模型会怎样</li><li>先搞清楚：分箱在做什么</li><li>指标图鉴：4 个特征工程核心概念</li><li>手算一遍 WOE：用&quot;近3个月申请次数&quot;这个特征</li><li>手算一遍 IV，再看筛选标准</li><li>非单调特征：U型分布该怎么处理</li></ul>
     </a>
 
     <a class="module-card linked" href="manual/03-metrics.html">
       <div class="card-top"><span class="kicker">模块三 · 标尺</span><span class="tag tag-good">推荐第①步 · 已完成</span></div>
       <h3>模型评估指标 →</h3>
-      <p>KS、AUC、PSI、Lift——怎么判断一个模型"好不好"、上线后"稳不稳"。</p>
+      <ul class="card-points"><li>为什么不能用&quot;准确率&quot;</li><li>两个必须先搞清楚的概念</li><li>指标图鉴：4 个最常用的模型评估指标</li><li>手算一遍 KS：从十分位表到 KS 曲线</li><li>ROC 曲线怎么读，AUC 怎么算</li><li>PSI：模型上线后的&quot;体检指标&quot;</li></ul>
     </a>
 
     <a class="module-card linked" href="manual/04-vintage.html">
       <div class="card-top"><span class="kicker">模块四 · 透视镜</span><span class="tag tag-good">推荐第④步 · 已完成</span></div>
       <h3>资产质量分析 →</h3>
-      <p>Vintage、MOB、迁徙率——不用建模，光靠分组和对齐账龄就能看穿风险。</p>
+      <ul class="card-points"><li>整体逾期率为什么可能遮住批次差异？</li><li>两个必须先搞清楚的概念</li><li>指标图鉴：5 个最常用的资产质量指标</li><li>读图训练：一张 Vintage 曲线怎么读</li><li>迁徙率：钱在&quot;变坏&quot;的路上走了多远</li><li>账龄未成熟时，怎样估算终局损失？</li></ul>
     </a>
 
     <a class="module-card linked" href="manual/05-strategy.html">
       <div class="card-top"><span class="kicker">模块五 · 决策</span><span class="tag tag-good">推荐第⑤步 · 已完成</span></div>
       <h3>决策与策略 →</h3>
-      <p>额度定价、冠军挑战者AB测试、拒绝推断、增益模型——从"打分"到"做决定"。</p>
+      <ul class="card-points"><li>为什么&quot;好模型&quot;≠&quot;好生意&quot;</li><li>核心概念：把&quot;做决策&quot;看成期望利润最大化 + 一组硬约束</li><li>手算：给一个 628 分的客户定额度，值不值？</li><li>怎么定切点？在本题约束下比较各档的简化收支</li><li>AB 测试：怎么科学地试出一个策略&quot;是不是真的更好&quot;</li><li>冠军挑战者：老模型 9 个月了，该让它退休了吗？</li></ul>
     </a>
 
     <a class="module-card current linked" href="manual/06-compliance.html">
       <div class="card-top"><span class="kicker">模块六 · 边界</span><span class="tag tag-current">推荐第⑥步 · 当前在学</span></div>
       <h3>数据与合规边界 →</h3>
-      <p>三类数据源、穿越变量/目标泄露、个保法自动化决策条款、利率红线。</p>
+      <ul class="card-points"><li>高 KS 为什么不能证明变量可上线</li><li>数据从哪来：三类数据源，三条授权链条</li><li>穿越变量与目标泄露：模型偷看了未来</li><li>时点体检：这些字段在授信时真的存在吗？</li><li>怎样证明指标落差来自穿越变量？</li><li>两条必须背下来的红线：自动化决策，和利率</li></ul>
     </a>
 
     <a class="module-card linked" href="manual/07-frontier.html">
       <div class="card-top"><span class="kicker">模块七 · 外延</span><span class="tag tag-good">选修 · 已完成</span></div>
       <h3>进阶与外延 →</h3>
-      <p>反欺诈、反洗钱、ABS资产证券化、联合贷资金方口径、BNPL出海合规。</p>
+      <ul class="card-points"><li>模型指标平稳，资产变差还可能在哪里？</li><li>风险地图：一笔贷款可能亏在四个地方</li><li>反欺诈武器库：为什么这里几乎用不上 KS 和 AUC</li><li>共用设备能提示什么，不能证明什么？</li><li>规则阈值怎么算账，何时不能上线？</li><li>反洗钱与资金侧：两份必须知道的文件</li></ul>
     </a>
 
   </div>
