@@ -4,866 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>银行与券商投资业务全景科普手册 · Atlas</title>
-<style>
-  :root {
-    --bg: #FBF8F3;
-    --paper: #FFFFFF;
-    --surface: #F1EBE1;
-    --ink: #2B2622;
-    --ink-body: #3E3630;
-    --ink-soft: #5B5147;
-    --ink-muted: #766B61;
-    --border: #E9E1D6;
-    --brand: #D9764A;
-    --brand-dark: #B85A34;
-    --brand-bg: #FCEBD9;
-    --brand-border: #EBC3A6;
-    --info: #3E7E96;
-    --info-bg: #E8F1F5;
-    --good: #3E8362;
-    --good-bg: #E7F2EB;
-    --shadow: 0 2px 10px rgba(43, 38, 34, 0.06), 0 1px 2px rgba(43, 38, 34, 0.05);
-    --radius: 16px;
-    --sidebar-w: 268px;
-    --content-max: 900px;
-    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    --font-serif: "Songti SC", "Noto Serif SC", Georgia, "PingFang SC", serif;
-    --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  }
-
-  * { box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-    background: var(--bg);
-    color: var(--ink);
-  }
-
-  body {
-    margin: 0;
-    font-family: var(--font-sans);
-    line-height: 1.78;
-    color: var(--ink-body);
-    background: var(--bg);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* 顶部阅读进度条 */
-  .progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 3px;
-    background: var(--brand);
-    z-index: 1000;
-    transition: width 0.1s linear;
-  }
-
-  /* 移动端顶栏 */
-  .mobile-bar {
-    display: none;
-    position: sticky;
-    top: 3px;
-    z-index: 900;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .mobile-title {
-    font-family: var(--font-serif);
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .mobile-menu-btn {
-    appearance: none;
-    border: 1px solid var(--border);
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    flex-shrink: 0;
-    box-shadow: var(--shadow);
-  }
-
-  .mobile-menu-btn:hover {
-    border-color: var(--brand);
-    color: var(--brand-dark);
-  }
-
-  /* 页面总体布局 */
-  .layout {
-    display: flex;
-    min-height: 100vh;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  /* 左侧固定目录栏 */
-  .sidebar {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: var(--sidebar-w);
-    flex-shrink: 0;
-    background: var(--paper);
-    border-right: 1px solid var(--border);
-    padding: 28px 18px 36px;
-    overflow-y: auto;
-  }
-
-  .brand {
-    padding-bottom: 16px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .brand-kicker {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--brand-dark);
-    background: var(--brand-bg);
-    padding: 2px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-
-  .brand-name {
-    font-family: var(--font-serif);
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.4;
-  }
-
-  .brand-meta {
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 4px;
-    line-height: 1.5;
-  }
-
-  .brand-nav {
-    margin-top: 10px;
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
-
-  .toc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .toc-item {
-    margin-bottom: 3px;
-  }
-
-  .toc-link {
-    display: block;
-    padding: 6px 10px;
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: none;
-    border-left: 2.5px solid transparent;
-    border-radius: 0 8px 8px 0;
-    transition: all 0.15s ease;
-  }
-
-  .toc-link:hover {
-    color: var(--ink);
-    background: var(--bg);
-    text-decoration: none;
-  }
-
-  .toc-link.active {
-    color: var(--brand-dark);
-    font-weight: 600;
-    border-left-color: var(--brand);
-    background: var(--brand-bg);
-  }
-
-  .toc-sub {
-    list-style: none;
-    margin: 2px 0 8px 10px;
-    padding: 0 0 0 8px;
-    border-left: 1px solid var(--border);
-  }
-
-  .toc-sub .toc-link {
-    font-size: 12px;
-    padding: 4px 8px;
-    border-left: none;
-    border-radius: 6px;
-  }
-
-  /* 主内容区域 */
-  .main {
-    flex: 1;
-    min-width: 0;
-    padding: 36px 48px 88px;
-  }
-
-  .container {
-    max-width: var(--content-max);
-    margin: 0 auto;
-  }
-
-  /* 面包屑导航（Atlas 规范） */
-  .breadcrumb {
-    font-size: 13px;
-    color: var(--ink-muted);
-    margin-bottom: 16px;
-  }
-
-  .breadcrumb ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .breadcrumb li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    margin-bottom: 0;
-    font-size: 13px;
-  }
-
-  .breadcrumb li + li::before {
-    content: "/";
-    color: var(--ink-muted);
-    flex-shrink: 0;
-  }
-
-  .breadcrumb a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .breadcrumb a:hover {
-    color: var(--brand-dark);
-    border-color: var(--brand);
-  }
-
-  .breadcrumb [aria-current="page"] {
-    color: var(--brand-dark);
-    font-weight: 600;
-  }
-
-  /* Hero 区 */
-  .hero {
-    background: linear-gradient(180deg, #FFF8EF 0%, var(--bg) 100%);
-    padding: 24px 28px 30px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin-bottom: 36px;
-    box-shadow: var(--shadow);
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--brand-dark);
-    background: var(--brand-bg);
-    padding: 4px 12px;
-    border-radius: 100px;
-    margin-bottom: 14px;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-serif);
-    color: var(--ink);
-    line-height: 1.38;
-    letter-spacing: 0.01em;
-  }
-
-  h1 {
-    margin: 0 0 10px;
-    font-size: 31px;
-    font-weight: 800;
-  }
-
-  .hero-sub {
-    margin: 0 0 20px;
-    font-size: 15.5px;
-    line-height: 1.75;
-    color: var(--ink-soft);
-  }
-
-  .hero-note {
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--info);
-    border-radius: 12px;
-    padding: 13px 16px;
-    line-height: 1.7;
-  }
-
-  .hero-note strong {
-    color: var(--ink);
-  }
-
-  /* KPI 看板 */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin: 24px 0 28px;
-  }
-
-  .kpi-card {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 16px 14px;
-    box-shadow: var(--shadow);
-  }
-
-  .kpi-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-muted);
-    margin-bottom: 6px;
-  }
-
-  .kpi-val {
-    font-family: var(--font-mono);
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.25;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .kpi-val span {
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--brand-dark);
-    margin-left: 2px;
-  }
-
-  .kpi-sub {
-    margin-top: 6px;
-    font-size: 11.5px;
-    line-height: 1.5;
-    color: var(--ink-muted);
-  }
-
-  /* 章节标题与正文 */
-  section.chapter {
-    margin-top: 52px;
-    padding-top: 8px;
-    scroll-margin-top: 24px;
-  }
-
-  .chapter-head {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--line, var(--border));
-    margin-bottom: 22px;
-  }
-
-  .chapter-num {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--brand-dark);
-    background: var(--brand-bg);
-    padding: 3px 10px;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
-
-  h2 {
-    margin: 0;
-    font-size: 23px;
-    font-weight: 700;
-  }
-
-  h3 {
-    margin: 30px 0 12px;
-    font-size: 18px;
-    font-weight: 700;
-    scroll-margin-top: 24px;
-  }
-
-  h4 {
-    margin: 22px 0 8px;
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--brand-dark);
-  }
-
-  p {
-    margin: 0 0 14px;
-    font-size: 15.5px;
-    line-height: 1.8;
-  }
-
-  ul, ol {
-    margin: 0 0 16px;
-    padding-left: 22px;
-  }
-
-  li {
-    margin-bottom: 6px;
-    font-size: 15px;
-    line-height: 1.75;
-  }
-
-  /* Atlas Visual Signature: 赭橙荧光笔 */
-  strong {
-    color: var(--ink);
-    font-weight: 650;
-    background: linear-gradient(transparent 60%, var(--brand-bg) 60%);
-    padding: 0 1px;
-  }
-
-  thead th strong,
-  .card-title strong,
-  .callout-title strong,
-  .kpi-val strong,
-  h1 strong, h2 strong, h3 strong, h4 strong {
-    background: none;
-    padding: 0;
-  }
-
-  a {
-    color: var(--brand-dark);
-    text-decoration: none;
-    border-bottom: 1px solid var(--brand-bg);
-  }
-
-  a:hover {
-    border-bottom-color: var(--brand);
-  }
-
-  .num, code {
-    font-family: var(--font-mono);
-    font-size: 0.92em;
-  }
-
-  code {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 1px 6px;
-    border-radius: 5px;
-    color: var(--brand-dark);
-  }
-
-  /* 信息卡片与提示框 */
-  .callout {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--info);
-    border-radius: 12px;
-    padding: 15px 18px;
-    margin: 18px 0 22px;
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: var(--ink-body);
-    box-shadow: var(--shadow);
-  }
-
-  .callout.neutral {
-    background: var(--paper);
-    border-color: var(--border);
-    border-left: 4px solid var(--brand);
-  }
-
-  .callout-title {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--info);
-    margin-bottom: 6px;
-  }
-
-  .callout.neutral .callout-title {
-    color: var(--brand-dark);
-  }
-
-  /* Atlas 暗墨速查卡（#2B2622 墨底 + 赭橙强调，严禁荧光笔） */
-  .summary-card {
-    background: var(--ink);
-    color: #FBF8F3;
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    margin: 26px 0;
-    box-shadow: var(--shadow);
-  }
-
-  .summary-card-title {
-    font-family: var(--font-serif);
-    font-size: 16px;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin: 0 0 12px;
-    letter-spacing: 0.02em;
-  }
-
-  .summary-card p,
-  .summary-card li {
-    color: #EFE7DA;
-    font-size: 14.5px;
-    line-height: 1.75;
-    margin-bottom: 7px;
-  }
-
-  .summary-card strong {
-    color: #F4A27E;
-    background: none;
-    padding: 0;
-    font-weight: 700;
-  }
-
-  /* 双栏与三栏网格 */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin: 18px 0 22px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin: 18px 0 22px;
-  }
-
-  .card {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    box-shadow: var(--shadow);
-  }
-
-  .card.soft {
-    background: var(--paper);
-  }
-
-  .card-tag {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--brand-dark);
-    background: var(--brand-bg);
-    padding: 2px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-
-  .card-title {
-    margin: 0 0 8px;
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .card p, .card li {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  /* 表格 */
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    margin: 18px 0 24px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--paper);
-    box-shadow: var(--shadow);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.8px;
-    line-height: 1.65;
-    min-width: 560px;
-  }
-
-  thead th {
-    background: var(--surface);
-    color: var(--ink);
-    font-weight: 700;
-    text-align: left;
-    padding: 11px 14px;
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
-  }
-
-  tbody td {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-    color: var(--ink-body);
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  tbody tr.hl td {
-    background: var(--brand-bg);
-  }
-
-  td.mono {
-    font-family: var(--font-mono);
-    white-space: nowrap;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* 公式块 */
-  .formula-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 18px;
-    margin: 16px 0 20px;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--brand-dark);
-    overflow-x: auto;
-  }
-
-  /* 图表/SVG 框 */
-  .diagram-box {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px 20px 14px;
-    margin: 22px 0 26px;
-    box-shadow: var(--shadow);
-  }
-
-  .diagram-title {
-    font-family: var(--font-serif);
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0 0 4px;
-  }
-
-  .diagram-sub {
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    margin: 0 0 14px;
-  }
-
-  .diagram-box svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .diagram-cap {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    color: var(--ink-muted);
-    line-height: 1.6;
-  }
-
-  /* 原生折叠 details */
-  details.faq-item {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--paper);
-    margin-bottom: 10px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-
-  details.faq-item[open] {
-    border-color: var(--brand-border);
-  }
-
-  details.faq-item summary {
-    cursor: pointer;
-    padding: 12px 16px;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--bg);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  details.faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-
-  details.faq-item summary::after {
-    content: "+";
-    font-family: var(--font-mono);
-    font-size: 16px;
-    color: var(--brand-dark);
-    flex-shrink: 0;
-  }
-
-  details.faq-item[open] summary::after {
-    content: "−";
-  }
-
-  details.faq-item[open] summary {
-    background: var(--brand-bg);
-    color: var(--brand-dark);
-    border-bottom: 1px solid var(--brand-border);
-  }
-
-  .faq-body {
-    padding: 14px 16px;
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: var(--ink-body);
-  }
-
-  /* 页脚 */
-  .doc-footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    color: var(--ink-muted);
-    line-height: 1.7;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .doc-footer-links {
-    font-size: 13px;
-  }
-
-  /* 响应式 */
-  @media (max-width: 980px) {
-    .mobile-bar {
-      display: flex;
-    }
-
-    .layout {
-      display: block;
-    }
-
-    .sidebar {
-      display: none;
-      position: fixed;
-      top: 49px;
-      left: 0;
-      right: 0;
-      width: 100%;
-      height: calc(100vh - 49px);
-      z-index: 890;
-      border-right: none;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sidebar.open {
-      display: block;
-    }
-
-    .main {
-      padding: 24px 18px 64px;
-    }
-
-    .hero {
-      padding: 18px 18px 22px;
-    }
-
-    h1 {
-      font-size: 25px;
-    }
-
-    .kpi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .grid-2, .grid-3 {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .kpi-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* 打印优化 */
-  @media print {
-    .progress-bar, .mobile-bar, .sidebar {
-      display: none !important;
-    }
-
-    .layout {
-      display: block;
-      max-width: 100%;
-    }
-
-    .main {
-      padding: 0;
-    }
-
-    .summary-card {
-      background: #FFFFFF !important;
-      color: #2B2622 !important;
-      border: 2px solid #2B2622;
-    }
-
-    .summary-card p, .summary-card li, .summary-card strong, .summary-card-title {
-      color: #2B2622 !important;
-    }
-
-    .diagram-box, .table-wrap, .callout {
-      break-inside: avoid;
-    }
-  }
-</style>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -1183,6 +324,11 @@
           <h2>底层坐标：银行与券商的投资业务版图</h2>
         </div>
 
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：同样都在二级与一级市场做投资，银行与券商为什么要把业务拆成表内自营、表外理财、私募子与另类子这么多独立口袋？</div>
+          <div class="lead-q-ans">核心结论：核心答案在于“钱是谁的”：自有资金受资本与净资本硬约束、盈亏自担；受托资金则须法人、账户与信息三层隔离，防止拿客户的钱替自营接盘或绑定投行利益输送。</div>
+        </div>
+
         <p>理解金融机构之间的委外、投顾与产品嵌套，最有效的第一把钥匙是追问三个问题：<strong>钱是谁的？投向什么市场？盈亏由谁扛？</strong>只要理清资金属性与法人边界，银行表内外、券商四大投资板块以及背后严密的“隔离墙”体系便会一目了然。</p>
 
         <h3 id="ch1-1">1.1 银行投资业务双轨制：表内金融市场部 vs 表外理财子公司</h3>
@@ -1372,6 +518,11 @@
         <div class="chapter-head">
           <span class="chapter-num">CH 02</span>
           <h2>银证合作全景与资管委外模式</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：银行明明手里有几十万亿客户资金，为什么还要分出委外？而同一笔 1 亿元信用债，为什么换个通道税后净收益能差出几十万？</div>
+          <div class="lead-q-ans">核心结论：委外本质是借外部投研补权益与非标短板；而资管新规叠加 2025 年债券增值税与资管税制差异（公募免征企业所得税且豁免嵌套层级），让公募债基与券结通道在净收益和合规效率上拉开明显差距。</div>
         </div>
 
         <h3 id="ch2-1">2.1 银证合作的五个层面与开户引流逻辑</h3>
@@ -1753,6 +904,11 @@
           <h2>券商投顾服务体系与债券投顾新规</h2>
         </div>
 
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：既然券商投顾和券商资管都在帮银行理财出谋划策，为什么监管非要画死“军师”和“掌柜”的防火墙、甚至连薪酬包干都禁止？</div>
+          <div class="lead-q-ans">核心结论：因为资金是否离开账户决定了法定受托责任的归属：新规严禁借投顾之名行代客操盘之实，并用 25% 单券持仓上限与日频直连报送堵住信用下沉与利益输送通道。</div>
+        </div>
+
         <p>前文提到银行委外有“产品模式（钱出去）”和“投顾模式（钱不出去）”两条路径。而“投顾”在券商业务版图中横跨零售财富与机构服务两大条线。本节补足券商投顾服务的分类全景、与资管业务的法律边界，以及对银行理财和城农商行影响最深的<strong>券商债券投顾新规</strong>。</p>
 
         <h3 id="ch3-1">3.1 券商投顾服务的四大维度辨析</h3>
@@ -1870,6 +1026,11 @@
           <h2>多管理人工具（一）：FOF 全方位拆解</h2>
         </div>
 
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：投资者已经买了多只基金，为什么机构还要多付一层费用去设计 FOF？估值频率不一致时净值怎么算才不会让先赎回的人占便宜？</div>
+          <div class="lead-q-ans">核心结论：FOF 的价值在于跨策略二次分散与 10 万元级门槛下沉；为消除估值差与业绩报酬突降导致的不公平，实操靠“从旧兼从稳”、侧袋机制及虚拟净值提前挤掉水分。</div>
+        </div>
+
         <h3 id="ch4-1">4.1 概念、双层架构与公私募 FOF 对比</h3>
         <p><strong>FOF（Fund of Funds，基金中的基金）</strong>是将 <strong>80% 以上</strong>资产投资于其他合规基金或资管产品的组合型工具。它于 2014 年正式亮相国内公募市场，近年来在银行理财和券商财富端迅速放量——仅 2024 年就有近 <span class="num">50</span> 家券商发行了约 <span class="num">350</span> 只私募 FOF 产品。</p>
         <p>FOF 采用典型的<strong>“母基金（大 F）—子基金（小 F）”双层产品架构</strong>：母基金负责大类资产配置（Beta）与子基金优中选优（Alpha），子基金负责具体股债或衍生品交易。其优劣势非常鲜明：</p>
@@ -1975,6 +1136,11 @@
         <div class="chapter-head">
           <span class="chapter-num">CH 05</span>
           <h2>多管理人工具（二）：MOM 深度解析与 FOF 对比</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：MOM 和 FOF 都是找外部高手帮忙管理，为什么近两年银行理财反而更青睐通过券商/期货资管设私募 MOM？</div>
+          <div class="lead-q-ans">核心结论：MOM 把钱留在母账户内划分单元，去掉了双层收费与子产品壳，还能穿透到底层逐日监控策略漂移、随时调额撤资，恰好适配量化私募等高透明度配置。</div>
         </div>
 
         <h3 id="ch5-1">5.1 MOM 定义、三方合作闭环与三模式架构对比</h3>
@@ -2126,6 +1292,11 @@
           <h2>生态延伸：券商与公私募基金的五条合作线</h2>
         </div>
 
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：一家券商既做研究又卖基金、既做托管外包又做私募 PB 交易和两融券源，2024 年佣金新规后，这些业务还能打包“互相换量”吗？</div>
+          <div class="lead-q-ans">核心结论：不能：2024 年 7 月佣金新规已将研究分仓（15% 上限）与基金代销双向强行脱钩，只有走券结模式或凭借真研究与 PB 交易系统硬实力，才能合法留住综合机构收入。</div>
+        </div>
+
         <p>银行理财委外与券商资管配置最终大多流向公募与私募基金。作为资本市场枢纽，券商围绕<strong>公募基金（<span class="num">39.32</span> 万亿元）</strong>、<strong>私募证券基金（<span class="num">9.13</span> 万亿元）</strong>以及<strong>私募股权/创投基金（<span class="num">11.93</span> 万亿 + <span class="num">4.51</span> 万亿元）</strong>三类不同主体，铺设了五条机构合作线。</p>
 
         <div class="table-wrap">
@@ -2215,18 +1386,59 @@
 
         <p>总体而言，银行与券商的资管合作逻辑已经从“借牌照、绕监管、赚通道费”，彻底切换为“借能力、补短板、严隔离”。未来 3–5 年，理财委外与机构合作预计呈现三条主线：<strong>① 规模温和扩张</strong>（伴随居民存款向理财迁移，理财年均增量有望约 2 万亿元、委外增量约 3000–5000 亿元，同时严格禁止职责整体外包）；<strong>② 渠道继续分化</strong>（信托弱化通道转向非标/REITs/特殊资产，公募借降费承接标准化底仓与固收+，券商资管与精品私募深耕 BOF、MOM 与量化/长久期特色策略）；<strong>③ 底层资产走向多元</strong>（固收打底基础上审慎配置含权公募、黄金 ETF 与公募 REITs）。</p>
 
-        <div class="summary-card">
-          <div class="summary-card-title">一页纸速查：全链条关键数字与监管红线卡</div>
-          <ul>
-            <li><strong>券商自营净资本约束：</strong>权益类及其衍生品 ≤ 净资本 <strong>100%</strong>；非权益类及其衍生品 ≤ 净资本 <strong>500%</strong>。</li>
-            <li><strong>科创板保荐+跟投：</strong>保荐机构另类子以发行价认购 <strong>2%–5%</strong> 股份，锁定期 <strong>24 个月</strong>。</li>
-            <li><strong>资管新规嵌套上限：</strong>最多再投资<strong>一层</strong>资管产品（投资公募证券投资基金除外），严禁通道业务。</li>
-            <li><strong>券商债券投顾红线：</strong>单一账户单券持仓成本原则上 ≤ 总资产 <strong>25%</strong>（利率债等豁免）；严禁代客操盘与薪酬包干。</li>
-            <li><strong>FOF 与私募分散度：</strong>FOF 须 <strong>80% 以上</strong>投向其他基金；私募证券基金执行“<strong>双 25%</strong>”；FOF 估值错误超净值 <strong>0.25%</strong> 须追溯调整。</li>
-            <li><strong>MOM 投研与经理门槛：</strong>母管理人专职投研 ≥ <strong>3 人</strong>；组合投顾 ≥ <strong>2 个</strong>；公募 MOM 经理经验 ≥ <strong>5 年</strong>（投资 ≥ 2 年），私募 ≥ <strong>3 年</strong>（投资 ≥ 1 年）。</li>
-            <li><strong>公募交易佣金新规：</strong>主动佣金率 ≤ 均值 <strong>2 倍</strong>；被动股基禁付研究费；单券商年佣金上限 <strong>15%</strong>（小型 30%，券结豁免）；销售与交易双向脱钩。</li>
-            <li><strong>基金尾随佣金上限：</strong>个人保有 ≤ 管理费 <strong>50%</strong>；机构股混 ≤ <strong>30%</strong>，机构其他基金 2026 年起 ≤ <strong>15%</strong>；2026 年新规持有超 1 年（货基除外）免收销售服务费。</li>
-          </ul>
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：全链条关键数字与监管红线卡</h3>
+            <span class="op-badge">骨架 A/B · 阈值红线与税算口径</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>看懂机构投资只需盯紧三问——钱是谁的（自有 vs 代客）、账户在谁手里（托管 vs 不离户）、风险与税负最终落在哪一层。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 券商自营净资本约束</div>
+              <div class="op-core">权益类及其衍生品 <strong>≤ 净资本 100%</strong>；非权益类及其衍生品 <strong>≤ 净资本 500%</strong></div>
+              <div class="op-bound">边界：须专用自营席位运作，严禁出借或混用客户资金</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 科创板保荐 + 跟投</div>
+              <div class="op-core">保荐机构另类子以发行价认购 <strong>2%–5%</strong> 股份，锁定期 <strong>24 个月</strong></div>
+              <div class="op-bound">边界：私募子与另类子法人隔离，投行保荐后私募子禁再投</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 资管嵌套与税收豁免</div>
+              <div class="op-core">最多再投资<strong>一层</strong>资管产品；公募债基免征 <strong>25% 企业所得税</strong>且享增值税优惠</div>
+              <div class="op-bound">边界：投资公募基金豁免嵌套层数计数，严禁通道业务</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 券商债券投顾红线</div>
+              <div class="op-core">单一账户单券持仓成本原则上 <strong>≤ 总资产 25%</strong>，严禁代客操盘与薪酬包干</div>
+              <div class="op-bound">豁免：国债、政金债、央票及系统重要性银行同业存单等</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · FOF 与私募分散度</div>
+              <div class="op-core">FOF 须 <strong>80% 以上</strong>投向其他基金；私募证券基金执行“<strong>双 25%</strong>”集中度</div>
+              <div class="op-bound">估值线：FOF 估值错误超净值 <strong>0.25%</strong> 须追溯调整历史申赎</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · MOM 投研与经理门槛</div>
+              <div class="op-core">母管理人专职投研 <strong>≥ 3 人</strong>，投顾 <strong>≥ 2 个</strong>；公募经理 <strong>≥ 5 年</strong>（投资 ≥ 2 年）</div>
+              <div class="op-bound">私募 MOM：经理经验 <strong>≥ 3 年</strong>（投资 ≥ 1 年），中基协备案</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 公募交易佣金新规</div>
+              <div class="op-core">主动佣金率 <strong>≤ 均值 2 倍</strong>；单券商年佣金上限 <strong>15%</strong>（小型管理人 <strong>30%</strong>）</div>
+              <div class="op-bound">红线：被动股基禁付研究费；销售与交易双向脱钩，券结豁免 15%</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 基金尾随佣金与销售费</div>
+              <div class="op-core">个人保有 <strong>≤ 管理费 50%</strong>；机构股混 <strong>≤ 30%</strong>，机构其他 2026 年起 <strong>≤ 15%</strong></div>
+              <div class="op-bound">2026 新规：持有期超过 1 年（货币基金除外）免收销售服务费</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>实操复核顺序：</strong>评估任意银行/券商/基金合作方案时，依次核验 ① 资金归属与账户控制权 → ② 嵌套层数与税后净收益率 → ③ 单券/双 25%/15% 比例豁免 → ④ 隔离墙与关联交易披露。
+          </div>
         </div>
 
         <h3>参考文献与知识来源</h3>
@@ -2248,68 +1460,6 @@
   </main>
 </div>
 
-<script>
-(function () {
-  var progressBar = document.getElementById('progressBar');
-  var menuBtn = document.getElementById('mobileMenuBtn');
-  var sidebar = document.getElementById('sidebar');
-  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
-
-  // 移动端目录抽屉切换
-  if (menuBtn && sidebar) {
-    menuBtn.addEventListener('click', function () {
-      var isOpen = sidebar.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      menuBtn.textContent = isOpen ? '收起目录' : '目录导航';
-    });
-
-    tocLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (window.innerWidth <= 980 && sidebar.classList.contains('open')) {
-          sidebar.classList.remove('open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-          menuBtn.textContent = '目录导航';
-        }
-      });
-    });
-  }
-
-  // 收集锚点目标元素用于 Scroll-Spy
-  var targets = tocLinks.map(function (link) {
-    var href = link.getAttribute('href') || '';
-    var id = href.charAt(0) === '#' ? href.slice(1) : '';
-    var el = id ? document.getElementById(id) : null;
-    return { link: link, el: el };
-  }).filter(function (item) {
-    return item.el !== null;
-  });
-
-  function onScroll() {
-    var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    if (progressBar) {
-      progressBar.style.width = pct.toFixed(1) + '%';
-    }
-
-    var current = targets[0];
-    var offset = 110;
-    for (var i = 0; i < targets.length; i++) {
-      var rect = targets[i].el.getBoundingClientRect();
-      if (rect.top <= offset) {
-        current = targets[i];
-      }
-    }
-
-    tocLinks.forEach(function (l) { l.classList.remove('active'); });
-    if (current) {
-      current.link.classList.add('active');
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-</script>
+<script src="../../design-system/handbook.js" defer></script>
 </body>
 </html>
