@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>全球国债危机与三角博弈 · Atlas</title>
+<link rel="stylesheet" href="../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">全球国债危机与三角博弈</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本册目录">
+    <div class="brand">
+      <span class="brand-kicker">宏观利率 · 专题手册</span>
+      <div class="brand-name">全球国债危机与三角博弈</div>
+      <div class="brand-meta">Atlas 2.0 单册 · 2008–2026 宏观图景</div>
+      <div class="brand-nav"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：危机全景与三角博弈</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜现象与单纯通胀论疑点</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 长债警报与利率骨架</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 通胀 1.0 解释的两大反常</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 收益率曲线极简机理</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜四国解剖：法日英困局</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 法国：高福利与议会割裂</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 日本：高债遇上积极财政</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 英国：低债务率却最贵的谜</a></li>
+          <li><a class="toc-link" href="#ch2-4">2.4 美法日英脆弱点对照</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜美国：买家换血与 AI 虹吸</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 利息重担冠绝发达国家</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 央行撤退与开曼接盘</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 反身性陷阱与 AI 虹吸</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜唯一特例：中国国债走向</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 周期错位与供给旺盛</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 储蓄流向与中西债市对比</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch5">第五章｜长暑假结束与十八年博弈</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch5-1">5.1 2008–2019 零利率长暑假</a></li>
+          <li><a class="toc-link" href="#ch5-2">5.2 供给冲击与央行倒戈</a></li>
+          <li><a class="toc-link" href="#ch5-3">5.3 常见辨析与下期观察</a></li>
+          <li><a class="toc-link" href="#ch5-4">5.4 一页纸速查</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 导读与首屏 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../index.html">Atlas</a></li>
+          <li aria-current="page">全球国债危机与三角博弈</li>
+        </ol></nav>
+        <div class="hero-badge">宏观利率与主权债 · 2026 全球债市复盘</div>
+        <h1>全球怎么同时陷入国债危机了？</h1>
+        <p class="hero-sub">当美、法、日、英长期国债收益率同步飙升至二三十年高位，为什么偏偏只在中国走低？核心不在某一次地缘冲击，而在于长达十几年的零利率“长暑假”结束后，「政府财政—央行货币—国债市场」三方博弈格局发生了根本逆转。</p>
+        <div class="hero-note">
+          <strong>素材来源与口径说明：</strong>本手册整理自小Lin说 2026 年 12 月 4 日专题节目《全球怎么同时陷入国债危机了？》官方简体中文字幕，完整口径与待核项见 <a href="data/SOURCES.md">资料来源与口径说明</a>。其中对冲基金持仓、AI 行业发债规模等引述估算均已标注 <span class="ev-tag ev-est">口径估算</span>；国债现值公式与逐季指标核验可交叉参阅 <a href="../sovereign-yields/index.html">主权债与利率分化学习手册</a> 及 <a href="../ai-funding-water-level/index.html">AI资金链水位与业绩外推学习手册</a>。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">美国国债总额与长端利率</div>
+            <div class="kpi-val">&gt; 40<span>万亿美元</span></div>
+            <div class="kpi-sub">10Y 收益率突破 5%；达里欧称债务已过“不可挽回的点”</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">美国财政付息占收入比重</div>
+            <div class="kpi-val">&gt; 20<span>%</span></div>
+            <div class="kpi-sub">年收入 5.4 万亿、付息 ≥ 1.14 万亿（日本 ~11% / 欧洲 &lt;10%）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">2026 AI 发债虹吸估算</div>
+            <div class="kpi-val">~5000<span>亿美元</span></div>
+            <div class="kpi-sub">云巨头 IG 债 2500–2800 亿（含谷歌百年债），分流美债买盘</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">零利率时期负收益债峰值</div>
+            <div class="kpi-val">17<span>万亿美元</span></div>
+            <div class="kpi-sub">后次贷时期曾占全球投资级债券三成，“长暑假”现已结束</div>
+          </div>
+        </div>
+
+        <!-- 图 1：政府财政 × 央行货币 × 债券市场 三角博弈逆转图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜政府财政 × 央行货币 × 债券市场：从“顺风暑假”到“三角对峙”</div>
+          <div class="diagram-sub">核心变数只有一个：央行到底站在政府这一边压低利率，还是因供给通胀站到对立面？</div>
+          <svg viewBox="0 0 840 280" role="img" aria-label="政府财政、央行货币与债券市场三角博弈逆转图">
+            <defs>
+              <marker id="arrBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+            </defs>
+
+            <!-- 左栏：2008-2019 长暑假 -->
+            <rect x="12" y="14" width="396" height="252" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="210" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B2622">时期一：2008–2019“长暑假”（需求塌陷 · 无通胀）</text>
+
+            <rect x="36" y="56" width="160" height="58" rx="8" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="116" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">各国央行（QE 队友）</text>
+            <text x="116" y="99" text-anchor="middle" font-size="11" fill="#5B5147">降息至零 + 印钱狂买国债</text>
+
+            <rect x="224" y="56" width="160" height="58" rx="8" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="304" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">政府财政（舒服发债）</text>
+            <text x="304" y="99" text-anchor="middle" font-size="11" fill="#5B5147">债/GDP 升 · 利息/GDP 反降</text>
+
+            <rect x="76" y="146" width="268" height="62" rx="8" fill="#FFFFFF" stroke="#EBC3A6" />
+            <text x="210" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">国债市场（无限流动性兜底）</text>
+            <text x="210" y="186" text-anchor="middle" font-size="11" fill="#5B5147">避险资金 + 央行接盘 → 17 万亿负收益债</text>
+            <text x="210" y="201" text-anchor="middle" font-size="10.5" fill="#766B61">5000 年最低利率，养成低息与赤字惯性</text>
+
+            <line x1="196" y1="85" x2="220" y2="85" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrInk)" />
+            <line x1="116" y1="114" x2="155" y2="142" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrInk)" />
+            <line x1="265" y1="142" x2="304" y2="114" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrInk)" />
+            <text x="210" y="242" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5B5147">结果：市场不担心违约，政府借新还旧极廉价</text>
+
+            <!-- 右栏：2022-2026 暑假结束 -->
+            <rect x="432" y="14" width="396" height="252" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="630" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B85A34">时期二：2022–2026“暑假结束”（供给冲击 · 高通胀）</text>
+
+            <rect x="456" y="56" width="160" height="58" rx="8" fill="#2B2622" />
+            <text x="536" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">各国央行（倒戈对手）</text>
+            <text x="536" y="99" text-anchor="middle" font-size="11" fill="#FCEBD9">快速加息 + 缩表卖国债</text>
+
+            <rect x="644" y="56" width="160" height="58" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="724" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">政府财政（难急转弯）</text>
+            <text x="724" y="99" text-anchor="middle" font-size="11" fill="#5B5147">花钱易削减难 · 议会/选民阻挠</text>
+
+            <rect x="496" y="146" width="268" height="62" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="630" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">国债市场（对冲基金主导 · 抛售）</text>
+            <text x="630" y="186" text-anchor="middle" font-size="11" fill="#5B5147">长端期限溢价飙升 · AI 发债虹吸分流</text>
+            <text x="630" y="201" text-anchor="middle" font-size="10.5" fill="#D9764A">“怕什么来什么”反身性推高借债成本</text>
+
+            <line x1="616" y1="85" x2="640" y2="85" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrBrand)" />
+            <line x1="536" y1="114" x2="575" y2="142" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrBrand)" />
+            <line x1="685" y1="142" x2="724" y2="114" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrBrand)" />
+            <text x="630" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">结果：高息借新还旧，美法日英先后滑入债务漩涡</text>
+          </svg>
+          <div class="diagram-cap">图注：中国因处于“内需偏弱、供给旺盛、无物价通胀”的不同周期，央行维持宽松且居民储蓄涌入银行配置国债，成为主要经济体中唯一的逆向特例（见第四章）。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>现象与疑点：单纯通胀论为何失灵</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：霍尔木兹海峡被封、油价推高通胀，难道不就足以解释全球国债被抛售吗？</div>
+          <div class="lead-q-ans">核心结论：把一切归因于通胀和加息的“1.0 解释”站不住脚——如今年通胀水平远低于 2022 年，长期利率与期限溢价却比当年高得多，说明长端债市正在独立定价财政与买家结构风险。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 全球长债警报与经济“利率骨架”</h3>
+        <p>近几个月来，美国、法国、日本、英国等主要发达经济体的长期国债收益率同步冲上最近二三十年来的最高点 <span class="ev-tag ev-fact">节目口述事实</span>：</p>
+        <ul>
+          <li><strong>美国：</strong>国债总额已突破 <span class="num">40</span> 万亿美元。美国财长贝森特最初放话 <em>“I'm the house now”</em>（我们现在是庄家，欢迎市场对赌），但市场持续抛售美债长端，推动美国 10 年期国债收益率突破 <span class="num">5%</span>。摩根大通 CEO 在 4 月预警照此下去将出现债务危机，桥水创始人达里欧更直言美国债务问题“已经过了不可挽回的点”。</li>
+          <li><strong>法国、日本与英国：</strong>法国因财政僵局与超过 <span class="num">6500</span> 人被捕的社会骚乱，借债成本被拉高至超越意大利和希腊；日本刚刚在 7 月底联手美国干预保卫日元，30 年期国债收益率依然急升；英国 30 年期收益率甚至一度突破 <span class="num">6%</span>。</li>
+        </ul>
+        <p>国债危机的杀伤力绝不止于政府财政账本。利率是一国经济的“尺子和骨架”，<strong>房贷利率、企业贷款与发债利率几乎全部锚定在长期国债收益率之上</strong>；一旦长端国债失控，融资成本飙升会瞬间传导至实体经济与金融资产的每一个角落。</p>
+
+        <h3 id="ch1-2">1.2 通胀 1.0 解释的两大反常</h3>
+        <p>最直觉的解释逻辑（“1.0 版本”）是：伊朗冲突导致霍尔木兹海峡受阻 → 原油大涨推升全球通胀 → 央行被迫加息或市场提前计价加息 → 债券收益率走高。但对照近四年的数据，这一单链条立刻露出两个无法自洽的破绽：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">反常一 · 通胀低了，长债利率反更高</span>
+            <h4 class="card-title">2022 年通胀破 9%，10Y 美债最高才 4.25%</h4>
+            <p>2022 年美国 CPI 曾飙升至超过 <span class="num">9%</span>，欧洲超过 <span class="num">10%</span>，连经历 30 年通缩的日本都开始明显升温，当时抛售国债顺理成章，但美国 10 年期收益率最高也不过 <span class="num">4.25%</span>。而当前美国通胀不到 <span class="num">4%</span>、欧洲更低，长期国债收益率却远远甩开 2022 年高点且刹不住车。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">反常二 · 10 年通胀预期没变，期限溢价狂飙</span>
+            <h4 class="card-title">短期加息未动摇远期锚，市场只是不敢拿久</h4>
+            <p>观察市场隐含的未来 10 年美国平均通胀预期，过去三年（包括霍尔木兹海峡被封期间）几乎没有变化，说明市场依然相信美联储在十年尺度上能控住通胀。真正把 10 年期收益率顶上去的不是远期通胀预期，而是暴涨的<strong>期限溢价</strong>——大家不愿承担长期持有国债的不确定性。</p>
+          </div>
+        </div>
+
+        <h3 id="ch1-3">1.3 收益率曲线极简机理：央行管短端，债市管长端</h3>
+        <p>理解长短端为什么会“各走各的”，只需要把利率看成一条不同期限构成的曲线（1 天、1 个月、2 年、5 年、10 年、30 年）而非单个数字：</p>
+        <ul>
+          <li><strong>央行决定极短期利率：</strong>各国央行通过政策利率直接锚定隔夜或极短端资金成本；</li>
+          <li><strong>国债市场供需决定长端利率：</strong>2 年至 30 年的长期利率主要由债券二级市场买卖双方（及期货、掉期市场）的供需博弈决定；</li>
+          <li><strong>抛售与成本负反馈：</strong>投资人越是抛售长期国债，债券价格越跌、隐含到期收益率越高，政府下一轮“借新还旧”必须支付的票息也就越贵。</li>
+        </ul>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>四国解剖：美法日英的财政与货币困局</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：法国、日本和英国国债同时告急，背后是同一场病，还是各自引爆了不同的结构炸弹？</div>
+          <div class="lead-q-ans">核心结论：表象都是“欠债多、减支难、买家撤”，但导火索各异——法国死于议会撕裂无法减支，日本卡在“积极花钱+央行撤买”，英国则被去英镑化与养老金转型抽干了长期买盘。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 法国：高福利刚性与议会撕裂</h3>
+        <p>法国近期爆发的大规模骚乱直接导火索是巴黎郊区高中师资短缺，随后演变为全国学生罢课、堵校门并导致超过 <span class="num">6500</span> 人被捕。表面是教育问题，底层则是延续半个世纪的财政透支：</p>
+        <ul>
+          <li><strong>极高财政占比与连年赤字：</strong>作为典型的高税收高福利国家，2024 年法国政府一年财政开支占 GDP 高达 <span class="num">57%</span>（经济体一半以上靠政府开支驱动）；自 1974 年以来法国年年财政赤字，累计债务已逼近 GDP 的 <span class="num">120%</span>。</li>
+          <li><strong>议会三分天下导致减支瘫痪：</strong>疫后利率抬升后，法国本试图通过将退休年龄从 <span class="num">62</span> 岁推迟到 <span class="num">64</span> 岁、削减法定假日等方式省钱。但 2024 年马克龙提前解散议会选举后形成“三分天下”僵局，不到两年换了 <span class="num">4</span> 任总理，谁提紧缩预算谁下台，退休改革一拖再拖。</li>
+          <li><strong>信用评级与市场定价倒挂：</strong>尽管法国主权信用评级比意大利高出数档，但其国债收益率却比意大利还要高出 <span class="num">30</span> 个基点——投资者宁可拿意大利和希腊国债，也不愿相信法国财政能够自行刹车。</li>
+        </ul>
+
+        <h3 id="ch2-2">2.2 日本：高债务遇上“开流节源”与日央行撤退</h3>
+        <p>日本既是日元汇率风暴的中心，也是国债抛售的暴风眼。作为发达国家中债务/GDP 比例最高的经济体，日本近年却反向踩下油门：</p>
+        <ul>
+          <li><strong>财政“开流节源”：</strong>2025 年高市早苗上台后推出“负责任的积极财政”，在要扩大政府开支刺激经济的同时还打算削减食品消费税。在低利率时代，多借钱多花钱尚能维持；可一旦全球利率中枢上移，“多花少收”立刻引发市场警觉。</li>
+          <li><strong>最大买家撤离：</strong>日本央行过去长期是日债最大买家（甚至一度买下半数日本国债），但自 2024 年起逐步减少购债规模。最大买盘退潮叠加市场担忧加剧，推升日本 10 年期与 30 年期国债收益率陡峭上冲，并倒逼日本在 7 月底拉来美国联合救日元。</li>
+        </ul>
+        <p class="boundary-note">缓冲边界：尽管日本债务总量最高，但由于存量债务平均利率仍不到 <span class="num">1%</span>，目前政府年度财政收入中仅约 <span class="num">11%</span> 用于支付利息，短期付息压力仍明显低于美国。</p>
+
+        <h3 id="ch2-3">2.3 英国：债/GDP 不算高，30 年期利率为何反超 6%？</h3>
+        <p>英国国债呈现出一个颇具迷惑性的谜题：其国债/GDP 尚不到 <span class="num">100%</span>，从比率上看在发达经济体中“还算克制”，但 30 年期国债收益率却一度冲破 <span class="num">6%</span>，高居主要发达市场首位。这背后是接连两次政治信任挫伤与两股长期买盘萎缩叠加的结果：</p>
+        <ul>
+          <li><strong>2022 年特拉斯“迷你预算”惨案：</strong>面对高通胀与高融资成本，刚上任的特拉斯逆势推出大规模减税，引发债市恐慌踩踏——30 年期英债收益率四天内从 <span class="num">3.6%</span> 暴涨至 <span class="num">5.1%</span>，逼迫英国央行紧急救市，特拉斯仅上任 <span class="num">45</span> 天便辞职（成为《每日星报》直播中“比不过一颗生菜保质期”的首相）。</li>
+          <li><strong>工党政府紧缩两难与财相落泪：</strong>此后英国政府再不敢挑衅债市底线，但砍福利屡屡受阻（砍老人冬季取暖补贴后被迫改回，拟砍残障福利亦遭否决）。财政大臣里夫斯在议会当场落泪的画面流出后，10 年期英债盘中直接飙涨 <span class="num">22</span> 个基点——市场深知紧缩一旦推不动，财政就会失锚。</li>
+          <li><strong>核心结构根因（两股长期需求撤离）：</strong>相比背靠美元的美债与背靠欧元体系的法意国债，英国海外受全球<strong>“去英镑化”</strong>持续拖累，国内又因<strong>传统确定收益型（DB）养老金萎缩</strong>丧失了长期国债的压舱石大买家。海内外需求双双下降，供需失衡直接把长端利率顶至发达国家之首。</li>
+        </ul>
+
+        <h3 id="ch2-4">2.4 美、法、日、英脆弱点全景对照表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>国家</th>
+                <th>债务 / 利息负担（节目口径）</th>
+                <th>长端利率现状</th>
+                <th>核心引爆点</th>
+                <th>深层结构短板</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>美国</strong></td>
+                <td class="mono">总额 &gt;40万亿 · 付息 &gt;20% 收入</td>
+                <td class="mono">10Y &gt; 5%</td>
+                <td>高息换低息致利息暴涨</td>
+                <td>央行缩表退出，买家换血为开曼对冲基金 + AI 发债虹吸</td>
+              </tr>
+              <tr>
+                <td><strong>法国</strong></td>
+                <td class="mono">债/GDP ~120% · 开支占 GDP 57%</td>
+                <td class="mono">反超意大利 +30bp</td>
+                <td>2024 议会三分天下换 4 任总理</td>
+                <td>1974 年来连年赤字，高福利与退休改革在议会完全锁死</td>
+              </tr>
+              <tr>
+                <td><strong>日本</strong></td>
+                <td class="mono">发达国家最高 · 付息 ~11% 收入</td>
+                <td class="mono">10Y / 30Y 急冲</td>
+                <td>2025 高市“积极财政+减税”</td>
+                <td>均值 &lt;1% 仍存缓冲，但日央行 2024 起减买且需抛美债保日元</td>
+              </tr>
+              <tr>
+                <td><strong>英国</strong></td>
+                <td class="mono">债/GDP &lt;100% · 欧洲&lt;10%口径区</td>
+                <td class="mono">30Y 一度 &gt; 6%</td>
+                <td>特拉斯减税崩盘 / 砍福利受阻</td>
+                <td>海外“去英镑化” + 国内 DB 养老金萎缩，长期买盘系统性退潮</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>美国深挖：买家换血与 AI 虹吸</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：美国既不像日本那样债务率最高，也拥有全球第一储备货币美元，为什么付息压力和抛售风险反而是最棘手的？</div>
+          <div class="lead-q-ans">核心结论：美国不仅每年有超过 20% 的财政收入被利息吞噬，而且美债主力买家正从“不在乎短期涨跌的央行”换成“加杠杆、一有风吹草动就狂抛的开曼对冲基金”，同时 AI 巨头发债正在直接抽血长债资金。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 利息负担为何冠绝主要发达国家</h3>
+        <p>单看“国债/GDP”比率，美国似乎低于日本，也没像法国那样爆发全国性街头骚乱，但真正的财政失血发生在<strong>现金流付息端</strong>：美国联邦政府一年财政收入约 <span class="num">5.4</span> 万亿美元，而每年光偿还国债利息就至少花掉 <span class="num">1.14</span> 万亿美元——<strong>超过五分之一（&gt; 20%）的财政收入直接流向付息</strong> <span class="ev-tag ev-est">节目口径</span>。</p>
+        <p>相比之下，日本政府因平均借款利率仍不到 <span class="num">1%</span>，利息占财政收入仅约 <span class="num">11%</span>；欧洲各国普遍不到 <span class="num">10%</span>。更严峻的是，美国这两年不仅债务积累加快，而且新发行的国债票息远高于几年前到期的旧债，“借新还旧”的滚雪球效应正使利息支出斜率远超日欧。</p>
+
+        <h3 id="ch3-2">3.2 债主大换血：外国央行与美联储撤退，开曼群岛成第一大外资债主</h3>
+        <p>过去几十年美债之所以稳如泰山，靠的是两类几乎对价格不敏感的“长情买家”：外国央行与美联储自己。但在最近几年，美债的资产负债表持有结构发生了剧变：</p>
+        <ul>
+          <li><strong>全球央行“去美元化、增持黄金”：</strong>1980 年至 2018 年，各国央行外储长期处于“减黄金、增美债”的美元化通道；近年这一趋势彻底反转，美债占比下行、黄金配置抬头。例如中国截至 8 月持有美债已降至不足 <span class="num">6000</span> 亿美元，创 2008 年以来新低；日本虽曾是稳定大债主，但为拯救贬值日元，2 月至 7 月短短半年也抛售了 <span class="num">1000</span> 多亿美元美债换取美元流动性。</li>
+          <li><strong>美联储自身缩表：</strong>自 2022 年启动缩表以来，美联储账上的美债持有量已减少 <span class="num">1.5</span> 万亿美元。</li>
+          <li><strong>谁接了盘？人口不足 10 万的开曼群岛：</strong>各大央行撤退后，接盘主力变成了养老金、保险与各类基金，其中增速最猛的是注册在加勒比避税天堂<strong>开曼群岛</strong>的对冲基金——开曼群岛已跃升为美国最大的“外国债主”。按美联储研究员的估算，对冲基金持有的美债体量可能已经超过中国和日本所持美债的总和 <span class="ev-tag ev-est">研究员估算·待核</span>。</li>
+        </ul>
+
+        <!-- 图 2：美债买家换血与 AI 虹吸传导图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 2｜美债市场新脆弱性：买家换血的“反身性”与 AI 资本虹吸</div>
+          <div class="diagram-sub">价格不敏感的压舱石退潮，高杠杆交易盘与 AI 巨额发债同时挤压长期美债</div>
+          <svg viewBox="0 0 840 250" role="img" aria-label="美债买家结构切换与AI发债虹吸传导图">
+            <!-- 左侧退潮力量 -->
+            <rect x="14" y="18" width="245" height="214" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="136" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">旧买家撤退（压舱石减少）</text>
+            <rect x="28" y="56" width="217" height="48" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">中国与外储去美元化</text>
+            <text x="136" y="94" text-anchor="middle" font-size="10.5" fill="#766B61">8 月持仓 &lt;6000 亿 · 增持黄金</text>
+            <rect x="28" y="114" width="217" height="48" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">日本央行 / 外汇干预</text>
+            <text x="136" y="152" text-anchor="middle" font-size="10.5" fill="#766B61">2–7 月抛 &gt;1000 亿美债保日元</text>
+            <rect x="28" y="172" width="217" height="48" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">美联储持续缩表</text>
+            <text x="136" y="210" text-anchor="middle" font-size="10.5" fill="#766B61">2022 起减持美债 1.5 万亿</text>
+
+            <!-- 中间新接盘与反身性 -->
+            <rect x="286" y="18" width="268" height="214" rx="8" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.4" />
+            <text x="420" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">新接盘主力与反身性陷阱</text>
+            <rect x="302" y="56" width="236" height="66" rx="6" fill="#FFFFFF" stroke="#D9764A" />
+            <text x="420" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">开曼群岛对冲基金等接盘</text>
+            <text x="420" y="94" text-anchor="middle" font-size="10.5" fill="#5B5147">高杠杆追收益 · 持仓估算超中日之和</text>
+            <text x="420" y="110" text-anchor="middle" font-size="10.5" fill="#D9764A">风吹草动即止损，跑得比兔子还快</text>
+
+            <rect x="302" y="136" width="236" height="82" rx="6" fill="#2B2622" />
+            <text x="420" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">“怕什么来什么”反身性闭环</text>
+            <text x="420" y="177" text-anchor="middle" font-size="10.5" fill="#FCEBD9">担心风险 → 抛售美债 → 利率飙升</text>
+            <text x="420" y="194" text-anchor="middle" font-size="10.5" fill="#FCEBD9">→ 财政付息恶化 → 引发更大抛售</text>
+            <text x="420" y="210" text-anchor="middle" font-size="10" fill="#EBC3A6">例：对等关税致 30Y 几日+50bp，迫使暂缓90天</text>
+
+            <!-- 右侧 AI 虹吸 -->
+            <rect x="581" y="18" width="245" height="214" rx="8" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="703" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">AI 扩张与股市抽血效应</text>
+            <rect x="595" y="56" width="217" height="72" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="703" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">云巨头天量发债</text>
+            <text x="703" y="96" text-anchor="middle" font-size="10.5" fill="#5B5147">IG 债 2500–2800 亿美元</text>
+            <text x="703" y="114" text-anchor="middle" font-size="10.5" fill="#766B61">谷歌 100 年债 · 亚马逊最大公司债</text>
+            <rect x="595" y="140" width="217" height="78" rx="6" fill="#FFFFFF" stroke="#D9764A" />
+            <text x="703" y="161" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">2026 行业发债 ~5000 亿</text>
+            <text x="703" y="179" text-anchor="middle" font-size="10.5" fill="#5B5147">叠加权益牛市吸金，共同分流</text>
+            <text x="703" y="197" text-anchor="middle" font-size="10.5" fill="#D9764A">长期国债买盘，压低长债价格</text>
+
+            <line x1="259" y1="125" x2="282" y2="125" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrBrand)" />
+            <line x1="581" y1="125" x2="558" y2="125" stroke="#D9764A" stroke-width="1.6" marker-end="url(#arrBrand)" />
+          </svg>
+        </div>
+
+        <h3 id="ch3-3">3.3 反身性陷阱、对等关税急刹车与 AI 虹吸</h3>
+        <p><strong>买家变了，市场脾气就变了。</strong>央行买美债是为了安全存放美元储备，对短期价格波动并不敏感；而对冲基金往往<strong>加杠杆</strong>买美债赚价差，风险阈值极低。这就把债券市场变成了典型的自我实现机制（节目称之为<strong>“怕什么来什么定理”</strong>）：本来财务尚可承受，但只要基金担心前景开始抛售，收益率上升就会立刻恶化政府利息负担，进而诱发新一轮更大抛售。</p>
+        <p>这种约束力甚至高于国会与盟友。特朗普宣布“对等关税”后，30 年期美债收益率几天内骤升近 <span class="num">50</span> 个基点，直接逼得总统立刻改口暂缓 <span class="num">90</span> 天。正如克林顿前顾问卡维尔（James Carville）的名言：“以前我想轮回转世当总统、教皇或棒球明星，现在我想转世当<strong>债券市场</strong>——因为债券市场可以吓唬所有人。”</p>
+        <p>与此同时，今年还有一股新增的资金抽取力量——<strong>AI 扩张的发债虹吸</strong> <span class="ev-tag ev-est">市场估算</span>：几大云巨头当年发行投资级债券达 <span class="num">2500–2800</span> 亿美元（成立不到 30 年的谷歌甚至发行了期限 <span class="num">100</span> 年的债券，亚马逊发行了有史以来最大规模公司债），据估算 2026 年整个行业因 AI 扩张带来的发债需求高达 <span class="num">5000</span> 亿美元。叠加美股抽血效应，原本用于配置长端美债的机构资金被大规模分流，进一步压低长期国债价格。</p>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>唯一特例：中国国债利率为何反向走低</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：全球主要经济体长债收益率都在狂飙，为什么中国国债利率却逆势走低？</div>
+          <div class="lead-q-ans">核心结论：周期位置完全错位——西方深陷“供给约束+高通胀+紧货币”，中国则处在“内需偏弱+供给旺盛+低物价+宽松货币”，且居民从买房转向银行存款，驱使银行资金大规模涌入国债。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 周期错位：内需不足与供给旺盛</h3>
+        <p>中国与西方发达经济体当前正处于截然不同的宏观象限。尽管同样面临外部能源价格冲击，但国内产能和供给能力十分充沛，叠加居民消费与内需相对疲软，物价整体几乎没有上涨压力。因此，中国央行能够持续维持宽松的货币政策，中短期利率不仅没有加息动机，反而保持在低位运行。</p>
+
+        <h3 id="ch4-2">4.2 资金流向：从买房转向储蓄，银行沉淀资金涌向国债</h3>
+        <p>在资金配置端，过去居民将全部积蓄甚至加杠杆投入房地产；当购房意愿降温后，大量资金转为居民储蓄沉淀进商业银行体系。商业银行在实体信贷需求偏弱的背景下，将相当大比例的资金直接配置到国债等安全资产上，持续的买盘力量把中国长端国债收益率进一步压低。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>传导链条</th>
+                <th>西方发达经济体（美/欧/英/日）</th>
+                <th>中国（逆向特例）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>通胀与供需格局</strong></td>
+                <td>供给受限/战争冲击，前期通胀大幅抬头</td>
+                <td>供给能力旺盛、内需偏弱，物价几乎不涨</td>
+              </tr>
+              <tr>
+                <td><strong>央行货币立场</strong></td>
+                <td>加息 + 缩表/减买国债（站到财政对立面）</td>
+                <td>维持宽松货币环境，中短端无加息压力</td>
+              </tr>
+              <tr>
+                <td><strong>社会资金去向</strong></td>
+                <td>对冲基金替代央行、AI 发债与股市分流美债买盘</td>
+                <td>居民减少购房转为储蓄，银行大举配置国债</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>长端国债走势</strong></td>
+                <td>抛压推高收益率至二三十年高点</td>
+                <td>买盘持续压低长端收益率</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="boundary-note">拓展对照：关于中美利差背离背后的资本项目隔离机制、汇率对冲成本及中国国债统计口径核验细节，可进一步阅读 <a href="../sovereign-yields/index.html#ch3">主权债与利率分化学习手册 · 第三章</a>。</p>
+      </section>
+
+      <!-- 第五章 -->
+      <section class="chapter" id="ch5">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 05</span>
+          <h2>十八年博弈：“长暑假”如何结束</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：美法日英的巨额债务已经借了十几年，为什么之前风平浪静，偏偏这两年集中爆雷？</div>
+          <div class="lead-q-ans">核心结论：2008 年塌陷的是需求，央行靠降息印钱就能压低利息、帮政府扛债十余年；2020 年塌陷的是供给却叠加 5 万亿需求刺激，引爆 40 年新高通胀，迫使央行彻底站到政府对立面，十几年低利率“长暑假”宣告结束。</div>
+        </div>
+
+        <h3 id="ch5-1">5.1 2008–2019：需求塌陷造就的零利率“长暑假”</h3>
+        <p>理解今天的危机，必须把镜头拉回 2008 年次贷危机。当时崩塌的是金融信任与信贷流动性——企业和居民不敢花钱、不敢投资，但供应链、厂房和奶茶店都还在，即<strong>“需求不足、供给还在”</strong>的通缩格局。</p>
+        <ul>
+          <li><strong>央行毫无顾忌地放水买债：</strong>在物价萎靡压力下，央行不需要在“防通胀”和“救经济”之间权衡，直接降息至零再开启量化宽松（QE）印钱，并将大量流动性通过二级市场直接买入本国国债投放出去。美联储总资产从危机前的 <span class="num">9000</span> 亿美元一路膨胀至 2014 年的 <span class="num">4.5</span> 万亿美元（翻了 <span class="num">5</span> 倍）；日本央行更是一度买下半数日本国债，并于 2020 年成为日本股市最大股东。</li>
+          <li><strong>17 万亿美元负收益债的奇观：</strong>央行买盘叠加市场避险资金涌入，将长短端利率压至英国央行首席经济学家在 2015 年形容的<strong>“5000 年以来最低水平”</strong>。全球负收益率债券一度高达 <span class="num">17</span> 万亿美元，占全球投资级债券的约三成——甚至出现“借 100 明年还 99”的倒挂。</li>
+          <li><strong>“长暑假”的危险惯性：</strong>尽管各国债务/GDP 不断攀升，但利率跌得更快，导致<strong>利息支出/GDP 反而在下降</strong>。长达十多年的零利率与低通胀，让政府、市场与选民潜意识误以为“借钱免费、印钱无代价”的假期永远不会结束。</li>
+        </ul>
+
+        <h3 id="ch5-2">5.2 2020–2026：供给塌陷遇上需求狂潮，央行彻底倒戈</h3>
+        <p>2020 年疫情爆发后，决策者试图复刻 2008 年剧本——美联储迅速将利率打回零，美国连续出台三轮大规模法案、向经济和成年居民发钱总计耗资 <span class="num">5</span> 万亿美元。但这一次经济病灶完全相反：</p>
+        <ul>
+          <li><strong>供给塌陷撞上需求刺激：</strong>2008 年塌陷的是需求，而疫情导致工厂停工、港口堵塞，塌陷的是实打实的<strong>生产与供给能力</strong>；叠加随后俄乌冲突带来的粮食与能源危机，钱印出去了、货却没恢复，最终引爆恶性通胀——2022 年 6 月美国通胀冲上 <span class="num">9.1%</span>（40 年新高），欧洲更是突破 <span class="num">10%</span>（欧元诞生以来新高）。</li>
+          <li><strong>央行倒戈，财政被架在火上：</strong>央行为了压通胀被迫紧急掉头，一年内把利率从 <span class="num">0</span> 加到 <span class="num">4%</span> 以上并缩表卖债——<strong>过去站政府这边的“最强队友”，瞬间站到了推高融资成本的对立面</strong>。</li>
+          <li><strong>支出的人性棘轮：</strong>央行货币政策可以一年急转弯，财政政策却极难收手。危机时批万亿刺激人皆欢喜，可一旦想削减福利或加税，就会像法国换总理、英国砍补贴那样瞬间遭遇选民反弹与议会否决。</li>
+        </ul>
+        <p>海明威在《太阳照常升起》里写道，破产分两步：<em>“先是慢慢地，然后突然一下。”</em> 十多年的低利率就像给全球政府放了一个漫长的暑假；如今暑假突然结束、新学期开学了，所有参与者却还停留在旧惯性里，债务漩涡由此擦枪走火。</p>
+
+        <h3 id="ch5-3">5.3 常见辨析与下期观察问题</h3>
+        <details class="faq-item">
+          <summary>为什么美国和英国的国债/GDP 低于日本，市场承受的利率压力反而更猛？</summary>
+          <div class="faq-body">
+            <strong>核心看两点：付息现金流比例与边际买家掌控力。</strong>日本虽然债务总量比例最高，但存量均值利率仍不到 1%，且本国金融市场相对封闭、日央行掌控度仍强，利息仅占收入约 11%。相反，美国因新债置换旧债使付息占财政收入飙过 20%，且买家换血为极度敏感的开曼对冲基金；英国则叠加了“去英镑化”与国内 DB 养老金萎缩，导致边际供需最脆弱、30Y 利率率先破 6%。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>陷入这种债务陷阱之后，各国政府“台面上与台面下”的脱身路径看什么？</summary>
+          <div class="faq-body">
+            本期节目结尾留下的核心命题是“各国政府的债务脱身术”（待下期拆解）。结合前五章博弈框架，无非围绕四条线索展开：① 削减开支与增税（政治与民意阻力最大，如法、英反复受挫）；② 靠 AI 或高增长把 GDP 分母做大（但前期先引发 5000 亿发债虹吸）；③ 财政主导或迫使央行重新站回政府一侧压低利率（代价是重燃通胀与货币贬值）；④ 债务重组或金融抑制（引导养老金/银行体系承接国债）。
+          </div>
+        </details>
+
+        <h3 id="ch5-4">5.4 一页纸速查：全球国债危机分析框架与核验锚点</h3>
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：全球国债危机与三角博弈</h3>
+            <span class="op-badge">骨架 C/D · 传导链与命题核验</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>判断一国国债稳不稳，不要只盯通胀或债务/GDP 静态分子，必须同时盯住「央行站在哪一边 × 财政付息占收入比例 × 谁是长端边际买家」。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · 曲线机制：短端 vs 长端</div>
+              <div class="op-core">央行定价隔夜短端，<strong>国债市场供需决定 10Y/30Y 长端</strong></div>
+              <div class="op-bound">反常线索：10 年通胀预期 3 年未变，长端暴涨主要由期限溢价驱动</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 美国财政红灯：付息占比</div>
+              <div class="op-core">国债 <strong>&gt; 40 万亿</strong>，年付息 ≥ <strong>1.14 万亿 / 5.4 万亿收入（&gt;20%）</strong></div>
+              <div class="op-bound">对比：日本因均息 &lt;1% 仅占约 11%，欧洲普遍 &lt;10%</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 债主换血：央行 → 开曼</div>
+              <div class="op-core">美联储缩表 <strong>1.5 万亿</strong>、中 &lt;6000 亿、日半年抛超千亿；<strong>开曼群岛</strong>居首</div>
+              <div class="op-bound">口径：美联储研究员估算对冲基金持仓超中日总和，待核原始口径</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · 反身性与 AI 虹吸</div>
+              <div class="op-core">对冲基金加杠杆引发<strong>“怕什么来什么”</strong> + 2026 AI 发债估算 <strong>5000 亿</strong></div>
+              <div class="op-bound">实证：对等关税致 30Y 几日+50bp 逼停；谷歌百年债/亚马逊巨债分流</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · 法国与日本困局</div>
+              <div class="op-core">法国开支占 GDP <strong>57%</strong>、债 ~120%、换 4 任总理，利差反超意 <strong>+30bp</strong></div>
+              <div class="op-bound">日本：2025 积极财政+减税遇日央行减购，7 月底拉美国联合救日元</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 英国 6% 之谜</div>
+              <div class="op-core">债/GDP <strong>&lt;100%</strong> 却出现发达市场最高 <strong>30Y &gt;6%</strong> 收益率</div>
+              <div class="op-bound">根因：去英镑化 + DB 养老金萎缩，叠加特拉斯危机与砍福利受阻</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 中国逆向特例</div>
+              <div class="op-core">内需弱+供给旺物价稳，<strong>央行宽松 + 居民储蓄经银行涌入国债</strong></div>
+              <div class="op-bound">边界：需同步观察汇率对冲与真实通胀变化（见主权债专题）</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 2008 vs 2020 本质差</div>
+              <div class="op-core">2008 是需求塌陷（17 万亿负收益债）；2020 是<strong>供给塌陷+5 万亿刺激</strong></div>
+              <div class="op-bound">拐点：2022 美通胀 9.1%、欧 &gt;10% 迫使央行倒戈，长暑假宣告结束</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>后续跟踪信号：</strong>观察“全球债务漩涡”是否升级，重点盯 ① 美联储及日英央行购债/缩表节奏是否重回宽松（财政主导信号）；② 美国 10Y/30Y 期限溢价与季度付息占财政收入比；③ 法国、英国削减预算案的议会通过率；④ AI 云巨头年度发债与财政国债拍卖认购倍数。
+          </div>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明：本手册梳理自公开视频专题节目（小Lin说 2026-12-04）官方中文字幕，仅作宏观金融逻辑与案例科普学习，不构成任何投资或交易建议；全部估值与口径边界详见 <a href="data/SOURCES.md">资料来源与口径说明</a>。</div>
+          <div class="doc-footer-links"><a href="../../index.html">← 返回 Atlas 首页</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../design-system/handbook.js" defer></script>
+</body>
+</html>
