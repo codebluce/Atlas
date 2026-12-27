@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>卷 01 · 顶层框架与 EVA 算盘 · 银行自营投资框架与金市实战手册 · Atlas</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">卷 01 · 顶层框架与 EVA 算盘</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">卷 01 / 06</div>
+      <div class="brand-name">银行自营投资框架与金市实战手册</div>
+      <div class="brand-meta">顶层框架与 EVA 算盘</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：银行在解什么题</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">一、金市定位与法定边界</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 不是基金经理</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 第43条与固收底色</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 10倍杠杆的特殊性</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">二、ALCO优先级与FTP</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 为何信贷永远排第一</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 FTP：总行批发价</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 FTP如何指挥买债</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">三、EVA与RAROC算盘</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 两大公式逐项拆解</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 别只看票面YTM</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 百亿资金三路径实算</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">四、六把硬卡尺全景坐标</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 跨卷导航总表</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 约束交集与阅读建议</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link current" href="01-alm-framework.html">01 · 顶层框架与 EVA 算盘</a></li>
+        <li><a class="toc-vol-link" href="02-capital-and-tax.html">02 · 资本新规与债市税改</a></li>
+        <li><a class="toc-vol-link" href="03-liquidity-and-risk.html">03 · 流动性集中度与久期</a></li>
+        <li><a class="toc-vol-link" href="04-accounting-and-assets.html">04 · 会计双账簿与资产版图</a></li>
+        <li><a class="toc-vol-link" href="05-four-bank-tiers.html">05 · 四类银行策略分化</a></li>
+        <li><a class="toc-vol-link" href="06-adversarial-audit.html">06 · 对抗性审计与财报实战</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 导读与首屏 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../../index.html">Atlas</a></li>
+          <li><a href="../index.html">银行自营投资框架与金市实战手册</a></li>
+          <li aria-current="page">卷 01 · 顶层框架与 EVA 算盘</li>
+        </ol></nav>
+        <div class="hero-badge">总纲 · 表内自营盘底层算账逻辑</div>
+        <h1>银行自营为什么不是基金经理？顶层框架与 EVA 算盘</h1>
+        <p class="hero-sub">在普通投资者眼里，买债券就是“挑个利息高、别违约的”。但在商业银行表内，金融市场部（简称“金市部”）管着加了十倍以上杠杆的储户存款。它既不是追逐净值排名的公私募基金，也不是单纯炒价差的交易台，而是在六把监管硬卡尺内求解 <strong>EVA（经济增加值）最大化</strong>。</p>
+        <div class="hero-note">
+          <strong>分工与口径：</strong>本手册只讲<strong>银行表内自营盘</strong>；表外理财子与券商、公私募生态请搭配阅读 <a href="../../bank-broker-investment/index.html">《银行与券商投资业务全景科普手册》</a>。法规依据与统计边界见 <a href="../data/SOURCES.md">资料来源与口径说明</a>，教学假设标为 <span class="ev-tag ev-est">推演算例</span>。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">法定禁区（商业银行法）</div>
+            <div class="kpi-val">第 43<span>条</span></div>
+            <div class="kpi-sub">境内禁直投非银企业股权与自用外不动产，锁定固收底色</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">财报金融投资占总资产</div>
+            <div class="kpi-val">32%–35<span>%</span></div>
+            <div class="kpi-sub">42 家 A 股上市行均值口径，早年约 30%，近年稳步抬升</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">银行持债占债市总托管</div>
+            <div class="kpi-val">50%–60<span>%</span></div>
+            <div class="kpi-sub">约 190 万亿债市中，银行仍是绝对头号压舱石买盘</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">利率债占银行持债比重</div>
+            <div class="kpi-val">80%+<span></span></div>
+            <div class="kpi-sub">中债登+上清所托管口径；信用债占比仅约 10%–15%</div>
+          </div>
+        </div>
+
+        <!-- 图 1：银行自营资金流转与闭环决策图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜银行表内自营资金流转：从全行负债池到 EVA / RAROC 闭环</div>
+          <div class="diagram-sub">金市部不是独立“炒家”，它花的是全行统筹分配的余钱，受六把硬卡尺同时筛查，并用 EVA 结果反哺下期定价。</div>
+          <svg viewBox="0 0 840 278" role="img" aria-label="银行自营资金流转与EVA闭环决策流程图">
+            <defs>
+              <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+            </defs>
+
+            <!-- 节点1：全行负债资金池 -->
+            <rect x="14" y="64" width="142" height="114" rx="10" fill="#FBF8F3" stroke="#2B2622" stroke-width="1.3" />
+            <text x="85" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">全行负债资金池</text>
+            <text x="85" y="114" text-anchor="middle" font-size="10.5" fill="#5B5147">居民/企业存款（大头）</text>
+            <text x="85" y="131" text-anchor="middle" font-size="10.5" fill="#5B5147">同业存单 · 金融债</text>
+            <text x="85" y="148" text-anchor="middle" font-size="10.5" fill="#766B61">央行借款 · 拆入资金</text>
+            <text x="85" y="167" text-anchor="middle" font-size="10" font-weight="600" fill="#B85A34">10 倍+ 高杠杆刚性负债</text>
+
+            <!-- 节点2：ALCO 与 FTP -->
+            <rect x="184" y="56" width="148" height="130" rx="10" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.4" />
+            <text x="258" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">ALCO 统筹</text>
+            <text x="258" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">+ FTP 内部定价</text>
+            <line x1="204" y1="114" x2="312" y2="114" stroke="#EBC3A6" stroke-width="1" />
+            <text x="258" y="133" text-anchor="middle" font-size="10.5" fill="#5B5147">司库统一归集全行资金</text>
+            <text x="258" y="150" text-anchor="middle" font-size="10.5" fill="#5B5147">按期限给出“批发价”</text>
+            <text x="258" y="167" text-anchor="middle" font-size="10" fill="#766B61">决定配额、久期与优先级</text>
+
+            <!-- 节点3A：信贷优先 -->
+            <rect x="362" y="24" width="146" height="82" rx="10" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="435" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">① 信贷优先池</text>
+            <text x="435" y="67" text-anchor="middle" font-size="10.5" fill="#5B5147">实体贷款 · 个人按揭</text>
+            <text x="435" y="84" text-anchor="middle" font-size="10" fill="#766B61">派生存款 · 结算中收黏性</text>
+
+            <!-- 节点3B：金市自营余钱池 -->
+            <rect x="362" y="128" width="146" height="84" rx="10" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.5" />
+            <text x="435" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">② 金市自营余钱池</text>
+            <text x="435" y="171" text-anchor="middle" font-size="10.5" fill="#5B5147">固收与类固收（主战场）</text>
+            <text x="435" y="188" text-anchor="middle" font-size="10" fill="#B85A34">受第 43 条禁直投股权约束</text>
+
+            <!-- 节点4：六把硬卡尺 -->
+            <rect x="536" y="46" width="136" height="150" rx="10" fill="#FBF8F3" stroke="#E9E1D6" stroke-width="1.4" />
+            <text x="604" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">六把硬卡尺过滤</text>
+            <text x="604" y="92" text-anchor="middle" font-size="10.5" fill="#5B5147">1. 资本新规（RWA）</text>
+            <text x="604" y="110" text-anchor="middle" font-size="10.5" fill="#5B5147">2. 税制（免税/新老）</text>
+            <text x="604" y="128" text-anchor="middle" font-size="10.5" fill="#5B5147">3. 流动性（四大红线）</text>
+            <text x="604" y="146" text-anchor="middle" font-size="10.5" fill="#5B5147">4. 集中度（15%/25%）</text>
+            <text x="604" y="164" text-anchor="middle" font-size="10.5" fill="#5B5147">5. 利率风险（ΔEVE）</text>
+            <text x="604" y="182" text-anchor="middle" font-size="10.5" fill="#5B5147">6. 会计与双账簿</text>
+
+            <!-- 节点5：EVA / RAROC 闭环 -->
+            <rect x="698" y="56" width="128" height="130" rx="10" fill="#2B2622" />
+            <text x="762" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">终极算盘</text>
+            <text x="762" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FCEBD9">EVA / RAROC</text>
+            <line x1="716" y1="117" x2="808" y2="117" stroke="#5B5147" stroke-width="1" />
+            <text x="762" y="136" text-anchor="middle" font-size="10" fill="#FCEBD9">税后收益 − FTP − EL</text>
+            <text x="762" y="153" text-anchor="middle" font-size="10" fill="#FCEBD9">− 成本 − 资本机会成本</text>
+            <text x="762" y="172" text-anchor="middle" font-size="10" fill="#EBC3A6">扣净资本后仍赚钱吗？</text>
+
+            <!-- 主连接线 -->
+            <line x1="156" y1="121" x2="180" y2="121" stroke="#2B2622" stroke-width="1.5" marker-end="url(#arrInk)" />
+            <path d="M 332 98 L 348 98 L 348 65 L 358 65" fill="none" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrInk)" />
+            <path d="M 332 142 L 348 142 L 348 170 L 358 170" fill="none" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrBrand)" />
+            <path d="M 508 65 L 522 65 L 522 92 L 532 92" fill="none" stroke="#2B2622" stroke-width="1.3" marker-end="url(#arrInk)" />
+            <path d="M 508 170 L 522 170 L 522 145 L 532 145" fill="none" stroke="#D9764A" stroke-width="1.4" marker-end="url(#arrBrand)" />
+            <line x1="672" y1="121" x2="694" y2="121" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrBrand)" />
+
+            <!-- 底部闭环反馈线 -->
+            <path d="M 762 186 L 762 246 L 258 246 L 258 190" fill="none" stroke="#B85A34" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrBrand)" />
+            <rect x="392" y="233" width="236" height="24" rx="12" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="510" y="249" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85A34">闭环反馈：调整下期额度、期限与 FTP 引导价</text>
+          </svg>
+          <div class="diagram-cap">图注：统计口径显示，我国债市总托管规模约 190 万亿元，商业银行持债占 50%–60% 且其中利率债占 80%+ <span class="ev-tag ev-fact">统计口径</span>；这种高度集中并非基金经理式的“保守胆小”，而是上图整套管道自然筛出的最优解。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>金市部定位与法定边界：为什么只能是“债市巨兽”</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：为什么大家刷行情软件很少听说“某某银行自营盘重仓了某只科技股”，却天天听说“银行疯狂扫货国债和地方债”？</div>
+          <div class="lead-q-ans">核心结论：不是银行看不懂股票，而是法律明文禁止、资金属性不允许、杠杆结构承受不起。银行自营本质上是“高杠杆刚性负债的守夜人”，天生只适合做固定收益与类固收。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 金市部不是追求绝对收益的基金经理</h3>
+        <p>初看市场时，人们常把银行的<strong>金融市场部（金市部，Financial Markets）</strong>想象成一只巨无霸公募基金，哪儿涨买哪儿。但两者的钱源、考核与犯错代价完全不同。</p>
+        <p>基金经理花的是客户份额（净值型负债）：跌 10% 客户自担，管理费照收。<strong>银行自营花的是储户存款</strong>（刚性负债）：无论投资亏赚，定期到期都必须连本带利兑付，差一分钱就是挤兑。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">公募 / 私募基金经理</span>
+            <h4 class="card-title">追求相对排名或绝对净值弹性</h4>
+            <p>负债为共担风险的份额，考核看季/年度净值排名，可重仓权益拉满弹性，几乎没有资本充足率与流动性指标枷锁。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">商业银行金融市场部</span>
+            <h4 class="card-title">守住流动性安全 + 赚取稳健净利差</h4>
+            <p>负债是刚性存款与同业资金；三大任务：① <strong>管流动性</strong>（随时付得出钱）；② <strong>配信贷余钱</strong>（让富余存款稳稳生息）；③ 小比例波段增厚收益。</p>
+          </div>
+        </div>
+
+        <h3 id="ch1-2">1.2 《商业银行法》第 43 条：写死在法律里的固收底色</h3>
+        <p>就算行长想拿储户钱去炒股买楼，法律也把门焊死了。《中华人民共和国商业银行法》第 43 条明文规定 <span class="ev-tag ev-rule">生效法规</span>：</p>
+        <div class="callout neutral">
+          <span class="callout-title">第 43 条核心禁令（大白话版）</span>
+          商业银行在境内，<strong>不得向非自用不动产投资</strong>，也<strong>不得向非银行金融机构和企业投资</strong>（国家另有规定除外，如获批设立的持牌子公司等）。
+        </div>
+        <p>翻译成人话就是：<strong>表内自营盘绝不能直投二级股票、股权私募，也不能囤地买写字楼炒房</strong>。因此 95% 以上资金天然锁定在固收与类固收——国债、地方债、政金债、同业存单、少量高等级信用债，及合规嵌套的公募债基、信托和资管计划。</p>
+
+        <h3 id="ch1-3">1.3 10 倍以上杠杆的特殊性：赔不起的波动</h3>
+        <p>买房首付 300 万、贷款 700 万叫约 3.3 倍杠杆，房价跌 30% 本金归零。而典型商业银行总资产 10 万亿元、自有净资产仅 7,000 亿–9,000 亿元，是实打实的 <strong>11–14 倍财务杠杆</strong> <span class="ev-tag ev-fact">统计口径</span>。在 12 倍杠杆下，总资产跌 <strong>8%</strong> 股东本金就灰飞烟灭，因此银行对违约、资本消耗与波动格外敏感。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">行业全景坐标：双轮驱动趋势与“85% 配置 / 15% 交易”格局</span>
+          <p><strong>宏观演进（华泰证券“从变局到新局”视角）：</strong>随着 K 型经济分化与直接融资占比上升，传统贷款增速下台阶，银行正从单一“存贷利差”转向<strong>“信贷 + 金融投资”双轮驱动</strong>（上市行金融投资占总资产比重由 ~30% 升至 32%–35%）。</p>
+          <p><strong>仓位结构（开源证券刘呈祥团队框架）：</strong>上市银行表内自营投资中，<strong>配置盘约占 85%</strong>（核心赚票息，计入利润表“利息净收入”），<strong>交易盘约占 15%</strong>（核心赚价差，计入“投资净收益 / 公允价值变动损益”）。全链条受“额度暴露 × 流动性 × 资本”三重约束，由 ALCO 定方向、金市部执行、中后台风控。注：该管理视角不同于 <a href="04-accounting-and-assets.html">卷 04</a> 的会计三分类。</p>
+        </div>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>ALCO 优先级与 FTP 定价：总行到底怎么分钱？</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：如果今年债券收益率还不错，银行能不能少放点贷款、把钱全拿去买省心的国债？</div>
+          <div class="lead-q-ans">核心结论：绝不能简单比利息高低。决定钱给谁的最高指挥部叫 ALCO，它永远把实体信贷放在第一顺位，金市部拿到的是“余钱”；而总行用来向各部门收钱、引导全行买什么期限债券的定价指挥棒，叫做 FTP。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 ALCO 与“信贷永远排第一”的商业账</h3>
+        <p><strong>ALCO（Asset-Liability Committee，资产负债管理委员会）</strong>是银行内部的“最高分钱总司令部”，由行长或副行长挂帅，召集计财、司库、信贷、金市、风控开会，决定新拉来的存款按什么顺序分配给贷款与买债。</p>
+        <p>只要有合格实体信贷需求，<strong>贷款几乎永远排在债券前面</strong>。除了支持实体经济导向，贷款还自带买债没有的三重“副产品”：</p>
+        <ul>
+          <li><strong>派生存款（最值钱的回头钱）：</strong>放出 1 亿企业贷款会先进入对公结算账户，付款后部分仍留在上下游活期里（利率极低），等于顺手拉来廉价弹药；买国债钱流向国库，几乎不派生。</li>
+          <li><strong>结算账户与资金黏性：</strong>贷款客户通常把收付款、代发薪、票据与结售汇都留在本行，搬家成本极高。</li>
+          <li><strong>中间业务收入（中收）：</strong>可联动赚取顾问费、代发与理财代销费；买债多半是一锤子静态利息。</li>
+        </ul>
+        <p class="boundary-note">因此金市自营被概括为<strong>“接余钱、稳底盘”</strong>：信贷旺盛时收紧买债额度；内需偏弱、好贷款放不出去时，富余存款就会涌向金市部配债。</p>
+
+        <h3 id="ch2-2">2.2 FTP（内部资金转移定价）：总行开的“资金批发市场”</h3>
+        <p>支行拉存款、信贷放贷款、金市买债券，花同一个池子的钱，怎么考核谁赚钱？答案是 <strong>FTP（Funds Transfer Pricing，内部资金转移定价）</strong>——大白话就是<strong>总行司库给每笔存贷款和债券标出的“内部批发参考价”</strong>。</p>
+        <p>把总行司库（Treasury）想象成只做批发的“中央菜市场”：</p>
+        <ul>
+          <li><strong>向存款部门“收购”钱：</strong>支行拉来 3 年期定存（付储户 1.50%），按 3 年期 FTP <strong>1.80%</strong> 上交总行记账，支行立刻锁定 <code>+30bp</code> 吸存利润。</li>
+          <li><strong>向资产部门“批发”钱：</strong>金市部买 3 年期债（票息 2.00%），向总行按 <strong>1.80%</strong> 付资金成本，部门只赚 <code>+20bp</code> 投资利差。</li>
+        </ul>
+        <p>刻度小贴士：债市嫌“百分之零点零一”太拗口，统一用<strong>基点（bp，basis point）</strong>——<code>1bp = 0.01%</code>，<code>100bp = 1.00%</code>。100 亿元本金每多 1bp，一年就多赚 <strong>100 万元</strong>。</p>
+
+        <h3 id="ch2-3">2.3 FTP 价格一变，金市部买债的手就跟着抖</h3>
+        <p>FTP 是总行操控金市部手腕的“隐形方向盘”。假设 3 年期地方债收益率 1.90%，司库因存款吃紧把 3 年期 FTP 从 1.60% 提至 <strong>1.95%</strong>，哪怕债券零违约，金市部内部账也是 <code>−5bp</code>——买一笔记一笔 KPI 亏损，交易员立刻踩刹车。反之，压低某期限 FTP 就会引导全行主动拉长或缩短配置。</p>
+
+        <details class="deep-dive">
+          <summary>深水区拆解：司库（Treasury）如何用 FTP 曲线引导全行久期与负债吸收？</summary>
+          <div class="deep-body">
+            <p>司库每天报出一条覆盖隔夜至 30 年的 <strong>FTP 收益率曲线</strong>，同时充当两根指挥棒：</p>
+            <div class="grid-2">
+              <div class="card soft">
+                <span class="card-tag">指挥棒 ① · 负债端导向</span>
+                <h4 class="card-title">高息定存亏不亏，看 FTP</h4>
+                <p>急需拉长负债时，司库调高 3Y/5Y 存款 FTP 收购价，分支行拉长存更划算；想压降高息定存防锁息差时，则压低长端 FTP，倒逼网点主推低息活期。</p>
+              </div>
+              <div class="card soft">
+                <span class="card-tag">指挥棒 ② · 资产端久期引导</span>
+                <h4 class="card-title">锁长债还是买短债，看斜率</h4>
+                <p>预判降息、鼓励锁票息时，司库压平长端 FTP，长债正利差立刻丰厚；需防利率反弹、缩短久期时，拉陡长端 FTP，交易盘自动缩回 1–3Y 短端。</p>
+              </div>
+            </div>
+            <p class="boundary-note">实操关键：按<strong>期限匹配原则（Matched-Maturity FTP）</strong>，买 10Y 长债必须付 10Y FTP，错配利差剥离回司库管理，防止把“赌利率”的运气误当选债能力。</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>终极算盘：EVA 与 RAROC 两大公式拆解</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：一只企业债票面利率 2.60%，一只地方债票面利率 2.00%——多出整整 60bp 的利息，为什么银行风控和算账系统却常常判定“买信用债反而净亏钱”？</div>
+          <div class="lead-q-ans">核心结论：银行看的从来不是表面票面利率（YTM），而是扣除税收、资金成本、预期坏账和“股东资本租金”之后剩下的真实净赚——用公式表达就是 EVA 和 RAROC。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 逐项掰开揉碎：EVA 与 RAROC 公式</h3>
+        <p>先把两个听起来很唬人的英文缩写翻译成人话：</p>
+        <ul>
+          <li><strong>EVA（Economic Value Added，经济增加值）：</strong>说白了就是<strong>“扣完所有成本，再把股东本钱的机会成本也扣掉之后，真正多赚了多少真金白银（单位：元）”</strong>。如果 EVA &gt; 0，说明这笔买卖为银行创造了真实价值；如果 EVA &lt; 0，哪怕会计利润表上写着赚钱，实际上也在消耗股东价值。</li>
+          <li><strong>RAROC（Risk-Adjusted Return on Capital，风险调整后资本收益率）：</strong>说白了就是<strong>“这笔买卖占用股东每 100 块钱本钱，扣掉税费和平均坏账后，一年能挣回多少百分比（单位：%）”</strong>。银行通常会设一条“及格线”（比如目标 ROE 10%）：RAROC 超过及格线才值得批额度，低于及格线就得往后排。</li>
+        </ul>
+
+        <div class="callout neutral">
+          <span class="callout-title">银行表内终极双公式</span>
+          <p><code>EVA = 税后综合收益 − FTP 资金成本 − EL（预期信用损失） − 运营成本 − 经济资本占用 × 目标 ROE</code></p>
+          <p><code>RAROC = （税后综合收益 − FTP 资金成本 − EL − 运营成本） ÷ 经济资本占用</code></p>
+          <p>其中：<code>经济资本占用 = 投资金额 × RWA 风险权重 × 内部目标资本充足率（K）</code></p>
+        </div>
+
+        <p>别急着背公式，我们把里面每一个容易卡壳的变量配一个生活类比：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>公式变量</th>
+                <th>英文 / 缩写全称</th>
+                <th>大白话解释与生活类比</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>税后综合收益</strong></td>
+                <td>After-Tax Revenue</td>
+                <td>收进来的利息减去增值税和企业所得税之后，真正能落袋的钱。好比工资条上的“税后实发”，不是“税前月薪”。国债、地方债免征 25% 所得税，落袋比例天然高一截。</td>
+              </tr>
+              <tr>
+                <td><strong>FTP 资金成本</strong></td>
+                <td>Funds Transfer Pricing</td>
+                <td>向总行资金池批发这笔钱付出的成本，好比开餐馆进食材的原料钱（详见第二章）。</td>
+              </tr>
+              <tr>
+                <td><strong>EL（预期损失）</strong></td>
+                <td>Expected Loss</td>
+                <td>平均每年大概率要踩雷亏掉的坏账准备（<code>违约概率 PD × 违约损失率 LGD × 风险敞口 EAD</code>）。就像快递公司算运费时，必须提前扣掉“平均丢件赔付率”。国债/地方债 EL ≈ 0，信用债和贷款则必须按年计提。</td>
+              </tr>
+              <tr>
+                <td><strong>RWA</strong></td>
+                <td>Risk-Weighted Assets<br/>（风险加权资产）</td>
+                <td>监管按“这东西有多危险”给资产打的风险折算重量。同样花 100 亿：买国债监管认为零风险，重量记为 <strong>0 亿</strong>；买地方一般债记 <strong>10 亿</strong>；买一般企业信用债记 <strong>100 亿</strong>（细则见 <a href="02-capital-and-tax.html">卷 02</a>）。</td>
+              </tr>
+              <tr>
+                <td><strong>资本占用与目标 ROE</strong></td>
+                <td>Economic Capital × Hurdle Rate</td>
+                <td>为了防止“极小概率的超级大暴雷”，监管要求按 RWA 的一定比例锁住银行自己的本金（不能随便拿去花）。<strong>目标 ROE</strong> 就是股东对你这笔锁死本金的最低“租金要求”（例如 10%/年）：占用 10 亿资本，股东要求一年必须赚回 1 亿净利润。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch3-2">3.2 为什么银行看债绝不能只看票面利率 YTM？</h3>
+        <p>小白买债常按<strong>到期收益率（YTM，Yield to Maturity，持有至到期年化回报）</strong>排序，谁高买谁。但在银行公式里，YTM 只是最左边还没扣税、扣风险和资本租金的“毛收入”。</p>
+        <p>信用债票息虽高，却同时背负三座大山：① 多交 25% 企业所得税；② 计提预期信用损失 EL；③ 吞噬 <strong>10 倍以上的资本占用</strong>（RWA 权重 100% vs 10%）。三项之和只要压过票息优势，就是越买越亏的毒苹果。</p>
+
+        <h3 id="ch3-3">3.3 百亿资金三路径实算：为什么高 60bp 的信用债反倒净亏钱？</h3>
+        <p>我们把 <strong>100 亿元资金</strong>摆上案板，横向实算三条典型路径——① 5 年期对公贷款 vs ② 5 年期地方政府一般债（2025.8.8 后新发）vs ③ 5 年期一般企业信用债（非投级，<strong>比地方债票面高 60bp</strong>） <span class="ev-tag ev-est">推演算例</span>。</p>
+        <p class="boundary-note">统一假设（教学比价，非特定银行报价）：本金 <code>100 亿元</code>；同期限 FTP <code>1.60%</code>；内部目标资本充足率 <code>K = 10%</code>（底线 8% 之上留 2% 缓冲）；<code>目标 ROE = 10%</code>；增值税按价税分离简化取 <code>6%</code>（名义含附加 6.72%，价内折算实际有效税负约 6.34%，详算见 <a href="02-capital-and-tax.html#ch3-1">卷 02</a>）；所得税 <code>25%</code>。主表暂不计负债端抵税的“全行税盾”，仅在表末单注。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>逐行核算科目（单位：亿元）</th>
+                <th>① 对公贷款<br/>（合同利率 3.20%）</th>
+                <th>② 地方政府一般债<br/>（新发 2.00%）</th>
+                <th>③ 一般企业信用债<br/>（票面 2.60% · +60bp）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>含税年利息收入</strong></td>
+                <td><span class="num">3.20</span></td>
+                <td><span class="num">2.00</span></td>
+                <td><span class="num">2.60</span></td>
+              </tr>
+              <tr>
+                <td>减：增值税（<code>÷1.06×6%</code>）</td>
+                <td><span class="num">−0.18</span></td>
+                <td><span class="num">−0.11</span></td>
+                <td><span class="num">−0.15</span></td>
+              </tr>
+              <tr>
+                <td><strong>不含税利息净收入</strong></td>
+                <td><span class="num">3.02</span></td>
+                <td><span class="num">1.89</span></td>
+                <td><span class="num">2.45</span></td>
+              </tr>
+              <tr>
+                <td>减：FTP 资金成本（1.60%）</td>
+                <td><span class="num">−1.60</span></td>
+                <td><span class="num">−1.60</span></td>
+                <td><span class="num">−1.60</span></td>
+              </tr>
+              <tr>
+                <td>减：预期信用损失 EL</td>
+                <td><span class="num">−0.35</span>（35bp）</td>
+                <td><span class="num">0.00</span>（视同零违约）</td>
+                <td><span class="num">−0.35</span>（35bp）</td>
+              </tr>
+              <tr>
+                <td>减：运维/人工/投研成本</td>
+                <td><span class="num">−0.30</span>（客户经理）</td>
+                <td><span class="num">−0.02</span>（托管交易）</td>
+                <td><span class="num">−0.05</span>（信评投研）</td>
+              </tr>
+              <tr>
+                <td><strong>税前利润</strong></td>
+                <td><span class="num">0.77</span></td>
+                <td><span class="num">0.27</span></td>
+                <td><span class="num">0.45</span></td>
+              </tr>
+              <tr>
+                <td>减：企业所得税（25%）</td>
+                <td><span class="num">−0.19</span></td>
+                <td><span class="num">0.00</span>（法定免征）</td>
+                <td><span class="num">−0.11</span></td>
+              </tr>
+              <tr class="hl">
+                <td><strong>税后净利润（单笔静态）</strong></td>
+                <td><strong><span class="num">0.58</span></strong></td>
+                <td><strong><span class="num">0.27</span></strong></td>
+                <td><strong><span class="num">0.34</span></strong></td>
+              </tr>
+              <tr>
+                <td>RWA 风险权重 / 折算后 RWA</td>
+                <td>100% / <span class="num">100.0</span> 亿</td>
+                <td>10% / <span class="num">10.0</span> 亿</td>
+                <td>100% / <span class="num">100.0</span> 亿</td>
+              </tr>
+              <tr>
+                <td>经济资本占用（<code>RWA × 10%</code>）</td>
+                <td><span class="num">10.0</span> 亿</td>
+                <td><span class="num">1.0</span> 亿</td>
+                <td><span class="num">10.0</span> 亿</td>
+              </tr>
+              <tr>
+                <td>减：资本机会成本（<code>×10% ROE</code>）</td>
+                <td><span class="num">−1.00</span></td>
+                <td><span class="num">−0.10</span></td>
+                <td><span class="num">−1.00</span></td>
+              </tr>
+              <tr class="hl">
+                <td><strong>单笔静态 EVA（核心结论）</strong></td>
+                <td><strong><span class="num">−0.42</span> 亿</strong>（−42bp）</td>
+                <td><strong><span class="num">+0.17</span> 亿</strong>（+17bp）</td>
+                <td><strong><span class="num">−0.66</span> 亿</strong>（−66bp）</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>单笔静态 RAROC（门槛 10%）</strong></td>
+                <td><strong><span class="num">5.8%</span></strong></td>
+                <td><strong><span class="num">27.0%</span></strong>（精确 26.7%）</td>
+                <td><strong><span class="num">3.4%</span></strong></td>
+              </tr>
+              <tr>
+                <td>加：衍生综合收益（税后调整）</td>
+                <td><span class="num">+0.60</span>（派生存款+中收）</td>
+                <td><span class="num">0.00</span>（另注税盾）</td>
+                <td><span class="num">0.00</span>（无客户黏性）</td>
+              </tr>
+              <tr>
+                <td><strong>综合调整后 EVA / RAROC</strong></td>
+                <td><strong><span class="num">+0.18</span> 亿 / <span class="num">11.8%</span></strong></td>
+                <td><strong><span class="num">+0.17</span> 亿 / <span class="num">27.0%</span></strong></td>
+                <td><strong><span class="num">−0.66</span> 亿 / <span class="num">3.4%</span></strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="boundary-note">两个关键注记：① 2025.8.8 前发行的地方债老券免增值税至到期，省掉 <code>−0.11 亿</code> 后税后利润升至 <code>0.38 亿</code>、单笔 EVA 达 <code>+0.28 亿</code>；② 若按全行税池口径叠加负债端 <code>1.60 亿</code> 成本抵税形成的额外税盾（<code>1.60 × 25% = +0.40 亿</code>），地方一般债全行 EVA 达 <strong>+0.57 亿（RAROC 66.7%）</strong>，详表见 <a href="02-capital-and-tax.html">卷 02</a>。</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">洞察一 · 信用债反转</span>
+            <h4 class="card-title">票面高 60bp，净赚反差 83bp</h4>
+            <p>扣掉双税、35bp 坏账与 10 倍资本租金后，信用债单笔 EVA 竟为 <strong>−0.66 亿</strong>、RAROC 仅 <strong>3.4%</strong>——这就是信用债仅占银行持债 10%–15% 的数学真相。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">洞察二 · 贷款真账</span>
+            <h4 class="card-title">单笔微亏，靠派生存款翻盘</h4>
+            <p>单笔贷款静态 EVA 虽为 −0.42 亿，加上派生存款与中收（+0.60 亿）后 RAROC 升至 <strong>11.8%</strong> 跨过门槛；信用债无派生，玩不起 100% 权重。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">洞察三 · 地方债宠儿</span>
+            <h4 class="card-title">低票息却撑起超高 RAROC</h4>
+            <p>地方一般债票面仅 2.00%，凭免所得税、10% 轻权重与零坏账，保守口径下就交出 <strong>27.0%</strong> RAROC，老券与全行税盾口径下更为惊人。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>六把硬卡尺全景坐标：本册其余五卷要解什么</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：既然算盘算清楚了地方一般债和国债最划算，那银行把余钱 100% 全部买成 30 年期地方债不行吗？</div>
+          <div class="lead-q-ans">核心结论：绝对不行！EVA 算盘只是“目标函数”，真正决定能买多少、买多长、能不能借道基金的，是头顶悬着的六把监管硬卡尺——这一卷只给你画出全景地图，重头细则全部交给卷 02–04 精讲。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 六把硬卡尺跨卷导览总表</h3>
+        <p>你可以把银行自营投资想象成在走一座独木桥，除了要算清楚手里那笔 EVA 账，左右上下还同时架着六把不能碰线的监管尺子。下表汇总了每把卡尺解决什么痛点、核心锚点是什么，以及本手册在哪里将它彻底拆透：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>硬卡尺编号与名称</th>
+                <th>它到底在防什么风险？</th>
+                <th>核心阈值 / 一句话锚点</th>
+                <th>精讲所在分卷</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>卡尺 1 · 资本新规</strong></td>
+                <td>防资产爆雷时银行本钱不够赔，给每类资产标出风险重量（RWA）</td>
+                <td>国债/政金债 0%、地方一般债 10%（三档 20%）、二级资本债 150%、资管兜底 1250% <span class="ev-tag ev-rule">生效法规</span></td>
+                <td><a href="02-capital-and-tax.html">卷 02 · 资本新规与债市税改</a></td>
+              </tr>
+              <tr>
+                <td><strong>卡尺 2 · 债市税制</strong></td>
+                <td>决定利息和价差到底交多少税，直接改写各券种税后净收益率排序</td>
+                <td>国债/地方债免 25% 所得税；2025.8.8 新发债恢复征增值税；NCD 免增值税；公募免价差增值税 <span class="ev-tag ev-rule">生效法规</span></td>
+                <td><a href="02-capital-and-tax.html">卷 02 · 资本新规与债市税改</a></td>
+              </tr>
+              <tr>
+                <td><strong>卡尺 3 · 流动性指标</strong></td>
+                <td>防储户集中挤兑、短期借不到钱，逼银行手里必须攥够能秒变现的高等级资产</td>
+                <td>LCR、HQLAAR、NSFR、LMR 四大红线全部 ≥ 100%；LMR 对标准债 0% 而对资管/基金 100% <span class="ev-tag ev-rule">生效法规</span></td>
+                <td><a href="03-liquidity-and-risk.html">卷 03 · 流动性集中度与久期</a></td>
+              </tr>
+              <tr>
+                <td><strong>卡尺 4 · 大额集中度</strong></td>
+                <td>防“把所有鸡蛋放进一个篮子”，单家企业或单家同行倒下就把银行拖垮</td>
+                <td>非同业单一客户 ≤ 一级资本 15%（集团 20%）；同业 ≤ 25%；中央政府/央行豁免 <span class="ev-tag ev-rule">生效法规</span></td>
+                <td><a href="03-liquidity-and-risk.html">卷 03 · 流动性集中度与久期</a></td>
+              </tr>
+              <tr>
+                <td><strong>卡尺 5 · 利率风险</strong></td>
+                <td>防全仓买进超长久期债后一旦利率大幅反弹，整本账面经济价值瞬间腰斩</td>
+                <td>银行账簿 <code>ΔEVE ÷ 一级资本净额 ≤ 15%</code>（离群值关注线） <span class="ev-tag ev-rule">生效法规</span></td>
+                <td><a href="03-liquidity-and-risk.html">卷 03 · 流动性集中度与久期</a></td>
+              </tr>
+              <tr>
+                <td><strong>卡尺 6 · 会计双账簿</strong></td>
+                <td>决定债价涨跌是进当期利润表、直接扣核心一级资本，还是稳稳摊余隐身</td>
+                <td>AC（约 55%–60%）/ FVOCI（25%–30%）/ FVTPL（10%–13%）三分类 + 银行/交易监管双账簿 <span class="ev-tag ev-fact">统计口径</span></td>
+                <td><a href="04-accounting-and-assets.html">卷 04 · 会计双账簿与资产版图</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch4-2">4.2 约束不是孤立的，而是同时收紧的几何交集</h3>
+        <div class="qa-hook">
+          <div class="qa-q">追问：既然卡尺这么多，银行先凑合满足资本充足率，过一阵再管流动性和久期不行吗？</div>
+          <div class="qa-a">不行！每次下单都必须<strong>同时穿过六把卡尺的交集</strong>。例如：<strong>地方债</strong>资本轻（10%）且免所得税，但在 HQLA 里只能算打 85 折的二级 A 且受 40% 总上限；<strong>公募债基</strong>省税，却必须进波动直击利润表的 FVTPL，还被 LMR 按 100% 罚入分母；<strong>30Y 超长国债</strong>零信用风险，却会把 ΔEVE 久期指标瞬间顶爆。正是六把尺子互相牵制，才塑出四类银行的分化版图（见 <a href="05-four-bank-tiers.html">卷 05</a>）与五大常见误读（见 <a href="06-adversarial-audit.html">卷 06</a>）。</div>
+        </div>
+
+        <p>记住三句总纲口诀：<strong>不是基金经理，花的是十倍杠杆存款；ALCO 先放贷款再分余钱，FTP 指挥手腕；看债别只盯 YTM，扣完税、EL 和资本租金的 EVA 才是真账。</strong>接下来请翻开 <a href="02-capital-and-tax.html">卷 02 · 资本新规与债市税改</a>，拆解前两把威力最大的硬卡尺。</p>
+      </section>
+
+      <footer class="doc-footer">
+        <div>本卷为《银行自营投资框架与金市实战手册》第 01 / 06 卷，仅供金融学习与框架研究，不构成任何投资或交易建议；法规依据与算例口径详见 <a href="../data/SOURCES.md">资料来源与口径说明</a>。</div>
+        <div class="doc-footer-links"><a href="../index.html">← 返回专题目录</a> · <a href="02-capital-and-tax.html">下一卷：02 · 资本新规与债市税改 →</a></div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>

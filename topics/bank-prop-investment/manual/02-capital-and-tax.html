@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>卷 02 · 资本新规与债市税改 · 银行自营投资框架与金市实战手册</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">卷 02 · 资本新规与债市税改</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">卷 02 / 06</div>
+      <div class="brand-name">银行自营投资框架与金市实战手册</div>
+      <div class="brand-meta">核心重笔 · 占本钱与交多少税</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：资本与税收全景</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜资本新规与三档银行</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 核心资本与 RWA</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 三档银行划分标准</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜全谱系权重与穿透三法</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 全谱系权重对照与原理</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 资管穿透三法</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜税制护城河与新老划断</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 刻度与附加税费</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 所得税与新老划断</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 存单与公募特例</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜券种与公募精算</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 RAROC 实算对比</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 借道公募债基节税账本</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-alm-framework.html">01 · 顶层框架与 EVA 算盘</a></li>
+        <li><a class="toc-vol-link current" href="02-capital-and-tax.html">02 · 资本新规与债市税改</a></li>
+        <li><a class="toc-vol-link" href="03-liquidity-and-risk.html">03 · 流动性集中度与久期</a></li>
+        <li><a class="toc-vol-link" href="04-accounting-and-assets.html">04 · 会计双账簿与资产版图</a></li>
+        <li><a class="toc-vol-link" href="05-four-bank-tiers.html">05 · 四类银行策略分化</a></li>
+        <li><a class="toc-vol-link" href="06-adversarial-audit.html">06 · 对抗性审计与财报实战</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 导读与首屏 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../../index.html">Atlas</a></li>
+          <li><a href="../index.html">银行自营投资框架与金市实战手册</a></li>
+          <li aria-current="page">卷 02 · 资本新规与债市税改</li>
+        </ol></nav>
+        <div class="hero-badge">卷 02 · 核心重笔 · 资本消耗与税后净得</div>
+        <h1>资本新规与债市税改：决定买什么券的两把真刀</h1>
+        <p class="hero-sub">普通投资者看债券只盯一个数字——票面利率；银行自营交易员下单前却要先连问两句：<strong>“这笔券要占我多少真本钱（RWA）？”</strong>以及<strong>“利息到手后要被抽走多少税（所得税 + 增值税）？”</strong>2024 年资本新规与 2025 年 8 月 8 日债市增值税“新老划断”，彻底重排了所有券种的真实性价比座次。</p>
+        <div class="hero-note">
+          <strong>阅读坐标与口径提示：</strong>本卷为全册核心重笔之一，专门拆透「占本钱」与「交多少税」两大硬卡尺。顶层 EVA / RAROC 框架见 <a href="01-alm-framework.html">卷 01</a>，流动性与久期硬约束见 <a href="03-liquidity-and-risk.html">卷 03</a>。文中所有法定比例均标 <span class="ev-tag ev-rule">生效法规</span>，教学算例均标 <span class="ev-tag ev-est">推演算例</span>，完整法规出处见 <a href="../data/SOURCES.md">资料来源与口径说明</a>。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">地方一般债新规权重</div>
+            <div class="kpi-val">10<span>%</span></div>
+            <div class="kpi-sub">一/二档银行享优惠；专项债与三档银行维持 20%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">商行二永债 / TLAC 权重</div>
+            <div class="kpi-val">150<span>%</span></div>
+            <div class="kpi-sub">较旧规 100% 猛提五成，阻断银行间互持空转</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">政府债免企业所得税</div>
+            <div class="kpi-val">25<span>%</span></div>
+            <div class="kpi-sub">国债/地方债免税，2.20% 免税券等效 2.93% 应税券</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">2025.8.8 新券增值税</div>
+            <div class="kpi-val">6%<span> vs 3%</span></div>
+            <div class="kpi-sub">自营一般纳税 6%（价内含附加约 6.34%）；资管简易 3%（约 3.26%）</div>
+          </div>
+        </div>
+
+        <!-- 图 2：2024 资本新规 RWA 风险权重阶梯图 + 资管产品穿透三法决策树 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 2｜2024 资本新规 RWA 风险权重阶梯与资管产品穿透三法决策树</div>
+          <div class="diagram-sub">上半部看单券“占本钱”有多陡峭（从 0% 一路跳到 1250%）；下半部看买基金/资管产品如何决定套哪档权重</div>
+          <svg viewBox="0 0 860 400" role="img" aria-label="2024资本新规RWA风险权重阶梯图与资管产品穿透三法决策树">
+            <defs>
+              <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+            </defs>
+
+            <!-- 上半区背景：RWA 风险权重阶梯 -->
+            <rect x="12" y="10" width="836" height="202" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="30" y="34" font-size="13" font-weight="700" fill="#2B2622">A. 2024《商业银行资本管理办法》信用风险权重阶梯（一/二档银行权重法 · 横轴为风险档位）</text>
+            <text x="830" y="34" text-anchor="end" font-size="10.5" fill="#766B61">注：1250% 柱体做截断示意</text>
+
+            <!-- 基线 -->
+            <line x1="30" y1="158" x2="830" y2="158" stroke="#5B5147" stroke-width="1.2" />
+
+            <!-- 阶梯 1: 0% -->
+            <rect x="34" y="153" width="84" height="5" rx="2" fill="#E9E1D6" stroke="#766B61" />
+            <text x="76" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#2B2622">0%</text>
+            <text x="76" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">国债 / 政金债</text>
+            <text x="76" y="191" text-anchor="middle" font-size="9.5" fill="#766B61">每百元占本 0 元</text>
+
+            <!-- 阶梯 2: 10% -->
+            <rect x="132" y="143" width="84" height="15" rx="2" fill="#EBC3A6" />
+            <text x="174" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">10%</text>
+            <text x="174" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">地方一般债</text>
+            <text x="174" y="191" text-anchor="middle" font-size="9.5" fill="#766B61">三档行仍为 20%</text>
+
+            <!-- 阶梯 3: 20% -->
+            <rect x="230" y="131" width="84" height="27" rx="2" fill="#EBC3A6" />
+            <text x="272" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">20%</text>
+            <text x="272" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">专项债 / 短NCD</text>
+            <text x="272" y="191" text-anchor="middle" font-size="9.5" fill="#766B61">A级行≤3M存单</text>
+
+            <!-- 阶梯 4: 40% -->
+            <rect x="328" y="114" width="84" height="44" rx="2" fill="#D9764A" />
+            <text x="370" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">40%</text>
+            <text x="370" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">3M+ A级NCD</text>
+            <text x="370" y="191" text-anchor="middle" font-size="9.5" fill="#B85A34">旧规 25% 上调</text>
+
+            <!-- 阶梯 5: 75% / 85% -->
+            <rect x="426" y="92" width="88" height="66" rx="2" fill="#D9764A" />
+            <text x="470" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">75% / 85%</text>
+            <text x="470" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">投资级 / 中小企</text>
+            <text x="470" y="191" text-anchor="middle" font-size="9.5" fill="#766B61">满足上市等条件</text>
+
+            <!-- 阶梯 6: 100% -->
+            <rect x="528" y="76" width="84" height="82" rx="2" fill="#B85A34" />
+            <text x="570" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">100%</text>
+            <text x="570" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">一般信用/城投</text>
+            <text x="570" y="191" text-anchor="middle" font-size="9.5" fill="#766B61">含政金次级债</text>
+
+            <!-- 阶梯 7: 150% -->
+            <rect x="626" y="57" width="84" height="101" rx="2" fill="#5B5147" />
+            <text x="668" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#2B2622">150%</text>
+            <text x="668" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">二永 / TLAC债</text>
+            <text x="668" y="191" text-anchor="middle" font-size="9.5" fill="#B85A34">旧规 100% 猛提</text>
+
+            <!-- 截断符号 -->
+            <line x1="724" y1="54" x2="724" y2="158" stroke="#766B61" stroke-dasharray="3 3" stroke-width="1" />
+            <text x="724" y="114" text-anchor="middle" font-size="11" fill="#766B61">≈</text>
+
+            <!-- 阶梯 8: 1250% -->
+            <rect x="738" y="46" width="90" height="112" rx="2" fill="#2B2622" />
+            <line x1="738" y1="90" x2="828" y2="82" stroke="#FBF8F3" stroke-width="2" />
+            <line x1="738" y1="98" x2="828" y2="90" stroke="#FBF8F3" stroke-width="2" />
+            <text x="783" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FCEBD9">1250%</text>
+            <text x="783" y="128" text-anchor="middle" font-size="10" fill="#EBC3A6">8%最低线下</text>
+            <text x="783" y="143" text-anchor="middle" font-size="10" fill="#FFFFFF">锁死100元本金</text>
+            <text x="783" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">资管黑箱兜底</text>
+            <text x="783" y="191" text-anchor="middle" font-size="9.5" fill="#766B61">买100占100真本</text>
+
+            <!-- 下半区背景：资管穿透三法决策树 -->
+            <rect x="12" y="226" width="836" height="164" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="30" y="250" font-size="13" font-weight="700" fill="#B85A34">B. 银行表内买入资管产品（公募基金 / 券商资管 / 信托等）穿透三法决策树</text>
+
+            <!-- 起点 -->
+            <rect x="28" y="285" width="136" height="62" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.3" />
+            <text x="96" y="311" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">表内买入资管产品</text>
+            <text x="96" y="329" text-anchor="middle" font-size="10" fill="#5B5147">拿得到底层数据吗？</text>
+
+            <!-- 分支箭头 1: LTA -->
+            <path d="M 164 300 L 210 300 L 210 278 L 236 278" fill="none" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrDark)" />
+            <rect x="240" y="260" width="290" height="40" rx="6" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.3" />
+            <text x="252" y="277" font-size="11" font-weight="700" fill="#B85A34">① 穿透法 LTA（信息齐全 · 首选最省本）</text>
+            <text x="252" y="292" font-size="9.8" fill="#5B5147">逐券查权重：独立第三方公募 1.0x | 非公募代算 1.2x</text>
+
+            <!-- 分支箭头 2: MBA -->
+            <path d="M 164 316 L 236 316" fill="none" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrDark)" />
+            <rect x="240" y="304" width="290" height="34" rx="6" fill="#FFFFFF" stroke="#EBC3A6" stroke-width="1.2" />
+            <text x="252" y="320" font-size="11" font-weight="700" fill="#2B2622">② 授权基础法 MBA（只知投资范围）</text>
+            <text x="252" y="333" font-size="9.8" fill="#5B5147">按合同允许的高风险券种上限就高加权计算</text>
+
+            <!-- 分支箭头 3: 1250% -->
+            <path d="M 164 332 L 210 332 L 210 361 L 236 361" fill="none" stroke="#D9764A" stroke-width="1.4" marker-end="url(#arrBrand)" />
+            <rect x="240" y="344" width="290" height="34" rx="6" fill="#2B2622" />
+            <text x="252" y="360" font-size="11" font-weight="700" fill="#FCEBD9">③ 兜底法 1250%（黑箱 · 拿不到数据）</text>
+            <text x="252" y="373" font-size="9.8" fill="#EBC3A6">100 x 1250% x 8% = 100（全额吃光自有资本）</text>
+
+            <!-- 右侧汇总：为何银行爱买“穿透友好”的公募债基 -->
+            <line x1="530" y1="280" x2="564" y2="306" stroke="#D9764A" stroke-width="1.2" marker-end="url(#arrBrand)" />
+            <line x1="530" y1="321" x2="564" y2="321" stroke="#5B5147" stroke-width="1.2" marker-end="url(#arrDark)" />
+            <line x1="530" y1="361" x2="564" y2="338" stroke="#2B2622" stroke-width="1.2" marker-end="url(#arrDark)" />
+
+            <rect x="570" y="268" width="260" height="104" rx="8" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.3" />
+            <text x="700" y="292" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">金市实操结果：穿透能力决定定价</text>
+            <text x="586" y="314" font-size="10.2" fill="#2B2622">• 纯利率债基 + 第三方穿透 = 接近 0%~10%</text>
+            <text x="586" y="332" font-size="10.2" fill="#2B2622">• 季报滞后或合同宽泛 → 被迫套 MBA 就高</text>
+            <text x="586" y="350" font-size="10.2" fill="#B85A34">• 任何黑箱产品 → 1250% 等同资本直接劝退</text>
+            <text x="586" y="365" font-size="9.5" fill="#766B61">（同时叠加杠杆倍数放大 RWA，见 2.2 节）</text>
+          </svg>
+          <div class="diagram-cap">图注：上图展示一、二档银行信用风险标准权重法下的核心债券权重；第三档小银行适用附件 23 简化规则，地方一般债维持 20%，详见 1.2 节。资管产品实际风险权重还会乘以产品杠杆倍数。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>2024 资本新规与三档银行</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：银行账上明明躺着几万亿存款，为什么买一只债券还会“没本钱了”？</div>
+          <div class="lead-q-ans">核心结论：存款是储户借给银行的钱，不是银行自己的钱。监管盯死的是银行“亏光了也不赖储户账”的真本钱（核心一级资本 CET1），每买一只高风险债券就会占用一截本钱额度——这就是 RWA 风险加权资产的作用。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 把三个最吓人的缩写翻成人话：CET1、CAR 与 RWA</h3>
+        <p>刚看银行研报的人最容易被一堆英文字母绕晕，其实整套《商业银行资本管理办法》（2024 年 1 月 1 日正式施行，俗称<strong>“资本新规”</strong>）<span class="ev-tag ev-rule">生效法规</span> 只管一件事：<strong>防止银行拿储户的钱去豪赌，亏穿锅底时没有自己的钱垫背。</strong></p>
+
+        <div class="grid-3">
+          <div class="card soft">
+            <span class="card-tag">概念一 · 真本钱</span>
+            <h4 class="card-title">核心一级资本（CET1）</h4>
+            <p>英文 Common Equity Tier 1。翻译成大白话就是银行最硬核、最能直接扛亏损的<strong>自有真本钱</strong>，主要是股东掏的股本、资本公积和这么多年攒下来没分红的留存利润。银行一旦放贷或买债亏了，第一笔必须从这里扣，扣光了就得破产重组。</p>
+            <p><strong>生活算例：</strong>你开一家奶茶店花了 100 万，其中自己掏 10 万积蓄、借亲戚 90 万。这 10 万就是你的 CET1——哪天亏了 8 万，亲戚一分不少，亏的是你自己的本钱。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">概念二 · 安全垫厚度</span>
+            <h4 class="card-title">资本充足率（CAR）</h4>
+            <p>英文 Capital Adequacy Ratio，公式是 <code>总资本 ÷ 风险加权资产</code>。监管红线写着法定最低 8%（巴塞尔协议底线）<span class="ev-tag ev-rule">生效法规</span>，但在国内叠加储备资本和系统重要性银行附加要求后，大中型银行实际必须守住 <strong>10.5%–11.5%</strong> 以上（再留点缓冲，日常内部核算常按 10%–12% 卡人）。</p>
+            <p><strong>生活算例：</strong>每放 100 元标准贷款，法律要求银行至少自己备好 8 元本钱（国内实操往往要备 10–12 元）；本钱不够，就算拉来再多存款也不能再买高权重资产。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">概念三 · 风险折算额</span>
+            <h4 class="card-title">RWA 与风险权重</h4>
+            <p>RWA（Risk-Weighted Assets，风险加权资产）等于 <code>资产面值 × 风险权重</code>。监管认为借给国家（国债）几乎不会违约，风险权重设为 <strong>0%</strong>；借给普通公司可能跑路，权重设为 <strong>100%</strong>。同一笔 100 元，不同券占用的“风险额度”天差地别。</p>
+            <p><strong>数字算例：</strong>同样买 100 亿元债券，国债 RWA = <code>100×0% = 0</code> 亿元（占 0 本钱）；一般信用债 RWA = <code>100×100% = 100</code> 亿元（按 10% 目标 CAR 计算，必须硬锁住 <strong>10 亿元</strong>真本钱！）。</p>
+          </div>
+        </div>
+
+        <div class="callout neutral">
+          <div class="callout-title">一秒算清“占本钱成本”：为什么资本成本能轻易吃光信用利差？</div>
+          <p>假设股东要求银行的税后净资产回报率（ROE）达到 10%，银行自己给自己定的目标资本充足率（CAR）是 10%。那么每 1 元被锁死的资本，一年必须替股东赚回 <code>10%</code> 的税后利润。于是，一只风险权重为 <code>RW</code> 的债券，光“占本钱的机会成本”就是：</p>
+          <p><strong>资本成本 = <code>RW × 目标 CAR × 目标 ROE</code> = <code>RW × 10% × 10%</code> = <code>RW × 100bp</code></strong> <span class="ev-tag ev-est">推演算例</span>。</p>
+          <p>记住这个极其好用的口算尺：<strong>风险权重每多 10%，资本成本就白白多扣 10bp（税后）！</strong>国债（0%）扣 0bp，地方一般债（10%）扣 10bp，6M 存单（40%）扣 40bp，投资级公司债（75%）扣 75bp，一般信用债（100%）直接扣掉 <strong>100bp</strong>——在如今信用债票息也就 2% 出头的低利率时代，100bp 足以把账面票息啃掉一大半。</p>
+        </div>
+
+        <h3 id="ch1-2">1.2 三档银行分级：为什么小银行反而不享 10% 优惠？</h3>
+        <p>过去无论 40 万亿资产的宇宙大行，还是 50 亿资产的县域农商行，全都要套同一本厚厚的资本说明书，小银行根本算不过来。2024 年资本新规引入了<strong>“差异化监管”</strong>：把境内商业银行按体量与跨境复杂度切成三档，各看各的规则手册 <span class="ev-tag ev-rule">生效法规</span>：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>监管分档</th>
+                <th>官方划分标准（满足其一即纳入）</th>
+                <th>典型代表机构</th>
+                <th>适用资本规则与核心差异</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>第一档银行</strong></td>
+                <td>并表口径调整后表内外资产余额 <strong>≥ 5,000 亿元</strong>；或境外债权债务余额 <strong>≥ 300 亿元</strong>且占资产余额 <strong>≥ 10%</strong></td>
+                <td>国有大行、全国性股份行、头部城商行及少数大型农商行</td>
+                <td>执行完整标准规则；<strong>可享</strong>地方一般债 10%、投资级企业债 75%、中小企业 85% 优惠权重；须建精细穿透与交易账簿 FRTB 体系</td>
+              </tr>
+              <tr>
+                <td><strong>第二档银行</strong></td>
+                <td>表内外资产余额 <strong>≥ 100 亿元且 &lt; 5,000 亿元</strong>；或不足 100 亿但存在境外债权债务</td>
+                <td>大多数中小城商行、中大型农商行、民营银行</td>
+                <td>简化披露与部分模型要求，但信用风险权重基本对标第一档，<strong>同样可享</strong>地方一般债 <strong>10%</strong> 等核心优惠权重</td>
+              </tr>
+              <tr>
+                <td><strong>第三档银行</strong></td>
+                <td>表内外资产余额 <strong>&lt; 100 亿元</strong>且境外债权债务余额为 <strong>0</strong></td>
+                <td>小型县域农商行、村镇银行等微型法人机构</td>
+                <td>适用新规<strong>附件 23 简化规则</strong>：无需做复杂评级与资管穿透，代价是放弃细分优惠——<strong>地方一般债维持 20%</strong>，不享 10% 减半优惠</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="qa-hook">
+          <div class="qa-q">追问：监管干嘛不直接给第三档小银行也放开 10% 权重，岂不是更支持地方发债？</div>
+          <div class="qa-a">因为“少记本钱”的前提是银行自己有足够的风险计量和资本缓冲能力。附件 23 本质是一份“省心套餐”：监管替百亿以下小银行免掉了复杂的违约评级、交易账簿拆分和精密穿透系统，作为交换，权重口径必须更保守（比如地方一般债统一按 20%、对一般企业维持粗颗粒度 100%）。这也是为什么一二档大中型银行更愿意重仓地方一般债，而小型农商行拿地方一般债并没有比专项债省出资本优势。</div>
+        </div>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>全谱系 RWA 风险权重与资管穿透三法</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：同样叫“债”，为什么地方一般债是 10%、专项债是 20%，而大银行自己发的二级资本债却飙到 150%？</div>
+          <div class="lead-q-ans">核心结论：风险权重背后只认一件事——<strong>“真出事时，谁最后兜底、排第几位挨刀”</strong>。有中央信用或一般公共预算税收托底的排最前（0%–10%）；条款写明可以减记清零或转股的“替死鬼”资本债排最末（150%）。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 全谱系债券 RWA 权重对照与底层原理</h3>
+        <p>下表汇总了银行金市交易台每天接触的八大类债券在 2024 资本新规下的风险权重（按一、二档银行权重法），以及较 2012 旧规的变化方向与定价逻辑 <span class="ev-tag ev-rule">生效法规</span>：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>债券类别</th>
+                <th>2024 新规权重</th>
+                <th>较旧规变化</th>
+                <th>每百元占资本<br />(按 10% CAR)</th>
+                <th>为什么是这个权重？（底层还款与受偿逻辑）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>国债、央票、政金债（普通债）</strong></td>
+                <td><strong>0%</strong></td>
+                <td>不变</td>
+                <td>0 元</td>
+                <td>国债背靠中央主权与税收；国开、农发、口行三大政策性银行普通债享有类主权信用支撑，均免占资本</td>
+              </tr>
+              <tr>
+                <td><strong>政金债次级债</strong></td>
+                <td><strong>100%</strong></td>
+                <td>高档单列</td>
+                <td>10 元</td>
+                <td>受偿顺序劣后于普通金融债，破产清算时先扛损失，因此<strong>不能蹭普通政金债的 0%</strong>，必须全额计提 100%</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>地方政府一般债</strong></td>
+                <td><strong>10%</strong><br />（三档 20%）</td>
+                <td><strong>20% → 10%</strong></td>
+                <td>1 元</td>
+                <td>纳入一般公共预算，由<strong>全辖区税收</strong>兜底偿还，违约概率极低，新规减半激励一二档银行承接</td>
+              </tr>
+              <tr>
+                <td><strong>地方政府专项债</strong></td>
+                <td><strong>20%</strong></td>
+                <td>不变</td>
+                <td>2 元</td>
+                <td>对应特定基础设施或公益项目（收费、卖地、园区租金等）的<strong>政府性基金收入</strong>，项目现金流波动大于一般税收</td>
+              </tr>
+              <tr>
+                <td><strong>同业存单 NCD（A 级商行，≤3M）</strong></td>
+                <td><strong>20%</strong></td>
+                <td>不变</td>
+                <td>2 元</td>
+                <td>期限在 3 个月以内且发行银行评级为 A 级（资本充足且有缓冲），短期限信用暴露可控</td>
+              </tr>
+              <tr>
+                <td><strong>同业存单 NCD（A 级商行，&gt;3M）</strong></td>
+                <td><strong>40%</strong></td>
+                <td><strong>25% → 40%</strong></td>
+                <td>4 元</td>
+                <td>新规对超过 3 个月的同业债权显著抬升资本成本（3M 为分水岭），抑制银行之间互发长存单加杠杆套利</td>
+              </tr>
+              <tr>
+                <td><strong>投资级企业债 / 中小企业债</strong></td>
+                <td><strong>75% / 85%</strong></td>
+                <td><strong>100% → 75%/85%</strong></td>
+                <td>7.5 / 8.5 元</td>
+                <td>需满足公开市场发股或发债（持续披露信息）、经营稳健且无重大违约记录等严苛条件；中小企业额外上浮 10%</td>
+              </tr>
+              <tr>
+                <td><strong>一般企业信用债 / 多数城投债</strong></td>
+                <td><strong>100%</strong></td>
+                <td>不变</td>
+                <td>10 元</td>
+                <td>非上市或不符合“投资级”认定标准的普通产业债、多数城投债（不具主权担保），一视同仁全额记 100%</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>商行二级资本债 / TLAC 非资本债</strong></td>
+                <td><strong>150%</strong></td>
+                <td><strong>100% → 150%</strong></td>
+                <td>15 元</td>
+                <td>排在存款与普通债之后“先挨刀”！一旦触发不可持续条件可<strong>本金全额减记清零或转股</strong>，监管重罚防止银行互持假增资</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>把两个最容易被忽略的细节讲透：</strong></p>
+        <ul>
+          <li><strong>TLAC 债是什么？</strong>英文 <strong>Total Loss-Absorbing Capacity</strong>（总损失吸收能力债）。它专指工农中建交等全球系统重要性银行（G-SIBs）在“自身资本之外”额外发行的一层救命垫片债——平时照常付息，真到银行快倒闭时，监管可以绕开纳税人救市，直接拿它减记或转股来填窟窿。正因为它本质是“亏钱先吃它”，在银行互持时与二级资本债（同样带减记/转股条款）一并被定在 <strong>150%</strong> 高压档 <span class="ev-tag ev-rule">生效法规</span>：假设甲银行买了 100 亿乙银行的二永债，按 10% 目标 CAR 计算，甲银行得自己锁死 <strong>15 亿元</strong>真本钱，几乎断了银行间“互相买债凑资本”的念想。</li>
+          <li><strong>为什么多数城投债没蹭上 75%？</strong>2024 新规要求“投资级公司”必须满足“公司（或其母公司）在认可交易所发行股票或债券且财务指标稳健”等硬门槛；很多未上市区县级城投主体资质与信息透明度达标难度高，最终在权重法里仍落回 <strong>100%</strong>。所以光听市场喊“投资级降权重大利好信用债”要留个心眼——真正能省下 25bp 资本成本的，只是头部央国企与优质上市产业债。</li>
+        </ul>
+
+        <h3 id="ch2-2">2.2 资管产品穿透三法：为什么黑箱产品要扣 1250%？</h3>
+        <p>如果银行不直接买债，而是把钱交给公募基金、券商资管或信托产品去买，该按多少权重算本钱？如果允许“打包进一只壳产品就变低风险”，银行早把高风险资产全装进信托躲监管了。所以资本新规给表内持有的所有资管产品（SPV）立下了一套严丝合缝的<strong>“穿透三法”决策树</strong>（按信息透明度由高到低依次退档）<span class="ev-tag ev-rule">生效法规</span>：</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">第一法 · LTA（首选）</span>
+            <h4 class="card-title">穿透法（Look-Through Approach）</h4>
+            <p><strong>怎么算：</strong>管理人定期把产品底层每只债的明细和金额交出来，银行按底层资产逐券套用 0%/10%/100% 权重再加权平均（乘以产品杠杆倍数）。</p>
+            <p><strong>关键彩蛋（1.2× 惩罚系数）：</strong>如果由公募基金管理人等独立第三方提供并核实底层数据，系数是 1.0×；如果是由非公募资管机构或无独立托管核实的第三方“代算”上报，最终 RWA 必须强行乘以 <strong>1.2 倍惩罚系数</strong>！这正是公募债基在银行表内碾压私募/券商资管的重要原因之一。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">第二法 · MBA（退而求其次）</span>
+            <h4 class="card-title">授权基础法（Mandate-Based）</h4>
+            <p><strong>什么时候用：</strong>拿不到逐券底层明细，但手上有基金合同或投资说明书（Mandate），知道它“最多能买哪些东西”。</p>
+            <p>怎么算：按“最坏情况就高不就低”原则推演！比如某债基合同写着“可投信用债比例 0%–80%，其余投利率债”，就算基金经理此刻 100% 拿的是国债，银行也必须按 80% 算 100% 权重、20% 算 0% 权重，得出 <code>80%</code> 的虚高权重（而且若合同允许加杠杆至 140%，还要再乘 <code>1.4</code> 放大到 <strong>112%</strong>！）。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">第三法 · Fallback（终极核弹）</span>
+            <h4 class="card-title">兜底法（1250% 惩罚权重）</h4>
+            <p><strong>什么时候用：</strong>既拿不到底层持仓数据，合同投资范围又模糊不清（所谓“黑箱产品”），直接触发终极惩罚权重 <strong>1250%</strong>。</p>
+            <p>背后的数学绝不是拍脑袋：为什么偏偏是 <code>1250%</code> 而不是 1000% 或 2000%？因为法定最低资本充足率是 8%，而 <code>1 ÷ 8% = 12.5 = 1250%</code>！代入公式：<br /><strong><code>100 × 1250% × 8% = 100</code></strong>。</p>
+            <p>大白话就是：<strong>你每买 100 块黑箱产品，监管就按“这 100 块随时可能全部亏光”来锁死你 100 块真本钱</strong>——等价于直接从银行资本金里 1:1 扣除。没有任何一家银行的收益能跑赢这种本钱消耗。</p>
+          </div>
+        </div>
+
+        <details class="deep-dive">
+          <summary>点击展开算例：同一只纯利率债基金，LTA（独立第三方）vs 非公募代算 vs 合同宽松 MBA 差多少？</summary>
+          <div class="deep-body">
+            <p>假设银行表内投资 <strong>10 亿元</strong>某纯债产品，实际底层全部是国债（0%）与地方一般债（10%）各半，产品总资产为净资产的 <strong>1.2 倍</strong>（即质押回购加了 20% 杠杆），按 10% 目标 CAR 计算 <span class="ev-tag ev-est">推演算例</span>：</p>
+            <ul>
+              <li><strong>情形 ① 公募基金穿透（LTA，独立第三方，无 1.2× 惩罚）：</strong>底层平均权重 = <code>(0% + 10%) / 2 = 5%</code>，乘杠杆 <code>1.2</code> = <strong>6%</strong>；占用 RWA = <code>0.6 亿</code>，占用资本仅 <strong>600 万元</strong>。</li>
+              <li><strong>情形 ② 非公募代算穿透（LTA，加 1.2× 惩罚）：</strong>在上述 <code>6%</code> 上再乘 <code>1.2</code> = <strong>7.2%</strong>；若是 100% 一般信用债底仓（100%），乘杠杆 <code>1.2</code> 再乘惩罚 <code>1.2</code> 就飙到 <strong>144%</strong>！</li>
+              <li><strong>情形 ③ 合同宽松退回 MBA（写着“最多可投 80% 信用债、最高杠杆 140%”）：</strong>权重被就高拉到 <code>80% × 100% × 1.4 = 112%</code>；占用 RWA = <strong>11.2 亿元</strong>，占用资本 <strong>1.12 亿元</strong>（是情形 ① 的 <strong>18.7 倍</strong>！）。</li>
+              <li><strong>情形 ④ 彻底黑箱（Fallback 1250%）：</strong>占用 RWA = <strong>125 亿元</strong>，按法定 8% 算锁死 <strong>10 亿元</strong>真本钱（按 10% CAR 甚至超过投资本金本身！）。</li>
+            </ul>
+            <p>顺带提醒：资管产品除了看本卷的资本权重，在流动性端还会撞上 <a href="03-liquidity-and-risk.html">卷 03</a> 的 LMR 100% 惩罚红线——买基金必须同时过“穿透资本”和“LMR 流动性”两道关。</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>税制护城河与 2025.8.8 新老划断</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：为什么一只票息 1.90% 的国债，往往比票息 2.30% 的企业债更受银行抢购？</div>
+          <div class="lead-q-ans">核心结论：债券市场看的是“落袋净票息”而不是账面票息。企业所得税 <strong>25%</strong> 像一道深不见底的护城河，加上 <strong>2025 年 8 月 8 日</strong>起新发国债/地方债/金融债恢复征收增值税，把“免税老券、应税新券、免税同业存单与公募基金”硬生生分成了四层收益世界。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 三个必懂的税算基础刻度：bp、税前等效收益率、附加税费</h3>
+        <p>正式拆税之前，先把三个高频小工具放进兜里，后面所有精算都会用到：</p>
+        <ul>
+          <li><strong>bp（Basis Point，基点）：</strong>债券圈最小刻度尺，<code>1bp = 0.01%</code>，<code>100bp = 1%</code>。之所以用 bp 不用百分比，是因为银行动辄拿几千亿资金买债，收益差 <code>10bp</code>（0.10%）一年就是 1 个亿的净利润差额。</li>
+          <li><strong>税前等效收益率（Tax-Equivalent Yield）：</strong>用来把“免税券”和“要交税的券”拉到同一把尺子上比高低的换算值。公式：<code>免税收益率 ÷ (1 - 对应税率)</code>。只有把免税券还原成“等效要交税的票息”，才知道谁真正更赚钱。</li>
+          <li><strong>增值税与附加税费（最容易算漏的“隐藏尾巴”）：</strong>交增值税的时候，税务局还会顺带按增值税额再收约 <strong>12%</strong> 的附加税费——包括城市维护建设税（市区通常 7%）、教育费附加（3%）和地方教育附加（2%）。<br />
+          • <strong>银行自营（一般纳税人，6% 税率）：</strong>名义综合税率 <code>6% × 1.12 = 6.72%</code>；因为中国债券利息属于<strong>价内税</strong>（票面利息里已经包含了税款，需先除以 <code>1.06</code> 剔税），折算到账面票息上的<strong>实际有效税负 = <code>6% × 1.12 ÷ 1.06 ≈ 6.34%</code>（约 6.3%）</strong> <span class="ev-tag ev-rule">生效法规</span>。<br />
+          • <strong>资管产品（简易计税，3% 税率）：</strong>同样按价内税折算，<strong>实际有效税负 = <code>3% × 1.12 ÷ 1.03 ≈ 3.26%</code></strong> <span class="ev-tag ev-rule">生效法规</span>。</li>
+        </ul>
+
+        <h3 id="ch3-2">3.2 25% 企业所得税护城河与 2025.8.8 财税 4 号公告“新老划断”</h3>
+        <p>理解中国债市税制，只要记住“双层漏斗”：先过增值税（含附加）第一道筛，再过 25% 企业所得税第二道筛。其中威力最大的护城河，是《企业所得税法》赋予国债与地方政府债的<strong>25% 利息免税权</strong> <span class="ev-tag ev-rule">生效法规</span>：</p>
+        <p>算账有多夸张？假设一只免所得税的政府债票息是 2.20%，把它还原成要交 25% 所得税的同等收益率：<code>2.20% ÷ (1 - 25%) = 2.20% ÷ 0.75 =</code> <strong><code>2.93%</code></strong>！也就是说，在增值税相同的前提下，一只普通金融债或信用债票息必须比政府债高出足足 <strong>73bp</strong>，到手钱才打平。</p>
+
+        <p>而在 2025 年夏天，债市迎来了一记足以写进教科书的税制重锤——<strong>财政部、税务总局公告 2025 年第 4 号</strong>（2025 年 8 月 8 日生效）实施<strong>“新老划断”</strong> <span class="ev-tag ev-rule">生效法规</span>：</p>
+
+        <div class="timeline-strip">
+          <div class="tl-node">
+            <div class="tl-date">2025 年 8 月 8 日前（含续发）</div>
+            <div class="tl-text"><strong>老券免增值税至到期：</strong>在此之前已发行的国债、地方政府债、金融债利息继续免征增值税。哪怕 8 月 8 日之后对这只“老券代码”追加<strong>续发行</strong>，依然延续老券免税待遇！</div>
+          </div>
+          <div class="tl-node">
+            <div class="tl-date">2025 年 8 月 8 日（含）起</div>
+            <div class="tl-text"><strong>新券恢复征收增值税：</strong>当日及之后新首发的国债、地方政府债、金融债利息恢复征收增值税（银行自营 6% 含附加 ≈6.34%，资管产品简易 3% 含附加 ≈3.26%）；但<strong>国债/地方债免 25% 所得税未变</strong>。</div>
+          </div>
+          <div class="tl-node">
+            <div class="tl-date">二级市场定价结果</div>
+            <div class="tl-text"><strong>新老券利差自然撕开：</strong>假设票息 2.00%，银行自营买新券比买老券多交 <code>2.00% × 6.34% ≈ 12.7bp</code> 税，新券必须高出约 <strong>13–14bp</strong>（<code>2.00 ÷ (1-0.0634) - 2.00 = 13.5bp</code>）才能和老券打平！</div>
+          </div>
+        </div>
+
+        <p class="boundary-note">新老券利差为什么有时不到 13bp？因为场上不只站着交 6% 增值税的银行自营！资管产品（含公募基金、理财子）只交 3% 增值税（价内 ≈3.26%），对它们而言 2.00% 票息的新老券盈亏平衡利差只有约 <strong>6.7bp</strong>。最终二级市场成交的新老券利差，通常就落在“资管买盘 6–7bp”与“自营买盘 12–14bp”的拉锯区间内。</p>
+
+        <h3 id="ch3-3">3.3 两个极易漏掉、却价值连城的免税特例</h3>
+        <p>在日常投研交流中，很多人只背了“国债免税、信用债全税”，却经常踩空以下两个影响巨量资金流向的法定特例 <span class="ev-tag ev-rule">生效法规</span>：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">特例一 · 银行间“自己人”通道</span>
+            <h4 class="card-title">同业存单（NCD）：免增值税！</h4>
+            <p>很多新人误以为“2025.8.8 金融债恢复增值税了，那同业存单是不是也要交 6%？”大错特错！在税法眼里，银行之间发行和持有同业存单（NCD，Negotiable Certificate of Deposit）属于“金融机构同业往来”，利息收入继续<strong>免征增值税</strong>（依然缴纳 25% 企业所得税）。</p>
+            <p>直接影响：同样面对 1.90% 票息，新发政金债要交 <code>6.34%</code> 增值税 + <code>25%</code> 所得税（综合税负近 29.8%），而同业存单只交 <code>25%</code> 所得税——光增值税这一项，存单就天然省下约 <strong>12bp</strong> 税负（当然，它要付 20%/40% RWA 资本成本，两头账要合起来算）。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">特例二 · 借壳省税超级通道</span>
+            <h4 class="card-title">公募基金：分红免所得税 + 买卖价差免增值税</h4>
+            <p>公募证券投资基金在现行税制下拥有两张王牌特权：① <strong>投资者（含银行自营）从公募基金获得的分红，免征 25% 企业所得税</strong>；② <strong>公募基金在二级市场买卖债券赚取的资本利得（价差），免征增值税</strong>（银行自营自己做波段赚的价差却要交 6% 增值税！）。</p>
+            <p>为什么不是所有钱都一股脑倒进公募？因为公募基金有三个代价：必须收管理费和托管费（债券基金一年合计约 <strong>20–35bp</strong>）、底层在会计上强制进 FVTPL 承受市值波动（见 <a href="04-accounting-and-assets.html">卷 04</a>），以及在 LMR 流动性匹配率里遭到 <strong>100%</strong> 计入分母的惩罚（见 <a href="03-liquidity-and-risk.html">卷 03</a>）。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>券种 / 持有通道</th>
+                <th>企业所得税（25%）</th>
+                <th>增值税（含附加）</th>
+                <th>综合有效税负<br />（价内折算近似）</th>
+                <th>买卖价差增值税</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>国债 / 地方债（8.8 前老券）</strong></td>
+                <td>免征</td>
+                <td>免征（至到期）</td>
+                <td><strong>0%</strong></td>
+                <td>银行自营 6% 档</td>
+              </tr>
+              <tr>
+                <td><strong>国债 / 地方债（8.8 起新券）</strong></td>
+                <td>免征</td>
+                <td>6%（≈6.34%）</td>
+                <td><strong>≈6.34%</strong></td>
+                <td>银行自营 6% 档</td>
+              </tr>
+              <tr>
+                <td><strong>政金债（8.8 前老券）</strong></td>
+                <td>25%</td>
+                <td>免征（至到期）</td>
+                <td><strong>25.00%</strong></td>
+                <td>银行自营 6% 档</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>政金债（8.8 起新券） / 一般信用债</strong></td>
+                <td>25%</td>
+                <td>6%（≈6.34%）</td>
+                <td><strong>≈29.75%</strong></td>
+                <td>银行自营 6% 档</td>
+              </tr>
+              <tr>
+                <td><strong>同业存单（NCD）</strong></td>
+                <td>25%</td>
+                <td><strong>免征（同业往来）</strong></td>
+                <td><strong>25.00%</strong></td>
+                <td>按金融商品转让适用规则</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>借道公募债基持有（分红端）</strong></td>
+                <td><strong>免征（分红免税）</strong></td>
+                <td>3% 简易（≈3.26%）</td>
+                <td><strong>≈3.26%</strong>（再扣费）</td>
+                <td><strong>免征（专属优惠）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="boundary-note">口径说明：表内“买卖价差”栏提示的是利息税之外的二级交易税负；企业所得税计税基础可扣除增值税价外部分及附加税费，故同时缴 6% 增值税与 25% 所得税的综合税负为 <code>1 - (1 - 0.0634) × 0.75 = 29.75%</code>（并非简单相加 31.34%）。</p>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>六大券种 RAROC 与借道公募债基精算</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：把“占本钱（RWA）”和“交多少税（VAT+CIT）”两张账单叠在一起，哪些券是真香，哪些券纯属替税务局和股东打工？</div>
+          <div class="lead-q-ans">核心结论：直接表内持有时，<strong>地方一般债新券和国债新券</strong>是 EVA 冠军；一般信用债看似票息最高，扣完税+预期损失+100bp 资本成本后净赚远逊利率债。而借道公募债基节税绝非万能——<strong>新发国债/地方债绕道反亏，唯有新发政金债与高等级信用债才净赚 25–35bp！</strong></div>
+        </div>
+
+        <h3 id="ch4-1">4.1 表 A：六大券种税后资本调整后收益率（RAROC）实算表</h3>
+        <p>我们采用统一的实验室参数，把六大主力券种拉上同一台“去滤镜天平”比较 <span class="ev-tag ev-est">推演算例</span>：</p>
+        <ul>
+          <li><strong>统一假设参数：</strong>银行目标净资产回报率 <strong>ROE = 10%</strong>、目标资本充足率 <strong>CAR = 10%</strong>（即每 100% 风险权重对应 <code>100bp</code> 税后资本成本；若按国有大行 11.5% 实操线会更贵）；内部资金转移定价 <strong>FTP = 1.80%</strong>（计入 25% 税盾后税后资金成本 = <strong>1.35% / 135.0bp</strong>）；6% 增值税按价内含附加 <strong>6.34%</strong> 折算。</li>
+        </ul>
+        <div class="callout neutral">
+          <span class="callout-title">跨卷口径桥接说明与券商配置三梯队（中信证券肖斐斐 / 明明团队视角）</span>
+          <p><strong>口径桥接：</strong><a href="01-alm-framework.html#ch3-3">卷 01</a> 百亿示例使用 <code>FTP 1.60%</code>（主表暂不计负债端税盾）演示全行“债贷比价”；本卷表 A 使用 <code>FTP 1.80%</code>（含 25% 税盾后 <code>1.35%</code>）及细分 EL（投资级 5bp / 一般信用 15bp）演示<strong>六大券种相对排序</strong>。两套教学假设仅服务各自场景，核心结论（地方一般债占优、一般信用债负 EVA）完全一致。</p>
+          <p><strong>有效税率动态权衡与配置三梯队：</strong>银行整体<strong>有效税率（Effective Tax Rate）</strong>会随免税资产占比与拨备计提动态波动，以税后收益为考核锚的大行会据此在长端政金债（税前高）与国债（免所得税）间动态切换。实操配置遵循<strong>流动性/RAROC 三梯队</strong>：① <strong>底仓层</strong>（国债、政金债：流动性最佳、0% 权重、享税优或交易深水优势）；② <strong>次级层</strong>（地方政府债、AA+ 及以上优质信用债）；③ <strong>增厚层</strong>（同业存单、二永债、非标或基金委外，严受 RAROC 与资本占用约束）。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>券种（假设票息为教学算例）</th>
+                <th>票息</th>
+                <th>RWA 权重</th>
+                <th>增值税+附加</th>
+                <th>所得税(25%)</th>
+                <th>税后净票息</th>
+                <th>税后利差<br />(减 135bp)</th>
+                <th>税后 EL</th>
+                <th>资本成本<br />(占本钱)</th>
+                <th>综合 EVA</th>
+                <th>RAROC</th>
+                <th>全税等效<br />收益率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>国债新券 (10Y)</strong></td>
+                <td>1.90%</td>
+                <td>0%</td>
+                <td>-12.0bp</td>
+                <td>0bp</td>
+                <td>1.78%</td>
+                <td>+43.0bp</td>
+                <td>0bp</td>
+                <td>0bp</td>
+                <td><strong>+43.0bp</strong></td>
+                <td>∞（零耗）</td>
+                <td>2.53%</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>地方一般债新券 (10Y)</strong></td>
+                <td>2.10%</td>
+                <td>10%</td>
+                <td>-13.3bp</td>
+                <td>0bp</td>
+                <td>1.97%</td>
+                <td>+61.7bp</td>
+                <td>0bp</td>
+                <td>-10bp</td>
+                <td><strong>+51.7bp</strong></td>
+                <td><strong>61.7%</strong></td>
+                <td>2.66%</td>
+              </tr>
+              <tr>
+                <td><strong>政金债新券 (国开 10Y)</strong></td>
+                <td>2.05%</td>
+                <td>0%</td>
+                <td>-13.0bp</td>
+                <td>-48.0bp</td>
+                <td>1.44%</td>
+                <td>+9.0bp</td>
+                <td>0bp</td>
+                <td>0bp</td>
+                <td><strong>+9.0bp</strong></td>
+                <td>∞（零耗）</td>
+                <td>2.05%</td>
+              </tr>
+              <tr>
+                <td><strong>同业存单 NCD (6M, A级)</strong></td>
+                <td>1.85%</td>
+                <td>40%</td>
+                <td>0bp</td>
+                <td>-46.2bp</td>
+                <td>1.39%</td>
+                <td>+3.8bp</td>
+                <td>0bp</td>
+                <td>-40bp</td>
+                <td><strong>-36.2bp</strong></td>
+                <td>0.9%</td>
+                <td>1.41%</td>
+              </tr>
+              <tr>
+                <td><strong>AAA 投资级信用债 (5Y)</strong></td>
+                <td>2.25%</td>
+                <td>75%</td>
+                <td>-14.3bp</td>
+                <td>-52.7bp</td>
+                <td>1.58%</td>
+                <td>+23.1bp</td>
+                <td>-3.8bp</td>
+                <td>-75bp</td>
+                <td><strong>-55.7bp</strong></td>
+                <td>2.6%</td>
+                <td>1.13%</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>一般信用债 / 城投 (5Y)</strong></td>
+                <td>2.55%</td>
+                <td>100%</td>
+                <td>-16.2bp</td>
+                <td>-59.7bp</td>
+                <td>1.79%</td>
+                <td>+44.1bp</td>
+                <td>-11.2bp</td>
+                <td>-100bp</td>
+                <td><strong>-67.1bp</strong></td>
+                <td>3.3%</td>
+                <td>0.97%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="deep-dive">
+          <summary>点击展开表 A 完整公式推导：为什么 2.55% 信用债扣完所有成本，综合净收益只剩 0.68%？</summary>
+          <div class="deep-body">
+            <p>逐项拆开 <strong>一般信用债 / 城投（5Y，2.55% 票息）</strong> 的“剥皮账单” <span class="ev-tag ev-est">推演算例</span>：</p>
+            <ol>
+              <li><strong>扣增值税及附加（6.34%）：</strong><code>2.55% × 6.3396% = 16.2bp</code>，剩 <code>238.8bp</code>；</li>
+              <li><strong>扣企业所得税（25%）：</strong><code>238.8bp × 25% = 59.7bp</code>，税后净票息只剩 <code>179.1bp</code>（1.79%）——还没算资本，就已经被税收削掉了 <strong>75.9bp</strong>；</li>
+              <li><strong>扣税后预期信用损失（EL）：</strong>按年化 15bp 税前坏账准备算，税后 <code>15bp × 0.75 = 11.2bp</code>；</li>
+              <li><strong>扣税后资金成本（FTP）：</strong><code>180bp × 0.75 = 135.0bp</code>，税后净利差剩 <code>179.1 - 135.0 - 11.2 = 32.9bp</code>；</li>
+              <li><strong>扣资本成本（100% RWA × 10% CAR × 10% ROE）：</strong><code>-100.0bp</code>！最终 <strong>EVA = 32.9 - 100.0 = -67.1bp</strong>；</li>
+              <li><strong>换算为综合净收益与 RAROC：</strong>税后净票息 <code>179.1bp</code> 扣 EL <code>11.2bp</code> 再扣资本成本 <code>100.0bp</code>，实际只相当于 <strong>0.68%</strong> 的净得（还原成全税 0 权重等效收益率仅 <strong>0.97%</strong>！）。而 <strong>RAROC</strong> = <code>32.9bp ÷ (100% × 10% × 100元) = 3.3%</code>，远低于 10% 股东门槛线。</li>
+            </ol>
+            <p><strong>反观地方一般债新券（2.10%）：</strong>虽然票息比一般信用债低了 45bp，但因为免 25% 所得税且只占 10% RWA（仅扣 10bp 本钱），最终 <strong>EVA 高达 +51.7bp、RAROC 高达 61.7%</strong>，甚至力压 0 权重的国债新券（+43.0bp）！这就是银行自营资产负债表永远把地方债和国债当绝对主力的数学真相。</p>
+            <p><strong>边界提醒（为何现实中银行还是会买 NCD？）：</strong>表 A 为了横向拉齐，对 6M NCD 也统一用了偏长的 1.80% FTP。在真实金市里，短期超储资金的 FTP 可能只有 1.3%–1.5%，且 NCD 期限短、流动性高、不占用长期 ΔEVE 久期额度，因此依然是银行短期流动性摆布的刚需工具。</p>
+          </div>
+        </details>
+
+        <h3 id="ch4-2">4.2 表 B：借道公募债基节税账本——为什么不能无脑抄作业？</h3>
+        <p>在 2025.8.8 新老划断后，坊间经常流传一句话：“以后新债要交 6% 增值税了，银行干脆全买公募债基只交 3% 呗！”<strong>算完下面这张表，你就会立刻笑醒：省不省钱，关键根本不在增值税那 3%，而在 25% 企业所得税！</strong> <span class="ev-tag ev-est">推演算例</span></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>拟投底层新券（含老券对照）</th>
+                <th>代表票息</th>
+                <th>直持税后<br />(表内自营)</th>
+                <th>经公募税后<br />(扣费前)</th>
+                <th>省税合计<br />(毛节税)</th>
+                <th>公募管理+<br />托管年费</th>
+                <th>扣费后净赚 / 净亏</th>
+                <th>实操结论</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2025.8.8 后新发国债 / 地方债</strong></td>
+                <td>2.00%</td>
+                <td>1.87%</td>
+                <td>1.93%</td>
+                <td><strong>≈ +6bp</strong><br />(仅 3% 税差)</td>
+                <td>20–35bp</td>
+                <td><strong>-29 ~ -14bp</strong></td>
+                <td><strong>绕道反亏</strong>（直接表内买）</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>2025.8.8 后新发政金债 / 高等级信用债</strong></td>
+                <td>2.20%</td>
+                <td>1.55%</td>
+                <td>2.13%</td>
+                <td><strong>≈ +58–62bp</strong><br />(免所得税主力)</td>
+                <td>20–35bp</td>
+                <td><strong>+23 ~ +38bp</strong><br />(约 25–35bp)</td>
+                <td><strong>真香通道</strong>（需过穿透与 LMR）</td>
+              </tr>
+              <tr>
+                <td><strong>2025.8.8 前老券国债 / 地方债</strong></td>
+                <td>2.00%</td>
+                <td>2.00%</td>
+                <td>2.00%</td>
+                <td>0bp</td>
+                <td>20–35bp</td>
+                <td><strong>-35 ~ -20bp</strong></td>
+                <td>纯交管理费，毫无意义</td>
+              </tr>
+              <tr>
+                <td><strong>2025.8.8 前老券政金债</strong></td>
+                <td>2.20%</td>
+                <td>1.65%</td>
+                <td>2.20%</td>
+                <td>+55.0bp</td>
+                <td>20–35bp</td>
+                <td><strong>+20 ~ +35bp</strong></td>
+                <td>经典老玩法（免所得税）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="deep-dive">
+          <summary>点击展开表 B 速算口诀：名义“6%−3%=3%”与价内精准折算差多少？</summary>
+          <div class="deep-body">
+            <ul>
+              <li><strong>交易台速算口径（方便心算）：</strong><br />
+              • <strong>新发国债/地方债（2.00% 票息）：</strong>银行本来就免所得税，借道公募只省增值税 <code>6% - 3% = 3%</code>，即 <code>2.00% × 3% = 6bp</code>，连基金 <strong>20–35bp</strong> 费率的零头都不够付，净亏十几到近三十 bp。<br />
+              • <strong>新发政金债/信用债（2.20% 票息）：</strong>额外免掉 25% 所得税 ≈ <code>2.20% × 25% = 55bp</code>，叠加 3% 增值税差 ≈ <code>6.6bp</code>，<strong>合计毛省税约 60bp+</strong>（精确价内折算为 <code>58.3bp</code>），扣掉 <strong>20–35bp</strong> 费率后净赚约 <strong>25–35bp</strong>（精确区间 <code>+23.3 ~ +38.3bp</code>）。</li>
+              <li><strong>别忘了两个隐形账单（跨卷提醒）：</strong>① 如果基金经理做波段买卖债赚了价差，公募免增值税的优势会进一步扩大实际收益；② 但买基金的钱在 <a href="03-liquidity-and-risk.html">卷 03</a> 的 LMR 指标里会被按 <strong>100%</strong> 算进分母，而且在 <a href="04-accounting-and-assets.html">卷 04</a> 里必须进 FVTPL 账簿直面利润表波动——<strong>账面赚了 30bp，未必能过全行风控与财报波动的关。</strong></li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="callout warn">
+          <div class="callout-title">本卷收束：带着这三句“底盘口诀”进入卷 03</div>
+          <p>第一，看占本钱：国债/政金 0%、地方一般债 10%（三档行 20%）、3M+ 存单 40%、一般信用债 100%、二永/TLAC 150%、资管黑箱 1250%（100% 锁死本金）。第二，看交税：25% 所得税盾是真核武（2.20% ÷ 0.75 = 2.93%），2025.8.8 新老划断后只有 NCD（免增值税）与公募分红（免所得税+价差免增值税）保留豁免特例。第三，看算盘：<strong>买新发国债/地方债绝不能绕道公募，唯有投向应税的政金债/高等级信用债，省税 60bp+ 才盖得住 20–35bp 费率。</strong></p>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明与口径说明：本卷依据 2024《商业银行资本管理办法》及 2025 年财税第 4 号公告等现行规则整理；所有券种票息、FTP、ROE 与 EL 均为教学推演算例，不构成投资建议。完整依据见 <a href="../data/SOURCES.md">资料来源与口径说明</a>。</div>
+          <div class="doc-footer-links">
+            <a href="01-alm-framework.html">← 上一卷：01 · 顶层框架与 EVA 算盘</a> · <a href="03-liquidity-and-risk.html">下一卷：03 · 流动性集中度与久期 →</a>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>

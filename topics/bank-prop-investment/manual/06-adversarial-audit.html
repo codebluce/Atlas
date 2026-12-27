@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>卷 06 · 对抗性审计与财报实战 · 银行自营投资框架与金市实战手册 · Atlas</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">卷 06 · 对抗性审计与财报实战</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">卷 06 / 06</div>
+      <div class="brand-name">银行自营投资框架与金市实战手册</div>
+      <div class="brand-meta">对抗性审计与财报实战</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：从懂规则到识破幻觉</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">一、五大伪共识红蓝对抗审计</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 卖 FVOCI 拉高核心资本？</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 新债借道公募买国债？</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 少买信用债是风控保守？</a></li>
+          <li><a class="toc-link" href="#ch1-4">1.4 80%+ 持债全是无风险？</a></li>
+          <li><a class="toc-link" href="#ch1-5">1.5 投资收益高等于投研强？</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">二、四步财报体检法</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 看负债与放贷半径</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 看三分类占比结构</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 看非债敞口差值</a></li>
+          <li><a class="toc-link" href="#ch2-4">2.4 看三大红线余量</a></li>
+        </ul>
+      </li>
+      <li class="toc-item"><a class="toc-link" href="#ch3">三、高频实战问答</a></li>
+      <li class="toc-item"><a class="toc-link" href="#ch4">四、全书总收束：一页纸速查</a></li>
+      <li class="toc-item"><a class="toc-link" href="#ch5">五、拓展阅读与加工路线图</a></li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-alm-framework.html">01 · 顶层框架与 EVA 算盘</a></li>
+        <li><a class="toc-vol-link" href="02-capital-and-tax.html">02 · 资本新规与债市税改</a></li>
+        <li><a class="toc-vol-link" href="03-liquidity-and-risk.html">03 · 流动性集中度与久期</a></li>
+        <li><a class="toc-vol-link" href="04-accounting-and-assets.html">04 · 会计双账簿与资产版图</a></li>
+        <li><a class="toc-vol-link" href="05-four-bank-tiers.html">05 · 四类银行策略分化</a></li>
+        <li><a class="toc-vol-link current" href="06-adversarial-audit.html">06 · 对抗性审计与财报实战</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 导读与首屏 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../../index.html">Atlas</a></li>
+          <li><a href="../index.html">银行自营投资框架与金市实战手册</a></li>
+          <li aria-current="page">卷 06 · 对抗性审计与财报实战</li>
+        </ol></nav>
+        <div class="hero-badge">收官卷 · 红蓝对抗审计与年报落地</div>
+        <h1>拆穿五大伪共识：对抗性审计与财报实战</h1>
+        <p class="hero-sub">看懂规则只是前半场，识破市场叙事里的偷换概念、口径错位与“假繁荣”，才是真正能用来做决策的后半场。本卷作为全书收官，用最锋利的<strong>蓝方流行说法 vs 红队穿透真相</strong>格式逐条拆解五个最高频误判，给出一套拿到任意上市银行年报 5 分钟就能上手的四步体检法，最后用全书唯一的暗墨一页纸速查卡收束六卷硬核锚点。</p>
+        <div class="hero-note">
+          <strong>阅读坐标与口径提示：</strong>本卷大量交叉调用前五卷建立的规则与算账模型——EVA 算盘见 <a href="01-alm-framework.html">卷 01</a>，资本与 2025.8.8 税改见 <a href="02-capital-and-tax.html">卷 02</a>，流动性与 ΔEVE 见 <a href="03-liquidity-and-risk.html">卷 03</a>，会计双账簿与双口径见 <a href="04-accounting-and-assets.html">卷 04</a>，四类银行策略见 <a href="05-four-bank-tiers.html">卷 05</a>。全部规则锚点与推演算例边界详见 <a href="../data/SOURCES.md">资料来源与口径说明</a>，文中数值演示统一标注 <span class="ev-tag ev-est">推演算例</span>。
+        </div>
+
+        <div class="debate-grid">
+          <div class="card">
+            <span class="card-tag">表象直觉 · 常见流行伪共识</span>
+            <h4 class="card-title">只盯利润表、票面利率与单一托管榜单</h4>
+            <p>市场评论最爱做三件事：把“卖老债兑现利润”吹成资本补充神操作，把“票息高 60bp 却不买”骂成风控官僚，把债牛里狂拉久期赚的价差当成金市 Alpha。这些说法听着顺耳，却都跳过了资本扣减、税法价差、口径边界与久期反噬。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红蓝穿透 · ALM 审计视角</span>
+            <h4 class="card-title">同时盯住 CET1、税后净值、全口径与久期弹性</h4>
+            <p>银行自营是一盘加了十倍以上杠杆的资产负债表生意。任何看似“白捡钱”的操作，都必须过五道红队拷问：<strong>真增加核心一级资本吗？扣完双税与费率还赚吗？EVA 过门槛吗？托管与财报口径对齐吗？利率反转 100bp 扛得住吗？</strong></p>
+          </div>
+        </div>
+
+        <!-- 图 1：红蓝对抗审计总图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 1｜五大伪共识红蓝对抗审计总览：从流行误读到硬核真相</div>
+          <div class="diagram-sub">每一条伪共识背后，都精准撞上了本手册前五卷拆解过的至少一把监管或会计硬卡尺</div>
+          <svg viewBox="0 0 840 276" role="img" aria-label="五大伪共识红蓝对抗审计与穿透硬卡尺对应图">
+            <defs>
+              <marker id="arrAudit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+            </defs>
+
+            <!-- 表头列标题 -->
+            <rect x="14" y="10" width="244" height="30" rx="6" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="136" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#5B5147">蓝方 · 市场流行说法</text>
+            <rect x="292" y="10" width="208" height="30" rx="6" fill="#FCEBD9" />
+            <text x="396" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">红队穿透刀（对应分卷）</text>
+            <rect x="534" y="10" width="292" height="30" rx="6" fill="#2B2622" />
+            <text x="680" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#FCEBD9">会计 / 税法 / 数学真相</text>
+
+            <!-- 行 1 -->
+            <rect x="14" y="50" width="244" height="36" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="72" text-anchor="middle" font-size="11.5" fill="#5B5147">① 卖 FVOCI 浮盈债拉高 CET1</text>
+            <line x1="258" y1="68" x2="288" y2="68" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="292" y="50" width="208" height="36" rx="6" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="396" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">OCI 资本传导（卷 04）</text>
+            <line x1="500" y1="68" x2="530" y2="68" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="534" y="50" width="292" height="36" rx="6" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="680" y="72" text-anchor="middle" font-size="11" fill="#2B2622">左口袋倒右口袋 · 分红后反降 · 透支 NIM</text>
+
+            <!-- 行 2 -->
+            <rect x="14" y="94" width="244" height="36" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="116" text-anchor="middle" font-size="11.5" fill="#5B5147">② 新债恢复 6% 增值税全转公募</text>
+            <line x1="258" y1="112" x2="288" y2="112" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="292" y="94" width="208" height="36" rx="6" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="396" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">费税精算与 LMR（卷 02/03）</text>
+            <line x1="500" y1="112" x2="530" y2="112" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="534" y="94" width="292" height="36" rx="6" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="680" y="116" text-anchor="middle" font-size="11" fill="#2B2622">国债仅省 6bp 亏费率 · 政金/信用净赚 25–35bp</text>
+
+            <!-- 行 3 -->
+            <rect x="14" y="138" width="244" height="36" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="160" text-anchor="middle" font-size="11.5" fill="#5B5147">③ 信用债高 60bp 不买是官僚</text>
+            <line x1="258" y1="156" x2="288" y2="156" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="292" y="138" width="208" height="36" rx="6" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="396" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">EVA 与大额暴露（卷 01/02/03）</text>
+            <line x1="500" y1="156" x2="530" y2="156" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="534" y="138" width="292" height="36" rx="6" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="680" y="160" text-anchor="middle" font-size="11" fill="#2B2622">税+EL+100%RWA 致 EVA 为负 · 挤占 15% 额度</text>
+
+            <!-- 行 4 -->
+            <rect x="14" y="182" width="244" height="36" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="204" text-anchor="middle" font-size="11.5" fill="#5B5147">④ 金融投资 80%+ 全是无风险债</text>
+            <line x1="258" y1="200" x2="288" y2="200" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="292" y="182" width="208" height="36" rx="6" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="396" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">托管 vs 财报双口径（卷 04）</text>
+            <line x1="500" y1="200" x2="530" y2="200" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="534" y="182" width="292" height="36" rx="6" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="680" y="204" text-anchor="middle" font-size="11" fill="#2B2622">190 万亿托管漏算 15%–25% 基金/SPV/非标</text>
+
+            <!-- 行 5 -->
+            <rect x="14" y="226" width="244" height="36" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="136" y="248" text-anchor="middle" font-size="11.5" fill="#5B5147">⑤ 投资收益占 30%–40% 投研强</text>
+            <line x1="258" y1="244" x2="288" y2="244" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="292" y="226" width="208" height="36" rx="6" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="396" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">久期 Beta vs Alpha（卷 05）</text>
+            <line x1="500" y1="244" x2="530" y2="244" stroke="#D9764A" stroke-width="1.5" marker-end="url(#arrAudit)" />
+            <rect x="534" y="226" width="292" height="36" rx="6" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="680" y="248" text-anchor="middle" font-size="11" fill="#2B2622">债牛赌久期冒充能力 · 反转 50–100bp 扣 CET1</text>
+          </svg>
+          <div class="diagram-cap">图注：红蓝对抗不是为了“唱反调”，而是强制把每一句市场点评拉回资产负债表和监管约束的交集里重新验算。</div>
+        </div>
+      </header>
+
+      <!-- 第一章：五大伪共识红蓝对抗审计 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>五大伪共识红蓝对抗审计</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：为什么很多银行研报和财经评论读起来头头是道，真正按它的逻辑下单或买股票却容易踩坑？</div>
+          <div class="lead-q-ans">核心结论：伪共识往往不是“彻底编造”，而是<strong>只说对了半张报表</strong>——要么把利润表当成资本表，要么把局部免税当成全盘省钱，要么把债市托管数当成财报全景图。下面五场攻防，逐一补齐被藏起来的那一半。</div>
+        </div>
+
+        <!-- 审计一 -->
+        <h3 id="ch1-1">1.1 审计一：卖掉 FVOCI 浮盈债券，能同时拉高利润和“核心一级资本充足率”？</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">蓝方 · 市场流行说法</span>
+            <h4 class="card-title">“账上浮盈不卖白不卖，一举两得补资本”</h4>
+            <p>很多季报点评会把某银行抛售国债老券、兑现数十亿投资收益写成“主动做厚资本安全垫”：反正利润表净利润涨了，未分配利润变多了，银行的核心一级资本充足率（CET1 比率）自然水涨船高，还能顺带美化营收增速。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红队 · 直击漏洞</span>
+            <h4 class="card-title">同一笔钱怎么可能被会计记两次？</h4>
+            <p>如果卖掉一笔早已按市值计价的浮盈债券就能凭空变出新资本，银行岂不是只要来回倒卖老券就能永动机式扩表？<strong>错就错在忽略了 FVOCI 浮盈在卖出前，其实早就已经躺在 CET1 的分子里了。</strong></p>
+          </div>
+        </div>
+
+        <div class="callout neutral">
+          <span class="callout-title">会计 / 税法 / 数学穿透真相 <span class="ev-tag ev-rule">生效法规</span> <span class="ev-tag ev-est">推演算例</span></span>
+          <p>根据企业会计准则第 22 号（CAS 22）及资本管理办法，<strong>FVOCI（以公允价值计量且其变动计入其他综合收益）</strong>账户的债券每日随行就市估值，税后浮盈直接计入所有者权益中的“其他综合收益（OCI）”，而 <strong>OCI 本身就是核心一级资本（CET1）的法定组成部分</strong>。假设某银行持有一笔成本 100 亿、当前市价 101 亿的 FVOCI 债券（账面浮盈 1 亿，所得税率 25%）：</p>
+          <ul>
+            <li><strong>卖出前：</strong><code>OCI = +0.75 亿</code>，未分配利润 = <code>0</code>，<strong>合计对 CET1 贡献 = +0.75 亿</strong>。</li>
+            <li><strong>卖出当天（瞬间重分类）：</strong><code>OCI</code> 冲销为 <code>0</code>，<code>+1.00 亿</code> 进当期税前投资收益，扣税 <code>0.25 亿</code> 后 <code>+0.75 亿</code> 转入未分配利润，<strong>合计对 CET1 贡献仍 = +0.75 亿</strong>——纯粹的<strong>左口袋倒右口袋</strong>！</li>
+            <li><strong>真正的扣分项来了：</strong>① 如果银行按利润表 <strong>30% 分红率</strong>向股东派发现金股利，这 0.75 亿里的 <strong>0.225 亿现金直接流出银行体系，CET1 反而净减少 0.225 亿</strong>；② 买卖价差在自营账户还要触发增值税及附加（约 6% 口径）摩擦成本（见 <a href="02-capital-and-tax.html">卷 02</a>）；③ 更隐蔽的是<strong>未来净息差（NIM）透支</strong>——假设银行卖掉票息 <strong>3.0%</strong> 的老券兑现价差，转身用收回的钱买进当时市场票息只有 <strong>1.8%</strong> 的新券，当期多出了 1 亿一次性投资收益，往后每年利息收入却硬生生少了 <strong>1.2 亿</strong>（<code>100 × 1.2%</code>），相当于“把未来几年的饭提前端上今年餐桌吃掉”。</li>
+          </ul>
+        </div>
+
+        <details class="deep-dive">
+          <summary>进阶对照：那卖掉 AC（摊余成本）老券呢？它确实能增加当期 CET1，代价是什么？</summary>
+          <div class="deep-body">
+            <p><strong>AC 账户完全不同：</strong>因为 AC 按成本摊余入账，浮盈在卖出前<strong>并未</strong>计入 OCI 和 CET1。一旦卖掉浮盈 1 亿的 AC 债，扣税后的 0.75 亿确实会一次性新增进未分配利润并抬高 CET1。</p>
+            <p><strong>但为什么监管与审计师紧盯 AC 出售？</strong>因为 AC 的法定前提是“持有至到期收取本息（HTC）”。偶尔因信用恶化或小比例流动性调整卖出可以解释；但如果频繁、大额卖 AC 券凑利润，外部审计师可能判定该账户业务模式<strong>“受污染”（Tainted）</strong>，触发整个资产组合重分类到 FVOCI 乃至 FVTPL 的风险——往后利率一涨，整座稳定仓都会暴露在公允价值波动之下。此外，卖 AC 同样逃不掉“卖 3.0% 老券换 1.8% 新券、透支未来 NIM”的再投资陷阱，以及 2025.8.8 之后卖老券买新券还会额外背上新券增值税（见 <a href="02-capital-and-tax.html">卷 02</a>）。</p>
+          </div>
+        </details>
+
+        <p><strong>实战决策修正：</strong>看到季报“投资收益暴增”，先别急着欢呼，立刻翻到资产负债表看 <strong>OCI 余额是不是同步大幅缩水</strong>。如果净利润多赚的钱恰好等于 OCI 少掉的钱，这就是典型的“兑现老券粉饰营收”，不改变银行内在资本厚度，反而在悄悄削弱明年的息差底盘。</p>
+
+        <!-- 审计二 -->
+        <h3 id="ch1-2">1.2 审计二：2025.8.8 新发债恢复 6% 增值税后，银行该全面借道公募债基买国债/地方债？</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">蓝方 · 市场流行说法</span>
+            <h4 class="card-title">“资管才交 3% 增值税，赶紧全倒进公募省一半税”</h4>
+            <p>2025 年 8 月 8 日财税 4 号公告恢复对新发国债、地方债和金融债利息征收增值税后，不少市场观点立刻喊出“税改大利好公募债基”：银行表内自营交 6%，资管产品简易计税只要 3%，银行只要全面借道公募债基买新债，就能白省一半增值税。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红队 · 直击漏洞</span>
+            <h4 class="card-title">你只减了税率，忘了基金经理不是免费打工的</h4>
+            <p>借道公募不是“零成本换壳”。只要把钱交给公募，立刻要付<strong>管理费+托管费</strong>，还要在会计上被迫进波动剧烈的 <strong>FVTPL</strong>，并在 <strong>LMR 流动性匹配率</strong>里被按 100% 惩罚。省下来的税连费率都盖不住时，绕道就是倒贴钱。</p>
+          </div>
+        </div>
+
+        <div class="callout neutral">
+          <span class="callout-title">税法与费率穿透算账（详见 <a href="02-capital-and-tax.html">卷 02 · 表 B</a>） <span class="ev-tag ev-rule">生效法规</span> <span class="ev-tag ev-est">推演算例</span></span>
+          <p>这笔账必须拆成<strong>两类完全不同的券种</strong>来算，绝不能混为一谈：</p>
+          <ul>
+            <li><strong>新发国债 / 地方债（假设票息 2.00%）——绕道反而净亏！</strong>银行表内直投原本就法定免征 25% 企业所得税。借道公募债基，唯一能省下的只有增值税差额 <code>6% − 3% = 3%</code>，折合每年毛省税约 <code>2.00% × 3% = 6bp</code>（精确价内口径更接近 5.7bp）。而一只纯债公募基金一年的管理费加托管费通常高达 <strong>20–35bp</strong>。用 <strong>6bp</strong> 收益去扛 <strong>20–35bp</strong> 刚性费率，<strong>每年稳稳净亏 14–29bp</strong>，白白给基金公司交了“智商税”。</li>
+            <li><strong>新发政金债 / 高等级信用债（假设票息 2.20%）——这才是真主战场！</strong>银行表内直投不仅要交 6% 增值税，还要交 <strong>25% 企业所得税</strong>。而公募债基分红法定免征企业所得税（额外省 <code>2.20% × 25% = 55bp</code>），叠加 3% 增值税差（<code>≈ 6.6bp</code>），<strong>合计毛省税达 60bp+</strong>（精确价内折算约 58.3bp）。扣除 20–35bp 费率后，银行依然<strong>净赚约 25–35bp</strong>！</li>
+          </ul>
+        </div>
+        <p class="boundary-note">附加边界：即便在政金债与信用债主战场，银行也不能无限借道公募。因为公募基金在会计上无法通过 SPPI 测试（强制进 FVTPL，净值波动直击利润表，见 <a href="04-accounting-and-assets.html">卷 04</a>），且在 LMR（流动性匹配率）中属于“其他投资”，折算率高达 <strong>100%</strong>（标准直投债为 <strong>0%</strong>，见 <a href="03-liquidity-and-risk.html">卷 03</a>），规模过大很快就会卡死流动性红线。</p>
+        <p><strong>实战决策修正：</strong>遇到“税改逼银行全转公募”的标题，直接问两个问题——买的是<strong>免所得税的国债/地方债</strong>，还是<strong>原本应税的政金债/信用债</strong>？只有后者才有 60bp+ 的税差垫子，前者的最优解永远是表内直投。</p>
+
+        <!-- 审计三 -->
+        <h3 id="ch1-3">1.3 审计三：信用债票面高 60bp 银行却只配 10%–15%，是因为风控官僚保守？</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">蓝方 · 市场流行说法</span>
+            <h4 class="card-title">“胆子太小、机制僵化，白白放弃高票息”</h4>
+            <p>站在普通投资者或公募基金视角，一只资质不错的 AA+/AAA 企业债票面利率 2.60%，同期地方一般债只有 2.00%，每年白白多赚 60bp（100 亿本金就是每年多收 6000 万！）。银行持债里信用债却只占 10%–15%，常被吐槽为“体制内风控怕背锅、宁可躺平买利率债”。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红队 · 直击漏洞</span>
+            <h4 class="card-title">银行不是买票面，银行买的是“扣完成本的 EVA”</h4>
+            <p>风控一票否决不是怕背锅，而是银行的资本金极其昂贵、还要交 25% 所得税和挤占放贷客户额度。按 <a href="01-alm-framework.html">卷 01</a> 的百亿全要素算盘，这看似肥美的 +60bp，扣到最后其实是一笔<strong>越买越亏钱的倒挂买卖</strong>。</p>
+          </div>
+        </div>
+
+        <div class="callout neutral">
+          <span class="callout-title">EVA 与监管额度穿透真相（详见 <a href="01-alm-framework.html">卷 01</a>、<a href="02-capital-and-tax.html">卷 02</a>、<a href="03-liquidity-and-risk.html">卷 03</a>） <span class="ev-tag ev-est">推演算例</span></span>
+          <p>直接复盘卷 01 中 <strong>100 亿资金、FTP 成本 1.60%、目标 ROE 10%</strong> 的标准比价：</p>
+          <ul>
+            <li><strong>25% 所得税啃光大半优势：</strong>信用债含税 2.60% 扣增值税 0.15 亿、FTP 1.60 亿、预期坏账 EL 0.35 亿、信评运维 0.05 亿后，税前利润 0.45 亿，还要交 <strong>0.11 亿企业所得税</strong>，税后利润仅 0.34 亿；地方一般债 2.00% 法定免所得税、零坏账，税后利润已有 0.27 亿——表面 60bp 利差此刻只剩 <strong>7bp</strong>。</li>
+            <li><strong>100% vs 10% RWA 给出致命一击：</strong>一般企业信用债风险权重 <strong>100%</strong>（占用 100 亿 RWA、10 亿经济资本、每年股东租金 <strong>−1.00 亿</strong>）；地方一般债权重仅 <strong>10%</strong>（占用 10 亿 RWA、1 亿经济资本、股东租金仅 <strong>−0.10 亿</strong>）。这一进一出相差 <strong>90bp</strong>！最终<strong>信用债单笔 EVA = −0.66 亿（RAROC 仅 3.4%）</strong>，而<strong>地方一般债单笔 EVA = +0.17 亿（RAROC 高达 27.0%）</strong>，真实回报差了整整 <strong>83bp</strong>。</li>
+            <li><strong>再补一刀：挤占 15% 单一客户集中度额度。</strong>按《商业银行大额风险暴露管理办法》，非同业单一客户授信上限为一级资本净额的 <strong>15%</strong>（集团 20%）。同样占用 10 亿额度，对公贷款能拉回企业派生存款与结算中收（让综合 RAROC 跨过 11.8%），信用债却毫无客户黏性——额度有限，谁会拿金贵额度去买倒挂的信用债？</li>
+          </ul>
+        </div>
+        <p><strong>实战决策修正：</strong>银行之所以只在信用债里配置 10%–15%（且主要集中在高等级、短久期、投资级 75% 权重或能借道公募节税的券种），不是“懒”，而是把股东真金白银算到了小数点后两位。只有当信用利差大幅走阔到足以覆盖双税、EL 和资本租金时，银行才会重新进场捡筹码。</p>
+
+        <!-- 审计四 -->
+        <h3 id="ch1-4">1.4 审计四：看到“利率债占银行持债 80%+”，就以为银行金融投资 80% 都是无风险债？</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">蓝方 · 市场流行说法</span>
+            <h4 class="card-title">“银行手里几乎全是国债政金债，踩雷不可能”</h4>
+            <p>打开债市托管月报，数据白纸黑字写着：全市场约 190 万亿债券里，商业银行持有 50%–60%，其中<strong>利率债占比超过 80%</strong>、信用债仅 10%–15%。于是很多分析直接下结论：“上市银行报表里那 32%–35% 的‘金融投资’资产，八成以上都是零信用风险的利率债，稳如泰山。”</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红队 · 直击漏洞</span>
+            <h4 class="card-title">你把“债市里的鱼”当成了“银行池塘里的全部水”</h4>
+            <p>这犯了金融分析中最致命的<strong>分母偷换错误</strong>。中债登与上清所只统计“标准化债券托管量”，<strong>压根不包含银行买进表内的公募基金、SPV、信托计划、理财资管与非标债权</strong>（详见 <a href="04-accounting-and-assets.html">卷 04</a>）。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>债市托管口径（中债登 / 上清所）</th>
+                <th>上市银行财报“金融投资”口径（42 家 A 股行均值）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>统计分母</strong></td>
+                <td>银行在托管机构实名持有的<strong>标准化债券</strong></td>
+                <td>资产负债表上的全部<strong>金融投资（AC + FVOCI + FVTPL）</strong></td>
+              </tr>
+              <tr>
+                <td><strong>行业量级 <span class="ev-tag ev-fact">统计口径</span></strong></td>
+                <td class="num">债市总托管 ~190 万亿 · 银行占 50%–60%</td>
+                <td class="num">占总资产约 32%–35%</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>利率债 / 标准债真实占比</strong></td>
+                <td>利率债占银行持债 <strong>80%+</strong>（信用债 10%–15%）</td>
+                <td>全部标准债仅占金融投资 <strong>75%–85%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>最容易被漏掉的“暗舱”</strong></td>
+                <td>完全不包含（零记录）</td>
+                <td><strong>15%–25%</strong> 的公募基金 / SPV / 信托非标 / 权益工具</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>实战决策修正：</strong>做单家银行信用风险排查时，绝对不能拿行业托管口径往它财报上硬套。尤其是部分中小银行，财报里“金融投资”看似规模庞大，扣掉附注里的标准化债券后，底下可能藏着占金融投资 20%–30% 以上的委外基金或历史遗留非标债权——这些才是波动和减值的真正藏身处（具体怎么算，见本文第二章第三步）。</p>
+
+        <!-- 审计五 -->
+        <h3 id="ch1-5">1.5 审计五：中小行投资收益占营收 30%–40%，证明金市投研能力吊打大行？</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">蓝方 · 市场流行说法</span>
+            <h4 class="card-title">“船小好掉头，农商行交易员把大行按在地上摩擦”</h4>
+            <p>过去两三年单边债牛里，部分中小城农商行（尤其是被称为“小农水”的长三角农商行）财报极其亮眼：投资收益及公允价值变动损益合计占到营业收入的 <strong>30%–40%</strong>，净利增速远超信贷低迷的国有大行。市场顿时捧出一批“金市大神”，认为中小行投研能力遥遥领先。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">红队 · 直击漏洞</span>
+            <h4 class="card-title">别把单边牛市里的“敢拉久期”错当成 Alpha</h4>
+            <p>在利率单边下行的顺风局里，谁胆子大、谁敢把 20–30 年超长债仓位打满、谁少受大行那条 ΔEVE ≤ 15% 红线的掣肘，谁就赚得最多。这叫<strong>高杠杆久期 Beta（赌方向）</strong>，不是穿越牛熊的交易 Alpha（详见 <a href="05-four-bank-tiers.html">卷 05</a>）。</p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-title">利率反转压力账：涨起来多风光，跌起来多割肉 <span class="ev-tag ev-est">推演算例</span></span>
+          <p>用 <a href="03-liquidity-and-risk.html">卷 03</a> 讲过的“久期放大倍数”算一笔清醒账：一只修正久期 <strong>10 年</strong>的长债（或久期约 <strong>20 年</strong>的 30 年期国债），一旦遇上债市调整、利率从低点反弹：</p>
+          <ul>
+            <li><strong>反弹 +50bp（0.5%）：</strong>10 年久期债价格约跌 <strong>−5%</strong>，20 年久期超长债价格约跌 <strong>−10%</strong>——哪怕 2% 票息拿整整五年，都不一定补得回来；</li>
+            <li><strong>反弹 +100bp（1.0%）：</strong>10 年久期债价格约跌 <strong>−10%</strong>，20 年久期超长债价格约跌 <strong>−20%</strong>！</li>
+            <li><strong>直接击穿核心资本：</strong>如果这些超长债放在 <strong>FVTPL</strong>，浮亏瞬间抹平当期利润表，投资收益从 +30% 营收贡献秒变负拖累；如果放在 <strong>FVOCI</strong>，税后负 OCI 会<strong>1:1 等额扣减核心一级资本（CET1）</strong>——对于资本安全垫本来就不厚的中小银行，这不是“业绩不好看”的问题，而是可能触发资本红线、被迫低位割肉斩仓的生存危机。</li>
+          </ul>
+        </div>
+        <p><strong>实战决策修正：</strong>真正检验金市团队含金量的不是顺风年赚了多少价差，而是看<strong>“每承担 1 单位久期/VaR 风险换回多少净收益”</strong>以及<strong>“2022 年底理财赎回潮或 2025 年初债市回调季度里的回撤控制”</strong>。在没有看到完整的牛熊周期表现之前，一律先把高投资收益占比视作“高久期弹性敞口”而非“稳赚 Alpha”。</p>
+      </section>
+
+      <!-- 第二章：四步财报体检法 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>四步财报体检法：手把手读懂任意上市银行金市</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：我不进银行金市部、也没买 Wind 终端，手里只有一份免费下载的上市银行年报或季报 PDF，怎么 5 分钟看穿它？</div>
+          <div class="lead-q-ans">核心结论：只需要顺序翻 4 组报表位置、做 4 次最简单的加减乘除——<strong>先看负债预判基因，再看三分类辨别波动，接着减出非债暗舱，最后查三条红线余量。</strong></div>
+        </div>
+
+        <!-- 图 2：四步财报体检流程图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 2｜上市银行年报/季报四步体检法：去哪页、找哪数、判什么</div>
+          <div class="diagram-sub">不需要高深建模，用普通投资者都能查到的公开披露科目，完成一次投行级的金市排雷</div>
+          <svg viewBox="0 0 840 166" role="img" aria-label="上市银行年报四步体检流程图">
+            <defs>
+              <marker id="arrStep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="12" y="18" width="188" height="130" rx="10" fill="#FFFFFF" stroke="#EBC3A6" stroke-width="1.4" />
+            <rect x="12" y="18" width="188" height="32" rx="10" fill="#FCEBD9" />
+            <rect x="12" y="38" width="188" height="12" fill="#FCEBD9" />
+            <text x="106" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">STEP 1 · 负债与半径</text>
+            <text x="106" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">资产负债表 + 摘要</text>
+            <text x="106" y="88" text-anchor="middle" font-size="10.5" fill="#5B5147">活期率 / 同业负债占比</text>
+            <text x="106" y="106" text-anchor="middle" font-size="10.5" fill="#5B5147">存贷比（贷款÷存款）</text>
+            <text x="106" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#B85A34">→ 定性：哪类玩家？</text>
+
+            <line x1="200" y1="83" x2="218" y2="83" stroke="#D9764A" stroke-width="1.8" marker-end="url(#arrStep)" />
+
+            <!-- Step 2 -->
+            <rect x="222" y="18" width="188" height="130" rx="10" fill="#FFFFFF" stroke="#EBC3A6" stroke-width="1.4" />
+            <rect x="222" y="18" width="188" height="32" rx="10" fill="#FCEBD9" />
+            <rect x="222" y="38" width="188" height="12" fill="#FCEBD9" />
+            <text x="316" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">STEP 2 · 三分类占比</text>
+            <text x="316" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">资产负债表 · 金融投资</text>
+            <text x="316" y="88" text-anchor="middle" font-size="10.5" fill="#5B5147">AC / FVOCI / FVTPL</text>
+            <text x="316" y="106" text-anchor="middle" font-size="10.5" fill="#5B5147">余额占比与同比增速</text>
+            <text x="316" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#B85A34">→ 定性：稳还是弹？</text>
+
+            <line x1="410" y1="83" x2="428" y2="83" stroke="#D9764A" stroke-width="1.8" marker-end="url(#arrStep)" />
+
+            <!-- Step 3 -->
+            <rect x="432" y="18" width="188" height="130" rx="10" fill="#FFFFFF" stroke="#EBC3A6" stroke-width="1.4" />
+            <rect x="432" y="18" width="188" height="32" rx="10" fill="#FCEBD9" />
+            <rect x="432" y="38" width="188" height="12" fill="#FCEBD9" />
+            <text x="526" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">STEP 3 · 非债差值</text>
+            <text x="526" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2622">财务报表附注 · 拆分表</text>
+            <text x="526" y="88" text-anchor="middle" font-size="10.5" fill="#5B5147">金融投资总额</text>
+            <text x="526" y="106" text-anchor="middle" font-size="10.5" fill="#5B5147">减去标准债券余额</text>
+            <text x="526" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#B85A34">→ 定性：暗舱有多大？</text>
+
+            <line x1="620" y1="83" x2="638" y2="83" stroke="#D9764A" stroke-width="1.8" marker-end="url(#arrStep)" />
+
+            <!-- Step 4 -->
+            <rect x="642" y="18" width="186" height="130" rx="10" fill="#2B2622" />
+            <rect x="642" y="18" width="186" height="32" rx="10" fill="#D9764A" />
+            <rect x="642" y="38" width="186" height="12" fill="#D9764A" />
+            <text x="735" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">STEP 4 · 三大红线</text>
+            <text x="735" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#FCEBD9">权益表 + 监管披露</text>
+            <text x="735" y="88" text-anchor="middle" font-size="10.5" fill="#E9E1D6">CET1 充足率缓冲垫</text>
+            <text x="735" y="106" text-anchor="middle" font-size="10.5" fill="#E9E1D6">OCI 消耗 / ΔEVE 信号</text>
+            <text x="735" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#EBC3A6">→ 定性：扛不扛得住？</text>
+          </svg>
+        </div>
+
+        <h3 id="ch2-1">2.1 第一步：看负债与放贷半径——先给银行“验 DNA”</h3>
+        <p>在翻开投资明细之前，先去<strong>“合并资产负债表（负债端）”和“经营情况讨论与分析（MD&amp;A）”</strong>抓三个数：<strong>活期存款占比、同业负债占比（含同业存单 NCD）、存贷比（贷款总额 ÷ 存款总额）</strong>。它们直接决定这家银行金市部的打法基因：</p>
+        <ul>
+          <li><strong>高活期率 + 低同业负债 + 中高存贷比（典型国有大行 / 优质零售行）：</strong>负债成本低且黏性极强，金市部属于<strong>“压舱石配置型”</strong>——安稳承接国债/地方债吃票息，不大举靠加杠杆做交易博价差。</li>
+          <li><strong>活期率偏低 + 同业负债占比高 + 存贷比逼近或超 100%（典型股份行 / 部分扩张型城商行）：</strong>存款不够、负债成本贵，纯买低票息利率债会被 FTP 倒挂，金市部被迫转向<strong>“交易型”</strong>——更依赖波段操作、公募委外和资本利得补息差。</li>
+          <li><strong>存贷比极低（甚至不足 70%–80%）+ 本地存款充沛（典型县域/长三角农商行）：</strong>受限于跨区放贷半径，大量存款贷不出去，只能流进金市部，属于<strong>“富余资金配置+长债博弈型”</strong>——往往是金融投资占总资产比例最高、超长债最活跃的一群玩家。</li>
+        </ul>
+
+        <h3 id="ch2-2">2.2 第二步：看三分类占比——测清“稳仓厚度”与“利润弹性”</h3>
+        <p>继续停留在资产负债表，把“金融投资”拆成三行并排看，并对照 <a href="04-accounting-and-assets.html">卷 04</a> 的全行业上市行均值锚点（<strong>AC 约 55%–60% / FVOCI 约 25%–30% / FVTPL 约 10%–13%</strong> <span class="ev-tag ev-fact">统计口径</span>）：</p>
+        <ul>
+          <li><strong>AC（摊余成本）占比与增速：</strong>高于均值（如 65%+）说明配置底盘极厚、报表不易随债市大起大落；若某年 AC 增速突然放缓甚至萎缩，注意排查是否在大规模换仓去 FVOCI/FVTPL 博弹性。</li>
+          <li><strong>FVOCI 占比与余额变动：</strong>这是银行的<strong>“OCI 弹药库”</strong>——平时赚了浮盈藏在净资产里不显山露水，缺营收时随时可以卖出搬进利润表（同时牢记审计一：这不会额外增厚 CET1！）。</li>
+          <li><strong>FVTPL 占比：</strong>这一块既包括交易盘债券，也装进了几乎全部公募基金和理财资管。若 FVTPL 占比显著超过 15%–20%，说明这家银行的当期利润表对债市利率波动<strong>高度敏感</strong>——债牛时增速吓人，债熊时也最容易翻车。</li>
+        </ul>
+
+        <h3 id="ch2-3">2.3 第三步：看非债敞口差值——一眼揪出委外与非标“暗舱”</h3>
+        <p>这一步是绝大多数散户从没做过、却是投行分析师必算的一道减法：翻到<strong>“财务报表附注 → 金融投资明细”</strong>（或 MD&amp;A 中的“证券投资结构表”），做一次极简剥离：</p>
+        <div class="callout neutral">
+          <span class="callout-title">核心剥离公式</span>
+          <p><code>非债敞口差值 = 资产负债表“金融投资总额” − 附注“标准化债券余额（国债 + 地方债 + 政金债 + 商行金融债/NCD + 企业债等）”</code></p>
+        </div>
+        <p>减出来的差值里，装的主要就是<strong>公募基金（债基/货基）、信托与资管计划、SPV 以及少量股权工具</strong>。结合 <span class="ev-tag ev-fact">统计口径</span>（上市行均值约为金融投资的 <strong>15%–25%</strong>），你可以立刻做出两个判断：① 差值比例偏高且集中在<strong>公募债基</strong>，重点盯它 FVTPL 波动和 LMR 压力；② 差值里<strong>信托/资管计划/其他债权</strong>占比高且计提减值连年居高不下，要警惕历史非标遗留的信用出清尾部风险，切不可再把它误认为“利率债安全资产”。</p>
+
+        <h3 id="ch2-4">2.4 第四步：看三大红线余量——测算利率反转时的抗击打能力</h3>
+        <p>最后去<strong>“主要监管指标摘要”“合并所有者权益变动表”及“第三支柱 / 资本充足率补充报告”</strong>（大型系统重要性银行披露最全），盯住三条真正决定银行会不会在债市拐点“伤筋动骨”的缓冲余量：</p>
+        <ol>
+          <li><strong>核心一级资本充足率（CET1）缓冲：</strong>看当前 CET1 比率减去法定最低要求（常规底线加上储备、逆周期与系统重要性附加要求）还剩多少安全垫。安全垫厚于 1.5–2 个百分点的银行，哪怕债市小幅反转也有容错空间；贴着底线走的银行，遇到负 OCI 侵蚀就极可能被动收紧信贷或割肉卖债。</li>
+          <li><strong>OCI 浮盈安全垫消耗速度与削峰填谷节奏（中金公司 2025 &amp; 1H26 财报拆解视角）：</strong>去所有者权益表找“其他综合收益——其他债权投资公允价值变动”这一行，重点对比 <strong>OCI 余额环比消耗速度</strong> 与投资收益增速。若某行缺营收时加速卖老券<strong>“填谷”</strong>、正浮盈锐减而投资收益暴增，就是审计一警告的“吃老本信号”；反之，业绩无虞行主动放缓兑现<strong>“削峰”</strong>、保留老券安全垫，往往韧性更强。</li>
+          <li><strong>ΔEVE 披露值或久期压力信号：</strong>国有大行、股份行会在年报/第三支柱报告里直接披露利率冲击下的 <strong>ΔEVE 占一级资本净额比例（监管关注线 ≤ 15%）</strong> <span class="ev-tag ev-rule">生效法规</span>。对不详披 ΔEVE 的中小银行，就用“<strong>FVOCI+FVTPL 长债占比</strong>”配合“<strong>当期债市波动季度投资收益与 OCI 同步变化幅度</strong>”反推它的久期暴露到底有多激进。</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>体检步骤</th>
+                <th>年报 / 季报查找位置</th>
+                <th>关键计算 / 观测值</th>
+                <th>稳健特征（绿灯）</th>
+                <th>警惕信号（红灯）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 负债与半径</strong></td>
+                <td>资产负债表负债端、MD&amp;A</td>
+                <td>活期率、同业负债占比、存贷比</td>
+                <td>低成本存款充沛、存贷比合理</td>
+                <td>高同业依赖 + 存贷比过高或过低极端失衡</td>
+              </tr>
+              <tr>
+                <td><strong>② 三分类占比</strong></td>
+                <td>资产负债表“金融投资”三行</td>
+                <td>AC / FVOCI / FVTPL 余额占比</td>
+                <td>贴近均值（AC 55%–60% 主导）</td>
+                <td>FVTPL 畸高（&gt;15%–20%）放大损益波动</td>
+              </tr>
+              <tr>
+                <td><strong>③ 非债差值</strong></td>
+                <td>附注“金融投资”结构拆分表</td>
+                <td>金融投资总额 − 标准债券余额</td>
+                <td>低占比且以透明公募/低风险货基为主</td>
+                <td>差值 &gt;25% 且暗含大量非标/信托遗留</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>④ 三大红线</strong></td>
+                <td>摘要、权益变动表、第三支柱报告</td>
+                <td>CET1 缓冲、OCI 消耗速度、ΔEVE</td>
+                <td>CET1 缓冲厚、削峰留垫、ΔEVE 远低于 15%</td>
+                <td>填谷加速（投资收益暴涨但 OCI 锐减）、CET1 逼近底线</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 第三章：高频实战问答 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>高频实战问答</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：除开五大伪共识，读者看新闻和盯财报时最容易卡壳的三个实操问题是什么？</div>
+          <div class="lead-q-ans">核心结论：全部围绕“会计逃生门合不合法”、“央行新工具怎么改写定价”以及“个人看银行股怎么防假繁荣”。点开即可查阅穿透回答。</div>
+        </div>
+
+        <details class="faq-item">
+          <summary>问题一：既然 FVOCI 浮亏会直接扣核心一级资本，银行把债券从 FVOCI 重分类到 AC 来躲避跌价亏损，合法吗？</summary>
+          <div class="faq-body">
+            <strong>绝大多数情况下绝对不合法。</strong>按照 CAS 22（对标 IFRS 9），只有当银行的<strong>“管理金融资产的业务模式发生实质性变更”</strong>时（例如总行层面彻底关停交易或流动销售团队、战略重组整个投资部门，并且必须经董事会级决策留痕、由外部审计师严格核查），才允许在<strong>变更日后的下一个报告期首日</strong>起未来适用重分类。<strong>仅仅因为“债市跌了不想亏钱”或“怕扣减 CET1”，在法律和审计准则上被明令禁止。</strong>更关键的是，即便真的触发了极其罕见的合规重分类，此前已经计入 OCI 的未实现亏损也不允许一笔勾销，而是要在剩余期限内按规则摊销转回，根本不存在“一键隐身洗白亏损”的捷径。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>问题二：央行创设并常态化开展的“买卖国债”和“买断式逆回购”，到底怎么影响银行金市？</summary>
+          <div class="faq-body">
+            <strong>核心是把央行的手从“只管隔夜短端”伸进了“长短端利率协调与抵押品激活”：</strong><br />
+            ① <strong>买短卖长 / 国债买卖：</strong>它直接改变了二级市场国债的边际供需与收益率曲线斜率。当央行在市场过热、长债收益率过低时卖出长期国债（或提示久期风险），实际上是在给过度拥挤的长端交易降温、提醒银行警惕 <strong>ΔEVE 利率风险</strong>，并帮助维护银行赖以生存的正常向上倾斜的收益率曲线（防止短借长投彻底倒挂）；而在流动性偏紧时买入短债投放基础货币，则压低短端资金成本与 FTP 锚，改善银行净息差压力。<br />
+            ② <strong>买断式逆回购（替代/补充传统质押式工具）：</strong>传统质押式回购里，银行交出去的国债被“锁死”不能动；买断式逆回购把债券所有权临时过户给对手方，让全市场的高等级抵押品重新活起来、能继续流通与做市，直接增强了国债作为 <strong>HQLA 一级资产</strong>（见 <a href="03-liquidity-and-risk.html">卷 03</a>）的融资效率与市场流动性深度。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>问题三：面对 2025–2026 年债市波动加大、新发债税改落地，个人看银行股财报最该盯哪个“假繁荣”信号？</summary>
+          <div class="faq-body">
+            <strong>死盯一个交叉背离信号：“净利润 / 营收靠‘其他非息收入（投资收益+公允价值变动）’撑起半边天，同时 OCI 浮盈池明显萎缩、净息差（NIM）还在加速下滑”。</strong><br />
+            这几乎是过去一轮债牛后半程最典型的“假繁荣”画像：主业信贷利息（净利息收入）增速乏力甚至负增长，管理层靠在 FVOCI 里兑现高票息老券（拉出一次性投资收益）、或在 FVTPL 里加杠杆拉久期吃资本利得，把利润表修成正增长。但请记住两笔滞后账：① 卖完 3.0% 老券换成低票息新券，往后两年息差只会更难看；② 只要市场利率从低点向上修正 30–50bp，这部分曾经最光鲜的“其他非息收入”就会瞬间从增速发动机变成拖累利润表和 CET1 的头号元凶。相反，<strong>净利息收入企稳、AC 仓位稳固、OCI 仍有正垫且投资收益占营收比重适中</strong>的银行，抗波动能力才最扎实。
+          </div>
+        </details>
+      </section>
+
+      <!-- 第四章：全书总收束：一页纸速查 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>全书总收束：一页纸速查</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">收官一问：如果把整整六卷《银行自营投资框架与金市实战手册》浓缩成一张能贴在工位旁随时核验的暗墨卡片，应该留下哪 8 组锚点？</div>
+          <div class="lead-q-ans">核心结论：这张卡把全书所有决定银行自营买卖的底层公式、法定比例、税改分水岭与排雷动作压缩到一屏之内。建议在读任何一家银行季报或债市点评前先扫一眼。</div>
+        </div>
+
+        <div class="one-pager">
+          <div class="op-head">
+            <h3 class="op-title">一页纸速查：银行自营投资框架与金市实战</h3>
+            <span class="op-badge">骨架 B/D · 规则公式与审计核验</span>
+          </div>
+          <div class="op-lens">
+            <strong>顶层坐标：</strong>商业银行金市部不是追求相对排名的基金经理，而是在《商业银行法》第 43 条与 <strong>资本 × 税制 × 流动性 × 集中度 × 利率风险 × 会计双账簿</strong> 六把硬卡尺的交集内，求解「扣除税费、预期坏账和资本租金后的 <strong>EVA 最大化</strong>」。
+          </div>
+          <div class="op-grid">
+            <div class="op-card">
+              <div class="op-anchor">01 · EVA 与 RAROC 总公式（卷 01）</div>
+              <div class="op-core"><strong>EVA = 税后收益 − FTP − EL − 运维 − 经济资本 × 目标 ROE</strong></div>
+              <div class="op-bound">实算：100 亿资金下地方一般债 RAROC 27.0% vs 一般信用债 3.4%（单笔 EVA −0.66 亿）；贷款靠派生存款翻盘至 11.8%。</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">02 · 2024 资本权重与 1250%（卷 02）</div>
+              <div class="op-core">国债/政金 <strong>0%</strong> · 地方一般 <strong>10%</strong>（三档 20%）· 专项 <strong>20%</strong> · 3M+ NCD <strong>40%</strong> · 信用 <strong>100%</strong> · 二永 <strong>150%</strong></div>
+              <div class="op-bound">资管黑箱触发兜底权重 1250%（1 ÷ 8% = 12.5），直接 100% 锁死自有本金等同劝退。</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">03 · 2025.8.8 税改与公募算账（卷 02）</div>
+              <div class="op-core">老券免增值税至到期；新发债自营 <strong>6%</strong> / 资管 <strong>3%</strong>；<strong>国债/地方债免 25% 所得税</strong></div>
+              <div class="op-bound">公募费率 20–35bp：绕道买新国债/地方债仅省 ≈6bp 净亏；买政金/信用省 60bp+ 才净赚 25–35bp。NCD 同业免增值税。</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">04 · HQLA 2A 折价与 LCR（卷 03）</div>
+              <div class="op-core">LCR = <strong>HQLA ÷ 未来 30 天净现金流出 ≥ 100%</strong>；二级总计 <strong>≤ 40%</strong>（2B ≤ 15%）</div>
+              <div class="op-bound">国债/政金一级 100%，地方债属二级 A 仅打 85 折且受 40% 上限约束；中小行看简化版 HQLAAR ≥ 100%。</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">05 · NSFR 与 LMR 0% vs 100%（卷 03）</div>
+              <div class="op-core">NSFR = <strong>ASF ÷ RSF ≥ 100%</strong>；LMR = <strong>加权资金来源 ÷ 加权资金运用 ≥ 100%</strong></div>
+              <div class="op-bound">本土杀手锏 LMR：表内直投标准债券折算率 <strong>0%</strong>，资管/公募基金属“其他投资”罚入分母 <strong>100%</strong>。</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">06 · 集中度与 ΔEVE ≤ 15%（卷 03）</div>
+              <div class="op-core">非同业单一 ≤ <strong>15%</strong>（集团 20%）· 同业 ≤ <strong>25%</strong> · <strong>ΔEVE ÷ 一级资本 ≤ 15%</strong></div>
+              <div class="op-bound">信用债会挤占放贷客户额度（中央政府/央行豁免）；久期 20 年超长债加息 100bp 约跌 20%，逼大行卖长买短。</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">07 · 三分类、双账簿与削峰填谷（卷 04）</div>
+              <div class="op-core">均值 <strong>AC 55%–60% / FVOCI 25%–30% / FVTPL 10%–13%</strong>；会计三分类 ≠ 监管双账簿</div>
+              <div class="op-bound">公募压降中长纯债转货基/指数/短债；托管 190 万亿口径漏算财报里 15%–25% 基金/SPV/非标。</div>
+            </div>
+            <div class="op-card">
+              <div class="op-anchor">08 · 四类银行与微观博弈（卷 05/06）</div>
+              <div class="op-core">大行卖/小行买 · 基金卖/银行接；农商追超长债受自律核查</div>
+              <div class="op-bound">卖 FVOCI 浮盈是左倒右且透支 NIM；单边债牛高投资收益≠真 Alpha，反转 50–100bp 扣 CET1。</div>
+            </div>
+          </div>
+          <div class="op-trigger">
+            <strong>四步复核触发动作（拿任意上市银行季报 5 分钟验身）：</strong>① 查负债端<strong>活期率 / 同业占比 / 存贷比</strong>定性基因；② 查金融投资<strong>AC / FVOCI / FVTPL</strong>占比看波动弹性；③ 做减法<strong>“金融投资总额 − 附注标准债券”</strong>揪出委外与非标暗舱；④ 核验<strong>CET1 缓冲、OCI 期末余额变动与 ΔEVE 信号</strong>，专防“靠兑现老券粉饰利润”的假繁荣。
+          </div>
+        </div>
+      </section>
+
+      <!-- 第五章：拓展阅读与深度加工路线图 -->
+      <section class="chapter" id="ch5">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 05</span>
+          <h2>拓展阅读与深度加工路线图</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">延伸一问：读完六卷之后，如果想继续往银行司库实操、顶级卖方财报拆解和监管原文深潜，该按什么顺序精读书目与研报？</div>
+          <div class="lead-q-ans">核心结论：按「国内实务书打底 → 国际 ALM 圣经补原理 → 头部券商“银行组 + 固收组”双视角研报 → 监管原文与年报附注一手裁判」四层递进，既可作拓展书单，也可作本专题后续二次深度加工的素材清单。</div>
+        </div>
+
+        <h3>5.1 权威参考书目（4 层由浅入深）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>阅读层级</th>
+                <th>书名与作者 / 出版社</th>
+                <th>核心价值与对应本手册分卷</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 入门总框架</strong></td>
+                <td>《王剑讲银行业：基本逻辑与分析方法》<br>王剑 著 · 机械工业出版社</td>
+                <td>国内银行业分析最通俗也最扎实的底盘书，打通货币派生、存贷结构、净息差（NIM）、ROE 分解与银行业周期，衔接<strong>卷 01 / 卷 05</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>② 国内 ALM / 司库实操</strong></td>
+                <td>《商业银行资产负债管理实践》<br>王良、薛斐 等著 · 中国金融出版社</td>
+                <td>由一线大型银行资负掌舵人撰写，直击中国低利率、资管新规与巴塞尔 III 下的 <strong>FTP 定价、流动性与资本约束</strong>，衔接<strong>卷 01 / 卷 03</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>③ 债市交易与投组实战</strong></td>
+                <td>《债券投资实战 2：交易策略、投组管理和绩效分析》<br>龙红亮 著 · 机械工业出版社</td>
+                <td>机构自营固收交易员口碑极高的实操书，拆解收益率曲线策略、套息（Carry）、骑乘（Roll-down）、关键利率久期与业绩归因，衔接<strong>卷 03 / 卷 04</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>④ 国际司库与 ALM 圣经</strong></td>
+                <td>《银行管理大典：从理论到工具》（上下册）<br>[英] 穆拉德·乔德里（Moorad Choudhry）著 · 中国金融出版社译</td>
+                <td>全球公认的司库与 ALM 案头工具书，覆盖 ALCO 治理、战略 ALM、FTP 曲线建模、流动性压力测试与利率风险框架，衔接<strong>全六卷</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>④ 国际经典教材</strong></td>
+                <td>《商业银行管理》<br>[美] 彼得·罗斯（Peter S. Rose）等著 · 机械工业出版社</td>
+                <td>系统补齐银行证券投资组合管理、久期与凸性分析、资金池与流动性规划底座，适合长期对照查阅。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.2 顶级投行与头部券商代表研报</h3>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">国内头部券商 · 银行组 + 固收组双视角</span>
+            <h4 class="card-title">交叉看清“财报账本”与“债市微观”</h4>
+            <ul>
+              <li><strong>中金公司：</strong>《银行行业：银行自营金融投资业务深度拆解（2025 财报）》《（1H26 财报）》——上市银行 AC/FVOCI/FVTPL 拆分、OCI 浮盈兑现与“削峰填谷”测算颗粒度标杆。</li>
+              <li><strong>华泰证券（银行组 + 固收张继强团队）：</strong>《银行业专题研究：从变局到新局，看银行金融投资再平衡》——打通息差压力、配置/交易盘切换与 ΔEVE 久期红线。</li>
+              <li><strong>中信证券（银行肖斐斐团队 + 固收明明团队）：</strong>资本新规全品种 RAROC/EVA 比价与 2025 债市增值税新政税收等效收益率系列。</li>
+              <li><strong>开源证券 &amp; 招商证券（廖志明团队）：</strong>开源《银行自营投资研究攻略：全景透视与逻辑详解》适合搭建全景框架；招商关于四类银行配债行为分化与化债专题追踪极接地气。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-tag">国际投行、评级机构与监管基准</span>
+            <h4 class="card-title">用全球红队视野做穿透校核</h4>
+            <ul>
+              <li><strong>惠誉博华（Fitch Bohua）：</strong>中国 2024《商业银行资本管理办法》三档银行分级、RWA 权重重构与银行信用影响专题，口径严谨。</li>
+              <li><strong>高盛 / 摩根大通：</strong>亚太及中国银行业深度研究，擅长从国际投资者视角做 <strong>ROE—资本内生—股息可持续性</strong> 穿透审计，识别一次性投资收益粉饰。</li>
+              <li><strong>巴塞尔委员会（BCBS / BIS）：</strong><em>IRRBB</em>、<em>LCR / NSFR</em>、<em>FRTB</em> 官方规则原文，以及 2023 年硅谷银行（SVB）事件官方复盘报告（HTM/AFS 浮亏与挤兑的反面教材）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>5.3 一手裁判源与三步深度加工路线图</h3>
+        <div class="callout neutral">
+          <span class="callout-title">4 个终极一手裁判源（防止卖方研报沿用旧税率或混用口径）</span>
+          <ol>
+            <li><strong>国家金融监督管理总局官网：</strong>查《商业银行资本管理办法》（含附件 23 第三档规则）、《商业银行流动性风险管理办法》（含附件 4 LMR 折算率表）、《商业银行大额风险暴露管理办法》现行原文。</li>
+            <li><strong>财政部 / 税务总局官网：</strong>查 2025 年第 4 号公告（国债/地方债/金融债增值税新老划断）及同业往来、公募基金分红与买卖价差免税衔接文件。</li>
+            <li><strong>中债登 &amp; 上清所：</strong>月度《债券托管量统计表》，直接核验商业银行对国债、地方债、政金债、信用债与同业存单的真实净增持。</li>
+            <li><strong>A 股上市银行年报 / 半年报附注：</strong>重点核对“金融投资明细（AC/FVOCI/FVTPL）”“其他综合收益（OCI）变动”与“利率风险敏感性分析”三张表，横向样本建议对比<strong>工行/农行</strong>、<strong>招行/兴业</strong>、<strong>江苏/南京/宁波</strong>与<strong>常熟/苏农</strong>。</li>
+          </ol>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">三步拓展阅读与后续二次加工路线</span>
+          <ul>
+            <li><strong>第 1 周 · 框架通读：</strong>通读《王剑讲银行业》+ 开源证券《银行自营投资研究攻略》，巩固全书“宏观 → ALM → 监管”主线。</li>
+            <li><strong>第 2 周 · 财报实操：</strong>精读中金《银行自营金融投资业务深度拆解》+ 华泰《看银行金融投资再平衡》，并亲手打开 2 家上市银行年报附注核对 AC/FVOCI/FVTPL 与 OCI 余额。</li>
+            <li><strong>长期案头与二次加工锚点：</strong>将《商业银行资产负债管理实践》与《银行管理大典》当作词典随时翻查；后续可按季度跟踪中债登托管与上市行季报数据，持续迭代<strong>卷 04 / 卷 05</strong> 的统计锚点与典型案例。</li>
+          </ul>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明：本卷为《银行自营投资框架与金市实战手册》第 06 / 06 卷（收官卷），基于现行公开监管法规与会计准则框架整理，仅作金融知识体系与财报分析方法学习，不构成任何证券买卖或交易建议；法规依据、统计口径与推演算例边界详见 <a href="../data/SOURCES.md">资料来源与口径说明</a>。</div>
+          <div class="doc-footer-links"><a href="05-four-bank-tiers.html">← 上一卷：05 · 四类银行策略分化</a> · <a href="../index.html">返回专题目录</a> · <a href="../../bank-broker-investment/index.html">相邻生态专题：银行与券商投资业务 →</a></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>卷 04 · 会计双账簿与资产版图 · 银行自营投资框架与金市实战手册</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">卷 04 · 会计双账簿与资产版图</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">卷 04 / 06</div>
+      <div class="brand-name">银行自营投资框架与金市实战手册</div>
+      <div class="brand-meta">会计三分类 × 监管双账簿 × 双口径资产版图</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：两套账与资产版图</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜摊余公允与SPPI</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 摊余成本与公允价值</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 SPPI 通关法则</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜三分类与资本开关</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 三分类全景对比</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 OCI 与卖出真相</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 100亿国债实算演示</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜双账簿与 FRTB</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 打破“同名即同账”</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 银行 vs 交易账簿</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 严禁跨账套利红线</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜双口径与资产金字塔</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 托管与财报双口径</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 五大资产规模成因</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 常见误区与本卷小结</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-alm-framework.html">01 · 顶层框架与 EVA 算盘</a></li>
+        <li><a class="toc-vol-link" href="02-capital-and-tax.html">02 · 资本新规与债市税改</a></li>
+        <li><a class="toc-vol-link" href="03-liquidity-and-risk.html">03 · 流动性集中度与久期</a></li>
+        <li><a class="toc-vol-link current" href="04-accounting-and-assets.html">04 · 会计双账簿与资产版图</a></li>
+        <li><a class="toc-vol-link" href="05-four-bank-tiers.html">05 · 四类银行策略分化</a></li>
+        <li><a class="toc-vol-link" href="06-adversarial-audit.html">06 · 对抗性审计与财报实战</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 导读 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../../index.html">Atlas</a></li>
+          <li><a href="../index.html">银行自营投资框架与金市实战手册</a></li>
+          <li aria-current="page">卷 04 · 会计双账簿与资产版图</li>
+        </ol></nav>
+        <div class="hero-badge">卷 04 / 06 · 财报记账 × 监管资本账簿 × 资产分布</div>
+        <h1>会计双账簿与资产版图：同一只债为何有两张脸？</h1>
+        <p class="hero-sub">看懂银行金市，光算税后利差（卷 02）和流动性红线（卷 03）还不够。同一只 10 年期国债买进银行后，在给股民看的财报里叫“会计三分类”（AC / FVOCI / FVTPL），在给监管算资本的底账里叫“监管双账簿”（银行账簿 / 交易账簿）。拆开这两套账，再剥离“托管”与“财报”双统计口径，你就能一眼看清中国银行业数十万亿金融投资的真实版图。</p>
+        <div class="hero-note">
+          <strong>口径与跨卷说明：</strong>本卷会计准则依据《企业会计准则第 22 号》（CAS 22，对标 IFRS 9）；监管双账簿依据 2024 年 1 月 1 日实施的《商业银行资本管理办法》（对标巴塞尔 FRTB）；宏观与银行持仓采用中债登+上清所托管口径与 42 家 A 股上市银行财报均值区间。涉及资本权重、税率及流动性折算率的细则请回看 <a href="02-capital-and-tax.html">卷 02 · 资本新规与债市税改</a> 与 <a href="03-liquidity-and-risk.html">卷 03 · 流动性集中度与久期</a>。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">债市总托管规模</div>
+            <div class="kpi-val">~190<span>万亿元</span></div>
+            <div class="kpi-sub">中债登 + 上清所合计标准债托管口径</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">商业银行持债占比</div>
+            <div class="kpi-val">50%–60<span>%</span></div>
+            <div class="kpi-sub">托管口径下利率债占 80%+，信用债 10%–15%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">金融投资占总资产</div>
+            <div class="kpi-val">32%–35<span>%</span></div>
+            <div class="kpi-sub">42 家上市行财报均值，较早年 ~30% 明显抬升</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">会计三分类均值</div>
+            <div class="kpi-val">55–60 / 25–30 / 10–13<span>%</span></div>
+            <div class="kpi-sub">依次为 AC / FVOCI / FVTPL（决定波动去向）</div>
+          </div>
+        </div>
+
+        <!-- 图 4：会计三分类传导流向图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 4｜会计三分类（AC / FVOCI / FVTPL）→ 利润表 × OCI × 核心一级资本（CET1）传导图</div>
+          <div class="diagram-sub">核心开关只有两处：平时市值波动去哪？卖出时是不是“左口袋倒右口袋”？</div>
+          <svg viewBox="0 0 840 318" role="img" aria-label="会计三分类对利润表、其他综合收益与核心一级资本的传导流向图">
+            <defs>
+              <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+              <marker id="arrDeep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85A34" />
+              </marker>
+            </defs>
+
+            <!-- 顶栏列标题 -->
+            <rect x="16" y="10" width="152" height="28" rx="6" fill="#E9E1D6" />
+            <text x="92" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">会计三分类与行业均值</text>
+
+            <rect x="190" y="10" width="170" height="28" rx="6" fill="#E9E1D6" />
+            <text x="275" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">平时市值波动去向</text>
+
+            <rect x="382" y="10" width="160" height="28" rx="6" fill="#E9E1D6" />
+            <text x="462" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">卖出兑现时的会计动作</text>
+
+            <rect x="564" y="10" width="260" height="28" rx="6" fill="#2B2622" />
+            <text x="694" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">P&amp;L · OCI · 核心一级资本（CET1）</text>
+
+            <!-- 泳道 1：AC -->
+            <rect x="16" y="50" width="152" height="68" rx="8" fill="#FBF8F3" stroke="#2B2622" stroke-width="1.3" />
+            <text x="92" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">AC 摊余成本</text>
+            <text x="92" y="90" text-anchor="middle" font-size="11" fill="#5B5147">均值 55%–60%</text>
+            <text x="92" y="106" text-anchor="middle" font-size="10" fill="#766B61">收现金流 · 须过 SPPI</text>
+
+            <rect x="190" y="50" width="170" height="68" rx="8" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="275" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">不盯市（忽略市价）</text>
+            <text x="275" y="90" text-anchor="middle" font-size="10.5" fill="#5B5147">按实际利率平稳计息</text>
+            <text x="275" y="106" text-anchor="middle" font-size="10" fill="#766B61">违约预期变差才提减值</text>
+
+            <rect x="382" y="50" width="160" height="68" rx="8" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="462" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">原则上严禁大卖</text>
+            <text x="462" y="90" text-anchor="middle" font-size="10.5" fill="#5B5147">卖多触发重分类红线</text>
+            <text x="462" y="106" text-anchor="middle" font-size="10" fill="#766B61">仅限到期前/信用恶化等</text>
+
+            <rect x="564" y="50" width="260" height="68" rx="8" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="694" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">P&amp;L：平稳确认票息 ｜ OCI：0</text>
+            <text x="694" y="94" text-anchor="middle" font-size="10.5" fill="#5B5147">CET1：不受利率波动扰动，平稳累积</text>
+            <text x="694" y="109" text-anchor="middle" font-size="9.5" fill="#766B61">（压舱石底仓：长久期国债/地方债主力）</text>
+
+            <line x1="168" y1="84" x2="186" y2="84" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrDark)" />
+            <line x1="360" y1="84" x2="378" y2="84" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrDark)" />
+            <line x1="542" y1="84" x2="560" y2="84" stroke="#2B2622" stroke-width="1.4" marker-end="url(#arrDark)" />
+
+            <!-- 泳道 2：FVOCI（核心视觉强调） -->
+            <rect x="16" y="132" width="152" height="78" rx="8" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.6" />
+            <text x="92" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">FVOCI（公允→OCI）</text>
+            <text x="92" y="176" text-anchor="middle" font-size="11" fill="#5B5147">均值 25%–30%</text>
+            <text x="92" y="194" text-anchor="middle" font-size="10" fill="#B85A34">既收又卖 · 须过 SPPI</text>
+
+            <rect x="190" y="132" width="170" height="78" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.4" />
+            <text x="275" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">每日盯市计算浮盈亏</text>
+            <text x="275" y="176" text-anchor="middle" font-size="10.5" fill="#5B5147">绕过今年利润表 P&amp;L</text>
+            <text x="275" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">直接记入净资产 OCI</text>
+
+            <rect x="382" y="132" width="160" height="78" rx="8" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.4" />
+            <text x="462" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">OCI → 未分配利润</text>
+            <text x="462" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2622">左口袋倒右口袋</text>
+            <text x="462" y="194" text-anchor="middle" font-size="10" fill="#5B5147">同时把浮盈亏转入 P&amp;L</text>
+
+            <rect x="564" y="132" width="260" height="78" rx="8" fill="#2B2622" />
+            <text x="694" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">P&amp;L：平时 0 ｜卖出才一次性兑现</text>
+            <text x="694" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#FCEBD9">OCI：平时浮盈亏已直接计入 CET1！</text>
+            <text x="694" y="194" text-anchor="middle" font-size="10" fill="#EBC3A6">卖出不生新资本（扣税与分红后反微降）</text>
+
+            <line x1="168" y1="171" x2="186" y2="171" stroke="#D9764A" stroke-width="1.7" marker-end="url(#arrBrand)" />
+            <line x1="360" y1="171" x2="378" y2="171" stroke="#D9764A" stroke-width="1.7" marker-end="url(#arrBrand)" />
+            <line x1="542" y1="171" x2="560" y2="171" stroke="#D9764A" stroke-width="1.7" marker-end="url(#arrBrand)" />
+
+            <!-- 泳道 3：FVTPL -->
+            <rect x="16" y="224" width="152" height="68" rx="8" fill="#FBF8F3" stroke="#B85A34" stroke-width="1.3" />
+            <text x="92" y="246" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B85A34">FVTPL（公允→损益）</text>
+            <text x="92" y="264" text-anchor="middle" font-size="11" fill="#5B5147">均值 10%–13%</text>
+            <text x="92" y="280" text-anchor="middle" font-size="10" fill="#766B61">交易盘 / 基金 / 转债</text>
+
+            <rect x="190" y="224" width="170" height="68" rx="8" fill="#FFFFFF" stroke="#B85A34" />
+            <text x="275" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">每日盯市计算浮盈亏</text>
+            <text x="275" y="264" text-anchor="middle" font-size="10.5" fill="#5B5147">不经蓄水池，直击损益</text>
+            <text x="275" y="280" text-anchor="middle" font-size="10" fill="#B85A34">实时放大单季财报波动</text>
+
+            <rect x="382" y="224" width="160" height="68" rx="8" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="462" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">浮盈亏结清变现金</text>
+            <text x="462" y="264" text-anchor="middle" font-size="10.5" fill="#5B5147">此前波动早已计入 P&amp;L</text>
+            <text x="462" y="280" text-anchor="middle" font-size="10" fill="#766B61">仅确认最后一段价差</text>
+
+            <rect x="564" y="224" width="260" height="68" rx="8" fill="#FFFFFF" stroke="#B85A34" />
+            <text x="694" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">P&amp;L：实时大幅波动 ｜ OCI：0</text>
+            <text x="694" y="268" text-anchor="middle" font-size="10.5" fill="#5B5147">CET1：随未分配利润实时同步增减</text>
+            <text x="694" y="283" text-anchor="middle" font-size="9.5" fill="#766B61">（弹性放大器：利率下行暴赚，上行承压）</text>
+
+            <line x1="168" y1="258" x2="186" y2="258" stroke="#B85A34" stroke-width="1.4" marker-end="url(#arrDeep)" />
+            <line x1="360" y1="258" x2="378" y2="258" stroke="#B85A34" stroke-width="1.4" marker-end="url(#arrDeep)" />
+            <line x1="542" y1="258" x2="560" y2="258" stroke="#B85A34" stroke-width="1.4" marker-end="url(#arrDeep)" />
+
+            <text x="420" y="309" text-anchor="middle" font-size="10.5" fill="#766B61">注：以上为 42 家 A 股上市银行均值口径；未考虑罕见的“指定以公允价值计量且变动计入 OCI 的非交易性权益工具（FVOCI 权益）”。</text>
+          </svg>
+          <div class="diagram-cap">图注：很多投资者误以为“只要把债放进 FVOCI，不卖就不影响资本”，这是错的——FVOCI 浮亏会绕过利润表，却直接穿透进 OCI 并同步啃噬核心一级资本（CET1）。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>记账基础：摊余成本、公允价值与 SPPI</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：同样花了 100 亿买资产，为什么有些债市场暴跌时银行财报纹丝不动，有些基金哪怕底层全是国债却每天牵动利润表？</div>
+          <div class="lead-q-ans">核心结论：会计先把资产放进两道关卡——先看计量尺子（摊余成本 vs 公允价值），再过“SPPI 合同安检”。只有老老实实还本付息的普通债券才能过关，基金、股票和可转债依法全部拦在 FVTPL 门内。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 两种计价尺子：摊余成本 vs 公允价值</h3>
+        <p>理解银行金融投资的记账逻辑，不需要先背晦涩的准则条款，只需要记住生活里两本完全不同的账本：</p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">尺子一 · 像房贷或定期存单</span>
+            <h4 class="card-title">摊余成本（Amortized Cost）</h4>
+            <p>假设你在银行买了一张 3 年期、年息 <span class="num">2.5%</span> 的大额存单，打定主意拿到到期收钱。半年后新发存单涨到 3.5%，你的旧存单在转让市场打折才能卖——但你家的账本会每天改写它的价值吗？不会。</p>
+            <p><strong>摊余成本</strong>就是这把“死心眼尺子”：只要银行有能力、有意图一路持有到期且对方不违约，平时市场利率涨跌产生的账面浮盈浮亏一律无视，只按买进去时的<strong>实际利率</strong>逐日确认利息收入（买入溢价或折价按期摊销到面值）。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">尺子二 · 像每日收盘看股价</span>
+            <h4 class="card-title">公允价值（Fair Value / 盯市）</h4>
+            <p><strong>公允价值（Mark-to-Market，简称 MTM / 盯市）</strong>则是“每日收盘价尺子”：不管银行今天卖不卖，每个结账日都要问一句“如果今天按市场成交价把它卖掉，能值多少钱？”</p>
+            <p>算例：花 <span class="num">100</span> 元买的债券，市场收益率下行把市价推高到 <span class="num">104.5</span> 元，账上当天就必须记 <span class="num">+4.5</span> 元浮盈；反过来市价跌到 <span class="num">95.5</span> 元，当天就得记 <span class="num">-4.5</span> 元浮亏。价格波动实时上账，没有任何缓冲垫。</p>
+          </div>
+        </div>
+
+        <h3 id="ch1-2">1.2 SPPI 测试：为什么公募基金、股票、可转债过不了关？</h3>
+        <p>银行能不能用安稳的摊余成本记账，不是管理层想选就能选。按照《企业会计准则第 22 号》（CAS 22 / IFRS 9），所有金融资产入账前必须闯过两道门：<strong>① 合同现金流特征测试（即 SPPI 测试）</strong>、<strong>② 业务模式测试（Business Model Test）</strong>。</p>
+        <p><strong>SPPI（Solely Payments of Principal and Interest，仅为本金和以未偿付本金金额为基础的利息的支付）</strong> <span class="ev-tag ev-rule">生效法规</span>，翻译成一句大白话就是：<em>“你签的这份合同，回报是不是老老实实只按固定日期还本金、付约定利息，不掺杂任何股价涨跌、商品价格或分红赌局？”</em></p>
+        <ul>
+          <li><strong>稳稳过关的“老实人”：</strong>国债、地方政府债、政策性金融债、同业存单以及绝大多数普通企业信用债。它们的本金与票息计算公式清清楚楚，只反映货币时间价值和信用风险（就像借条），因此拿到进 AC 或 FVOCI 的入场券。</li>
+          <li><strong>依法拦下的“复合选手”（必进 FVTPL）：</strong>下面三类资产哪怕看起来很稳健，在 SPPI 门口也会被当场亮红灯：
+            <br />① <strong>股票：</strong>没有到期还本义务，回报挂钩公司经营与股价涨跌，通不过；
+            <br />② <strong>可转债：</strong>虽然名字带“债”也有票息，但内嵌了<strong>转股权</strong>——股价大涨时回报跟着飙升，超出了“本金+利息”范畴，整体通不过；
+            <br />③ <strong>公募基金（哪怕 100% 买国债的纯债基！）：</strong>这是初学者最常踩的坑。在会计看来，银行买的是“基金份额”而非直接持有底层国债。基金既没有到期还本承诺，也没写明固定利息，净值随时可能跌破成本，所以基金份额本身通不过 SPPI，<strong>依法强制归入 FVTPL</strong>。</li>
+        </ul>
+
+        <div class="callout neutral">
+          <div class="callout-title">第二道门：业务模式测试（决定过关后的债券去哪格）</div>
+          <ul>
+            <li><strong>只为收本息（HTC，Hold to Collect）：</strong>安稳进 AC（摊余成本），拿到底收息；</li>
+            <li><strong>既收本息又随时准备卖（HTC&amp;S，Hold to Collect and Sell）：</strong>进 FVOCI，兼顾收息与流动性变现；</li>
+            <li><strong>专门做买卖价差交易（Other）：</strong>进 FVTPL，浮盈浮亏实时进利润表。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>会计三分类与利润/资本开关</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：年底银行想靠卖掉 FVOCI 里大涨的国债来“补充核心资本”，这笔买卖到底能不能多变出资本金？</div>
+          <div class="lead-q-ans">核心结论：不能！FVOCI 的浮盈早在持有期间就通过 OCI（其他综合收益）直接计入了核心一级资本（CET1）；卖出债券只是把钱从“OCI 口袋”挪到“未分配利润口袋”，扣完税费和分红后资本反而微幅减少。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 AC / FVOCI / FVTPL 三分类全景对比</h3>
+        <p>截至近年财报数据，42 家 A 股上市银行金融投资中，三分类占比均值大致呈“五成半底仓、近三成缓冲、约一成弹性”的梯队结构 <span class="ev-tag ev-fact">统计口径</span>：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>AC（摊余成本）</th>
+                <th>FVOCI（公允→OCI）</th>
+                <th>FVTPL（公允→损益）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>英文全称 / 简称</strong></td>
+                <td>Amortized Cost</td>
+                <td>Fair Value through Other Comprehensive Income</td>
+                <td>Fair Value through Profit or Loss</td>
+              </tr>
+              <tr>
+                <td><strong>上市行均值占比</strong></td>
+                <td class="num">55%–60%</td>
+                <td class="num">25%–30%</td>
+                <td class="num">10%–13%</td>
+              </tr>
+              <tr>
+                <td><strong>SPPI 与业务模式</strong></td>
+                <td>过 SPPI · 到期收现金流（HTC）</td>
+                <td>过 SPPI · 既收又卖（HTC&amp;S）</td>
+                <td>交易意图，或未过 SPPI（强制）</td>
+              </tr>
+              <tr>
+                <td><strong>平时利息收入</strong></td>
+                <td>实际利率计入利润表</td>
+                <td>实际利率计入利润表</td>
+                <td>计入利润表（公允变动或投资收益）</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>平时市值波动去向</strong></td>
+                <td>不确认（仅提预期信用减值）</td>
+                <td><strong>绕过利润表，记入 OCI</strong></td>
+                <td><strong>直接砸进利润表 P&amp;L</strong></td>
+              </tr>
+              <tr>
+                <td><strong>卖出时会计动作</strong></td>
+                <td>原则上禁大卖；合规卖出价差入 P&amp;L</td>
+                <td><strong>OCI 转入 P&amp;L → 未分配利润</strong></td>
+                <td>浮盈亏结清变现金（已反映在 P&amp;L）</td>
+              </tr>
+              <tr>
+                <td><strong>对 CET1 实时影响</strong></td>
+                <td>平稳（不受市场利率波动干扰）</td>
+                <td><strong>浮盈亏实时穿透影响 CET1</strong></td>
+                <td>随利润表净利实时增减 CET1</td>
+              </tr>
+              <tr>
+                <td><strong>典型装入资产</strong></td>
+                <td>长久期国债、地方债、长期持有政金债</td>
+                <td>流动性储备债券、波段配置利率债</td>
+                <td>交易盘债券、<strong>公募基金</strong>、转债、股票</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch2-2">2.2 OCI 蓄水池真相与 AC 出售红线</h3>
+        <p><strong>OCI（Other Comprehensive Income，其他综合收益）</strong>，大白话就是银行资产负债表股东权益项下的一个<strong>“平时不上今年成绩单（利润表），但真算家底（净资产）时照样算数”的蓄水池</strong>。理解它就能彻底戳破两个常见迷思：</p>
+        <ul>
+          <li><strong>迷思一：“卖出 FVOCI 浮盈债能凭空补充核心资本。”</strong> 错。核心一级资本（CET1）的底盘是股东权益（含未分配利润与 OCI）。当利率下行带来浮盈时，这笔浮盈已经实时进入 OCI 并算进 CET1 了。银行年底卖债，利润表确实一下子多出一笔“投资收益”，但同时 OCI 里对应浮盈会被冲销归零——<strong>本质只是“OCI → 未分配利润”的左口袋倒右口袋</strong>。更关键的是，如果这笔卖出确认了应税价差（需缴所得税）且未来还要按分红率给股东派息，卖出反而让 CET1 微幅下降。</li>
+          <li><strong>迷思二：“AC 债券涨多了想卖就卖，先落袋为安。”</strong> 绝对踩红线。AC 享有“无视利率波动”的特权，前提是银行承诺“持有到期”。如果银行为了美化单季利润，把 AC 里浮盈的债券大笔甩卖，审计师和监管会判定其<strong>“违背持有意图”</strong>——这不仅可能触发重分类审视、要求对剩余资产改按公允价值计量，还会重创市场对管理层财务透明度的信任。唯一允许卖出而不触犯红线的极少数豁免情形，包括发行人信用显著恶化、已逼近到期日、或发生金额极小且偶发的流动性处置。</li>
+        </ul>
+
+        <div class="callout neutral">
+          <span class="callout-title">财报实操：“削峰填谷”双向调节机制（中金公司 2025 &amp; 1H26 财报拆解）</span>
+          <p>近年上市银行普遍<strong>压降 FVTPL</strong> 以防二级波动直击利润表，<strong>提高 FVOCI</strong> 增强盈余平滑能力，并在 <strong>AC</strong> 中沉淀高息老券隐性安全垫。兑现节奏呈双向调节：当传统息差承压、营收出现缺口时，卖出高浮盈 FVOCI/合规 AC 老券把浮盈转为投资收益（<strong>填谷</strong>）；若当期业绩无虞，或担心过度耗损优质老券安全垫、透支未来净息差，则主动放缓兑现节奏留作储备（<strong>削峰</strong>）。</p>
+        </div>
+
+        <h3 id="ch2-3">2.3 算账演示：100 亿 3.0% 十年期国债遇 ±50bp 冲击</h3>
+        <p>纸上读概念不如真算一笔账。假设银行用 <span class="num">100</span> 亿元按面值买入一只票息 <span class="num">3.0%</span>、修正久期约 <span class="num">9</span> 年（近似教学参数）的 10 年期国债，瞬间遇到收益率下行 50bp（价格涨约 <span class="num">+4.5%</span>，浮盈约 <span class="num">+4.5</span> 亿）或上行 50bp（价格跌约 <span class="num">-4.5%</span>，浮亏约 <span class="num">-4.5</span> 亿）<span class="ev-tag ev-est">推演算例</span>。</p>
+
+        <details class="deep-dive">
+          <summary>点开看三本账完整推演表：同一笔 ±4.5 亿波动，三分类的 P&amp;L、OCI 与 CET1 究竟怎么变？（含卖出瞬态对比）</summary>
+          <div class="deep-body">
+            <p class="boundary-note">教学简化假设：以下仅演示冲击瞬间“市值变动”本身的会计传导，暂忽略期间已计提票息及增值税/企业所得税/分红现金流出；实际买卖兑现价差需按 <a href="02-capital-and-tax.html#ch3">卷 02</a> 税制规则扣税。</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>情景与账簿动作</th>
+                    <th>资产账面值</th>
+                    <th>利润表 P&amp;L</th>
+                    <th>净资产 OCI 科目</th>
+                    <th>核心一级资本 CET1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AC · 利率 -50bp（持有）</strong></td>
+                    <td class="num">100.0 亿</td>
+                    <td class="num">0</td>
+                    <td class="num">0</td>
+                    <td class="num">0（无扰动）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AC · 利率 +50bp（持有）</strong></td>
+                    <td class="num">100.0 亿</td>
+                    <td class="num">0</td>
+                    <td class="num">0</td>
+                    <td class="num">0（无扰动）</td>
+                  </tr>
+                  <tr class="hl">
+                    <td><strong>FVOCI · 利率 -50bp（持有）</strong></td>
+                    <td class="num">104.5 亿</td>
+                    <td class="num">0</td>
+                    <td class="num">+4.5 亿</td>
+                    <td class="num"><strong>+4.5 亿</strong></td>
+                  </tr>
+                  <tr class="hl">
+                    <td><strong>FVOCI · 利率 -50bp（当日卖出）</strong></td>
+                    <td class="num">变现 104.5 亿</td>
+                    <td class="num">+4.5 亿</td>
+                    <td class="num">-4.5 亿（归零）</td>
+                    <td class="num"><strong>净增 0</strong>（左→右）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FVOCI · 利率 +50bp（持有）</strong></td>
+                    <td class="num">95.5 亿</td>
+                    <td class="num">0</td>
+                    <td class="num">-4.5 亿</td>
+                    <td class="num"><strong>-4.5 亿</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>FVTPL · 利率 -50bp（持有）</strong></td>
+                    <td class="num">104.5 亿</td>
+                    <td class="num">+4.5 亿</td>
+                    <td class="num">0</td>
+                    <td class="num"><strong>+4.5 亿</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>FVTPL · 利率 +50bp（持有）</strong></td>
+                    <td class="num">95.5 亿</td>
+                    <td class="num">-4.5 亿</td>
+                    <td class="num">0</td>
+                    <td class="num"><strong>-4.5 亿</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>一眼看懂的杀伤力：</strong>如果利率突然上行 50bp，同样是 100 亿国债，放 <strong>AC</strong> 的财报风平浪静；放 <strong>FVOCI</strong> 的利润表虽然还好看，但净资产与 CET1 已经暗亏了 4.5 亿；放 <strong>FVTPL</strong> 则利润表与 CET1 双双大跌 4.5 亿。</li>
+              <li><strong>实务修正提醒：</strong>真实会计处理中，FVOCI 与 FVTPL 卖出兑现价差涉及所得税及分红流出，因此 <strong>FVOCI 浮盈卖出后，净 CET1 往往不增反微降</strong>——真想靠卖债补资本，只有一种极端情形成立：卖掉的是 <strong>AC 里未计入资本的隐藏浮盈</strong>（但会踩上重分类红线！）。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>监管双账簿：银行账簿 vs 交易账簿</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：网上常有人说“AC 就是银行账簿，FVTPL 就是交易账簿”——这两组词到底是不是一回事？</div>
+          <div class="lead-q-ans">核心结论：绝对不是！会计三分类是写给股东和审计看的“财报账”；监管双账簿（2024 新规对标 FRTB）是交监管算风险资本的“风控账”。很多公募基金会计上强制进 FVTPL，监管上却依然躺在银行账簿里！</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 打破误区：会计分类 ≠ 监管账簿</h3>
+        <p>为什么同一家银行的债要贴两套标签？因为看账的人诉求完全不同：股东关心今年赚没赚到利润、分不分得出红利（所以会计用 AC / FVOCI / FVTPL）；金融监管关心极端行情下银行会不会倒闭、手里的资本垫够不够厚（所以监管只切两本账——<strong>银行账簿</strong>与<strong>交易账簿</strong>）。</p>
+        <p>下面三个实务场景，最能击碎“同名即同账”的误解：</p>
+        <ul>
+          <li><strong>场景一 · 战略长持的公募纯债基：</strong>银行为了长期吃免税分红（见 <a href="02-capital-and-tax.html#ch4-2">卷 02</a>），打算拿两三年不动。因为基金过不了 SPPI，会计上它<strong>强制进 FVTPL</strong>；但在监管上，它没有短期交易套利目的，通常归入<strong>银行账簿</strong>，按资管穿透三法计算信用风险 RWA。</li>
+          <li><strong>场景二 · 备作 LCR 流动性的国债/地方债：</strong>为了随时能卖出换现金，银行常把它放在 <strong>FVOCI</strong>（会计）；但在监管上，它属于长期资产负债配置池，同样归在<strong>银行账簿</strong>，计提信用风险 RWA 并纳入 IRRBB 利率风险（ΔEVE）考核。</li>
+          <li><strong>场景三 · 专门盯盘做波段的国开债活跃券：</strong>意图明确是短期赚价差——此时会计进 FVTPL、监管进交易账簿，两套账才刚好重合。</li>
+        </ul>
+
+        <h3 id="ch3-2">3.2 银行账簿 vs 交易账簿（2024 FRTB 新规）</h3>
+        <p>2024 年 1 月 1 日落地的《商业银行资本管理办法》 <span class="ev-tag ev-rule">生效法规</span>，在交易账簿侧全面对标巴塞尔协议的 <strong>FRTB（Fundamental Review of the Trading Book，交易账簿基本面审查）</strong>。这是近十年金融市场风险计量最重大的规则换代：</p>
+        <ul>
+          <li><strong>VaR（Value at Risk，在险价值）：</strong>旧规爱用的“防线尺子”。大白话就是“在正常 99% 的交易日里，最多亏不超过 X 元”。但它有一个致命盲区——<em>只站在悬崖边量高度，不管掉下悬崖后的 1% 有多深</em>（比如 2008 年危机里的极端崩盘）。</li>
+          <li><strong>ES（Expected Shortfall，预期尾部损失）：</strong>FRTB 引入的新尺子。大白话就是“<strong>把最糟糕的 2.5% 尾部灾难日里，每一次到底亏多少全算出来求平均！</strong>”算例：假设最坏几天分别亏 100 万、120 万、500 万，VaR 只看到门槛 100 万，而 ES 会把 500 万的致命巨亏拉进均值里，逼银行提前多备资本垫。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比较维度</th>
+                <th>银行账簿（Banking Book）</th>
+                <th>交易账簿（Trading Book · 2024 FRTB）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>划入核心标准</strong></td>
+                <td>非交易目的：吃票息、服务客户、流动性储备、战略配置</td>
+                <td>明确短期交易意图：赚买卖价差、做市对冲、套利</td>
+              </tr>
+              <tr>
+                <td><strong>对应风险主阵地</strong></td>
+                <td>信用风险 + 银行账簿利率风险（IRRBB）</td>
+                <td>市场风险（利率、信用利差、汇率、商品波动）</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>核心资本/指标算法</strong></td>
+                <td><strong>信用风险 RWA</strong>（见 <a href="02-capital-and-tax.html">卷 02</a>）+ <strong>ΔEVE ≤ 15% 一级资本</strong>（见 <a href="03-liquidity-and-risk.html#ch4-2">卷 03</a>）</td>
+                <td><strong>市场风险 RWA</strong>：标准法用敏感度（SBM）替代旧规；高级法用 <strong>ES</strong> 替代旧 VaR</td>
+              </tr>
+              <tr>
+                <td><strong>主要监管关注点</strong></td>
+                <td>对方会不会违约？利率平行暴升 225–250bp 净值亏多少？</td>
+                <td>交易台风险因子每天跳动，肥尾崩盘时亏多少？</td>
+              </tr>
+              <tr>
+                <td><strong>与会计分类关系</strong></td>
+                <td>包含全部 AC + 大部分 FVOCI + 部分长持 FVTPL（如部分基金）</td>
+                <td>绝大多数为 FVTPL（含衍生品及活跃做市债券）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch3-3">3.3 严禁跨账簿随意划转套利红线</h3>
+        <p>过去总有机构动歪脑筋：行情好的时候放交易账簿，债券跌惨了或者资本吃紧了，悄悄把它划进银行账簿“藏起来”躲避市场风险扣血。2024 新规对照 FRTB 彻底焊死了这扇后门 <span class="ev-tag ev-rule">生效法规</span>：</p>
+        <div class="callout warn">
+          <div class="callout-title">跨账簿隔离硬约束（Regulatory Boundary）</div>
+          <ul>
+            <li><strong>白纸黑字定清单：</strong>哪些头寸进交易账簿、由哪个交易台管，必须在政策和治理文件中事前写明；</li>
+            <li><strong>严禁随意搬椅子：</strong>除极少数经严格审批的特殊情形外，禁止跨账簿划转；</li>
+            <li><strong>不许靠划转省资本：</strong>即便获批重分类，若导致监管资本要求不升反降，银行必须把差额作为附加资本继续扣留，彻底堵死“哪边省钱往哪边搬”的监管套利。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>双口径还原：资产规模与品种金字塔</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：为什么报告 A 说“银行持债 80% 以上是利率债、信用债只有一成出头”，报告 B 却说“上市行金融投资里非债与基金占了快两成”？</div>
+          <div class="lead-q-ans">核心结论：两者量的根本不是同一个篮子！报告 A 用的是中债登/上清所“标准债直投托管口径”；报告 B 用的是 42 家上市行财报“金融投资大篮子口径”，后者额外装进了公募基金、信托、资管、非标 SPV 与少量股权。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 先剥离两个极易混淆的统计口径</h3>
+        <p>读宏观研报和银行年报时，<strong>最容易打架的数字就是资产占比</strong>。动手分析前，必须先问清楚作者站的是哪一口井：</p>
+
+        <div class="diagram-box">
+          <div class="diagram-title">图 4-2｜双口径透视：托管口径（标准债）vs 财报“金融投资”大篮子</div>
+          <div class="diagram-sub">口径切错，结论全歪：银行借道公募持有的债券在托管表算“广义基金”，在财报表算“金融投资”</div>
+          <svg viewBox="0 0 840 218" role="img" aria-label="债市托管口径与上市银行财报金融投资口径对比图">
+            <!-- 左栏：托管口径 -->
+            <rect x="16" y="14" width="388" height="190" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="210" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#2B2622">口径一：中债登 + 上清所债市托管口径</text>
+            <text x="210" y="56" text-anchor="middle" font-size="10.5" fill="#766B61">全市场总托管 ~190 万亿元 → 银行直投持债 50%–60%</text>
+
+            <!-- 堆叠横条 -->
+            <rect x="38" y="76" width="286" height="44" rx="6" fill="#2B2622" />
+            <text x="181" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">利率债 80%+</text>
+            <text x="181" y="112" text-anchor="middle" font-size="9.5" fill="#FCEBD9">国债 · 地方债 · 政金债</text>
+
+            <rect x="328" y="76" width="54" height="44" rx="6" fill="#D9764A" />
+            <text x="355" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">信用债</text>
+            <text x="355" y="111" text-anchor="middle" font-size="9.5" fill="#FCEBD9">10–15%</text>
+
+            <rect x="38" y="136" width="344" height="50" rx="6" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="210" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B5147">口径盲区：只统计银行“直接挂名”的标准债券</text>
+            <text x="210" y="174" text-anchor="middle" font-size="10" fill="#766B61">经由公募/资管持有的债，记在“广义基金”头上，这里看不到</text>
+
+            <!-- 右栏：财报口径 -->
+            <rect x="436" y="14" width="388" height="190" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="630" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#B85A34">口径二：42 家上市行财报“金融投资”口径</text>
+            <text x="630" y="56" text-anchor="middle" font-size="10.5" fill="#5B5147">占总资产由 ~30% 升至 32%–35%（合并资产负债表大篮子）</text>
+
+            <!-- 堆叠横条 -->
+            <rect x="458" y="76" width="268" height="44" rx="6" fill="#2B2622" />
+            <text x="592" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">标准债券 75%–85%</text>
+            <text x="592" y="112" text-anchor="middle" font-size="9.5" fill="#FCEBD9">政府债 · 政金债 · 金融债 · 企业债</text>
+
+            <rect x="730" y="76" width="72" height="44" rx="6" fill="#B85A34" />
+            <text x="766" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">SPV 等</text>
+            <text x="766" y="111" text-anchor="middle" font-size="9.5" fill="#FCEBD9">15–25%</text>
+
+            <rect x="458" y="136" width="344" height="50" rx="6" fill="#FFFFFF" stroke="#D9764A" />
+            <text x="630" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">额外装进：公募基金 · 信托 · 券商资管 · 非标 · 股权</text>
+            <text x="630" y="174" text-anchor="middle" font-size="10" fill="#5B5147">部分股份行与城商行该非债/SPV 篮子占比甚至更高</text>
+          </svg>
+        </div>
+
+        <p>剥开双口径后，你会发现两个数字其实严丝合缝地拼出了全貌 <span class="ev-tag ev-fact">统计口径</span>：一方面，在约 <span class="num">190</span> 万亿的全国债券总托管池子里，商业银行稳坐半壁江山（<span class="num">50%–60%</span>），且直投极度聚焦利率债；另一方面，翻开 42 家 A 股上市行资产负债表，近几年信贷需求偏弱叠加政府债扩容，推动“金融投资”占总资产比重从早年约 <span class="num">30%</span> 一路攀升至 <span class="num">32%–35%</span>，而这个大篮子里恰好有 <span class="num">15%–25%</span> 是托管表里“隐身”的公募、信托、资管、非标与少量股权。</p>
+
+        <h3 id="ch4-2">4.2 为什么是今天这样的“五大资产金字塔”？</h3>
+        <p>中国商业银行的自营版图不是交易员拍脑袋买出来的，而是被前两卷讲透的<strong>资本权重、税收差额、HQLA、NSFR、LMR、集中度红线</strong>以及本卷的<strong>SPPI / 会计分类</strong>共同雕塑出来的金字塔。从底座到塔尖依次拆解：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>金字塔层级</th>
+                <th>核心资产大类</th>
+                <th>相对体量特征</th>
+                <th>为何排在这一层（联动卷 02 / 03 / 04）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>第一层（绝对基座）</strong></td>
+                <td>国债 + 地方政府债</td>
+                <td>直投占比最大主力</td>
+                <td>RWA 0% / 10%（三档行 20%）/ 20%；<strong>利息免 25% 所得税</strong>（2025.8.8 前老券还免增值税）；国债享 HQLA 一级 100%、地方债 85 折且受 40% 顶约束；过 SPPI 可安心躺进 AC 压舱底仓。</td>
+              </tr>
+              <tr>
+                <td><strong>第二层（流动性王牌）</strong></td>
+                <td>政金债（国开/农发/口行）</td>
+                <td>金市核心高频配置</td>
+                <td>普通债 RWA 0%、HQLA 一级 100%、NSFR RSF 仅 5%、LMR 分母 0%。虽交 25% 所得税，但票息高于同期限国债且二级市场最深最活，横跨银行账簿（AC/FVOCI）与交易账簿（FVTPL）。</td>
+              </tr>
+              <tr>
+                <td><strong>第三层（同业调剂层）</strong></td>
+                <td>NCD（同业存单）+ 商行金融债</td>
+                <td>中短期摆布工具</td>
+                <td>NCD <strong>免增值税</strong>（仅交 25% 所得税）且发行灵活。但 2024 新规把 3M+ A 级商行 NCD 权重从 25% 升至 <strong>40%</strong>、商行二永/TLAC 升至 <strong>150%</strong>，叠加同业单一/集团 <strong>25%</strong> 集中度顶约束，体量扩增受压。</td>
+              </tr>
+              <tr>
+                <td><strong>第四层（精挑细选层）</strong></td>
+                <td>企业信用债</td>
+                <td>托管口径仅 10%–15%</td>
+                <td>三重逆风：投资级 75% / 一般企业债与多数城投 <strong>100%</strong> 资本占用 + 全额缴所得税与增值税 + HQLA 仅 AA- 以上可打 85 折并受 40% 顶约束，再加单一客户 <strong>15%</strong> 集中度上限。自营直投只选核心客户与高等级短久期。</td>
+              </tr>
+              <tr>
+                <td><strong>第五层（财报独有塔尖）</strong></td>
+                <td>公募基金 + 信托/资管/非标 SPV</td>
+                <td>财报大篮子 15%–25%</td>
+                <td>存在的核心驱动是<strong>公募债基节税通道</strong>（投政金/信用债省税 60bp+，扣费后仍净赚 25–35bp，见 <a href="02-capital-and-tax.html#ch4-2">卷 02</a>）及历史非标/类信贷诉求。但代价极重：过不了 SPPI 强制进 <strong>FVTPL</strong>、<strong>LMR 100% 惩罚</strong>（见 <a href="03-liquidity-and-risk.html#ch3-2">卷 03</a>）、不穿透则触发 <strong>1250%</strong> 兜底权重。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="boundary-note"><strong>公募基金内部结构迁移（中金公司 2025 &amp; 1H26 财报拆解）：</strong>在低利率环境中，主动管理费相对票息的侵蚀明显抬升，叠加税负与规范化考量，银行自营内部正压降部分中长期纯债基金，转向费率更低、穿透更透明、流动性更优的<strong>货币基金、被动指数型债基与短债产品</strong>。</p>
+
+        <h3 id="ch4-3">4.3 常见误区速纠与本卷小结</h3>
+        <details class="faq-item">
+          <summary>误区一：“新发国债/地方债利率低，银行不如全改成买公募纯债基省税？”</summary>
+          <div class="faq-body">
+            算盘打反了！这笔账要同时跨三卷：① <strong>卷 02 费税账</strong>：国债/地方债本身就免 25% 所得税，绕道公募只省 3% 增值税差（约 6bp），远远盖不住 20–35bp 的基金费率；② <strong>卷 03 LMR 账</strong>：标准债 LMR 分母为 0%，变身基金后直接按 100% 计入分母；③ <strong>本卷会计账</strong>：直投国债能进 AC/FVOCI 稳住利润表，买成基金后通不过 SPPI，<strong>强制进 FVTPL</strong>，债市一抖利润表就跟着晃。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>误区二：“看一家银行的债券投资风险大不大，只要看它中债登托管表里信用债占比低就行？”</summary>
+          <div class="faq-body">
+            不够！必须把 <strong>托管口径（看银行直投标准债）</strong> 与 <strong>财报“金融投资”大篮子（看那 15%–25% 的公募/信托/资管/非标）</strong> 结合起来看。同时还要打开财报附注里的“AC / FVOCI / FVTPL 三分类余额”——<strong>同样的债券总仓位，FVTPL 占比越高的银行，在利率拐点上的利润表弹性与回撤都越剧烈。</strong>
+          </div>
+        </details>
+
+        <div class="callout neutral">
+          <div class="callout-title">本卷收束：带着这把“透视镜”走进卷 05</div>
+          <p>至此，我们已经集齐了银行自营投资的全部底层规则：<strong>卷 01 算总账、卷 02 算本税、卷 03 算水与久期、本卷拆开两套账与双口径版图</strong>。下一卷 <a href="05-four-bank-tiers.html">05 · 四类银行策略分化</a>，我们将把同一套规则放进国有大行、股份行、城商行、农商行四张完全不同的资产负债表里，看看为什么大家面对同一批债券，却走出截然不同的实战打法。</p>
+        </div>
+
+        <footer class="doc-footer">
+          <div>免责声明：本手册依据公开会计准则（CAS 22 / IFRS 9）、银行监管法规（2024《商业银行资本管理办法》）及行业统计口径整理，推演算例均为教学演示模型，不构成任何投资或交易建议。</div>
+          <div class="doc-footer-links">
+            <a href="03-liquidity-and-risk.html">← 上一卷：03 流动性集中度与久期</a> ·
+            <a href="../index.html">专题目录</a> ·
+            <a href="05-four-bank-tiers.html">下一卷：05 四类银行策略分化 →</a>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>

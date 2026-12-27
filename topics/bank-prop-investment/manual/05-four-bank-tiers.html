@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>卷 05 · 四类银行策略分化 · 银行自营投资框架与金市实战手册 · Atlas</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">卷 05 · 四类银行策略分化</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">卷 05 / 06</div>
+      <div class="brand-name">银行自营投资框架与金市实战手册</div>
+      <div class="brand-meta">四类银行策略分化</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：禀赋决定打法</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">一、四因子与九维全景</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 四个外生开关</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 四类银行九维矩阵</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">二、大行与股份行拆解</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 国有大行稳压困境</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 股份行精算与波段</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">三、城商行两极与软肋</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 江浙头部债市穿梭机</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 中西部化债与资本软肋</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">四、农商行与抢长债谜题</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 县域稳存与三档规则</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 为何负利差抢30Y</a></li>
+          <li><a class="toc-link" href="#ch4-3">4.3 监管纠偏与行为收敛</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-alm-framework.html">01 · 顶层框架与 EVA 算盘</a></li>
+        <li><a class="toc-vol-link" href="02-capital-and-tax.html">02 · 资本新规与债市税改</a></li>
+        <li><a class="toc-vol-link" href="03-liquidity-and-risk.html">03 · 流动性集中度与久期</a></li>
+        <li><a class="toc-vol-link" href="04-accounting-and-assets.html">04 · 会计双账簿与资产版图</a></li>
+        <li><a class="toc-vol-link current" href="05-four-bank-tiers.html">05 · 四类银行策略分化</a></li>
+        <li><a class="toc-vol-link" href="06-adversarial-audit.html">06 · 对抗性审计与财报实战</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 导读与首屏 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../../index.html">Atlas</a></li>
+          <li><a href="../index.html">银行自营投资框架与金市实战手册</a></li>
+          <li aria-current="page">卷 05 · 四类银行策略分化</li>
+        </ol></nav>
+        <div class="hero-badge">主体画像 · 外生禀赋如何塑出四种金市打法</div>
+        <h1>同一套监管法规下，四类银行的投资打法为何天差地别？</h1>
+        <p class="hero-sub">国有大行把债市当“宏观蓄水池”，股份行用波段交易补息差缺口，江浙城商行化身“债市穿梭机”，而县域农商行却一度在静态负利差下疯抢 30 年期国债。这不是哪家交易员水平更高，而是<strong>负债成本、资本工具、地域半径与监管分档</strong>四个外生开关把各自推进了完全不同的最优解。</p>
+        <div class="hero-note">
+          <strong>跨卷衔接与口径说明：</strong>本卷在前四卷六把硬卡尺的基础上展开主体横评；涉及资本权重、税制新老划断、流动性与利率风险公式均沿用本册统一口径，细则请分别回查 <a href="02-capital-and-tax.html">卷 02</a>、<a href="03-liquidity-and-risk.html">卷 03</a> 与 <a href="04-accounting-and-assets.html">卷 04</a>，统计来源与算例边界见 <a href="../data/SOURCES.md">资料来源与口径说明</a>。
+        </div>
+
+        <div class="debate-grid">
+          <div class="card">
+            <span class="card-tag">阵营一 · 大行稳压器逻辑</span>
+            <h4 class="card-title">“赚的是压舱钱，扛的是宏观责”</h4>
+            <p>坐拥网点下沉带来的超低活期存款与国债一级承销主力地位，国有大行不必靠高频抄底逃顶拼业绩；它们真正头疼的是在一级市场承接天量超长债之后，怎样不撞破表内久期红线（<code>ΔEVE ≤ 15%</code>）。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">阵营二 · 中小行突围逻辑</span>
+            <h4 class="card-title">“高息负债压顶，不折腾就失血”</h4>
+            <p>股份行受困于同业负债高弹性与息差收窄，江浙头部城商行凭高交易效率把金市做成第二利润引擎，农商行则在本地“放不出贷、定存又刚性”的夹缝里被逼进长债市场抢资本利得。</p>
+          </div>
+        </div>
+
+        <!-- 图 5：四类银行 2×2 生态象限图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 5｜四类银行金市自营 2×2 生态象限图</div>
+          <div class="diagram-sub">横轴决定“手里的钱有多贵、稳不稳”，纵轴决定“靠死拿吃票息，还是靠交易波段赚价差”</div>
+          <svg viewBox="0 0 840 462" role="img" aria-label="四类银行金市自营二乘二生态象限图">
+            <defs>
+              <marker id="arrAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B2622" />
+              </marker>
+              <marker id="arrDrift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9764A" />
+              </marker>
+            </defs>
+
+            <!-- 象限底色 -->
+            <rect x="108" y="48" width="354" height="173" fill="#FFFFFF" stroke="#E9E1D6" />
+            <rect x="462" y="48" width="354" height="173" fill="#FCEBD9" stroke="#EBC3A6" />
+            <rect x="108" y="221" width="354" height="173" fill="#FBF8F3" stroke="#E9E1D6" />
+            <rect x="462" y="221" width="354" height="173" fill="#FBF8F3" stroke="#E9E1D6" />
+
+            <!-- 象限内部中轴虚线 -->
+            <line x1="462" y1="48" x2="462" y2="394" stroke="#E9E1D6" stroke-width="1.2" stroke-dasharray="5,5" />
+            <line x1="108" y1="221" x2="816" y2="221" stroke="#E9E1D6" stroke-width="1.2" stroke-dasharray="5,5" />
+
+            <!-- 主坐标轴 -->
+            <line x1="108" y1="394" x2="818" y2="394" stroke="#2B2622" stroke-width="1.6" marker-end="url(#arrAxis)" />
+            <line x1="108" y1="394" x2="108" y2="42" stroke="#2B2622" stroke-width="1.6" marker-end="url(#arrAxis)" />
+
+            <!-- 坐标轴文字 -->
+            <text x="108" y="28" font-size="12" font-weight="700" fill="#2B2622">纵轴 ↑ 交易与波段弹性</text>
+            <text x="98" y="70" text-anchor="end" font-size="11.5" font-weight="700" fill="#B85A34">高频兑现</text>
+            <text x="98" y="86" text-anchor="end" font-size="10" fill="#766B61">FVOCI/FVTPL</text>
+            <text x="98" y="225" text-anchor="end" font-size="10.5" fill="#766B61">均衡配置</text>
+            <text x="98" y="366" text-anchor="end" font-size="11.5" font-weight="700" fill="#2B2622">配置锁仓</text>
+            <text x="98" y="382" text-anchor="end" font-size="10" fill="#766B61">AC 吃票息</text>
+
+            <text x="108" y="416" font-size="11" fill="#5B5147">← 低成本 · 稳固活期</text>
+            <text x="816" y="416" text-anchor="end" font-size="11" fill="#5B5147">成本偏高 · 市场化 NCD 与刚性定存 →</text>
+            <text x="462" y="440" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">横轴：负债成本与稳定性</text>
+
+            <!-- 四角淡色角标 -->
+            <text x="122" y="68" font-size="10.5" fill="#766B61">稀缺区：低息稳存 + 高频交易</text>
+            <text x="802" y="68" text-anchor="end" font-size="10.5" fill="#B85A34">交易主战场：主动负债 + 波段兑现</text>
+            <text x="122" y="380" font-size="10.5" fill="#766B61">压舱石区：低息稳存 + 承销锁仓</text>
+            <text x="802" y="380" text-anchor="end" font-size="10.5" fill="#766B61">突围承压区：成本刚性 + 属地受限</text>
+
+            <!-- 1. 国有大行（左下） -->
+            <line x1="220" y1="302" x2="220" y2="312" stroke="#2B2622" stroke-width="1.2" />
+            <circle cx="220" cy="332" r="20" fill="#2B2622" stroke="#FFFFFF" stroke-width="2" />
+            <text x="220" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">大行</text>
+            <rect x="130" y="242" width="222" height="60" rx="8" fill="#FFFFFF" stroke="#2B2622" stroke-width="1.2" />
+            <text x="142" y="261" font-size="12" font-weight="700" fill="#2B2622">国有大行（6 大行）</text>
+            <text x="142" y="278" font-size="10.5" fill="#5B5147">金融投资 25%–30%+ · AC 占 60%+</text>
+            <text x="142" y="293" font-size="10" fill="#766B61">痛点：承接长债使命 × ΔEVE 红线</text>
+
+            <!-- 2. 江浙头部城商行（右上高处） -->
+            <line x1="498" y1="103" x2="506" y2="103" stroke="#D9764A" stroke-width="1.2" />
+            <circle cx="482" cy="103" r="16" fill="#D9764A" stroke="#FFFFFF" stroke-width="2" />
+            <text x="482" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">头部</text>
+            <rect x="506" y="73" width="204" height="60" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.3" />
+            <text x="518" y="92" font-size="11.5" font-weight="700" fill="#B85A34">江浙头部城商行</text>
+            <text x="518" y="109" font-size="10.5" fill="#5B5147">金融投资 35%–40%+ · 波段穿梭</text>
+            <text x="518" y="124" font-size="10" fill="#766B61">锚定 DR007 杠杆套利 · 收益占比高</text>
+
+            <!-- 3. 全国性股份行（右上偏中） -->
+            <line x1="498" y1="177" x2="506" y2="177" stroke="#B85A34" stroke-width="1.2" />
+            <circle cx="482" cy="177" r="16" fill="#B85A34" stroke="#FFFFFF" stroke-width="2" />
+            <text x="482" y="181" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">股份</text>
+            <rect x="506" y="147" width="204" height="60" rx="8" fill="#FFFFFF" stroke="#B85A34" stroke-width="1.2" />
+            <text x="518" y="166" font-size="11.5" font-weight="700" fill="#2B2622">全国性股份制银行</text>
+            <text x="518" y="183" font-size="10.5" fill="#5B5147">高依赖 NCD · 息差收窄压力最痛</text>
+            <text x="518" y="198" font-size="10" fill="#766B61">加大 FVTPL/FVOCI 交易补营收</text>
+
+            <!-- 4. 县域农商行（右下偏上 + 向上漂移箭头） -->
+            <line x1="738" y1="261" x2="744" y2="261" stroke="#B85A34" stroke-width="1.2" />
+            <circle cx="762" cy="261" r="18" fill="#FCEBD9" stroke="#B85A34" stroke-width="2" />
+            <text x="762" y="265" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">农商</text>
+            <rect x="514" y="231" width="224" height="60" rx="8" fill="#FFFFFF" stroke="#EBC3A6" stroke-width="1.3" />
+            <text x="526" y="250" font-size="11.5" font-weight="700" fill="#B85A34">农商行（“小农水”）</text>
+            <text x="526" y="267" font-size="10.5" fill="#5B5147">定存刚性高 · 重仓 NCD 与利率债</text>
+            <text x="526" y="282" font-size="9.5" fill="#766B61">第三档地方一般债维持 20% 权重</text>
+
+            <!-- 农商行 2024-2025 迁移轨迹 -->
+            <line x1="762" y1="241" x2="762" y2="146" stroke="#D9764A" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrDrift)" />
+            <circle cx="762" cy="132" r="10" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.8" stroke-dasharray="3,2" />
+            <text x="762" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B85A34">24–25 抢 30Y</text>
+            <text x="762" y="110" text-anchor="middle" font-size="9.5" fill="#B85A34">博弈资本利得</text>
+
+            <!-- 5. 中西部弱资质城商行（右下偏下） -->
+            <line x1="702" y1="335" x2="708" y2="335" stroke="#766B61" stroke-width="1.2" />
+            <circle cx="726" cy="335" r="16" fill="#766B61" stroke="#FFFFFF" stroke-width="2" />
+            <text x="726" y="339" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">弱城</text>
+            <rect x="484" y="305" width="218" height="60" rx="8" fill="#FFFFFF" stroke="#766B61" stroke-width="1.2" />
+            <text x="496" y="324" font-size="11.5" font-weight="700" fill="#2B2622">中西部弱资质城商行</text>
+            <text x="496" y="341" font-size="10.5" fill="#5B5147">信贷枯竭 · 历史非标包袱偏重</text>
+            <text x="496" y="356" font-size="10" fill="#766B61">靠属地信息配城投/地方债化债</text>
+          </svg>
+          <div class="diagram-cap">图注：象限位置为行业典型生态示意图（非某单家银行财报点位）。虚线箭头刻画 2024–2025 年部分农商行将配置盘“交易化”、拉久期抢购超长国债的阶段性偏移；2025–2026 年在监管警示与税制调整后出现收敛。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>四因子分化模型与 9 维全景矩阵</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：全中国四千多家银行遵守的是同一部《商业银行资本管理办法》和同一套流动性办法，为什么到了债市上却像生活在四个平行宇宙？</div>
+          <div class="lead-q-ans">核心结论：监管规则只是“共同考场”，真正拉开策略差距的是四类银行进场时自带的四个外生禀赋开关——负债成本与稳定性、资本补充能力、区域信贷半径与 2024 新规三档分级。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 四个外生开关：在开枪之前就决定了打法</h3>
+        <p>监管规则只是“共同考场”，真正写就各家剧本的是以下四个外生开关：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">开关一 · 钱从哪来、贵不贵</span>
+            <h4 class="card-title">负债成本与稳定性</h4>
+            <p>大行网点下沉、活期便宜最稳（好比自来水厂直接抽地下水）；股份行依赖价格随行就市的 <strong>NCD（Negotiable Certificate of Deposit，同业存单</strong>，银行间大额批发定期欠条，到期一次性还本付息）；农商行储蓄稳但定期化严重。进货越贵越不稳定，金市越被迫靠交易与杠杆补息差。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">开关二 · 亏得起多少、补不补得上</span>
+            <h4 class="card-title">资本补充能力</h4>
+            <p>资本金是吸收浮亏的安全气囊。大行可发永续债、二级债甚至获特别国债注资；中小行外源发债和上市通道受限，主要靠利润留存，自然不敢重仓高波动资产。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">开关三 · 放不放得出去贷款</span>
+            <h4 class="card-title">区域信贷半径与实体需求</h4>
+            <p>按 <a href="01-alm-framework.html">卷 01</a> 次序，贷款永远优先，债市只接“信贷余钱”。经济疲弱区或被锁死在县域展业的银行沉淀大量余钱，金融投资占比被动抬升。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">开关四 · 考卷难度不一样</span>
+            <h4 class="card-title">2024 资本新规三档监管适用</h4>
+            <p>新规按体量分级 <span class="ev-tag ev-rule">生效法规</span>：第一档（资产 ≥ 5000 亿或境外达标）用全套精细权重；第二档（100 亿–5000 亿等）；第三档（&lt; 100 亿且无境外债权债务）适用附件 23 简化规则，<strong>地方一般债维持 20% 权重</strong>（不享 10% 优惠），详查 <a href="02-capital-and-tax.html">卷 02</a>。</p>
+          </div>
+        </div>
+
+        <h3 id="ch1-2">1.2 四类银行 9 维横向全景对比矩阵</h3>
+        <p>把四个开关投影到表内自营实操中，就得到下面这张四类银行 9 维对照总表。先建立全局坐标（全行业锚点：42 家 A 股上市行财报金融投资占总资产均值约 <span class="num">32%–35%</span>，会计三分类均值 AC 约 <span class="num">55%–60%</span>、FVOCI 约 <span class="num">25%–30%</span>、FVTPL 约 <span class="num">10%–13%</span> <span class="ev-tag ev-fact">统计口径</span>）：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>国有大行（6 大行）</th>
+                <th>全国性股份行</th>
+                <th>城商行（头部 / 弱资质分化）</th>
+                <th>农商行（“小农水”）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 定位标签</strong></td>
+                <td>宏观稳压器、一级承销“头雁”</td>
+                <td>息差突围者、精算波段型选手</td>
+                <td>头部“债市穿梭机” vs 弱行“化债承接盘”</td>
+                <td>县域资金毛细血管、超长债脉冲买家</td>
+              </tr>
+              <tr>
+                <td><strong>2. 负债禀赋</strong></td>
+                <td>网点下沉+代发工资+央国企池，活期占比高、成本最低最稳</td>
+                <td>网点少，高度依赖对公活期与同业存单（NCD），弹性大</td>
+                <td>头部对公活跃+主动负债强；中西部储蓄偏弱、成本刚性高</td>
+                <td>县域零售存款极稳，但定期化严重、挂牌成本刚性居高</td>
+              </tr>
+              <tr>
+                <td><strong>3. 金融投资占总资产</strong> <span class="ev-tag ev-fact">统计口径</span></td>
+                <td>约 <span class="num">25%–30%+</span>（占比不高，但绝对体量与增量最大）</td>
+                <td>约 <span class="num">28%–35%</span>（贴近上市行均值，灵活腾挪非标与基金）</td>
+                <td>两极分化：江浙头部可达 <span class="num">35%–40%+</span>，弱行被动积压</td>
+                <td>普遍偏高（信贷半径锁死，县域多余储蓄大量沉淀债市）</td>
+              </tr>
+              <tr>
+                <td><strong>4. 主攻资产结构</strong></td>
+                <td>国债、地方债、政金债绝对主力，信用债严控高评级</td>
+                <td>利率债+高评级信用债+公募债基/委外（追求综合税后收益）</td>
+                <td>头部高频利率债+高流动性 NCD；弱行历史非标+本地城投/地方债</td>
+                <td>高度集中 NCD、政金债、国债；信用下沉能力弱</td>
+              </tr>
+              <tr>
+                <td><strong>5. 会计三分类偏好</strong></td>
+                <td>AC 占比最高（常超 <span class="num">60%+</span>），锁仓稳收益、平抑报表波动</td>
+                <td>均衡偏交易，FVOCI 与 FVTPL 占比显著高于大行</td>
+                <td>头部偏重 FVOCI 高频波段（兑现利润平滑营收）；弱行 AC 为主</td>
+                <td>传统偏 AC，2024–2025 部分活跃行明显提高 FVOCI/FVTPL 敞口</td>
+              </tr>
+              <tr>
+                <td><strong>6. 久期与交易风格</strong></td>
+                <td>一级接长、二级适当“卖长买短”，以配置锁仓为主</td>
+                <td>精算利差与波段择时，借卖出老券增厚非息营收</td>
+                <td>头部紧盯 DR007 滚动回购加杠杆，快进快出；弱行被动持有</td>
+                <td>过去偏短中久期；2024–2025 阶段性激进拉至 20–30Y 赌降息</td>
+              </tr>
+              <tr>
+                <td><strong>7. 核心监管痛点</strong></td>
+                <td><code>ΔEVE ≤ 15%</code> 久期红线、LCR/NSFR 与 TLAC 达标</td>
+                <td>核心一级资本（CET1）紧平衡、息差收窄与 LMR 资管惩罚</td>
+                <td>头部防债熊击穿 OCI；弱行受困大额风险暴露与化债减息</td>
+                <td>短存长债久期错配、第三档不享地方一般债 10% 优惠</td>
+              </tr>
+              <tr>
+                <td><strong>8. 资本补充渠道</strong></td>
+                <td>极强：财政特别国债注资、TLAC/永续/二级债全通</td>
+                <td>中等偏紧：定增/可转债受市场周期制约，内生靠留存</td>
+                <td>极少：仅少数上市行通畅，中小行发债难、财政弱援</td>
+                <td>最弱：几乎无公开股债渠道，高度依赖利润留存</td>
+              </tr>
+              <tr>
+                <td><strong>9. 政策敏感度</strong></td>
+                <td>极高：直接承接财政放量与货币传导任务</td>
+                <td>高：对手工补息整改、税改与资金面变化反应迅速</td>
+                <td>区域分化：头部敏锐盯资金利率，弱行高度敏感化债政策</td>
+                <td>高：易受央行长债风险警示、久期窗口指导与税改影响</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>国有大行与股份行：宏观稳压 vs 精算波段</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：同样是全国性大块头，为什么国有大行宁可把超六成债券锁进“睡大觉”的 AC 账户，股份行却要把金市交易台拧成发动机？</div>
+          <div class="lead-q-ans">核心结论：大行坐拥全国最便宜的活期存款池，痛点是“体量太重、怕撞久期红线”；股份行被手工补息整改抽干了低价对公活期，痛点是“息差最痛、资本紧平衡”，必须靠交易弹性挤营收。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 国有大行（6 大行）：宏观长债使命 × 微观 ΔEVE 红线</h3>
+        <p>工农中建交邮六大行网点深入乡镇与企事业单位，天然沉淀全行业成本最低、粘性最强的活期存款。金融投资占总资产比重约 <span class="num">25%–30%+</span>，虽百分比不高，但乘上数十万亿体量后<strong>绝对增量独占债市半壁江山</strong>。会计上偏好将 <span class="num">60%+</span> 债券锁入摊余成本账户（AC），当好国债与地方债一级承销“头雁”。</p>
+        <p>真正让大行头疼的结构性矛盾，是<strong>宏观承接长债使命 × 微观 <code>ΔEVE ≤ 15%</code> 红线</strong>。先用大白话认清两个关键标尺：</p>
+        <ul>
+          <li><strong>ΔEVE（经济价值变动，Delta Economic Value of Equity）</strong>：模拟利率整体陡升或骤降 225–250bp 时，表内长久期资产负债净现值的最大缩水值；除以一级资本净额<strong>原则上 ≤ 15%</strong> <span class="ev-tag ev-rule">生效法规</span>（详见 <a href="03-liquidity-and-risk.html">卷 03</a>）。例如一级资本 1 万亿的银行，极端冲击下理论净值坑不能超 1500 亿。</li>
+          <li><strong>久期（Duration）与 TLAC（Total Loss-Absorbing Capacity，总损失吸收能力）</strong>：久期就是债券“价格弹簧的长度”，30Y 国债修正久期约 20 年，利率每动 1% 券价波动约 20%；TLAC 则是大行极端出事时优先用来“自救亏钱”而不靠纳税人兜底的资本与次级债缓冲垫。</li>
+        </ul>
+        <p>财政越需要大行在一级承接 10Y–30Y 超长债，表内久期就越贴近 15% 红线。破局靠两条组合路径：</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">路径一 · 二级流转降久期</span>
+            <h4 class="card-title">一级接长，二级“卖长买短”</h4>
+            <p>一级市场当好承销“批发商”接下超长债后，在二级市场分批向保险、农商行与基金流转，回补 1–5Y 中短债，主动削平久期峰谷。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">路径二 · 做大资本分母</span>
+            <h4 class="card-title">特别国债注资扩充一级资本</h4>
+            <p>既然红线看 <code>ΔEVE ÷ 一级资本净额</code>，发行<strong>特别国债向大行补充核心一级资本</strong>，就能一并撑大信贷与承接长债的久期缓冲空间。</p>
+          </div>
+        </div>
+
+        <h3 id="ch2-2">2.2 全国性股份制银行：负债高弹性倒逼精算波段</h3>
+        <p>股份行网点远少于大行，历史上靠两条腿补负债：一是授信沉淀的对公活期，二是市场化的同业存单（NCD）。2024 年 4 月自律机制叫停<strong>“手工补息”</strong>（违规私下给大企业存款加息补贴）后，低成本对公存款流向理财与非银，<strong>负债弹性放大</strong>，净息差（NIM）收窄痛感在四类银行中最强。</p>
+        <p>息差承压直接倒逼金市部转向精算波段：提高 <strong>FVTPL</strong>（涨跌直进利润表）与 <strong>FVOCI</strong>（波动进净资产、卖出可兑现收益）比重和交易频率，在利率下行波段卖出浮盈老券补非息营收。</p>
+        <p class="boundary-note">会计真相提醒：FVOCI 浮盈早已计入 <strong>OCI（Other Comprehensive Income，其他综合收益</strong>，即直接加进净资产的一块“账面浮盈池”），卖出只是把钱从左口袋（OCI）倒进右口袋（未分配利润），并不额外增厚股份行最稀缺的核心一级资本（CET1），扣税与分红后反微降（见 <a href="04-accounting-and-assets.html">卷 04</a> 与 <a href="06-adversarial-audit.html">卷 06</a>）。同时，2024 新规将他行二级资本债/TLAC 债权重从 100% 提至 <strong>150%</strong> <span class="ev-tag ev-rule">生效法规</span>，资本紧平衡迫使股份行在每笔资产间做极致 RAROC 精算。</p>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>城商行：区域两极分化与属地逻辑</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：人们常把城商行统称为“地方小银行”，江浙沪头部城商行和中西部弱资质城商行干的真的是同一门生意吗？</div>
+          <div class="lead-q-ans">核心结论：绝不是！“城商行都一样”是债市最常见的刻板误区。经济发达带头部行是专业度堪比券商基金的“债市穿梭机”；中西部弱资质行则是背着历史包袱、靠属地信息勉力转型的“化债承接盘”。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 江浙等发达带头部城商行：“债市穿梭机”的极致玩法</h3>
+        <p>长三角经济活跃带孕育了一批投研高度市场化的头部城商行，其典型财务特征十分鲜明 <span class="ev-tag ev-fact">统计口径</span>：</p>
+        <ul>
+          <li><strong>高金融投资占比：</strong>不少头部行金融投资占总资产达 <span class="num">35%–40%+</span>，显著高于 42 家上市行均值（<span class="num">32%–35%</span>）。</li>
+          <li><strong>高频 FVOCI 波段 + 回购杠杆：</strong>重用 FVOCI 与 FVTPL 账户，紧盯 <strong>DR007（银行间 7 天质押式回购利率</strong>，银行抵押借短钱的批发价），资金松时加杠杆套息，利率反转前敏捷止盈。</li>
+          <li><strong>高投资收益贡献：</strong>债牛顺风年份，部分行投资收益及公允价值变动占营业收入超 <span class="num">20%–40%</span>。</li>
+        </ul>
+        <p>市场因此称其为<strong>“债市穿梭机”</strong>：顺风时吃足波动率，但债市一旦反转，高比例波段收入也会迅速放大回撤压力。</p>
+
+        <h3 id="ch3-2">3.2 中西部弱资质城商行与两类城商行的共同软肋</h3>
+        <p>视线移向中西部弱资质城商行，画风截然不同：本地产业单一、优质企业被大行掐尖导致实体信贷枯竭；历史上为追高息借道信托与资管积下较重的<strong>非标资产</strong>（非标准化债权，流动性差且难以在公开市场转手）包袱。由于全国性信用投研薄弱、跨省买债怕踩雷，它们只能靠属地政企信息差配本地城投债与地方债。一揽子化债推进后，高息非标逐步置换成低息标准化地方债，被迫在息差骤降中艰难转向标准债投资。</p>
+
+        <div class="callout warn">
+          <div class="callout-title">共同软肋：外源资本匮乏，FVOCI 浮亏直击核心一级资本</div>
+          <p>无论江浙头部行还是中西部弱行，城商行普遍<strong>外源资本补充工具极少</strong>（上市难、发二级债/永续债成本高、地方财政自顾不暇）。债市一旦大跌，FVOCI 浮亏会绕过利润表直接穿透 OCI 击穿核心一级资本（CET1），倒逼被动砍仓降杠杆。</p>
+        </div>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>农商行与专题深潜：“小农水”为何负利差抢长债？</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：30 年期国债收益率跌破 2.0%，甚至低于农商行自己吸收定存的 2.2%–2.5% 利息成本——这不是“越买越亏”的赔本买卖吗？为什么农商行反而抢得最凶？</div>
+          <div class="lead-q-ans">核心结论：用静态“票面利率 − 定存挂牌利率”的直觉账算当然是亏的，但银行真实决策算的是动态三本账——沉没成本下的边际替代、锚定 DR007 的回购正息差，以及赌降息的 20 年久期资本利得杠杆。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 县域基本盘与第三档简化规则</h3>
+        <p>债市称农商行为<strong>“小农水”</strong>——单家体量小、数量却达上千家，像毛细血管把县域储蓄汇入全国债市。县域零售储蓄极其稳固，但定期化严重导致负债成本刚性；放贷半径被锁死在本地且全国信用投研薄弱，使农商行天然重仓<strong>同业存单（NCD）、政金债、国债</strong>。</p>
+        <p>此外，大量资产 &lt; 100 亿元且无境外债权债务的小行落入资本新规第三档（适用附件 23 简化规则）<span class="ev-tag ev-rule">生效法规</span>，地方一般债<strong>不享 10% 降权优惠、维持 20%</strong>，而国债与政金债普通债仍为 0%，小行因此更偏爱零权重利率债。</p>
+
+        <h3 id="ch4-2">4.2 专题深潜：静态负利差下疯抢 30Y 国债的三大真实机制</h3>
+        <div class="qa-hook">
+          <div class="qa-q">灵魂拷问：2024–2025 年 30 年期国债收益率一度跌破 2.0%，低于不少农商行 2.2%–2.5% 的定存成本（静态 EVA 为负），农商行为何还逆直觉疯抢超长债？</div>
+          <div class="qa-a">因为交易台从不拿“历史定存成本”阻挡“今日边际机会”！拆穿沉没成本替代、短期回购锚与久期资本利得三大机制，这笔看似疯狂的买卖立刻清晰无比。</div>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>点击展开三大动态机制精算：为何 2.0% 国债能打败 2.3% 定存成本账？</summary>
+          <div class="deep-body">
+            <p><strong>机制一 · 边际替代（沉没成本）：</strong>已吸收进表的 2.3% 定存就像泼出去的水，不会因为银行不买债就自动消失。眼前的真实二选一是：资金趴央行超额存款准备金（超储）只拿 0.35% 利率，每天稳亏约 1.95%；买免 25% 企业所得税的 2.0% 国债（2025.8.8 前免增值税老券）税前等效收益达 <code>2.0% ÷ (1 − 25%) ≈ 2.67%</code> <span class="ev-tag ev-est">推演算例</span>，比超储多赚超 230bp，“少亏即多赚”。</p>
+
+            <p><strong>机制二 · 融资锚在短期回购（DR007）：</strong>交易台加仓算账时，边际资金成本锚往往不是全行定存均值，而是银行间短期回购利率。假设 DR007 约 1.6% <span class="ev-tag ev-est">推演算例</span>，借 1.6% 短钱滚买 2.0% 的 30Y 国债仍有 <strong>+40bp 正 Carry</strong>（票息减融资利息后落袋的净息差），叠加免所得税后静态账仍为正。</p>
+
+            <p><strong>机制三 · 赌降息的“资本利得盘”：</strong>30Y 国债修正久期约 20 年，按近似公式 <code>价格变动 ≈ −修正久期 × 利率变动</code>，收益率只要<strong>下行 10bp（0.1%），券价就涨约 2.0%</strong>——踩准一段降息预期，几天或几周波段就能提前兑现一整年的票息！这才是农商行集体蜂拥抢超长债的核心燃点。</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>情景对比（10 亿元资金 · 年化/波段教学推演 <span class="ev-tag ev-est">推演算例</span>）</th>
+                    <th>账面收益率</th>
+                    <th>税前等效收益率</th>
+                    <th>静态对比 2.3% 定存</th>
+                    <th>关键启示</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>趴在央行超储</strong></td>
+                    <td class="num">0.35%</td>
+                    <td class="num">0.35%</td>
+                    <td class="num">−1.95%（年亏 1950 万）</td>
+                    <td>绝对的“慢性流血”选项</td>
+                  </tr>
+                  <tr>
+                    <td><strong>买 2.0% 老券国债（2025.8.8 前免增值税）</strong></td>
+                    <td class="num">2.00%</td>
+                    <td class="num">2.67%</td>
+                    <td class="num">税前等效 +0.37%</td>
+                    <td>免 25% 所得税 + 免增值税，比超储多赚超 230bp</td>
+                  </tr>
+                  <tr>
+                    <td><strong>买 2.0% 新券国债（2025.8.8 起征增值税）</strong></td>
+                    <td class="num">约 1.87%（扣增值税）</td>
+                    <td class="num">约 2.50%</td>
+                    <td class="num">税前等效 +0.20%</td>
+                    <td>增值税（价内约 6.34% 含附加）削薄约 13bp，仍远胜超储</td>
+                  </tr>
+                  <tr class="hl">
+                    <td><strong>30Y 国债遇利率下行 10bp（久期 ≈ 20）</strong></td>
+                    <td class="num">+2.0% 价差</td>
+                    <td>—</td>
+                    <td class="num">单波浮盈 ≈ 2000 万</td>
+                    <td>10bp 下行即可提前兑现一整年票息</td>
+                  </tr>
+                  <tr>
+                    <td><strong>30Y 国债遇利率反弹 25bp（久期 ≈ 20）</strong></td>
+                    <td class="num">−5.0% 浮亏</td>
+                    <td>—</td>
+                    <td class="num">账面浮亏 ≈ 5000 万</td>
+                    <td>反向波动直接吞掉两年半票息并重创资本</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="boundary-note">注：表中 2025.8.8 起新发国债恢复征收增值税（6% 名义税率、含城建教育附加名义 6.72%，按价内税折算实际拖累约 6.34%）与 <a href="02-capital-and-tax.html">卷 02</a> 财税 4 号公告口径完全一致；实际损益还受会计分类、资本成本与回购滚存波动影响。</p>
+          </div>
+        </details>
+
+        <h3 id="ch4-3">4.3 2025–2026 监管警示与行为收敛</h3>
+        <p>把配置盘做成赌降息盘自带镜像杀伤力：一旦长端利率反弹 25bp，20 年久期就会砸出 −5.0% 浮亏，吞掉两年半票息，直接威胁资本补充渠道最弱的小农商行。</p>
+        <p>2024 年以来监管持续警示<strong>“短存长债”久期错配</strong>风险并收紧代持与交易核查；叠加 2025.8.8 财税 4 号公告对新发国债恢复征收增值税削薄静态税后回报，2025–2026 年农商行阵营明显<strong>行为收敛</strong>，多数回归适中久期与同业存单配置，严控 FVOCI/FVTPL 敞口。</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">博弈节拍 ① · 招商证券廖志明团队视角</span>
+            <h4 class="card-title">“大行放贷/卖债、小行买债”分化</h4>
+            <p>信贷旺季或监管窗口指导防范长端利率风险时，国有大行常在二级市场充当<strong>“多空转换器”</strong>卖出长债/超长债、释放风险信号；农商行受限于不能跨区展业与本地有效信贷偏弱，负债刚性倒逼其在回调时<strong>“逢回调大举扫货”</strong> 7–10Y 及超长利率债。合规提醒：交易商协会与监管对部分中小机构违规代持、出借账户行为持续开展自律核查。</p>
+          </div>
+          <div class="card soft">
+            <span class="card-tag">博弈节拍 ② · 债市微观跟踪框架</span>
+            <h4 class="card-title">“基金卖、银行接”轮回稳定器</h4>
+            <p>资金面收紧或突发利空时，非银机构（公募债基、券商资管）因预防性赎回压力率先抛售砸盘；一旦长端回调出明显正息差与安全边际，农商行等银行自营配置盘与险资便进场承接，成为债市剧烈波动时的天然稳定器。</p>
+          </div>
+        </div>
+
+        <div class="callout neutral">
+          <div class="callout-title">本卷收束：看懂银行自营，先问它是哪一类</div>
+          <p>下次再看到某家银行“投资收益暴增 50%”或者“农商行狂买超长国债”的新闻，先别急着评价它水平高低，而是套入本卷四因子框架问四个问题：① 它的钱有多贵多稳？② 它的资本气囊够不够厚、能不能外源补充？③ 它所在区域放不放得出去贷款？④ 它落在 2024 资本新规第几档？带着这四个问题，翻开最后一卷 <a href="06-adversarial-audit.html">卷 06 · 对抗性审计与财报实战</a>，我们用红蓝对抗演练和“四步年报体检法”把常见伪共识彻底拆穿。</p>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <div>本卷为《银行自营投资框架与金市实战手册》第 05 / 06 卷，仅供金融学习与框架研究，不构成任何投资或交易建议；法规依据与算例口径详见 <a href="../data/SOURCES.md">资料来源与口径说明</a>。</div>
+        <div class="doc-footer-links"><a href="04-accounting-and-assets.html">← 上一卷：04 · 会计双账簿与资产版图</a> · <a href="06-adversarial-audit.html">下一卷：06 · 对抗性审计与财报实战 →</a></div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>

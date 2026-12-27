@@ -1,0 +1,19 @@
+{
+  "slug": "bank-prop-investment",
+  "title": "银行自营投资框架与金市实战手册",
+  "mode": "multi-2.0",
+  "status": "active",
+  "summary": "基于红蓝对抗审计的商业银行表内金融市场（金市）自营投资完整框架：从 ALM 与 EVA/RAROC 算盘出发，逐层拆透 2024 资本新规、2025.8.8 债市税改、LCR/NSFR/LMR/IRRBB 硬卡尺、会计三分类与监管双账簿、四类银行策略分化及五大投行级伪共识审计",
+  "root_index_card": {
+    "progress": "6 / 6",
+    "tag": "tag-good"
+  },
+  "modules": [
+    { "id": "01", "order": 1, "title": "顶层框架与EVA算盘", "file": "manual/01-alm-framework.html", "alias": "总纲", "emoji": "🧭", "state": "done" },
+    { "id": "02", "order": 2, "title": "资本新规与债市税改", "file": "manual/02-capital-and-tax.html", "alias": "资税", "emoji": "⚖️", "state": "done" },
+    { "id": "03", "order": 3, "title": "流动性集中度与久期", "file": "manual/03-liquidity-and-risk.html", "alias": "流险", "emoji": "🛡️", "state": "done" },
+    { "id": "04", "order": 4, "title": "会计双账簿与资产版图", "file": "manual/04-accounting-and-assets.html", "alias": "账簿", "emoji": "📊", "state": "done" },
+    { "id": "05", "order": 5, "title": "四类银行策略分化", "file": "manual/05-four-bank-tiers.html", "alias": "主体", "emoji": "🏛️", "state": "done" },
+    { "id": "06", "order": 6, "title": "对抗性审计与财报实战", "file": "manual/06-adversarial-audit.html", "alias": "审计", "emoji": "🔍", "state": "done" }
+  ]
+}

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>卷 03 · 流动性、集中度与久期 · 银行自营投资框架与金市实战手册 · Atlas</title>
+<link rel="stylesheet" href="../../../design-system/handbook.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="mobile-bar">
+  <span class="mobile-title">卷 03 · 流动性、集中度与久期</span>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本卷目录">
+    <div class="brand">
+      <div class="brand-kicker">卷 03 / 06 · 核心重笔</div>
+      <div class="brand-name">银行自营投资框架与金市实战手册</div>
+      <div class="brand-meta">流动性、集中度与久期红线</div>
+      <div class="brand-nav"><a href="../index.html">专题目录</a> · <a href="../../../index.html">Atlas 首页</a></div>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a class="toc-link active" href="#overview">导读：四道防线与久期红线</a></li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch1">第一章｜HQLA 资产分层</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch1-1">1.1 无变现障碍原则</a></li>
+          <li><a class="toc-link" href="#ch1-2">1.2 三档分类与折算</a></li>
+          <li><a class="toc-link" href="#ch1-3">1.3 为何不全买地方债</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch2">第二章｜短期防挤兑</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch2-1">2.1 LCR 压力逃跑率</a></li>
+          <li><a class="toc-link" href="#ch2-2">2.2 千亿银行实算演示</a></li>
+          <li><a class="toc-link" href="#ch2-3">2.3 中小行 HQLAAR</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch3">第三章｜中长期防错配</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch3-1">3.1 NSFR 资金配比</a></li>
+          <li><a class="toc-link" href="#ch3-2">3.2 LMR 本土杀手锏</a></li>
+          <li><a class="toc-link" href="#ch3-3">3.3 四大指标总对照</a></li>
+        </ul>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#ch4">第四章｜集中度与久期</a>
+        <ul class="toc-sub">
+          <li><a class="toc-link" href="#ch4-1">4.1 大额风险暴露红线</a></li>
+          <li><a class="toc-link" href="#ch4-2">4.2 久期与 ΔEVE</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="toc-vol">
+      <div class="toc-vol-title">全册分卷（6 卷）</div>
+      <ul class="toc-vol-list">
+        <li><a class="toc-vol-link" href="01-alm-framework.html">01 · 顶层框架与 EVA 算盘</a></li>
+        <li><a class="toc-vol-link" href="02-capital-and-tax.html">02 · 资本新规与债市税改</a></li>
+        <li><a class="toc-vol-link current" href="03-liquidity-and-risk.html">03 · 流动性集中度与久期</a></li>
+        <li><a class="toc-vol-link" href="04-accounting-and-assets.html">04 · 会计双账簿与资产版图</a></li>
+        <li><a class="toc-vol-link" href="05-four-bank-tiers.html">05 · 四类银行策略分化</a></li>
+        <li><a class="toc-vol-link" href="06-adversarial-audit.html">06 · 对抗性审计与财报实战</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <!-- 导读与首屏 -->
+      <header class="hero" id="overview">
+        <nav class="breadcrumb" aria-label="当前位置"><ol>
+          <li><a href="../../../index.html">Atlas</a></li>
+          <li><a href="../index.html">银行自营投资框架与金市实战手册</a></li>
+          <li aria-current="page">卷 03 · 流动性、集中度与久期</li>
+        </ol></nav>
+        <div class="hero-badge">卷 03 / 06 · 核心重笔 · 监管硬卡尺下半场</div>
+        <h1>流动性、集中度与久期：银行金市不能碰的生死线</h1>
+        <p class="hero-sub">在 <a href="02-capital-and-tax.html">卷 02</a> 里，资本与税收决定了银行“买什么最划算”；而在本卷里，流动性、集中度与久期红线决定了银行“什么时候会突然暴毙”。资本充足率低了还有缓冲期，流动性一断、挤兑一起来，一家账面盈利的银行可以在 48 小时内倒闭。</p>
+        <div class="hero-note">
+          <strong>本卷定位与口径说明：</strong>本卷为全册核心重笔，把最容易让人“只背缩写不懂算账”的七个硬核概念——<strong>HQLA、LCR、HQLAAR、NSFR（ASF/RSF）、LMR 流动性匹配率、大额风险暴露、久期与 ΔEVE</strong>——全部掰开揉碎。文中法规硬阈值均标 <span class="ev-tag ev-rule">生效法规</span>，教学推导模型标 <span class="ev-tag ev-est">推演算例</span>，行业惯例或参数区间标 <span class="ev-tag ev-fact">统计口径</span>。法规依据为《商业银行流动性风险管理办法》《商业银行大额风险暴露管理办法》及银行账簿利率风险监管指引。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">四大流动性底线（LCR/NSFR/LMR/HQLAAR）</div>
+            <div class="kpi-val">≥ 100<span>%</span></div>
+            <div class="kpi-sub">覆盖 30 天抗挤兑与 1 年期防错配，LMR 适用境内全部商业银行</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">地方债 HQLA 归属与二级上限</div>
+            <div class="kpi-val">85<span>折 · ≤40%</span></div>
+            <div class="kpi-sub">属二级 A（扣 15%），2A+2B 合计不得超总盘子 40%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">大额风险暴露（占一级资本净额）</div>
+            <div class="kpi-val">15<span>% / 25%</span></div>
+            <div class="kpi-sub">非同业单一 ≤15%（集团 20%），同业 ≤25%，央行与国债豁免</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">银行账簿利率风险（IRRBB 关注线）</div>
+            <div class="kpi-val">ΔEVE ≤ 15<span>%</span></div>
+            <div class="kpi-sub">225bp/250bp 加息冲击下经济价值跌幅不得超一级资本 15%</div>
+          </div>
+        </div>
+
+        <!-- 图 3：流动性四道防线全景图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 3｜短期 30 天抗挤兑 × 中长期 1 年防错配：流动性四道防线全景图</div>
+          <div class="diagram-sub">核心分水岭：在 LMR 考卷里，买标准债不占分母（0%），买信托/资管/公募基金按 100% 惩罚计入分母</div>
+          <svg viewBox="0 0 840 368" role="img" aria-label="银行流动性四道防线与集中度久期护栏全景图">
+            <!-- 左栏：短期 30 天抗挤兑 -->
+            <rect x="12" y="14" width="398" height="284" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="211" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2B2622">短期防线｜30 天抗挤兑（救急不靠借）</text>
+
+            <rect x="28" y="54" width="176" height="66" rx="8" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="116" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">LCR（≥ 2000 亿银行）</text>
+            <text x="116" y="94" text-anchor="middle" font-size="10.5" fill="#5B5147">HQLA ÷ 30天净流出 ≥ 100%</text>
+            <text x="116" y="110" text-anchor="middle" font-size="10" fill="#766B61">精细压力测试 · 区分负债逃跑率</text>
+
+            <rect x="218" y="54" width="176" height="66" rx="8" fill="#FFFFFF" stroke="#EBC3A6" />
+            <text x="306" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">HQLAAR（&lt; 2000 亿）</text>
+            <text x="306" y="94" text-anchor="middle" font-size="10.5" fill="#5B5147">优质资产 ÷ 现金流出 ≥ 100%</text>
+            <text x="306" y="110" text-anchor="middle" font-size="10" fill="#766B61">简化版考卷 · 同样强推利率债</text>
+
+            <!-- HQLA 三档压缩条 -->
+            <rect x="28" y="136" width="366" height="146" rx="8" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="211" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">弹药库：HQLA 合格优质流动性资产（须未质押）</text>
+
+            <rect x="44" y="170" width="334" height="30" rx="5" fill="#FCEBD9" stroke="#D9764A" />
+            <text x="56" y="189" font-size="11" font-weight="700" fill="#B85A34">一级 100% 不封顶</text>
+            <text x="366" y="189" text-anchor="end" font-size="10.5" fill="#5B5147">现金 / 超储 / 国债 / 央票 / 政金债</text>
+
+            <rect x="44" y="206" width="242" height="28" rx="5" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="54" y="224" font-size="11" font-weight="700" fill="#2B2622">2A · 85 折</text>
+            <text x="276" y="224" text-anchor="end" font-size="10" fill="#5B5147">地方债 / 铁路债 / AA-</text>
+
+            <rect x="292" y="206" width="86" height="28" rx="5" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="335" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B5147">2B · 50 折</text>
+
+            <text x="211" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B85A34">上限死规：2A + 2B ≤ 总盘子 40%（其中 2B ≤ 15%）</text>
+            <text x="211" y="272" text-anchor="middle" font-size="10" fill="#766B61">已质押给央行的国债 = 有变现障碍 → 计入额为 0</text>
+
+            <!-- 右栏：中长期 1 年防错配 -->
+            <rect x="430" y="14" width="398" height="284" rx="10" fill="#FCEBD9" stroke="#EBC3A6" />
+            <text x="629" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B85A34">中长期防线｜1 年防错配（短钱不买长资产）</text>
+
+            <rect x="446" y="54" width="366" height="66" rx="8" fill="#FFFFFF" stroke="#2B2622" />
+            <text x="629" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#2B2622">NSFR 净稳定资金比例（≥ 2000 亿银行）≥ 100%</text>
+            <text x="629" y="94" text-anchor="middle" font-size="10.5" fill="#5B5147">ASF 可用稳定资金 ÷ RSF 所需稳定资金</text>
+            <text x="629" y="110" text-anchor="middle" font-size="10" fill="#766B61">国债/政金 RSF 5% · 地方债 15% · 长贷/非标 85%–100%</text>
+
+            <!-- LMR 重点高亮 -->
+            <rect x="446" y="136" width="366" height="146" rx="8" fill="#FFFFFF" stroke="#D9764A" stroke-width="1.6" />
+            <text x="629" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">LMR 流动性匹配率（境内全部银行适用）≥ 100%</text>
+            <text x="629" y="176" text-anchor="middle" font-size="10.5" fill="#5B5147">加权资金来源 ÷ 加权资金运用（附件 4 本土杀手锏）</text>
+
+            <!-- 分水岭对比双格 -->
+            <rect x="462" y="188" width="160" height="62" rx="6" fill="#FBF8F3" stroke="#EBC3A6" stroke-width="1.3" />
+            <text x="542" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">标准债券投资</text>
+            <text x="542" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#B85A34">分母折算率 = 0%</text>
+            <text x="542" y="242" text-anchor="middle" font-size="9.5" fill="#766B61">国债/地方债/信用债不进分母</text>
+
+            <rect x="636" y="188" width="160" height="62" rx="6" fill="#2B2622" />
+            <text x="716" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">信托 / 资管 / 公募</text>
+            <text x="716" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#FCEBD9">分母折算率 = 100%</text>
+            <text x="716" y="242" text-anchor="middle" font-size="9.5" fill="#EBC3A6">“其他投资”惩罚性全额计入</text>
+
+            <text x="629" y="271" text-anchor="middle" font-size="10" fill="#5B5147">存款来源：≤3M 50% / 3–12M 70% / &gt;1Y 100% ｜ 贷款运用：30%/50%/80%</text>
+
+            <!-- 底部横向外框护栏 -->
+            <rect x="12" y="310" width="816" height="44" rx="8" fill="#2B2622" />
+            <text x="420" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">两大横向风险护栏（防把蛋放一篮子 · 防利率急涨砸穿净资产）</text>
+            <text x="420" y="346" text-anchor="middle" font-size="10.5" fill="#FCEBD9">大额风险暴露：非同业单一 ≤15%（集团 ≤20%）· 同业 ≤25% · 中央政府豁免　｜　IRRBB 久期：ΔEVE ÷ 一级资本 ≤ 15%</text>
+          </svg>
+          <div class="diagram-cap">图注：左栏看“未来 30 天会不会被人挤兑死”，右栏看“未来 1 年会不会因短借长投而断血”，底栏则是防止单点爆雷（集中度）与利率剧烈上行（久期）的两道额外安全网。</div>
+        </div>
+      </header>
+
+      <!-- 第一章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 01</span>
+          <h2>HQLA 合格优质流动性资产：银行的“救命现钞”</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：账上有 100 亿国债和 100 亿地方一般债，到了救急的那天，监管把它们都当 100 亿现金看吗？</div>
+          <div class="lead-q-ans">核心结论：绝不是。如果国债已经质押给央行借钱，它一分钱都不算；地方债虽免所得税、资本权重又低，但在监管眼里只能打 85 折且受 40% 总量天花板限制，真正无上限充当“救命钱”的只有未质押的现金、超储、国债、央票和政金债。</div>
+        </div>
+
+        <h3 id="ch1-1">1.1 什么是 HQLA？以及残酷的“无变现障碍”原则</h3>
+        <p>在谈所有流动性公式之前，必须先认识分子里的主角——<strong>HQLA</strong>，英文全称 <code>High-Quality Liquid Assets</code>，中文叫“合格优质流动性资产”。用大白话翻译：它就是银行在金融危机最恐慌、市场人人都在抛售的时候，<strong>不用大幅割肉就能在当天或几天内直接换成真金白银的资产</strong>。</p>
+        <p>判断一样东西算不算 HQLA，监管卡得最死的第一关不是信用评级，而是<strong>“无变现障碍”（Unencumbered）</strong>。这句话翻译成人话就是：<strong>这东西此刻必须完完整整躺在你自己兜里，没有抵押、没有质押、没有被法院冻结、也没有被用来担保任何合同义务</strong>。</p>
+        <div class="callout neutral">
+          <div class="callout-title">生活算例：为什么“已质押给央行的国债”一分钱都不算 HQLA？</div>
+          <p>想象你名下有一套价值 500 万的房产，上周刚抵押给银行借了 350 万做生意；明天家里急需 200 万救命钱，你根本拿不出这套房直接变现，因为债主捏着房产证。银行完全一样：如果 100 亿国债已质押给央行做 MLF 或在银行间做正回购借钱，这笔券就从 HQLA 池子里<strong>直接归零剔除</strong>。</p>
+        </div>
+
+        <h3 id="ch1-2">1.2 三档分类、打折系数与 40% 天花板</h3>
+        <p>通过“无变现障碍”体检之后，不同资产还要按危机时刻的“变现可靠度”分成三档、各自打折（术语叫 Haircut，即折扣率）<span class="ev-tag ev-rule">生效法规</span>：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>HQLA 档位</th>
+                <th>折算系数（折扣）</th>
+                <th>占比上限</th>
+                <th>典型资产清单</th>
+                <th>大白话逻辑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>一级资产（Level 1）</strong></td>
+                <td class="num">100%（不打折）</td>
+                <td>不封顶</td>
+                <td>现金、央行超额存款准备金、国债、央票、政金债（国开/农发/口行债）</td>
+                <td>国家主权信用兜底，危机越严重越抢手，能按面值/市价全额换现</td>
+              </tr>
+              <tr>
+                <td><strong>二级 A 资产（Level 2A）</strong></td>
+                <td class="num">85%（扣 15%）</td>
+                <td rowspan="2">2A+2B 合计 ≤ HQLA 总盘子 <strong>40%</strong><br />（其中 2B ≤ <strong>15%</strong>）</td>
+                <td><strong>地方政府债</strong>、满足评级要求的铁路债、AA- 以上非金融企业信用债</td>
+                <td>信用很好但流动性略逊国债，恐慌抛售时预留 15% 价格折损缓冲</td>
+              </tr>
+              <tr>
+                <td><strong>二级 B 资产（Level 2B）</strong></td>
+                <td class="num">50%（扣 50%）</td>
+                <td>部分较低评级但满足分散化与流动性要求的达标企业债等</td>
+                <td>平时好卖、熊市流动性骤缩，监管只敢按半价承认你的救急能力</td>
+              </tr>
+              <tr>
+                <td><strong>非 HQLA 资产</strong></td>
+                <td class="num">0%（不计入）</td>
+                <td>—</td>
+                <td>一般贷款、同业存单（NCD）、银行二级资本债、信托/资管/公募基金</td>
+                <td>要么期限长卖不掉，要么与其他银行风险高度共振（错向风险）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="boundary-note">阅读提示：这里藏着一个反直觉的冷知识——同业存单（NCD）和银行发行的二级资本债平时在市场里很好买卖，为什么算 0%？因为一旦某天全行业发生流动性危机，大家都在抛售“银行欠银行的债”，这种互为债主的资产瞬间就没人接盘。</p>
+
+        <h3 id="ch1-3">1.3 真问题：地方一般债又免税权重又低，银行为什么不全买地方债？</h3>
+        <div class="qa-hook">
+          <div class="qa-q">真问题：地方一般债和国债一样免征 25% 企业所得税（参见 <a href="02-capital-and-tax.html">卷 02</a>），资本权重只有 10%（第三档银行 20%），票息往往还比同期限国债高出 10–30bp。银行干嘛不把自营配债的钱全买地方债？</div>
+          <div class="qa-a">答案就在上面的 <strong>2A 打 85 折 + 二级 ≤ 40% 天花板</strong>。这条上限在数学上等价于一条残酷的配比铁律：<strong>有效二级资产最多只能是一级资产的三分之二</strong>（即 40% ÷ 60% ≈ 66.7%）。没有一级资产打底，地方债连“救急钱”的入场券都拿不到。</div>
+        </div>
+        <p>我们直接用三组数字算给你看 <span class="ev-tag ev-est">推演算例</span>：</p>
+        <ul>
+          <li><strong>极端情形（0 国债 + 100 亿地方债）：</strong>因为一级资产 = 0，监管允许计入的二级上限是 0 × 2/3 = <strong>0 亿</strong>！你账上躺着 100 亿免税地方债，在 HQLA 考卷里居然得了个鸭蛋。</li>
+          <li><strong>对半配置（50 亿国债 + 50 亿地方债）：</strong>50 亿国债全额算一级；50 亿地方债先打 85 折得到 42.5 亿，但监管上限只允许计入 50 × 2/3 = <strong>33.33 亿</strong>！白白有 9.17 亿被天花板削掉，总有效 HQLA 只有 83.33 亿（恰好满足 33.33 ÷ 83.33 = 40.0%）。</li>
+          <li><strong>恰好顶格（60 亿国债 + 47.06 亿地方债）：</strong>60 亿国债顶格放行 40 亿有效二级资产，反推最多需要 40 ÷ 0.85 ≈ <strong>47.06 亿</strong>地方债。超过这个比例再多买的地方债，在 LCR 分子上就不再贡献半点流动性增量。</li>
+        </ul>
+        <p>所以，现实中的国有大行和股份行就像在拼积木：<strong>国债和政金债是承重墙，地方债只能镶在 40% 的装饰槽里</strong>。不是银行不喜欢地方债多出的那点利差，而是监管的流动性考卷逼着它们必须配海量国债/政金债来填平一级缺口。</p>
+      </section>
+
+      <!-- 第二章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 02</span>
+          <h2>短期防挤兑：LCR 与 HQLAAR 的 30 天生存考</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：为什么 2023 年美国硅谷银行（SVB）明明买了满手美国国债和 MBS，却在短短 48 小时内倒闭？</div>
+          <div class="lead-q-ans">核心结论：挤兑看的不是“你平时总资产够不够多”，而是“未来 30 天同时涌来取钱的人有多少（分母），和你手头不亏本就能马上换成现金的未质押资产有多少（分子）”。</div>
+        </div>
+
+        <h3 id="ch2-1">2.1 LCR 流动性覆盖率：分母里的“30 天逃跑率”</h3>
+        <p><strong>LCR</strong> 的英文全称是 <code>Liquidity Coverage Ratio</code>（流动性覆盖率），适用于资产规模 <strong>≥ 2000 亿元</strong>的商业银行 <span class="ev-tag ev-rule">生效法规</span>。它的核心假设非常极端：假设明天市场突然爆发严重恐慌，外部借不到新钱，银行必须靠自己手里的 HQLA 独自熬过未来 30 天。</p>
+        <p>公式只有一行：<strong>LCR = 合格优质流动性资产（HQLA） ÷ 未来 30 天现金净流出 ≥ 100%</strong>。其中“净流出”等于“预计 30 天现金流出”减去“预计 30 天现金流入”（流入抵扣最多不超过流出的 75%，防止银行光指望别人按时还钱）。</p>
+        <p>理解 LCR 的精髓，在于看懂分母给不同负债贴的<strong>“逃跑率”（流失系数）</strong>——同样是 100 亿存款，谁在危机时跑得最快，谁就把分母吹得越大 <span class="ev-tag ev-fact">统计口径</span>：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>负债类型</th>
+                <th>典型 30 天流失率</th>
+                <th>每 100 亿负债需备 HQLA</th>
+                <th>为什么会跑得这么快 / 这么慢？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong>零售活期存款（老百姓）</strong></td>
+                <td class="num">5% – 10%</td>
+                <td class="num">5 – 10 亿</td>
+                <td>有存款保险兜底（如 50 万内），金额分散、搬家麻烦，最黏人</td>
+              </tr>
+              <tr>
+                <td><strong>大企业活期存款（非业务关系）</strong></td>
+                <td class="num">25% – 40%</td>
+                <td class="num">25 – 40 亿</td>
+                <td>企业财务总监盯盘敏锐、单笔金额远超存保，一闻风声就网银划走</td>
+              </tr>
+              <tr>
+                <td><strong>1 个月内无抵押同业拆入</strong></td>
+                <td class="num">近 100%</td>
+                <td class="num">~100 亿</td>
+                <td>同业之间最势利，危机时默认到期绝不续作，几乎全额抽血</td>
+              </tr>
+              <tr>
+                <td><strong>1 年期以上定期存款 / 资本金</strong></td>
+                <td class="num">0%（不计流出）</td>
+                <td class="num">0 亿</td>
+                <td>30 天内不到期、契约锁定，对短期挤兑免疫</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>回看硅谷银行（SVB）：它账上躺着高度集中的创投和大企业活期账户（远超美国存保上限），几小时内就能触发天量划转，叠加长债浮亏甩卖，瞬间击穿流动性和资本双防线。国内中小行若依赖“线上大额企业活期 + 短期同业拆借”，在 LCR 分母里同样会被重罚。</p>
+
+        <h3 id="ch2-2">2.2 千亿银行 30 天抗挤兑 LCR 实算演示</h3>
+        <p>光背系数很容易飘在半空，我们把一家简化的 <strong>1000 亿总负债银行</strong>（仅作教学推演，现实中 LCR 强约束 ≥ 2000 亿银行）拉到纸面上，一步一步算出它的 LCR，并亲眼看看“把国债质押出去借短钱”是怎么让它瞬间爆表的。</p>
+
+        <details class="deep-dive" open>
+          <summary>推演结论：1000 亿简化银行原本 LCR = 115.6%（安全）；一旦质押 40 亿国债投向非 HQLA 资产，LCR 瞬间跌破红线至 92.6%</summary>
+          <div class="deep-body">
+            <p>以下所有规模与流入假设均为教学简化模型 <span class="ev-tag ev-est">推演算例</span>：</p>
+            <p><strong>第一步｜算分母（未来 30 天现金净流出）：</strong></p>
+            <ul>
+              <li><strong>稳定零售活期存款 400 亿：</strong>按 5% 流失率 = 20 亿</li>
+              <li><strong>一般零售活期存款 200 亿：</strong>按 10% 流失率 = 20 亿</li>
+              <li><strong>大企业非业务关系活期 200 亿：</strong>按 40% 流失率 = 80 亿</li>
+              <li><strong>1 个月内无抵押同业拆入 100 亿：</strong>按 100% 流失率 = 100 亿</li>
+              <li><strong>1 年期以上定存及资本 100 亿：</strong>按 0% 流失率 = 0 亿</li>
+              <li><strong>合计 30 天流出 = 220 亿；</strong>假设当月到期贷款/同业回款带来 <strong>40 亿现金流入</strong>（低于 220 × 75% = 165 亿上限，全额抵扣）→ <strong>净流出分母 = 220 − 40 = 180 亿</strong>。</li>
+            </ul>
+            <p><strong>第二步｜算分子（有效 HQLA，全部未质押）：</strong></p>
+            <ul>
+              <li><strong>一级资产：</strong>现金与超储 30 亿 + 未质押国债与政金债 110 亿 = <strong>140 亿</strong></li>
+              <li><strong>二级 A 资产：</strong>未质押地方债 80 亿 × 85% 折算 = <strong>68 亿</strong></li>
+              <li><strong>上限校验：</strong>140 亿一级最多可带动二级 140 × (40 ÷ 60) = 93.33 亿；68 亿 ≤ 93.33 亿，全额计入 → <strong>有效 HQLA 分子 = 140 + 68 = 208 亿</strong>。</li>
+            </ul>
+            <p><strong>第三步｜算基准 LCR：</strong><code>208 ÷ 180 = 115.6%</code>（高于 100% 红线，留有 15.6 个百分点安全垫）。</p>
+            <p><strong>第四步｜踩雷演示（质押 40 亿国债放长贷）：</strong>交易部把 40 亿国债质押做 14 天回购并投向非 HQLA 贷款时，会触发双重杀伤：① 国债变为“有变现障碍”，一级跌至 <span class="num">100</span> 亿；② 二级上限连带砍到 <code>100 × 40 ÷ 60 = 66.67 亿</code>，原本合规的 68 亿地方债再被硬卡掉 <span class="num">1.33</span> 亿，分子缩水至 <span class="num">166.67</span> 亿。即便暂不计分母额外变化，LCR 也直接跌到 <code>166.67 ÷ 180 = 92.6%</code>——<strong>跌破监管红线</strong>。</p>
+          </div>
+        </details>
+
+        <h3 id="ch2-3">2.3 HQLAAR：中小银行的简化版 30 天考卷</h3>
+        <p>资产规模低于 2000 亿的中小银行数据颗粒度不如大行，监管为此专门设计了简化考卷——<strong>HQLAAR</strong>（<code>High-Quality Liquid Assets Adequacy Ratio</code>，优质流动性资产充足率），红线同样是 <strong>≥ 100%</strong> <span class="ev-tag ev-rule">生效法规</span>。</p>
+        <p>它相当于 LCR 的“大框估算版”：分子仍偏好未质押的现金、超储、国债、央票和政金债，分母按大类粗算短期净流出。结果与 LCR 如出一辙——<strong>中小银行也被牢牢绑在利率债战车上</strong>，必须常备一池子未质押利率债做“压舱水”。</p>
+      </section>
+
+      <!-- 第三章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 03</span>
+          <h2>中长期防错配：NSFR 与本土杀手锏 LMR</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：如果一家银行天天滚隔夜回购、靠 1 个月短钱去养 10 年期长债或非标，只要 30 天内没暴雷，LCR 不就混过去了吗？</div>
+          <div class="lead-q-ans">核心结论：混不过去。监管在 30 天之外专门加了两把“1 年期锁”——对大行用国际通用的 NSFR，对境内全部银行再罩一把更狠的本土杀手锏 LMR。LMR 里“标准债 0%、资管/公募 100%”的巨大剪刀差，直接改写了中国债市与资管生态。</div>
+        </div>
+
+        <h3 id="ch3-1">3.1 NSFR 净稳定资金比例：给“短借长投”戴上紧箍咒</h3>
+        <p><strong>NSFR</strong>（<code>Net Stable Funding Ratio</code>，净稳定资金比例）适用 ≥ 2000 亿元银行，考核周期拉长到 1 年，红线 <strong>≥ 100%</strong> <span class="ev-tag ev-rule">生效法规</span>。公式为：<code>ASF 可用稳定资金 ÷ RSF 所需稳定资金 ≥ 100%</code>。</p>
+        <p>拆开这两个令人头疼的缩写，其实就是家庭理财的常识：</p>
+        <ul>
+          <li><strong>ASF（Available Stable Funding，可用稳定资金）：</strong>你的“钱袋子有多稳”。如果你发了 5 年期股票/资本金、或吸收了 1 年期以上定存，这一年里债主跑不了，稳定性给 <strong>100%</strong>；老百姓活期存款虽然随时能取，但群体行为很稳，给 <strong>90%–95%</strong>；而 6 个月以内的短期同业拆入随时会断续，只能给 <strong>0%–50%</strong> <span class="ev-tag ev-fact">统计口径</span>。</li>
+          <li><strong>RSF（Required Stable Funding，所需稳定资金）：</strong>你“买的东西有多套牢”。现金和超储随时能花，不需要长期资金罩着，RSF = <strong>0%</strong>；国债与政金债变现极快，只需要配 <strong>5%</strong> 稳定资金；地方债流动略弱一档，RSF = <strong>15%</strong>；而长期贷款、非标资产几乎一年内收不回来，RSF 高达 <strong>85%–100%</strong>，必须用实打实的长期钱去配。</li>
+        </ul>
+        <p>生活比喻再直白不过：你可以用“发了的年终奖和长期积蓄”（高 ASF）去买套房子（高 RSF）；但如果拿“下周就要交房租的短钱”（低 ASF）去首付买十年后才能变现的商铺，NSFR 立刻红灯报警。</p>
+
+        <h3 id="ch3-2">3.2 LMR 流动性匹配率：改写中国金市的本土“杀手锏”</h3>
+        <p><strong>LMR</strong>（<code>Liquidity Matching Ratio</code>，流动性匹配率）是中国监管遏制“同业空转、委外加杠杆”的本土杀手锏。关键在于它适用<strong>境内全部商业银行（无 2000 亿豁免）</strong>，红线 ≥ 100% <span class="ev-tag ev-rule">生效法规</span>。</p>
+        <p>公式为：<code>加权资金来源 ÷ 加权资金运用 ≥ 100%</code>。看完《商业银行流动性风险管理办法》附件 4 折算率表，你就懂金市部为何如此敬畏它：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方向（分子 / 分母）</th>
+                <th>项目类别</th>
+                <th>≤ 3 个月</th>
+                <th>3–12 个月</th>
+                <th>&gt; 1 年</th>
+                <th>监管设计意图</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2"><strong>分子：加权资金来源</strong><br />（越高越好）</td>
+                <td>各项存款</td>
+                <td class="num">50%</td>
+                <td class="num">70%</td>
+                <td class="num">100%</td>
+                <td>鼓励吸纳中长期核心存款，打压短期冲时点存款</td>
+              </tr>
+              <tr>
+                <td>长期借款/资本工具等</td>
+                <td class="num">偏低（依项目定）</td>
+                <td class="num">中档（依项目定）</td>
+                <td class="num">100%</td>
+                <td>期限越长、来源越稳，得分越高</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>分母：加权资金运用</strong><br />（越低越好）</td>
+                <td>各项贷款</td>
+                <td class="num">30%</td>
+                <td class="num">50%</td>
+                <td class="num">80%</td>
+                <td>鼓励短贷、审慎长贷，支持实体信贷投放</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>标准债券投资（利率/信用债）</strong></td>
+                <td class="num" colspan="3">不纳入分母（相当于 <strong>0%</strong>）</td>
+                <td>监管显性偏爱透明、标准化、可托管的直接持债</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>“其他投资”（信托/券商资管/公募基金/理财等 SPV）</strong></td>
+                <td class="num" colspan="3"><strong>100%</strong> 惩罚性全额计入分母</td>
+                <td>铁拳遏制多层嵌套、委外加杠杆与“影子银行”</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>这道分水岭触目惊心：买标准债券分母权重是 <strong>0%</strong>；一旦绕道信托、券商资管、理财或公募纯债基金，就统统作为“其他投资”按 <strong>100% 惩罚性计入分母</strong>——比 1 年以上企业长贷（80%）还要狠。</p>
+
+        <details class="deep-dive" open>
+          <summary>算例对比：手握 100 亿闲钱，直接买标准债 LMR 纹丝不动（116.4%）；买公募债基或信托，LMR 直接暴跌 16.4 个百分点至 100.0%</summary>
+          <div class="deep-body">
+            <p>假设一家简化银行当前各项存款与贷款结构如下 <span class="ev-tag ev-est">推演算例</span>：</p>
+            <ul>
+              <li><strong>分子（加权资金来源）：</strong>≤3M 存款 200 亿 × 50% + 3–12M 存款 300 亿 × 70% + &gt;1Y 存款 400 亿 × 100% = <code>100 + 210 + 400 = 710 亿</code>。</li>
+              <li><strong>分母（加权资金运用）：</strong>≤3M 贷款 100 亿 × 30% + 3–12M 贷款 200 亿 × 50% + &gt;1Y 贷款 600 亿 × 80% = <code>30 + 100 + 480 = 610 亿</code>。</li>
+              <li><strong>基准 LMR：</strong><code>710 ÷ 610 = 116.4%</code>（高于 100% 红线，运行舒适）。</li>
+            </ul>
+            <p>现在金市部手里多出 100 亿现金，面临两条投资路径（分子 710 亿保持不变）：</p>
+            <ul>
+              <li><strong>路径 A｜直接买 100 亿标准债（国债/地方债/信用债）：</strong>不进 LMR 分母（0%），分母仍是 610 亿 → <strong>LMR = 710 ÷ 610 = 116.4%</strong>（零损伤）。</li>
+              <li><strong>路径 B｜买 100 亿信托 / 资管 / 公募债基（“其他投资”）：</strong>按 100% 全额计入分母，分母骤增至 610 + 100 = 710 亿 → <strong>LMR = 710 ÷ 710 = 100.0%</strong>（一口气砸掉 16.4 个百分点，直接贴在监管生死线上）。</li>
+              <li><strong>顺便多算一步：</strong>如果这 100 亿不是存量闲钱，而是靠新吸纳 100 亿 ≤3M 短期存款（来源折算 50% = +50 亿）去买公募债基，LMR 也会从 116.4% 急跌至 <code>(710 + 50) ÷ (610 + 100) = 760 ÷ 710 = 107.0%</code>（净降 9.4 个百分点）。</li>
+            </ul>
+            <p>这就是为什么你在 <a href="02-capital-and-tax.html">卷 02</a> 里看到“借道公募债基买政金债/信用债虽然能省税 25–35bp”，但银行绝对不可能把债仓全部搬进公募基金——<strong>税务端越甜，LMR 的 100% 分母惩罚就越痛</strong>，很多中小行到季末甚至不得不赎回债基来修补 LMR 报表。</p>
+          </div>
+        </details>
+
+        <h3 id="ch3-3">3.3 流动性四大指标极简总对照表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>指标</th>
+                <th>适用银行范围</th>
+                <th>考核窗口</th>
+                <th>公式核心（红线均 ≥ 100%）</th>
+                <th>对债市自营的最大行为影响</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LCR</strong></td>
+                <td>资产 ≥ 2000 亿元</td>
+                <td>短期 30 天</td>
+                <td>HQLA ÷ 30 天现金净流出</td>
+                <td>强迫配未质押国债/政金债；地方债受 85 折及 40% 封顶</td>
+              </tr>
+              <tr>
+                <td><strong>HQLAAR</strong></td>
+                <td>资产 &lt; 2000 亿元</td>
+                <td>短期 30 天</td>
+                <td>优质流动性资产 ÷ 短期净流出（简化版）</td>
+                <td>中小行同样被推向利率债底仓，慎做过度质押回购</td>
+              </tr>
+              <tr>
+                <td><strong>NSFR</strong></td>
+                <td>资产 ≥ 2000 亿元</td>
+                <td>中长期 1 年</td>
+                <td>ASF 可用稳定资金 ÷ RSF 所需稳定资金</td>
+                <td>偏好国债/政金（RSF 5%）、地方债（15%），压制非标/长贷</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>LMR</strong></td>
+                <td><strong>境内全部商业银行</strong></td>
+                <td>期限结构匹配</td>
+                <td>加权资金来源 ÷ 加权资金运用</td>
+                <td><strong>标准债 0% vs 信托/资管/公募 100%</strong>，严控委外与非标扩张</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 第四章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-head">
+          <span class="chapter-num">CH 04</span>
+          <h2>大额风险暴露与 IRRBB 久期红线</h2>
+        </div>
+
+        <div class="lead-q">
+          <div class="lead-q-ask">思考一问：流动性指标全部过关、也没借短买长，银行自营就能放心重仓一家优质企业债，或者一口气囤满 30 年期国债躺赢了吗？</div>
+          <div class="lead-q-ans">核心结论：不行。重仓单一发行人会撞上大额风险暴露红线（而且会直接挤占对这家企业的放贷额度）；狂囤超长国债虽无违约风险，却会在利率上行压力测试里把 ΔEVE 砸穿 15% 一级资本红线。</div>
+        </div>
+
+        <h3 id="ch4-1">4.1 大额风险暴露：买信用债会直接“吃掉”放贷额度</h3>
+        <p><strong>大额风险暴露</strong>（<code>Large Exposures</code>）防止银行把鸡蛋放进同一个篮子。它考核的是<strong>全行合并口径敞口</strong>：除贷款外，债券、票据、同业拆借与公募/资管穿透底层持仓都要合并加总。</p>
+        <p>核心红线全部锚定在银行自己的<strong>一级资本净额</strong>上 <span class="ev-tag ev-rule">生效法规</span>：</p>
+        <ul>
+          <li><strong>非同业单一客户：</strong>风险暴露不得超过一级资本净额的 <strong>15%</strong>；非同业<strong>集团客户</strong>不得超过 <strong>20%</strong>（防止母子公司拆成十几个壳轮流借钱）。</li>
+          <li><strong>同业单一客户或集团客户：</strong>风险暴露不得超过一级资本净额的 <strong>25%</strong>（对别的银行或非银机构放敞口稍微放宽一点，但也设硬顶）。</li>
+          <li><strong>豁免 VIP 席位：</strong><strong>中央政府与中国人民银行</strong>完全豁免（不算额度）。换句话说，银行买多少国债、存多少超储、买多少央票，永远不用担心集中度爆表。</li>
+        </ul>
+        <div class="callout warn">
+          <div class="callout-title">实操算例：为什么信用债在银行自营里常是“受气包”？ <span class="ev-tag ev-est">推演算例</span></div>
+          <p>若某行一级资本净额 <span class="num">1000</span> 亿，单一非同业企业上限即 <code>1000 × 15% = 150 亿</code>。信贷部放贷 <span class="num">110</span> 亿、金市部买债 <span class="num">30</span> 亿、资管穿透识别 <span class="num">20</span> 亿，总暴露达 <span class="num">160</span> 亿——<strong>超限 10 亿</strong>！银行只能砍债或少放贷，信用债自然常让位于能拉回存款结算的对公贷款。</p>
+        </div>
+
+        <h3 id="ch4-2">4.2 久期与 IRRBB：为什么 30 年期国债也有“暴击红线”？</h3>
+        <p>国债零违约、资本 0%、HQLA 100%、集中度豁免，但它仍有天敌——利率上涨时的价格缩水。衡量这风险用两把尺子：物理敏感倍数<strong>久期（Duration）</strong>，和监管红线 <strong>IRRBB</strong>。</p>
+        <p>先用一句大白话讲透<strong>久期（修正久期）</strong>：你可以把它直接当成<strong>“债券价格对利率涨跌的敏感放大倍数”</strong>。利率每涨 1 个百分点（100bp），债券价格大约下跌“久期 × 1%”。比如 <span class="ev-tag ev-est">推演算例</span>：</p>
+        <ul>
+          <li><strong>久期 10 年的债券</strong>（常见于十余年期长债）：利率涨 1%（100bp），价格大约跌 <strong>~10%</strong>；如果利率暴涨 2.5%（250bp），线性估算跌幅高达 <strong>~25%</strong>（实际因债券“正凸性”缓冲会略小于 25%，但仍极惨重）。</li>
+          <li><strong>久期约 20 年的超长债</strong>（常见于 30 年期国债）：利率涨 1%（100bp），价格大约跌 <strong>~20%</strong>！这正是“无违约风险 ≠ 无亏钱风险”的铁律——买 30 年国债如果买在利率低点遇上反弹，一年的票息（2% 左右）可能连 10bp 的跌幅都扛不住。</li>
+        </ul>
+
+        <p><strong>IRRBB</strong>（<code>Interest Rate Risk in the Banking Book</code>，银行账簿利率风险）专管银行账簿而非交易账簿（详见 <a href="04-accounting-and-assets.html">卷 04</a>）。核心指标 <strong>EVE</strong>（<code>Economic Value of Equity</code>，经济价值），即资产与负债未来现金流折现后的银行净值。</p>
+        <p>监管用标准平行加息剧本（如 +225bp / +250bp）测算 EVE 缩水额（ΔEVE），并划出关注红线：<strong>ΔEVE ÷ 一级资本净额 ≤ 15%</strong> <span class="ev-tag ev-rule">生效法规</span>。</p>
+
+        <!-- 图 3B：久期放大器与 ΔEVE 冲击示意图 -->
+        <div class="diagram-box">
+          <div class="diagram-title">图 3B｜久期错配与 ΔEVE 压力测试：为何大行常在二级市场“卖长买短”？</div>
+          <div class="diagram-sub">负债端短而黏（加息时省不多），资产端长债久期太长（加息时价格狂跌），差额直接扣在一级资本头上</div>
+          <svg viewBox="0 0 840 220" role="img" aria-label="短存款与长债券在250bp加息冲击下的ΔEVE经济价值缺口示意图">
+            <!-- 左侧：资产与负债久期跷跷板 -->
+            <rect x="14" y="16" width="390" height="188" rx="10" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="209" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">平行加息 +250bp 冲击下的“左右不对等”</text>
+
+            <rect x="34" y="58" width="166" height="84" rx="8" fill="#FFFFFF" stroke="#EBC3A6" />
+            <text x="117" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">负债端（存款为主）</text>
+            <text x="117" y="99" text-anchor="middle" font-size="10.5" fill="#5B5147">表面活期 · 行为久期偏短</text>
+            <text x="117" y="117" text-anchor="middle" font-size="10" fill="#766B61">加息时现值下降少</text>
+            <text x="117" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#5B5147">（对冲垫很薄）</text>
+
+            <rect x="218" y="58" width="166" height="84" rx="8" fill="#FCEBD9" stroke="#D9764A" stroke-width="1.4" />
+            <text x="301" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">资产端（长久期债券）</text>
+            <text x="301" y="99" text-anchor="middle" font-size="10.5" fill="#5B5147">10Y / 30Y 固定票息锁死</text>
+            <text x="301" y="117" text-anchor="middle" font-size="10" fill="#B85A34">久期 10–20 年放大跌幅</text>
+            <text x="301" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#B85A34">（现值被狠砸大坑）</text>
+
+            <rect x="34" y="156" width="350" height="34" rx="6" fill="#2B2622" />
+            <text x="209" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#FCEBD9">资产端跌幅远超负债端 → 净差额即 ΔEVE 失血额</text>
+
+            <!-- 右侧：算例与两招破解 -->
+            <rect x="430" y="16" width="396" height="188" rx="10" fill="#FFFFFF" stroke="#E9E1D6" />
+            <text x="628" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2B2622">大行破解 ΔEVE ≤ 15% 红线的两条出口</text>
+
+            <rect x="450" y="58" width="356" height="52" rx="7" fill="#FBF8F3" stroke="#EBC3A6" />
+            <text x="628" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B85A34">出口一（缩分子）：二级市场“卖长买短”控久期</text>
+            <text x="628" y="97" text-anchor="middle" font-size="10.5" fill="#5B5147">减配 10Y/30Y 超长债，增配 1–3Y 短债压低组合久期</text>
+
+            <rect x="450" y="120" width="356" height="52" rx="7" fill="#FBF8F3" stroke="#E9E1D6" />
+            <text x="628" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B2622">出口二（扩分母）：注资 / 利润留存扩充一级资本</text>
+            <text x="628" y="159" text-anchor="middle" font-size="10.5" fill="#5B5147">一级资本净额做大，15% 可承受亏损额度同步放大</text>
+
+            <text x="628" y="191" text-anchor="middle" font-size="10" fill="#766B61">注：大行常因 ΔEVE 逼近红线在长债行情尾声主动卖老券、换短债</text>
+          </svg>
+        </div>
+
+        <p>用大行量级算笔直觉账 <span class="ev-tag ev-est">推演算例</span>：一级资本 <span class="num">20,000</span> 亿的大行，15% 红线对应模拟亏损上限 <span class="num">3,000</span> 亿。若它把 <span class="num">20,000</span> 亿债券组合久期拉长 2 年，遇 +250bp 平行加息，光这一步就多亏 <code>20,000 × 2 × 2.5% = 1,000 亿</code>——<strong>一口气吃掉 5 个百分点预算</strong>（红线的三分之一）。</p>
+        <p>所以当你以后在新闻里看到“明明大家都在看好长债、农商行还在狂买 30 年国债，国有大行却突然在二级市场疯狂卖长债、买短债”时，千万别再误以为大行在“做空中国债市”或“帮央行砸盘”。很多时候，它只是因为 ΔEVE 的 15% 仪表盘亮黄灯了，必须靠<strong>卖长买短</strong>把分子压下来，或者等利润留存与资本补充把一级资本分母做大（四类银行在此红线下的鲜明分化，见 <a href="05-four-bank-tiers.html">卷 05</a>）。</p>
+
+        <div class="callout neutral">
+          <span class="callout-title">低利率“慢涨快跌”下的久期再平衡（华泰证券张继强固收团队框架）</span>
+          <p>当长端利率中枢下移、赔率压缩而波动率抬升后，债市常呈现<strong>“慢涨快跌”</strong>特征，单纯靠无脑拉久期、单边追涨的风险骤增。银行自营与固收机构因此转向<strong>区间思维与动态再平衡</strong>：在 ΔEVE ≤ 15% 约束内保持久期中性化或逆向操作，利用流动性冲击砸出的调整窗口分批寻找买点，并在估值偏贵时适时止盈做波段，避免在拥挤交易中被急跌击穿风险预算。</p>
+        </div>
+
+        <details class="faq-item">
+          <summary>高频困惑：ΔEVE 亏了 1000 亿，难道银行今年财报利润真的亏了 1000 亿吗？</summary>
+          <div class="faq-body">
+            <strong>不是直接扣当年利润，而是压力测试下的“全生命周期现值警示”。</strong> ΔEVE 是监管用固定加息剧本（如 +225bp / +250bp）测算出的经济价值波动，并不会立刻变成财报里摊余成本（AC）账户的当年亏损（会计三分类详见 <a href="04-accounting-and-assets.html">卷 04</a>）。但它极其真实地揭示了隐患：一旦未来真的发生硅谷银行式的急剧加息叠加提前取款，这份隐形亏损就会瞬间兑现成真实的资本金蒸发。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>小结：怎么用 10 秒钟检查任意一只券对银行“好不好”？</summary>
+          <div class="faq-body">
+            把 <a href="02-capital-and-tax.html">卷 02</a> 和本卷串成一张 5 问速查条：① <strong>赚不赚钱</strong>（税后票息 − FTP）？② <strong>占不占资本</strong>（RWA 0%/10%/20%/40%/100%/150%）？③ <strong>能不能当救命钱</strong>（HQLA 100%/85 折且受 40% 顶/0%）？④ <strong>拉不拉垮 1 年匹配</strong>（NSFR RSF 5%/15%/100%，以及 LMR 是标准债 0% 还是资管/公募 100%）？⑤ <strong>爆不爆集中度与久期</strong>（单一 15%/同业 25%，ΔEVE 15% 红线）？五问全过，才是银行真正的“心头好”。
+          </div>
+        </details>
+
+        <footer class="doc-footer">
+          <div>免责声明：本手册梳理自公开银行监管法规（《商业银行流动性风险管理办法》《商业银行大额风险暴露管理办法》及 IRRBB 监管指引），推演算例均为教学演示模型，不构成任何投资或交易建议。</div>
+          <div class="doc-footer-links">
+            <a href="02-capital-and-tax.html">← 上一卷：02 资本新规与债市税改</a> ·
+            <a href="../index.html">专题目录</a> ·
+            <a href="04-accounting-and-assets.html">下一卷：04 会计双账簿与资产版图 →</a>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../../../design-system/handbook.js" defer></script>
+</body>
+</html>
